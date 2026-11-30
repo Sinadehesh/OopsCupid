@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test:funnel": "node scripts/funnel-tests.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",

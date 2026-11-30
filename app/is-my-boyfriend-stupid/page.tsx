@@ -1,7 +1,8 @@
-import { tickMetadata, TickPage } from "@/lib/quizzes/tickPage";
+import { funnelMetadata, FunnelPage } from "@/lib/funnel/page";
 
-export const metadata = tickMetadata("is-my-boyfriend-stupid");
+// The 12-question funnel quiz (was a 30-second tap test; same URL and title keywords).
+export const metadata = funnelMetadata("is-my-boyfriend-stupid");
 
 export default function Page() {
-  return <TickPage slug="is-my-boyfriend-stupid" />;
+  return <FunnelPage slug="is-my-boyfriend-stupid" />;
 }

@@ -18,7 +18,10 @@ export type Sku =
   | "clarity-call"
   | "reset-program"
   | "quick-read"
-  | "guide";
+  | "guide"
+  | "breakdown"
+  | "breakdown-scripts"
+  | "scripts";
 
 export interface StripeProduct {
   sku: Sku;
@@ -39,6 +42,8 @@ export interface StripeProduct {
     coaching: boolean;
     /** Unlocks the written read for the one quick test it was bought on. */
     read?: boolean;
+    /** Unlocks the script pack for the one quiz it was bought on. */
+    scripts?: boolean;
   };
 }
 
@@ -86,6 +91,31 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     displayPrice: "€1.99",
     name: "OopsCupid Guide",
     grants: { premiumReport: false, workbook: false, coaching: false, read: true },
+  },
+  // The 12-question quizzes (components/funnel): a €1.99 breakdown, with an
+  // opt-in €2.99 script pack as an order bump or as an upsell afterwards.
+  // Bought together they are one Checkout line, so the bump never needs a
+  // second payment. Each unlocks only the quiz page it was bought on.
+  breakdown: {
+    sku: "breakdown",
+    amount: 199,
+    displayPrice: "€1.99",
+    name: "OopsCupid Quiz Breakdown",
+    grants: { premiumReport: false, workbook: false, coaching: false, read: true },
+  },
+  "breakdown-scripts": {
+    sku: "breakdown-scripts",
+    amount: 498,
+    displayPrice: "€4.98",
+    name: "OopsCupid Quiz Breakdown + Script Pack",
+    grants: { premiumReport: false, workbook: false, coaching: false, read: true, scripts: true },
+  },
+  scripts: {
+    sku: "scripts",
+    amount: 299,
+    displayPrice: "€2.99",
+    name: "OopsCupid Script Pack",
+    grants: { premiumReport: false, workbook: false, coaching: false, scripts: true },
   },
   "reset-program": {
     sku: "reset-program",

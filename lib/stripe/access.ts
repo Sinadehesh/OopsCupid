@@ -68,6 +68,8 @@ export function mintAccessToken(
     const isGuide = readSlug.startsWith("guides/");
     if ((sku === "guide") === isGuide) reads.add(readSlug);
   }
+  // A script pack is recorded as "<slug>:scripts" for the quiz it was bought on.
+  if (grants.scripts && readSlug && !readSlug.startsWith("guides/")) reads.add(`${readSlug}:scripts`);
   const claims: Entitlements = {
     sid: sessionId,
     sku,
