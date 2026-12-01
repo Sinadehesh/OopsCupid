@@ -18,6 +18,9 @@ export default function ProgramOverview({ program }: { program: Program }) {
 
   const live = program.status === "live";
   const total = program.outline.reduce((n, w) => n + w.sessions.length, 0);
+  // Computed from the sessions, so the promise stays true as content changes.
+  const timed = (program.weeks ?? []).flatMap((w) => w.sessions.map((x) => x.minutes));
+  const avgMinutes = timed.length ? Math.round(timed.reduce((a, b) => a + b, 0) / timed.length) : 15;
   const accent = program.accent;
   const nextUp = (() => {
     for (const w of program.outline) for (let i = 0; i < w.sessions.length; i++) {
@@ -31,7 +34,7 @@ export default function ProgramOverview({ program }: { program: Program }) {
       <header className="max-w-4xl mx-auto px-6 pt-14 md:pt-20 pb-10">
         <Link href="/workbook" className="text-sm font-bold text-slate-400 hover:text-slate-700 mb-8 inline-block">All programmes</Link>
         <p className="text-xs font-black uppercase tracking-[0.2em] mb-4" style={{ color: accent }}>
-          {live ? `4 weeks · ${total} sessions · about 12 minutes each` : "Being written"}
+          {live ? `4 weeks · ${total} sessions · about ${avgMinutes} minutes each` : "Being written"}
         </p>
         <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-[1.05] mb-5">{program.title}</h1>
         <p className="text-xl md:text-2xl text-slate-600 font-medium leading-relaxed mb-6">{program.subtitle}</p>
