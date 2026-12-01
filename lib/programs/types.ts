@@ -30,7 +30,10 @@ export type BlockKind =
   | "timer"
   | "experiment"
   | "check"
-  | "letter";
+  | "letter"
+  | "example"
+  | "belief"
+  | "skills";
 
 interface BlockBase {
   /** Stable within the session. Persistence and the weekly review key on it. */
@@ -136,6 +139,50 @@ export interface LetterBlock extends BlockBase {
   opening: string;
 }
 
+/**
+ * A worked example shown BEFORE she does the exercise herself: one named,
+ * ordinary person filling it in. Every well-loved CBT workbook does this,
+ * because a blank box is where people stall.
+ */
+export interface ExampleBlock extends BlockBase {
+  kind: "example";
+  /** First name only, e.g. "Maya". */
+  person: string;
+  /** One or two sentences of situation. */
+  situation: string;
+  /** Her answers, step by step, labelled like the exercise that follows. */
+  steps: { label: string; text: string }[];
+  /** What to notice about how she did it. */
+  note?: string;
+}
+
+/**
+ * How strongly she believes something, 0 to 100%, rated before an exercise
+ * and again after it in the same session, so the change is visible within
+ * one sitting (the belief ratings in a Burns or Padesky thought record).
+ */
+export interface BeliefBlock extends BlockBase {
+  kind: "belief";
+  /** The belief, in her words, e.g. "If I don't reply now, he'll leave." */
+  statement: string;
+  phase: "before" | "after";
+  /** For "after": the id of the "before" block to compare with. */
+  pair?: string;
+}
+
+/**
+ * The closing Skills Card: what she learned, when to use it, and her own
+ * warning signs and plan. Printable. (Mind Over Mood ends on a skills
+ * checklist and a relapse plan; this is that, in one page.)
+ */
+export interface SkillsBlock extends BlockBase {
+  kind: "skills";
+  title: string;
+  skills: { name: string; when: string; how: string }[];
+  /** Prompts she fills in: her early warning signs, her plan, who she'll tell. */
+  prompts: { key: string; label: string; placeholder: string }[];
+}
+
 export type Block =
   | ReadBlock
   | ReflectBlock
@@ -147,7 +194,10 @@ export type Block =
   | TimerBlock
   | ExperimentBlock
   | CheckBlock
-  | LetterBlock;
+  | LetterBlock
+  | ExampleBlock
+  | BeliefBlock
+  | SkillsBlock;
 
 export interface Session {
   day: number;

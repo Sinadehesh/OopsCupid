@@ -42,6 +42,12 @@ const bundle = readAccessToken(mintAccessToken("cs_k", "report-first-date", null
 assert.equal(bundle?.premiumReport, true);
 assert.ok(bundle?.reads?.includes("kits/first-date-kit"));
 
+// The €30 upgrade grants what the Pattern Pass grants.
+const up = readAccessToken(mintAccessToken("cs_u", "pass-upgrade", prog, undefined));
+assert.equal(up?.workbook, true);
+assert.equal(up?.premiumReport, true);
+assert.equal(ownsProgramme(up, "earned-security"), true, "after the upgrade every programme is open");
+
 // Purchases add up.
 assert.deepEqual(reads("scripts", "is-he-avoidant", ["is-he-avoidant:breakdown"]).sort(), ["is-he-avoidant:breakdown", "is-he-avoidant:scripts"]);
 

@@ -2,6 +2,7 @@
 
 import { track as vercelTrack } from "@vercel/analytics";
 import { markDone } from "./progress";
+import { STRIPE_PRODUCTS, isSku } from "./stripe/products";
 
 /**
  * FUNNEL EVENTS
@@ -71,8 +72,16 @@ export const trackPaywallView = (quiz: string, band: string) =>
 export const trackCheckoutClick = (quiz: string, sku: string) =>
   send("checkout_click", { quiz, sku });
 
-/** Verified paid, fired once on /unlocked. */
-export const trackPurchase = (sku: string) => send("purchase", { sku });
+/**
+ * Verified paid, fired once on /unlocked. Carries the value and currency so
+ * GTM can pass them to GA4 and the Meta Pixel (Purchase event), which is what
+ * lets an ad campaign optimise for revenue rather than for clicks.
+ */
+export const trackPurchase = (sku: string) => {
+  const product = isSku(sku) ? STRIPE_PRODUCTS[sku] : undefined;
+  const value = product?.amount != null ? product.amount / 100 : Number(product?.displayPrice.replace(/[^0-9.]/g, "") || 0);
+  send("purchase", { sku, value, currency: "EUR" });
+};
 
 /** A share sheet was opened or a result link copied, the viral loop. */
 export const trackShare = (quiz: string, method: string) =>

@@ -174,6 +174,8 @@ export interface QuizEngineProps {
   scriptPreview?: ScriptPreviewData;
   /** A short line shown on the intro, e.g. that she already has access here. */
   notice?: string;
+  /** Host content shown after the result and paywall, e.g. the matching programme offer. */
+  afterResult?: React.ReactNode;
 }
 
 type Stage = "intro" | "questions" | "analysing" | "result";
@@ -194,6 +196,7 @@ export default function QuizEngine({
   contentPending,
   scriptPreview,
   notice,
+  afterResult,
 }: QuizEngineProps) {
   const symbol = currency?.symbol ?? "$";
   const code = currency?.code ?? "USD";
@@ -214,6 +217,7 @@ export default function QuizEngine({
         contentPending={contentPending}
         scriptPreview={scriptPreview}
         notice={notice}
+        afterResult={afterResult}
       />
     </Settings.Provider>
   );
@@ -233,6 +237,7 @@ function Engine({
   contentPending = false,
   scriptPreview,
   notice,
+  afterResult,
 }: QuizEngineProps) {
   const track = useTrack();
   const playbooks = content?.playbooks ?? quiz.playbooks;
@@ -326,6 +331,7 @@ function Engine({
           onRetake={retake}
         />
       )}
+      {stage === "result" && afterResult && <div className="mt-7 print:hidden">{afterResult}</div>}
       {showFaq && quiz.faq && quiz.faq.length > 0 && stage !== "questions" && stage !== "analysing" && <Faq items={quiz.faq} />}
       {checkoutOpen && (
         <CheckoutModal

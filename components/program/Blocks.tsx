@@ -5,6 +5,7 @@ import { BookOpen, Check, X, Play, Square, Copy, FlaskConical, Mail, Lightbulb, 
 import type {
   Block, ReadBlock, ReflectBlock, ScaleBlock, ChooseBlock, SortBlock, ThoughtsBlock,
   ScriptBlock, TimerBlock, ExperimentBlock, CheckBlock, LetterBlock,
+  ExampleBlock, BeliefBlock, SkillsBlock,
 } from "@/lib/programs/types";
 import { usePersisted, SaveMark, readSaved, useSessionPlace } from "./persist";
 
@@ -408,6 +409,113 @@ function Letter({ b, accent }: { b: LetterBlock; accent: string }) {
   );
 }
 
+/* ── example ──────────────────────────────────────────────────────────── */
+function Example({ b, accent }: { b: ExampleBlock; accent: string }) {
+  return (
+    <div className={`${CARD} border-dashed`}>
+      <p className="text-[11px] font-black uppercase tracking-[0.15em] mb-2" style={{ color: accent }}>
+        Worked example · how {b.person} did it
+      </p>
+      <p className="text-slate-700 font-medium leading-relaxed mb-4">{b.situation}</p>
+      <dl className="space-y-3">
+        {b.steps.map((s) => (
+          <div key={s.label} className="rounded-2xl bg-slate-50 p-4">
+            <dt className="text-xs font-black uppercase tracking-wider text-slate-500 mb-1">{s.label}</dt>
+            <dd className="text-slate-800 font-semibold leading-relaxed">{s.text}</dd>
+          </div>
+        ))}
+      </dl>
+      {b.note && <p className="mt-4 text-sm font-bold text-slate-600 leading-relaxed">{b.note}</p>}
+    </div>
+  );
+}
+
+/* ── belief ───────────────────────────────────────────────────────────── */
+const STEPS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+function Belief({ b, accent }: { b: BeliefBlock; accent: string }) {
+  const place = useSessionPlace();
+  const [v, set, status] = usePersisted<number | null>(b.id, null, (x) => ({
+    label: `${b.phase === "before" ? "Before" : "After"}: how much I believe "${b.statement}"`,
+    text: x === null ? "" : `${x}%`,
+  }));
+  const [before, setBefore] = useState<number | null>(null);
+  useEffect(() => {
+    if (b.phase !== "after" || !b.pair) return;
+    // The "before" rating was saved earlier in this same session.
+    setBefore(readSaved<number>(place, b.pair));
+  }, [b.phase, b.pair, place, v]);
+  return (
+    <div className={CARD}>
+      <Head status={status}>
+        <p className={LABEL}>
+          {b.phase === "before" ? "Before you start:" : "Now, after the exercise:"} how much do you believe this, right now?
+        </p>
+      </Head>
+      <p className="rounded-2xl bg-slate-50 p-4 font-bold text-slate-800 leading-relaxed mb-4">“{b.statement}”</p>
+      <div className="grid grid-cols-6 sm:grid-cols-11 gap-2" role="radiogroup" aria-label={`How much you believe: ${b.statement}`}>
+        {STEPS.map((n) => (
+          <button key={n} role="radio" aria-checked={v === n} onClick={() => set(n)}
+            className={`h-12 rounded-xl font-black text-sm tabular-nums border-2 transition-all ${v === n ? "text-white border-transparent scale-105" : "bg-white border-slate-200 text-slate-600 hover:border-slate-400"}`}
+            style={v === n ? { backgroundColor: accent } : undefined}>
+            {n}%
+          </button>
+        ))}
+      </div>
+      <div className="flex justify-between text-xs font-bold text-slate-400 mt-2.5">
+        <span>0% · not at all</span><span>100% · completely</span>
+      </div>
+      {b.phase === "after" && before !== null && v !== null && (
+        <p className="mt-5 text-sm font-bold text-slate-600 rounded-xl bg-slate-50 p-3">
+          Before: <span className="tabular-nums">{before}%</span>. Now: <span className="tabular-nums">{v}%</span>
+          {v < before
+            ? `. Down ${before - v} points in one session. A thought you believe less has less grip on what you do next.`
+            : v === before
+              ? ". The same. Some beliefs take more than one look; the exercise still counts."
+              : `. Up ${v - before}. That happens, and it is worth noticing what made it feel truer.`}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ── skills card ──────────────────────────────────────────────────────── */
+function Skills({ b, accent }: { b: SkillsBlock; accent: string }) {
+  const [v, set, status] = usePersisted<Record<string, string>>(b.id, {}, (x) => ({
+    label: b.title,
+    text: b.prompts.map((p) => `${p.label}: ${x[p.key] ?? ""}`).join(" | "),
+  }));
+  return (
+    <div className={`${CARD} break-inside-avoid`} style={{ borderColor: accent, borderWidth: 2 }}>
+      <Head status={status}>
+        <p className="text-[11px] font-black uppercase tracking-[0.15em] mb-1" style={{ color: accent }}>Your Skills Card · print or screenshot it</p>
+        <p className="text-2xl font-black text-slate-900 leading-snug">{b.title}</p>
+      </Head>
+      <ol className="space-y-3 mb-6">
+        {b.skills.map((s, i) => (
+          <li key={s.name} className="rounded-2xl bg-slate-50 p-4">
+            <p className="font-black text-slate-900">{i + 1}. {s.name}</p>
+            <p className="text-sm font-semibold text-slate-600 mt-1"><span className="text-slate-800">When:</span> {s.when}</p>
+            <p className="text-sm font-semibold text-slate-600 mt-0.5"><span className="text-slate-800">How:</span> {s.how}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="space-y-4">
+        {b.prompts.map((p) => (
+          <label key={p.key} className="block">
+            <span className={LABEL}>{p.label}</span>
+            <textarea data-oc-skip rows={3} className={FIELD} placeholder={p.placeholder}
+              value={v[p.key] ?? ""} onChange={(e) => set({ ...v, [p.key]: e.target.value })} />
+          </label>
+        ))}
+      </div>
+      <button type="button" onClick={() => window.print()}
+        className="mt-5 inline-flex items-center gap-2 rounded-2xl border-2 border-slate-200 px-5 py-3 font-extrabold text-slate-700 hover:border-slate-400 print:hidden">
+        Print my Skills Card
+      </button>
+    </div>
+  );
+}
+
 export default function BlockView({ block, accent }: { block: Block; accent: string }) {
   switch (block.kind) {
     case "read": return <Read b={block} accent={accent} />;
@@ -421,5 +529,8 @@ export default function BlockView({ block, accent }: { block: Block; accent: str
     case "experiment": return <Experiment b={block} accent={accent} />;
     case "check": return <CheckQ b={block} accent={accent} />;
     case "letter": return <Letter b={block} accent={accent} />;
+    case "example": return <Example b={block} accent={accent} />;
+    case "belief": return <Belief b={block} accent={accent} />;
+    case "skills": return <Skills b={block} accent={accent} />;
   }
 }

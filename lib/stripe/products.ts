@@ -21,7 +21,8 @@ export type Sku =
   | "scripts"
   | "programme"
   | "first-date-kit"
-  | "report-first-date";
+  | "report-first-date"
+  | "pass-upgrade";
 
 export interface StripeProduct {
   sku: Sku;
@@ -89,6 +90,15 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     grants: { premiumReport: false, workbook: false, coaching: false, programme: true },
   },
   // The First Date Kit: €7 on its own, or as the add-on with the attraction report.
+  // The Pattern Pass for someone who already bought a single €19 programme:
+  // they pay the difference. /api/checkout only sells it to a programme owner.
+  "pass-upgrade": {
+    sku: "pass-upgrade",
+    amount: 3000,
+    displayPrice: "€30",
+    name: "The Pattern Pass (upgrade)",
+    grants: { premiumReport: true, workbook: true, coaching: false },
+  },
   "first-date-kit": {
     sku: "first-date-kit",
     amount: 700,

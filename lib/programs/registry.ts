@@ -138,7 +138,7 @@ export const PROGRAMS: Program[] = [
     slug: "friendships-that-give-back",
     title: "Mutual: The Friendship Rebalance",
     subtitle: "Ending one-sided friendships and finding your people",
-    forQuizzes: ["/toxic-friend-test", "/are-my-friends-bad-for-me", "/are-your-friends-using-you", "/friend-group-role", "/is-my-best-friend-toxic"],
+    forQuizzes: ["/toxic-friend-test", "/are-my-friends-bad-for-me", "/are-your-friends-using-you", "/friend-group-role", "/is-my-best-friend-toxic", "/is-my-friend-a-pick-me"],
     whoFor: "For you if you are always the one who gives, listens and organises, and you leave some friends feeling worse than when you arrived.",
     outcomes: [
       "A clear picture of who restores you and who drains you",
@@ -180,7 +180,7 @@ export const PROGRAMS: Program[] = [
     slug: "loving-someone-who-pulls-away",
     title: "Hold Steady, Don't Chase",
     subtitle: "When your partner goes distant the closer you get",
-    forQuizzes: ["/partners-attachment-style"],
+    forQuizzes: ["/partners-attachment-style", "/is-he-avoidant"],
     whoFor: "For you if the more you reach for him, the further he goes, and you are exhausted from chasing.",
     outcomes: [
       "Understanding his distance without taking it as rejection",

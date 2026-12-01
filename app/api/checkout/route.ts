@@ -4,6 +4,7 @@ import { STRIPE_PRODUCTS, isSku } from "@/lib/stripe/products";
 import { cleanVia } from "@/lib/creators";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { programBySlug } from "@/lib/programs/registry";
+import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
 
 export const dynamic = "force-dynamic";
 
@@ -41,6 +42,15 @@ export async function POST(req: NextRequest) {
       const slug = safeReturn.split(/[?#]/)[0].replace(/^\//, "");
       if (!isFunnelSlug(slug)) {
         return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+      }
+    }
+
+    // The €30 upgrade is only for someone who owns a single programme and not the Pass.
+    if (sku === "pass-upgrade") {
+      const claims = readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value);
+      const ownsOne = Boolean(claims?.reads?.some((r) => r.startsWith("programmes/")));
+      if (!ownsOne || claims?.workbook) {
+        return NextResponse.json({ error: "The upgrade price is for people who already own a programme." }, { status: 400 });
       }
     }
 

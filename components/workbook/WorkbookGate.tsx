@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Lock, Loader2, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import PassButton from "@/components/program/PassButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
@@ -127,15 +128,14 @@ export default function WorkbookGate({
               Unlock this programme · {STRIPE_PRODUCTS.programme.displayPrice}
             </CheckoutButton>
           )}
-          <CheckoutButton
-            sku="report-workbook-bundle"
+          <PassButton
             returnTo={returnTo ?? "/workbook"}
             className={programSlug
               ? "mt-3 w-full inline-flex items-center justify-center gap-2 bg-white border-2 border-[#EC8A66] text-[#E07850] font-extrabold text-base py-3.5 rounded-2xl disabled:opacity-70"
               : "w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl transition-all shadow-md hover:-translate-y-0.5 disabled:opacity-70"}
-          >
-            The Pattern Pass: all 7 programmes + every report · {STRIPE_PRODUCTS["report-workbook-bundle"].displayPrice}
-          </CheckoutButton>
+            label="The Pattern Pass: all 7 programmes + every report · {price}"
+            upgradeLabel="Upgrade to the Pattern Pass: all 7 programmes · {price}"
+          />
 
           <p className="text-xs font-bold text-slate-400 mt-4 text-center">
             Secure checkout by Stripe · 7-day refund

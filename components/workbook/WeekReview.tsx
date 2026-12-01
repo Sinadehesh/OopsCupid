@@ -5,6 +5,7 @@ import { Sparkles, Loader2, Quote, AlertTriangle, Target, GitCompareArrows } fro
 import { deviceSessionId } from "@/lib/workbook/session";
 import { usePathname } from "next/navigation";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
  * END-OF-WEEK REVIEW
@@ -127,9 +128,9 @@ export default function WeekReview({
                 changes from seeing the pattern to changing it, and each one
                 ends with a review like this.
               </p>
-              <CheckoutButton sku="report-workbook-bundle" returnTo={path}
+              <CheckoutButton sku="programme" returnTo={path}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold px-7 py-3.5 rounded-xl disabled:opacity-70">
-                Unlock weeks 2 to 4 · €49
+                Unlock weeks 2 to 4 · {STRIPE_PRODUCTS.programme.displayPrice}
               </CheckoutButton>
             </div>
           )}

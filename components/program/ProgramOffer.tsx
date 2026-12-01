@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { programForQuiz } from "@/lib/programs/registry";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import PassButton from "@/components/program/PassButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
@@ -50,10 +51,10 @@ export default function ProgramOffer({ quizPath, className = "" }: { quizPath: s
           </div>
           <div className="text-sm font-bold text-slate-500 mt-4">
             Or get{" "}
-            <CheckoutButton sku="report-workbook-bundle" returnTo={`/workbook/${p.slug}`} compact
-              className="inline font-extrabold underline underline-offset-4 text-slate-800 disabled:opacity-70">
-              the Pattern Pass: all 7 programmes + every report, {STRIPE_PRODUCTS["report-workbook-bundle"].displayPrice}
-            </CheckoutButton>
+            <PassButton returnTo={`/workbook/${p.slug}`} compact
+              className="inline font-extrabold underline underline-offset-4 text-slate-800 disabled:opacity-70"
+              label="the Pattern Pass: all 7 programmes + every report, {price}"
+              upgradeLabel="the Pattern Pass upgrade: all 7 programmes, {price}" />
             . One payment, 7-day refund.
           </div>
         </div>
