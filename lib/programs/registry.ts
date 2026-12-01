@@ -42,7 +42,7 @@ const o = (week: number, theme: string, sessions: [string, string][]): ProgramOu
 export const PROGRAMS: Program[] = [
   {
     slug: "trust-your-own-mind",
-    title: "Trust Your Own Mind",
+    title: "Back to Your Own Mind",
     subtitle: "Recovering your judgement after manipulation and gaslighting",
     forQuizzes: ["/is-he-manipulative", "/is-he-gaslighting-me", "/things-he-says"],
     whoFor: "For you if you have started to doubt your own memory, apologise for things you did not do, or feel you cannot win a conversation with him.",
@@ -64,7 +64,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "earned-security",
-    title: "Earned Security",
+    title: "Steady, Not Starving",
     subtitle: "Quieting the anxious alarm in relationships",
     forQuizzes: ["/attachment-style-quiz"],
     whoFor: "For you if an unanswered message can take over your whole day, and closeness never quite feels safe enough to relax into.",
@@ -85,7 +85,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "choosing-differently",
-    title: "Choosing Differently",
+    title: "Not My Type Anymore",
     subtitle: "Breaking the pull toward the wrong partners",
     forQuizzes: [
       "/why-do-i-pick-bad-guys",
@@ -114,7 +114,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "letting-people-in",
-    title: "Letting People In",
+    title: "Let Them In",
     subtitle: "For the part of you that pulls away when it gets close",
     forQuizzes: ["/why-do-i-sabotage-relationships"],
     whoFor: "For you if you lose interest, pick fights or find the exit just as things are getting good.",
@@ -136,7 +136,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "friendships-that-give-back",
-    title: "Friendships That Give Back",
+    title: "Mutual: The Friendship Rebalance",
     subtitle: "Ending one-sided friendships and finding your people",
     forQuizzes: ["/toxic-friend-test", "/are-my-friends-bad-for-me", "/are-your-friends-using-you", "/friend-group-role", "/is-my-best-friend-toxic"],
     whoFor: "For you if you are always the one who gives, listens and organises, and you leave some friends feeling worse than when you arrived.",
@@ -157,7 +157,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "after-the-doubt",
-    title: "After the Doubt",
+    title: "Off Duty: Quit the Checking",
     subtitle: "Suspicion, checking, and deciding what you will do",
     forQuizzes: ["/is-he-cheating"],
     whoFor: "For you if you cannot stop checking, cannot stop wondering, and cannot tell whether it is your gut or your fear.",
@@ -178,7 +178,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "loving-someone-who-pulls-away",
-    title: "Loving Someone Who Pulls Away",
+    title: "Hold Steady, Don't Chase",
     subtitle: "When your partner goes distant the closer you get",
     forQuizzes: ["/partners-attachment-style"],
     whoFor: "For you if the more you reach for him, the further he goes, and you are exhausted from chasing.",

@@ -93,7 +93,7 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
               <h4 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
                 <Lock className="w-4 h-4 text-slate-400" /> 3-Step "Mask-Slip" Protocol
               </h4>
-              <p className="text-slate-600 text-sm font-medium">A psychologically proven, covert testing framework to run on any man before you get attached, forcing him to drop his "perfect guy" act.</p>
+              <p className="text-slate-600 text-sm font-medium">A practical, low-key testing framework to run on any man before you get attached, forcing him to drop his "perfect guy" act.</p>
             </div>
           </div>
 
@@ -102,9 +102,9 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
               <ShieldCheck className="w-8 h-8 text-emerald-600" />
             </div>
             <div>
-              <h4 className="text-xl font-black text-emerald-900 mb-2">The 100% "Clarity or Cash Back" Guarantee</h4>
+              <h4 className="text-xl font-black text-emerald-900 mb-2">7-Day Money-Back Guarantee</h4>
               <p className="text-emerald-800/80 font-medium text-sm leading-relaxed">
-                We take all the risk. Unlock your Master-File right now. If you do not immediately recognize your exes in the data, if you do not feel an instant, chilling level of clarity about why your past relationships went wrong, simply email us within 7 days and we will refund every penny. No questions asked.
+                Email us within 7 days of purchase and we will refund you in full. No questions asked.
               </p>
             </div>
           </div>

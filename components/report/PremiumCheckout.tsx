@@ -6,6 +6,7 @@ import {
   ShieldCheck, BrainCircuit, HeartHandshake, Zap, Loader2,
   ArrowRight, CheckCircle2, Lock, FlaskConical, Quote, Tag,
 } from "lucide-react";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
  * The promotion code advertised above the offer, or null for no banner.
@@ -215,8 +216,8 @@ export default function PremiumCheckout({
                 <span className="whitespace-nowrap font-bold text-[#5E7183]/80">€60-120 an hour</span>.
                 This is a report, not therapy; it is a starting point, not a substitute.
               </p>
-              <p className="mt-6 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#E07850]">Today, one-time</p>
-              <p className="text-[56px] leading-none font-extrabold text-[#3A556C] tabular-nums mt-1">€9.99</p>
+              <p className="mt-6 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#E07850]">One-time payment</p>
+              <p className="text-[56px] leading-none font-extrabold text-[#3A556C] tabular-nums mt-1">{STRIPE_PRODUCTS["premium-report"].displayPrice}</p>
               <p className="text-[11px] font-bold text-[#8B93A1] uppercase tracking-widest mt-2.5">No subscription · Instant access</p>
             </div>
 
@@ -251,8 +252,8 @@ export default function PremiumCheckout({
       <div className="p-6 md:p-8 border-t border-[#d6d2d2] bg-white flex flex-col sm:flex-row items-center gap-4 justify-center">
         <ShieldCheck className="w-8 h-8 text-[#5A7492]" />
         <p className="text-sm md:text-base font-bold text-[#3A556C]/80">
-          7-day guarantee. If the report does not describe your situation, email
-          us within 7 days for a full refund, no questions asked.
+          7-day money-back guarantee. Email us within 7 days of purchase for a
+          full refund, no questions asked.
         </p>
       </div>
     </div>

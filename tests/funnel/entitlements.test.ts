@@ -21,7 +21,7 @@ assert.deepEqual(reads("breakdown", "is-he-a-player"), [], "breakdown on a tap-t
 assert.deepEqual(reads("breakdown", "guides/some-guide"), [], "breakdown on a guide records nothing");
 assert.deepEqual(reads("scripts", "is-he-a-player"), [], "scripts on a tap-test page records nothing");
 const claims = readAccessToken(mintAccessToken("cs_x", "breakdown", null, "is-he-avoidant"));
-assert.equal(canRead(claims, "is-he-avoidant"), false, "the €1.99 breakdown does not unlock the €2.99 Quick Read on the same slug");
+assert.equal(canRead(claims, "is-he-avoidant"), false, "the €4.99 breakdown does not unlock the €8.99 Quick Read on the same slug");
 assert.equal(claims?.premiumReport, false);
 
 // The existing products behave exactly as before.

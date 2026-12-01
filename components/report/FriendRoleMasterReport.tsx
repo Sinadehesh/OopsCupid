@@ -2,6 +2,7 @@
 import React, { useEffect } from "react";
 import { ShieldCheck, Lock, Sparkles, Navigation, Users, Zap, Eye, Heart, Flame, Brain, Star, TrendingUp, AlertTriangle, CheckCircle, ArrowDown } from "lucide-react";
 import Link from "next/link";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 interface Trait { name: string; score: number; }
 interface Profile {
@@ -29,7 +30,7 @@ const ARCHETYPES: Record<string, {
   subtitle: string; prediction: string; deepFreeInsight: string;
   strengths: string[]; downsides: string[];
   experience: string; compatibleWith: string[]; challengedBy: string[];
-  socialEnergy: number; rarity: string;
+  socialEnergy: number;
 }> = {
   "The Leader": {
     subtitle: "You give the group shape and momentum.",
@@ -40,7 +41,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends look to you first when plans stall or decisions need to be made.",
     compatibleWith: ["The Therapist", "The Connector", "The Peacekeeper"],
     challengedBy: ["The Lone Wolf", "The Chaos Friend", "The Wild Card"],
-    socialEnergy: 85, rarity: "Top 12%"
+    socialEnergy: 85
   },
   "The Therapist": {
     subtitle: "You are the emotional anchor of the group.",
@@ -51,7 +52,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends come to you first when something serious happens or they need to vent.",
     compatibleWith: ["The Leader", "The Connector", "The Protector"],
     challengedBy: ["The Entertainer", "The Wild Card", "The Chaos Friend"],
-    socialEnergy: 60, rarity: "Top 18%"
+    socialEnergy: 60
   },
   "The Entertainer": {
     subtitle: "You bring lift, movement, and personality.",
@@ -62,7 +63,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends expect you to bring the energy and rescue boring hangouts.",
     compatibleWith: ["The Adventurer", "The Wild Card", "The Observer"],
     challengedBy: ["The Lone Wolf", "The Therapist", "The Peacekeeper"],
-    socialEnergy: 92, rarity: "Top 9%"
+    socialEnergy: 92
   },
   "The Adventurer": {
     subtitle: "You are the spark that keeps the group from getting stale.",
@@ -73,7 +74,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends rely on you to get them out of their comfort zone.",
     compatibleWith: ["The Entertainer", "The Wild Card", "The Leader"],
     challengedBy: ["The Peacekeeper", "The Therapist", "The Observer"],
-    socialEnergy: 88, rarity: "Top 15%"
+    socialEnergy: 88
   },
   "The Peacekeeper": {
     subtitle: "You are the regulator of group tension.",
@@ -84,7 +85,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends trust you to mediate drama without taking sides.",
     compatibleWith: ["The Connector", "The Therapist", "The Leader"],
     challengedBy: ["The Chaos Friend", "The Wild Card", "The Protector"],
-    socialEnergy: 58, rarity: "Top 14%"
+    socialEnergy: 58
   },
   "The Protector": {
     subtitle: "You are the friend people feel safe beside.",
@@ -95,7 +96,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends know you have their back, no matter what.",
     compatibleWith: ["The Therapist", "The Leader", "The Connector"],
     challengedBy: ["The Lone Wolf", "The Observer", "The Wild Card"],
-    socialEnergy: 72, rarity: "Top 16%"
+    socialEnergy: 72
   },
   "The Connector": {
     subtitle: "You are the social glue holding the web together.",
@@ -106,7 +107,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends count on you to keep the group alive and organized.",
     compatibleWith: ["The Leader", "The Therapist", "The Peacekeeper"],
     challengedBy: ["The Lone Wolf", "The Wild Card", "The Chaos Friend"],
-    socialEnergy: 75, rarity: "Top 11%"
+    socialEnergy: 75
   },
   "The Wild Card": {
     subtitle: "You bring thrilling unpredictability.",
@@ -117,7 +118,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends never know what you'll do next, but they know it'll be memorable.",
     compatibleWith: ["The Entertainer", "The Adventurer", "The Chaos Friend"],
     challengedBy: ["The Leader", "The Peacekeeper", "The Observer"],
-    socialEnergy: 90, rarity: "Top 8%"
+    socialEnergy: 90
   },
   "The Observer": {
     subtitle: "You are the quiet genius reading the room.",
@@ -128,7 +129,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends are stunned by the dynamics you notice that everyone else missed.",
     compatibleWith: ["The Therapist", "The Entertainer", "The Leader"],
     challengedBy: ["The Entertainer", "The Chaos Friend", "The Wild Card"],
-    socialEnergy: 35, rarity: "Top 7%"
+    socialEnergy: 35
   },
   "The Lone Wolf": {
     subtitle: "You are part of the group, but not absorbed by it.",
@@ -139,7 +140,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends love when you're present, but accept when you need to retreat.",
     compatibleWith: ["The Observer", "The Adventurer", "The Overachiever"],
     challengedBy: ["The Connector", "The Therapist", "The Protector"],
-    socialEnergy: 28, rarity: "Top 10%"
+    socialEnergy: 28
   },
   "The Chaos Friend": {
     subtitle: "A lovable tornado of fun and mild disaster.",
@@ -150,7 +151,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends love your stories, but sometimes feel like they have to keep you out of trouble.",
     compatibleWith: ["The Wild Card", "The Entertainer", "The Adventurer"],
     challengedBy: ["The Leader", "The Peacekeeper", "The Observer"],
-    socialEnergy: 95, rarity: "Top 6%"
+    socialEnergy: 95
   },
   "The Overachiever": {
     subtitle: "The ambitious standard-setter of the group.",
@@ -161,7 +162,7 @@ const ARCHETYPES: Record<string, {
     experience: "Your friends admire your drive and let you take the wheel on complex plans.",
     compatibleWith: ["The Leader", "The Adventurer", "The Lone Wolf"],
     challengedBy: ["The Chaos Friend", "The Wild Card", "The Therapist"],
-    socialEnergy: 80, rarity: "Top 13%"
+    socialEnergy: 80
   }
 };
 
@@ -278,7 +279,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_60%_40%,_#fff,_transparent)]" />
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest mb-5 bg-black/10 text-[#0D2C54] uppercase">
-              <Sparkles className="w-4 h-4" /> Analysis Complete · {archData.rarity} of people
+              <Sparkles className="w-4 h-4" /> Analysis Complete
             </div>
             <h1 className="text-4xl md:text-6xl font-black leading-none tracking-tighter text-[#0D2C54] mb-3">
               You Are<br />
@@ -295,7 +296,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
           </div>
         </div>
 
-        {/* ── PREDICTION + ENERGY + RARITY ─────────────────────── */}
+        {/* ── PREDICTION + ENERGY ──────────────────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 bg-white border border-[#0D2C54]/10 rounded-[28px] p-8 md:p-10 shadow">
             <div className="flex items-center gap-3 mb-5">
@@ -312,11 +313,6 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
           </div>
           <div className="flex flex-col gap-4">
             <EnergyMeter value={archData.socialEnergy} />
-            <div className="bg-white border border-[#0D2C54]/10 rounded-2xl p-6 shadow-sm text-center">
-              <p className="text-xs font-black uppercase tracking-widest text-[#0D2C54]/40 mb-2">How Rare Is Your Type?</p>
-              <p className="text-4xl font-black text-[#FFB400] mb-1">{archData.rarity}</p>
-              <p className="text-xs text-[#0D2C54]/50 font-medium">of people share your primary role</p>
-            </div>
           </div>
         </div>
 
@@ -478,7 +474,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
                     .map((item, i) => <li key={i} className="flex items-start gap-2 text-sm text-slate-300 font-medium"><span className="text-[#9B59B6] mt-0.5 font-black">✦</span>{item}</li>)}
                 </ul>
                 <div className="text-center">
-                  <p className="text-3xl font-black text-white mb-1">$9.99</p>
+                  <p className="text-xl font-black text-white mb-1">Included in the full report</p>
                   <p className="text-xs text-slate-500 mb-4">One-time · Instant access</p>
                   <Link href="/friend-group-role/premium?product=aura" className="block w-full py-3.5 rounded-xl font-extrabold text-sm text-white border border-[#9B59B6]/60 hover:bg-[#9B59B6]/20 transition-colors">Get Aura Playbook</Link>
                 </div>
@@ -486,7 +482,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
               {/* Bundle */}
               <div className="bg-[#FFB400] rounded-2xl p-7 flex flex-col relative shadow-[0_0_40px_rgba(255,180,0,0.25)]">
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-white text-[#0D2C54] text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow">Best Value: Save 20%</span>
+                  <span className="bg-white text-[#0D2C54] text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow">Most complete</span>
                 </div>
                 <div className="flex items-center gap-3 mb-4 mt-3">
                   <div className="w-10 h-10 rounded-xl bg-black/15 flex items-center justify-center">
@@ -503,8 +499,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
                 </ul>
                 <div className="text-center">
                   <div className="flex items-baseline justify-center gap-2 mb-1">
-                    <p className="text-4xl font-black text-[#0D2C54]">$15.99</p>
-                    <p className="text-sm font-bold text-[#0D2C54]/40 line-through">$19.98</p>
+                    <p className="text-4xl font-black text-[#0D2C54]">{STRIPE_PRODUCTS["premium-report"].displayPrice}</p>
                   </div>
                   <p className="text-xs text-[#0D2C54]/60 mb-4">One-time · Instant access</p>
                   <Link href="/friend-group-role/premium?product=bundle" className="block w-full py-3.5 rounded-xl font-extrabold text-sm bg-[#0D2C54] text-white hover:bg-[#0a2347] transition-colors shadow-md">Get Full Bundle →</Link>
@@ -526,7 +521,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
                     .map((item, i) => <li key={i} className="flex items-start gap-2 text-sm text-slate-300 font-medium"><span className="text-[#00A6ED] mt-0.5 font-black">✦</span>{item}</li>)}
                 </ul>
                 <div className="text-center">
-                  <p className="text-3xl font-black text-white mb-1">$9.99</p>
+                  <p className="text-xl font-black text-white mb-1">Included in the full report</p>
                   <p className="text-xs text-slate-500 mb-4">One-time · Instant access</p>
                   <Link href="/friend-group-role/premium?product=friendship" className="block w-full py-3.5 rounded-xl font-extrabold text-sm text-white border border-[#00A6ED]/60 hover:bg-[#00A6ED]/20 transition-colors">Get Friendship Playbook</Link>
                 </div>
@@ -535,7 +530,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-slate-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#43B929]" />
-                <span><strong className="text-white">7-Day Money-Back</strong>, if it's not accurate, full refund.</span>
+                <span><strong className="text-white">7-day money-back guarantee</strong>, full refund within 7 days, no questions asked.</span>
               </div>
               <div className="flex items-center gap-2">
                 <Zap className="w-5 h-5 text-[#FFB400]" />

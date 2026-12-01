@@ -150,7 +150,7 @@ export interface LitmusDay {
   watch: string;
 }
 
-/** The $1.99 product's personal part, one per result. */
+/** The breakdown product's personal part, one per result. */
 export interface Playbook {
   headline: string;
   whatsHappening: string[];

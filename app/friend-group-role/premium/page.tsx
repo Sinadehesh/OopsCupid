@@ -326,7 +326,6 @@ export default function FriendRolePremiumPage() {
 
           {/* COACHING OFFER */}
           <div className="bg-white border-2 border-[#FFB400] rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-[#FFB400] text-[#0D2C54] text-[10px] font-black px-4 py-1.5 uppercase tracking-widest rounded-bl-lg">Limited Offer</div>
             <h2 className="text-3xl font-extrabold mb-3 text-[#0D2C54]">Step Out of the Box They Put You In.</h2>
             <p className="text-lg font-medium text-[#0D2C54]/75 mb-6">
               You have the data. A 1-on-1 coaching session based on your exact profile will give you tactical steps to redefine your role, set boundaries, and change how your group relates to you, without losing anyone.
@@ -334,7 +333,6 @@ export default function FriendRolePremiumPage() {
             <div className="flex items-center gap-4 mb-8">
               <span className="text-5xl font-black text-[#0D2C54]">Free</span>
               <div>
-                <span className="text-sm font-bold text-[#0D2C54]/40 line-through block">Usually €50.00</span>
                 <span className="text-sm font-black text-[#FF495C] uppercase tracking-widest">Included With Premium</span>
               </div>
             </div>
@@ -348,7 +346,7 @@ export default function FriendRolePremiumPage() {
               </div>
             ) : (
               <button onClick={handleClaimCoaching} disabled={isClaiming} className="w-full min-h-[64px] bg-[#FFB400] text-[#0D2C54] rounded-xl font-black text-xl transition-all shadow-md hover:-translate-y-1 flex items-center justify-center gap-3 disabled:opacity-50">
-                {isClaiming ? "Securing Spot..." : "Yes, I Want Coaching"} <Zap className="w-6 h-6" />
+                {isClaiming ? "Sending Request..." : "Yes, I Want Coaching"} <Zap className="w-6 h-6" />
               </button>
             )}
           </div>

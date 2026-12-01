@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef, useEffect } from "react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import { ShieldAlert, Eye, Clock, Heart, Zap, Lock, ArrowRight, Star, Search, Smartphone } from "lucide-react";
 
 interface Props {
@@ -223,34 +224,26 @@ export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: P
             <p className="text-white/30 text-xs font-black uppercase tracking-widest mb-4">Everything inside</p>
             <div className="space-y-2 mb-8">
               {[
-                ["Full AI Infidelity Investigation", "$45"],
-                ["Cheating Signal Breakdown (12 markers)", "$30"],
-                ["Word-for-word Confrontation Script", "$25"],
-                ["Digital Behavior Deep-Dive", "$20"],
-                ["5-Day Action Protocol", "$15"],
-              ].map(([item, val], i) => (
+                "Full AI Infidelity Investigation",
+                "Cheating Signal Breakdown",
+                "Word-for-word Confrontation Script",
+                "Digital Behavior Deep-Dive",
+                "5-Day Action Protocol",
+              ].map((item, i) => (
                 <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
                   <span className="text-white/65 text-sm font-medium flex items-center gap-2">
                     <span className="text-rose-400 font-black">&#10003;</span> {item}
                   </span>
-                  <span className="text-white/25 text-sm font-black line-through ml-4 shrink-0">{val}</span>
                 </div>
               ))}
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-3xl p-6 mb-8">
-              <p className="text-white/35 text-xs font-black uppercase tracking-widest mb-4">Total value: <span className="line-through">$135+</span></p>
               <div className="flex items-center justify-center gap-5">
-                <div className="text-left">
-                  <p className="text-white/30 text-sm font-black line-through">$135+</p>
-                  <p className="text-[#ffbc42] text-xs font-black uppercase tracking-wider mt-1">One-time only</p>
-                </div>
                 <div className="text-6xl md:text-7xl font-black text-white leading-none">
-                  $9<span className="text-rose-400">.99</span>
+                  {STRIPE_PRODUCTS["premium-report"].displayPrice}
                 </div>
-                <div className="bg-rose-500 text-white text-sm font-black px-4 py-2 rounded-xl uppercase tracking-wider">
-                  92%<br />OFF
-                </div>
+                <p className="text-[#ffbc42] text-xs font-black uppercase tracking-wider text-left">One payment</p>
               </div>
             </div>
 

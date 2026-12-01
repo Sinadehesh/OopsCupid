@@ -3,6 +3,7 @@
 import React from "react";
 import { Lock, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /** The €1.99 paywall: what's inside the guide, and the button. */
 export default function GuideUnlock({ slug, rest, minutes }: { slug: string; rest: string[]; minutes: number }) {
@@ -36,7 +37,7 @@ export default function GuideUnlock({ slug, rest, minutes }: { slug: string; res
           returnTo={`/guides/${slug}`}
           className="text-sm font-extrabold text-[#F5DD90] hover:underline disabled:opacity-70"
         >
-          Or unlock every guide, every read and every full report · €9.99
+          Or unlock every guide, every read and every full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
         </CheckoutButton>
       </div>
     </div>

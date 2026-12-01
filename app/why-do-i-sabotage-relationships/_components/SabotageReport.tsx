@@ -5,6 +5,7 @@ import Link from "next/link";
 import SabotagePremiumReport from "./SabotagePremiumReport";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import ProgramOffer from "@/components/program/ProgramOffer";
 
 export default function SabotageReport({ result }: { result: any }) {
@@ -197,10 +198,8 @@ export default function SabotageReport({ result }: { result: any }) {
                   {[
                     "AI explanation per chart",
                     "Core wound analysis",
-                    "Bell curve percentile",
                     "5-axis radar insights",
                     "Personalized action plan",
-                    "Playbook recommendations",
                   ].map((item, i) => (
                     <span key={i} className="inline-flex items-center gap-1.5 bg-white/8 border border-white/10 text-white/75 text-xs font-bold px-3 py-1.5 rounded-full">
                       <span className="w-3.5 h-3.5 rounded-full bg-[#06aed5]/40 text-[#06aed5] flex items-center justify-center text-[9px] font-black shrink-0">✓</span>
@@ -214,16 +213,10 @@ export default function SabotageReport({ result }: { result: any }) {
 
                 {/* Price block */}
                 <div className="flex items-center justify-center gap-4 mb-7">
-                  <div className="text-right">
-                    <p className="text-xs font-black text-white/25 line-through">€19.99</p>
-                    <p className="text-xs font-black text-[#f0c808] uppercase tracking-widest">One-time only</p>
-                  </div>
                   <div className="text-6xl font-black text-white leading-none">
-                    €6<span className="text-[#06aed5]">.99</span>
+                    {STRIPE_PRODUCTS["premium-report"].displayPrice}
                   </div>
-                  <div className="bg-[#dd1c1a] text-white text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
-                    65% off
-                  </div>
+                  <p className="text-xs font-black text-[#f0c808] uppercase tracking-widest text-left">One payment</p>
                 </div>
 
                 {/* CTA Button */}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Lock, Loader2, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { trackPaywallView } from "@/lib/track";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 type Status = "checking" | "granted" | "denied";
 
@@ -123,7 +124,7 @@ export default function PremiumGate({
             returnTo={returnTo}
             className="w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl transition-all shadow-md hover:-translate-y-0.5 disabled:opacity-70"
           >
-            Unlock for €9.99
+            Unlock for {STRIPE_PRODUCTS["premium-report"].displayPrice}
           </CheckoutButton>
 
           <p className="text-xs font-bold text-[#8B93A1] mt-4">

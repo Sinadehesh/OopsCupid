@@ -112,7 +112,7 @@ const VECTORS = [
     label: "Digital Behavior",
     desc: "Phone secrecy, app-switching, notification hiding, passcode changes",
     insight: {
-      high: "Passcode changes and screen-facing avoidance are the #1 behavioral tell in post-disclosure research. He is creating a digital perimeter; this is deliberate, not accidental.",
+      high: "Passcode changes and keeping the screen out of view are among the signs people most often report noticing before a disclosure. Together they suggest he is guarding his phone more than before; ask yourself what changed and when.",
       mid: "Some digital guardedness is present. Combined with other signals it warrants direct attention.",
       low: "Digital patterns appear within normal range.",
     },

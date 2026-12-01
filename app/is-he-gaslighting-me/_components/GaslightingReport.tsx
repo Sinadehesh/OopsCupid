@@ -5,6 +5,7 @@ import PremiumDossier from "@/components/report/premium/PremiumDossier";
 import { buildGaslightingDossier } from "../_lib/dossier";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 export default function GaslightingReport({ result }: { result: any }) {
   const { granted: isPremiumUnlocked } = usePremiumAccess();
@@ -152,7 +153,7 @@ export default function GaslightingReport({ result }: { result: any }) {
                 {[
                   { icon: "🧠", text: "AI breakdown of every tactic" },
                   { icon: "📊", text: "Your erosion severity profile" },
-                  { icon: "📈", text: "Population percentile context" },
+                  { icon: "📈", text: "Your own answers, quoted back" },
                   { icon: "🗺️", text: "Personalized escape roadmap" },
                   { icon: "💬", text: '"Shut It Down" script templates' },
                   { icon: "💚", text: "Healthy relationship benchmark" },
@@ -171,35 +172,27 @@ export default function GaslightingReport({ result }: { result: any }) {
               <p className="text-white/30 text-xs font-black uppercase tracking-widest mb-4">Everything you&apos;re unlocking</p>
               <div className="space-y-2 mb-8">
                 {[
-                  ["AI Reality Defense Report (personalized)", "€40"],
-                  ["Gaslighting Tactics Breakdown", "€30"],
-                  ['"Shut It Down" Script Pack (12 templates)', "€20"],
-                  ["Healthy Man Benchmark Guide", "€25"],
-                  ["7-Day Clarity Protocol", "€15"],
-                ].map(([item, val], i) => (
+                  "AI Reality Defense Report (personalized)",
+                  "Gaslighting Tactics Breakdown",
+                  '"Shut It Down" Script Pack',
+                  "Healthy Man Benchmark Guide",
+                  "7-Day Clarity Protocol",
+                ].map((item, i) => (
                   <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
                     <span className="text-white/65 text-sm font-medium flex items-center gap-2">
                       <span className="text-indigo-400 font-black">&#10003;</span> {item}
                     </span>
-                    <span className="text-white/25 text-sm font-black line-through ml-4 shrink-0">{val}</span>
                   </div>
                 ))}
               </div>
 
               {/* Price block */}
               <div className="bg-white/5 border border-white/10 rounded-3xl p-6 mb-8">
-                <p className="text-white/35 text-xs font-black uppercase tracking-widest mb-3">Total value: <span className="line-through">€130+</span></p>
                 <div className="flex items-center justify-center gap-5">
-                  <div className="text-left">
-                    <p className="text-white/30 text-sm font-black line-through">€130+</p>
-                    <p className="text-[#ffbc42] text-xs font-black uppercase tracking-widest">One-time only</p>
-                  </div>
                   <div className="text-6xl md:text-7xl font-black text-white leading-none">
-                    €12<span className="text-indigo-400">.99</span>
+                    {STRIPE_PRODUCTS["premium-report"].displayPrice}
                   </div>
-                  <div className="bg-rose-500 text-white text-sm font-black px-4 py-2 rounded-xl uppercase tracking-wider">
-                    90%<br />OFF
-                  </div>
+                  <p className="text-[#ffbc42] text-xs font-black uppercase tracking-widest text-left">One payment</p>
                 </div>
               </div>
 

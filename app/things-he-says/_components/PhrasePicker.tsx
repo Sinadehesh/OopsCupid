@@ -15,6 +15,7 @@ import MerchCard from "@/components/shop/MerchCard";
 import { sticker, stickerStatic, display } from "@/lib/ui/sticker";
 import { BingoBoard, completedLines } from "@/components/tick/games/Bingo";
 import QuickRead, { loadPending } from "@/components/tick/QuickRead";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 // The bingo card shows each sentence in quotes.
 const CARD = PHRASES.map((p) => ({ id: p.id, text: `"${p.text}"` }));
@@ -152,7 +153,7 @@ export default function PhrasePicker() {
         {(result.band === "pattern" || result.band === "system") && (
           <div className="rounded-3xl border-2 border-[#EC8A66] bg-white p-8 md:p-10 mb-8 shadow-[0_10px_40px_rgba(236,138,102,0.15)]">
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#E07850] mb-3">
-              The full report · €9.99
+              The full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
             </p>
             <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-4 leading-snug">
               Find out which of these is doing the damage.
@@ -168,7 +169,7 @@ export default function PhrasePicker() {
               returnTo="/is-he-manipulative"
               className="w-full min-h-[60px] bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg rounded-2xl transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
             >
-              Unlock the full report · €9.99
+              Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
             </CheckoutButton>
             <p className="text-xs font-bold text-slate-400 mt-4 leading-relaxed">
               After paying you take the 93-question assessment, about 12

@@ -198,28 +198,11 @@ export default function PremiumAttachmentReportPage() {
             <div className={`p-8 md:p-12 rounded-2xl bg-white border border-[#d6d2d2] shadow-sm overflow-hidden`}>
               <div className="flex items-center gap-4 mb-6">
                 <LineChart className="w-8 h-8 text-[#06aed5]" />
-                <h2 className={`text-3xl font-black text-[#086788]`}>The Normalcy Curve</h2>
+                <h2 className={`text-3xl font-black text-[#086788]`}>How Common This Is</h2>
               </div>
-              <p className={`text-lg font-medium mb-8 text-[#086788]/80 leading-relaxed`}>
-                Look at the chart below. <b>Only the top 10% of people are naturally secure.</b> The vast majority of the population operates with deep insecurity, trauma, and messy relationship patterns. You score in the <b>{premiumData.populationPercentile}th percentile</b>. You are not broken; you are completely normal. And we are going to show you exactly how to fix it below.
+              <p className={`text-lg font-medium text-[#086788]/80 leading-relaxed`}>
+                Studies of adult attachment typically find that roughly half of adults are mostly secure. The rest lean anxious, avoidant, or a mix of both, so an insecure pattern is common, not a sign that something is wrong with you. Attachment patterns can also shift over time, and the sections below show where yours shows up and what to work on first.
               </p>
-              <div className="relative w-full h-48 mt-4">
-                <svg viewBox="0 0 1000 200" className="w-full h-full preserve-3d overflow-visible">
-                  <defs><linearGradient id="bellGradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stopColor="#06aed5" stopOpacity="0.3" /><stop offset="100%" stopColor="#06aed5" stopOpacity="0.0" /></linearGradient></defs>
-                  <path d="M 0 200 C 300 200, 400 20, 500 20 C 600 20, 700 200, 1000 200 Z" fill="url(#bellGradient)" />
-                  <path d="M 0 200 C 300 200, 400 20, 500 20 C 600 20, 700 200, 1000 200" fill="none" stroke="#06aed5" strokeWidth="4" strokeLinecap="round"/>
-                
-                  {/* 90th Percentile Marker */}
-                  <line x1="900" y1="20" x2="900" y2="200" stroke="#086788" strokeWidth="2" strokeDasharray="4 4" opacity="0.4"/>
-                  <text x="900" y="10" textAnchor="middle" fill="#086788" fontSize="12" fontWeight="bold">Top 10% (Secure)</text>
-
-                  <g style={{ transform: `translateX(${premiumData.populationPercentile * 10 - 500}px)`, transition: 'transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1)' }}>
-                    <line x1="500" y1="20" x2="500" y2="200" stroke="#dd1c1a" strokeWidth="4" />
-                    <circle cx="500" cy="20" r="8" fill="#dd1c1a" />
-                    <text x="500" y="0" textAnchor="middle" fill="#dd1c1a" fontSize="18" fontWeight="900">YOU ({premiumData.populationPercentile})</text>
-                  </g>
-                </svg>
-              </div>
             </div>
 
             <div className="space-y-2 mt-8">
@@ -229,10 +212,8 @@ export default function PremiumAttachmentReportPage() {
               {renderSubcategory("Workplace Bleed", <Briefcase/>, premiumData.subcategories?.work, userData.profile?.attachment?.work, "#06aed5")}
             </div>
 
-            {/* Hormozi Coaching Offer */}
+            {/* Coaching Offer */}
             <div className="bg-white border-2 border-[#f0c808] rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden mt-12">
-              <div className="absolute top-0 right-0 bg-[#f0c808] text-[#086788] text-[10px] font-black px-4 py-1.5 uppercase tracking-widest rounded-bl-lg">Limited Offer</div>
-            
               <h2 className="text-3xl md:text-4xl font-black mb-4 text-[#086788]">Stop Guessing. Start Rewiring.</h2>
               <p className="text-lg font-medium text-[#086788]/80 mb-6">
                 You have the data. Now you need execution. This isn't a fluffy therapy session to talk about your feelings. This is a tactical, 1-on-1 coaching session based on your exact profile above to give you behavioral steps you can use today.
@@ -241,7 +222,6 @@ export default function PremiumAttachmentReportPage() {
               <div className="flex items-center gap-4 mb-8">
                 <span className="text-5xl font-black text-[#086788]">Free</span>
                 <div className="flex flex-col">
-                  <span className="text-sm font-bold text-[#086788]/40 line-through">Usually €50.00</span>
                   <span className="text-sm font-black text-[#dd1c1a] uppercase tracking-widest">Included With Premium</span>
                 </div>
               </div>
@@ -256,10 +236,9 @@ export default function PremiumAttachmentReportPage() {
                 </div>
               ) : (
                 <button onClick={handleClaimCoaching} disabled={isClaiming} className="w-full min-h-[64px] bg-[#f0c808] text-[#086788] rounded-xl font-black text-xl transition-all shadow-md hover:-translate-y-1 flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer">
-                  {isClaiming ? "Securing Spot..." : "Yes, I'm Interested In Coaching"} <Zap className="w-6 h-6" />
+                  {isClaiming ? "Sending Request..." : "Yes, I'm Interested In Coaching"} <Zap className="w-6 h-6" />
                 </button>
               )}
-              <p className="text-xs text-center font-bold text-[#086788]/40 mt-4 uppercase tracking-widest">Available for a limited time due to coach capacity.</p>
             </div>
 
             {/* Final Push Cross-Sell */}

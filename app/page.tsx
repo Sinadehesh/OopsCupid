@@ -77,7 +77,7 @@ const proofPoints: { stat: string; label: string; detail: string }[] = [
   {
     stat: "7-day",
     label: "refund, no questions asked",
-    detail: "If a paid report doesn't describe your situation, email us within a week.",
+    detail: "On any paid report or guide, email us within 7 days of purchase for a full refund.",
   },
 ];
 
@@ -312,16 +312,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NEW SECTION 5: GUARANTEE & URGENCY */}
+      {/* NEW SECTION 5: GUARANTEE */}
       <section className="bg-[#FFF4FA]/80 py-24">
         <div className="container mx-auto px-6 md:px-10 lg:px-14 max-w-4xl text-center">
           <h2 className="text-[36px] md:text-[46px] font-extrabold text-[#1A1033] mb-10">Try It With Zero Risk.</h2>
           
           <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl mb-12 border-t-8 border-[#9B7BFF]">
              <div className="text-6xl mb-6">🛡️</div>
-             <h3 className="text-2xl md:text-3xl font-extrabold text-[#1A1033] mb-4">The "Mind-Reader" Promise</h3>
+             <h3 className="text-2xl md:text-3xl font-extrabold text-[#1A1033] mb-4">7-Day Money-Back Guarantee</h3>
              <p className="text-[18px] md:text-[20px] font-medium text-gray-700 leading-relaxed mb-8">
-               If our report does not feel 100% true to your life, just email us within 7 days. We will give you all your money back. No questions asked.
+               Email us within 7 days of purchase and we will give you all your money back. No questions asked.
              </p>
              
              <div className="bg-[#FFF4FA]/40 p-6 md:p-8 rounded-2xl border border-[#FF4FA3]/50 mt-8 text-left flex flex-col sm:flex-row gap-6 items-start">
@@ -396,7 +396,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRESERVED SECTION: CONTINUOUS TESTIMONIALS CAROUSEL */}
+      {/* PRESERVED SECTION: CONTINUOUS PROOF-POINTS CAROUSEL */}
       <section className="bg-[#1A1033] py-24 overflow-hidden">
         <div className="container mx-auto px-6 md:px-10 lg:px-14 mb-12">
           <div className="text-center max-w-3xl mx-auto">

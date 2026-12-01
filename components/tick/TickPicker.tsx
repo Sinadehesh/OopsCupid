@@ -21,6 +21,7 @@ import GuideCards from "@/components/guides/GuideCards";
 import { guidesFor } from "@/lib/guides/meta";
 import MerchCard from "@/components/shop/MerchCard";
 import { CANDY, INK, sticker, stickerStatic, display } from "@/lib/ui/sticker";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
  * A forty-second test that plays like a game.
@@ -364,7 +365,7 @@ function ReportOffer({ test }: { test: NonNullable<ReturnType<typeof tickTestByS
   return (
     <div className={`rounded-[26px] bg-white p-6 md:p-8 mb-8 ${stickerStatic} !shadow-[5px_5px_0_#FF4FA3]`}>
       <span className="inline-block rounded-full bg-[#FFE68A] border-2 border-[#1A1033] px-2.5 py-0.5 text-[11px] font-black text-[#1A1033] mb-3">
-        The full report · €9.99
+        The full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
       </span>
       <h2 className="text-2xl md:text-3xl text-[#1A1033] mb-4 leading-snug" style={display}>{test.report.pitch}</h2>
       <ul className="space-y-2.5 mb-6 text-[#1A1033]/85 font-semibold">
@@ -380,7 +381,7 @@ function ReportOffer({ test }: { test: NonNullable<ReturnType<typeof tickTestByS
         returnTo={test.full.href}
         className={`w-full min-h-[60px] rounded-2xl bg-[#FF4FA3] text-white font-black text-lg flex items-center justify-center gap-2 disabled:opacity-70 ${sticker}`}
       >
-        Unlock the full report · €9.99
+        Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
       </CheckoutButton>
       <p className="text-xs font-bold text-[#1A1033]/50 mt-3 leading-relaxed">
         After paying you take the full test and the report is built from your answers. It also unlocks every

@@ -15,7 +15,7 @@ const midSentence = (name: string) => name.replace(/^The /, "the ");
 
 /**
  * QuizEngine — renders any QuizDefinition:
- * intro → 12 questions → "analysing" beat → free result (+ share image) → $1.99 paywall →
+ * intro → 12 questions → "analysing" beat → free result (+ share image) → breakdown paywall →
  * checkout modal with an opt-in order bump → unlocked breakdown, 7-day plan and scripts.
  *
  * Payments are not wired here. Pass `onCheckout(items, total)` to open Stripe / Lemon Squeezy /

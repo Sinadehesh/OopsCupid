@@ -38,7 +38,6 @@ STRICT WRITING RULES:
 
     JSON SCHEMA TO RETURN:
     {
-      "populationPercentile": <Integer 10-50. Place them realistically in the insecure majority based on their scores. Do not exceed 50 unless they are highly secure.>,
       "unifiedProfile": "<p>3 paragraphs. The 'Hot Read'. Synthesize their demographics and raw answers. Tell them exactly what their core fear is, how it makes them behave, and the exhaustion it causes. Make it insanely accurate.</p>",
       "subcategories": {
         "mother": {

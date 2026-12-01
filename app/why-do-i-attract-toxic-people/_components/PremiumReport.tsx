@@ -346,7 +346,7 @@ export default function PremiumReport({ data, handleShare }: { data: any, handle
         <div className="text-center mb-12">
           <ShieldAlert className="w-12 h-12 text-slate-900 mx-auto mb-4" />
           <h3 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">The "Mask-Slip" Protocol</h3>
-          <p className="text-xl text-slate-600 font-medium max-w-2xl mx-auto">Run this psychologically proven stress-test before getting attached. It safely forces toxic individuals to drop their act.</p>
+          <p className="text-xl text-slate-600 font-medium max-w-2xl mx-auto">Run this practical stress-test before getting attached. It safely forces toxic individuals to drop their act.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">

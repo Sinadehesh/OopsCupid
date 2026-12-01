@@ -66,9 +66,10 @@ export default function WorkbookCatalogue() {
         <section className="rounded-3xl bg-[#0E1621] text-white p-8 md:p-12">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
-              <h2 className="text-2xl md:text-3xl font-black mb-4 leading-snug">One payment opens every programme.</h2>
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#EC8A66] mb-3">The Pattern Pass</p>
+              <h2 className="text-2xl md:text-3xl font-black mb-4 leading-snug">All 7 programmes. 140 sessions. One payment.</h2>
               <ul className="space-y-2.5 text-white/75 font-medium">
-                {["Every week of every open programme", "Each new programme as it opens, at no extra cost", "A written review of every week, quoting what you wrote", "Your full premium report for any quiz"].map((x) => (
+                {["All 7 programmes: 28 weeks, 140 guided sessions", "Each new programme as it opens, at no extra cost", "A written review of every week, quoting what you wrote", "Your full premium report for every quiz"].map((x) => (
                   <li key={x} className="flex gap-2.5"><Check className="w-5 h-5 text-[#EC8A66] shrink-0 mt-0.5" />{x}</li>
                 ))}
               </ul>
@@ -78,7 +79,7 @@ export default function WorkbookCatalogue() {
               <p className="text-white/50 font-bold text-sm mb-6">One payment · no subscription · 7-day refund</p>
               <CheckoutButton sku="report-workbook-bundle" returnTo="/workbook"
                 className="inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg px-8 py-4 rounded-2xl w-full md:w-auto disabled:opacity-70">
-                Unlock everything
+                Get the Pattern Pass
               </CheckoutButton>
             </div>
           </div>

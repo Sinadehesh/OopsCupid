@@ -302,7 +302,7 @@ export const avoidantQuiz: QuizDefinition = {
     name: "The Avoidant-or-Not Scorecard",
     subtitle:
       "4 verdicts · your answers quoted back · 7 daily steps · a 10-point Day-7 checklist · 8 decoded lines. Reads the pattern in what you've seen, not his mind.",
-    price: 1.99,
+    price: 4.99,
     bullets: [
       "Your verdict on all 4 signals that separate avoidant from not interested: when he goes quiet, after you get close, plans & “what are we”, and when you step back.",
       "Your receipts: every flagged answer quoted back in your own words, so you can stop second-guessing it at 2 AM.",
@@ -316,7 +316,7 @@ export const avoidantQuiz: QuizDefinition = {
     id: "no-chase-scripts",
     name: "The No-Chase Text Pack",
     subtitle: "12 situations, a calm first text and a firmer one each",
-    price: 2.99,
+    price: 8.99,
     pitch:
       "12 copy-paste texts for “hey stranger 👀”, “I've been swamped”, the last-minute cancel, “I'm not looking for anything serious” and a clean exit you won't cringe at later. Each has a calm first text, plus a firmer one if he dodges.",
     bullets: [

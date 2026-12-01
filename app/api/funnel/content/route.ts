@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
  * The paid part of a funnel quiz, released only to a buyer.
  *
  * Reads the server-signed httpOnly cookie (the browser cannot forge it):
- * the playbooks need the breakdown for this quiz (or the €9.99 report, or
+ * the playbooks need the breakdown for this quiz (or the €19.99 report, or
  * a Quick Read bought on this page before it became a funnel quiz); the
- * script pack needs that quiz's scripts (or the €9.99 report).
+ * script pack needs that quiz's scripts (or the €19.99 report).
  */
 export async function GET(req: NextRequest) {
   const slug = req.nextUrl.searchParams.get("slug");

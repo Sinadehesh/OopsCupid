@@ -1,5 +1,5 @@
 import type { QuizTopic } from "@/lib/quizzes/registry";
-import type { Sku } from "@/lib/stripe/products";
+import { STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
 
 /**
  * CENTRAL OFFER CATALOG, the value ladder behind every funnel.
@@ -63,7 +63,6 @@ export const RESET_PROGRAM: Offer & { sku: Sku } = {
   name: "The 4-Week Pattern Reset",
   tagline: "Four weekly 1:1 sessions to break the cycle for good.",
   price: "€179",
-  anchorPrice: "€480 if booked as single sessions",
   bullets: [
     "Week 1: map your pattern and its triggers",
     "Week 2: boundary scripts and live practice",
@@ -380,7 +379,7 @@ export function getDecoyTiers(topic: QuizTopic): DecoyTier[] {
     kind: "playbook",
     name: "Your Premium Report",
     tagline: "The full analysis behind the free summary you just read.",
-    price: "€9.99",
+    price: STRIPE_PRODUCTS["premium-report"].displayPrice,
     bullets: [
       "Every subscale scored and explained in plain language",
       "What each score means for your specific situation",
@@ -413,7 +412,6 @@ export function getDecoyTiers(topic: QuizTopic): DecoyTier[] {
     name: "The Ultimate Bundle",
     tagline: "Everything above, plus a live 1:1 session on YOUR results.",
     price: "€59",
-    anchorPrice: "€98 bought separately",
     bullets: [
       "Everything in the Report + Workbook tier",
       `A 60-minute 1:1 Clarity Session (${CLARITY_CALL.price} on its own)`,

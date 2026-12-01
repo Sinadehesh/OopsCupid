@@ -57,7 +57,6 @@ interface AIInsights {
   archetypeInsight: string;
   subscaleInsight: string;
   anxiousAvoidantInsight: string;
-  populationInsight: string;
   topDriversInsight: string;
   coreWoundInsight: string;
   actionInsight: string;
@@ -173,119 +172,6 @@ function RadarChart({ subscales }: { subscales: Subscale[] }) {
   );
 }
 
-// ── Bell Curve ────────────────────────────────────────────────────────────────
-function BellCurve({ pct }: { pct: number }) {
-  const [mx, setMx] = useState(0);
-  useEffect(() => { const t = setTimeout(() => setMx(pct * 10), 500); return () => clearTimeout(t); }, [pct]);
-  return (
-    <svg viewBox="0 0 1000 220" className="w-full h-auto">
-      <defs>
-        <linearGradient id="sbBellFill" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#06aed5" stopOpacity="0.3" />
-          <stop offset="100%" stopColor="#06aed5" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M0,210 C200,210 380,18 500,18 C620,18 800,210 1000,210Z" fill="url(#sbBellFill)" />
-      <path d="M0,210 C200,210 380,18 500,18 C620,18 800,210 1000,210"
-        fill="none" stroke="#06aed5" strokeWidth="3.5" strokeLinecap="round" />
-      <line x1="820" y1="14" x2="820" y2="210" stroke="#086788" strokeWidth="1.5" strokeDasharray="5 4" opacity="0.5" />
-      <text x="820" y="9" textAnchor="middle" fill="#086788" fontSize="11" fontWeight="800">Secure Top 10%</text>
-      <g style={{ transform: `translateX(${mx - 500}px)`, transition: "transform 1.3s cubic-bezier(0.2,0.8,0.2,1)" }}>
-        <line x1="500" y1="14" x2="500" y2="210" stroke="#dd1c1a" strokeWidth="3" />
-        <circle cx="500" cy="14" r="7" fill="#dd1c1a">
-          <animate attributeName="r" values="6;9;6" dur="1.8s" repeatCount="indefinite" />
-        </circle>
-        <text x="500" y="4" textAnchor="middle" fill="#dd1c1a" fontSize="13" fontWeight="900">YOU</text>
-      </g>
-    </svg>
-  );
-}
-
-// ── Playbook Card ─────────────────────────────────────────────────────────────
-interface PlaybookCardProps {
-  title: string; subtitle: string; price: number; strikePrice: number;
-  badge: string; bullets: string[]; cta: string; highlight?: boolean;
-  icon: React.ReactNode;
-}
-function PlaybookCard({ title, subtitle, price, strikePrice, badge, bullets, cta, highlight, icon }: PlaybookCardProps) {
-  return (
-    <div className={`relative rounded-3xl p-8 md:p-10 border-2 flex flex-col gap-6 shadow-lg transition-transform hover:-translate-y-1
-      ${highlight ? "border-[#f0c808] bg-white" : "border-[#d6d2d2] bg-[#fffdf5]"}`}>
-      {highlight && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#f0c808] text-[#086788] text-xs font-black px-5 py-1.5 rounded-full uppercase tracking-widest shadow">
-          Most Popular
-        </div>
-      )}
-      <div className="flex items-center gap-3">
-        <div className="p-3 rounded-xl bg-[#086788]/10 text-[#086788]">{icon}</div>
-        <div>
-          <p className="text-xs font-black uppercase tracking-widest text-[#dd1c1a] mb-0.5">{badge}</p>
-          <h3 className="text-xl font-black text-[#086788]">{title}</h3>
-          <p className="text-sm font-medium text-[#086788]/60">{subtitle}</p>
-        </div>
-      </div>
-      <ul className="space-y-2">
-        {bullets.map((b, i) => (
-          <li key={i} className="flex items-start gap-2 text-sm font-medium text-[#086788]/80">
-            <CheckCircle2 className="w-4 h-4 text-[#06aed5] shrink-0 mt-0.5" />{b}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto">
-        <div className="w-full py-4 rounded-xl font-black text-lg text-center flex items-center justify-center gap-2 bg-[#086788]/5 text-[#086788]/50 border border-[#086788]/10">
-          In production <ArrowRight className="w-5 h-5" />
-        </div>
-        <p className="text-center text-xs font-bold text-[#086788]/40 mt-3">
-          Not on sale yet; we will not charge for something we cannot send you today.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-// ── Bundle Banner ─────────────────────────────────────────────────────────────
-function BundleBanner() {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="rounded-3xl border-2 border-[#dd1c1a] bg-white shadow-xl overflow-hidden">
-      <button className="w-full bg-[#dd1c1a] px-8 py-5 flex items-center justify-between cursor-pointer"
-        onClick={() => setOpen(!open)}>
-        <div className="flex items-center gap-3">
-          <Flame className="w-6 h-6 text-white animate-pulse" />
-          <span className="text-white font-black text-xl">🔥 BUNDLE BOTH: Save 20%</span>
-        </div>
-        <ChevronDown className={`w-6 h-6 text-white transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && (
-        <div className="p-8 md:p-10 space-y-5">
-          <p className="text-[#086788]/80 font-medium text-lg leading-relaxed">
-            Get <strong>both playbooks</strong>, the Attachment Style Workbook <em>and</em> the Trauma Style Playbook, at one combined price.
-          </p>
-          <ul className="space-y-2">
-            {[
-              "Attachment Style Workbook (€9.99 value)",
-              "Trauma Style Playbook (€9.99 value)",
-              "Bonus: 7-Day Rewire Daily Protocol",
-              "Bonus: Partner Communication Script Templates",
-            ].map((b, i) => (
-              <li key={i} className="flex items-center gap-2 text-sm font-bold text-[#086788]">
-                <Star className="w-4 h-4 text-[#f0c808] shrink-0" />{b}
-              </li>
-            ))}
-          </ul>
-          <div className="w-full py-5 bg-[#086788]/5 text-[#086788]/50 border border-[#086788]/10 rounded-xl font-black text-xl flex items-center justify-center gap-3">
-            In production <Zap className="w-6 h-6" />
-          </div>
-          <p className="text-center text-xs font-bold text-[#086788]/40">
-            Both workbooks are written and not yet produced. Nothing here is for
-            sale until we can deliver it the moment you pay.
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
 // ── MAIN EXPORT ───────────────────────────────────────────────────────────────
 export default function SabotagePremiumReport({ result }: { result: SabotageResult }) {
   const [aiInsights, setAiInsights] = useState<AIInsights | null>(null);
@@ -317,7 +203,6 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
   }, [result]);
 
   const overallPct = Math.round((result.totalScore / result.maxScore) * 100);
-  const populationPercentile = Math.min(99, Math.round(overallPct * 0.9 + 5));
   const severityLabel =
     overallPct >= 75 ? { text: "Extreme Sabotage Pattern", color: "#dd1c1a" } :
     overallPct >= 50 ? { text: "Moderate Sabotage Pattern", color: "#f0c808" } :
@@ -456,22 +341,19 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
           loading={aiLoading}
         />
 
-        {/* ── BELL CURVE ── */}
+        {/* ── YOUR NUMBERS ── */}
         <div className="bg-white rounded-3xl border border-[#d6d2d2] p-8 md:p-12 shadow-sm">
           <div className="flex items-center gap-3 mb-4">
             <Target className="w-7 h-7 text-[#06aed5]" />
-            <h2 className="text-3xl font-black text-[#086788]">Population Context</h2>
+            <h2 className="text-3xl font-black text-[#086788]">Your Numbers</h2>
           </div>
           <p className="text-[#086788]/75 font-medium text-lg mb-8 leading-relaxed">
-            <strong>You are not broken.</strong> You measure in the{" "}
-            <span className="text-[#dd1c1a] font-black">{populationPercentile}th percentile</span>{" "}
-            for self-sabotage intensity.
+            <strong>You are not broken.</strong> These figures come from your own answers. They are not a
+            comparison with other people: we do not have population norms for this quiz.
           </p>
-          <BellCurve pct={populationPercentile} />
-          <div className="grid grid-cols-3 gap-4 mt-8">
+          <div className="grid grid-cols-2 gap-4">
             {[
               { label: "Overall Sabotage Score", value: overallPct, suffix: "%" },
-              { label: "Population Percentile", value: populationPercentile, suffix: "th" },
               { label: "Critical Flag Count", value: result.criticalFlags, suffix: "" },
             ].map((s, i) => (
               <div key={i} className="bg-[#fff1d0] rounded-2xl p-4 text-center border border-[#e8d8a0]">
@@ -483,13 +365,6 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
             ))}
           </div>
         </div>
-
-        {/* AI, population insight */}
-        <AIBlock
-          label="What your percentile position actually means"
-          text={aiInsights?.populationInsight}
-          loading={aiLoading}
-        />
 
         {/* ── TOP DRIVERS ── */}
         <div className="grid md:grid-cols-2 gap-6">

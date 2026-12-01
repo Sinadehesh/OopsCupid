@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { Lock, FileText, ShieldCheck, ArrowRight, AlertTriangle, Heart, Brain, Zap, CheckCircle2, Loader2, Eye, ChevronRight, Sparkles } from "lucide-react";
+import { Lock, FileText, ShieldCheck, ArrowRight, AlertTriangle, Heart, Brain, Zap, CheckCircle2, Loader2, Eye, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 export default function AttractionFreeResult({ profile, onUnlock, isGenerating = false }: { profile: any, onUnlock: () => void, isGenerating?: boolean }) {
   const [isUnlocking, setIsUnlocking] = useState(false);
-  const [bumpAccepted, setBumpAccepted] = useState(true);
+  const [bumpAccepted, setBumpAccepted] = useState(false);
 
   // Fallback for demo purposes
   const topTrait = profile?.archetype || "The Empathic Rescuer";
@@ -85,25 +86,22 @@ export default function AttractionFreeResult({ profile, onUnlock, isGenerating =
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
-            {/* VALUE STACK (Hormozi Style - Tangible & Simple) */}
+            {/* WHAT'S INCLUDED */}
             <div className="lg:col-span-7 space-y-3 md:space-y-4 order-2 lg:order-1">
               <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 ml-2">What you get right now:</h4>
               
               {[
-                { icon: FileText, title: "The \"Why Me?\" Report", value: "$97", desc: "See exactly why your past relationships failed. No more guessing what went wrong." },
-                { icon: Eye, title: "The Toxic Target Profile", value: "$67", desc: "Learn exactly which types of bad guys are hunting you on dating apps right now." },
-                { icon: Heart, title: "The Brain Rewire Guide", value: "$47", desc: "Learn how to fix your brain so you stop feeling 'bored' by good, safe men." },
-                { icon: Zap, title: "The 5 \"Trap\" Text Messages", value: "$97", desc: "Send these exact text messages to force bad guys to show their true colors before Date 1." }
+                { icon: FileText, title: "The \"Why Me?\" Report", desc: "See exactly why your past relationships failed. No more guessing what went wrong." },
+                { icon: Eye, title: "The Toxic Target Profile", desc: "Learn exactly which types of bad guys are hunting you on dating apps right now." },
+                { icon: Heart, title: "The Brain Rewire Guide", desc: "Learn how to fix your brain so you stop feeling 'bored' by good, safe men." },
+                { icon: Zap, title: "The 5 \"Trap\" Text Messages", desc: "Send these exact text messages to force bad guys to show their true colors before Date 1." }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 p-4 md:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all duration-300">
                   <div className="shrink-0 w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
                     <item.icon className="w-6 h-6" />
                   </div>
                   <div className="flex-1">
-                    <div className="flex justify-between items-start mb-1">
-                      <h5 className="font-black text-slate-900 text-base md:text-lg leading-tight pr-2">{item.title}</h5>
-                      <span className="text-xs font-bold text-slate-400 line-through shrink-0 mt-0.5">{item.value}</span>
-                    </div>
+                    <h5 className="font-black text-slate-900 text-base md:text-lg leading-tight mb-1">{item.title}</h5>
                     <p className="text-slate-500 font-medium text-sm leading-snug">{item.desc}</p>
                   </div>
                 </div>
@@ -114,15 +112,9 @@ export default function AttractionFreeResult({ profile, onUnlock, isGenerating =
             <div className="lg:col-span-5 order-1 lg:order-2 lg:sticky lg:top-8">
               <div className="bg-white rounded-[2rem] border-2 border-indigo-600 p-6 md:p-8 shadow-2xl shadow-indigo-600/10 relative">
                 
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-indigo-600 text-white font-black text-[10px] md:text-xs uppercase tracking-widest px-4 py-1.5 rounded-full whitespace-nowrap shadow-sm">
-                  <Sparkles className="w-3 h-3 inline pb-0.5 mr-1" /> 97% Off For Action Takers
-                </div>
-                
                 <div className="text-center mb-6 mt-2">
-                  <p className="text-slate-400 font-bold mb-1 text-sm">Total Value: <span className="line-through">$308.00</span></p>
                   <div className="flex items-baseline justify-center gap-1.5">
-                    <span className="text-2xl font-black text-slate-800">Today:</span>
-                    <span className="text-6xl font-black text-indigo-600 tracking-tighter">$9.99</span>
+                    <span className="text-6xl font-black text-indigo-600 tracking-tighter">{STRIPE_PRODUCTS["premium-report"].displayPrice}</span>
                   </div>
                 </div>
 
@@ -144,7 +136,7 @@ export default function AttractionFreeResult({ profile, onUnlock, isGenerating =
                       <span className="text-amber-600">Wait!</span> Add the 'First Date Cheat Sheet' (+$7)
                     </p>
                     <p className="text-xs font-medium text-slate-600 leading-snug">
-                      Get a simple list of 7 tiny things toxic men do on a first date. Over 38% of women add this.
+                      Get a simple list of 7 tiny things toxic men do on a first date.
                     </p>
                   </div>
                 </button>
@@ -162,11 +154,11 @@ export default function AttractionFreeResult({ profile, onUnlock, isGenerating =
                   )}
                 </button>
 
-                {/* Hormozi Risk Reversal Guarantee */}
+                {/* Refund policy */}
                 <div className="mt-6 flex items-start gap-3 bg-emerald-50 p-3.5 rounded-xl border border-emerald-100">
                   <ShieldCheck className="w-8 h-8 text-emerald-500 shrink-0" />
                   <p className="text-xs font-bold text-slate-600 leading-snug">
-                    <span className="text-emerald-800 font-black">100% "Mind-Blown" Guarantee.</span> Read the file. If it doesn't sound <i>exactly</i> like your worst ex, email us within 7 days and we will refund every penny. No questions asked.
+                    <span className="text-emerald-800 font-black">7-day money-back guarantee.</span> Email us within 7 days of purchase for a full refund. No questions asked.
                   </p>
                 </div>
               </div>

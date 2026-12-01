@@ -44,11 +44,11 @@ export default function ProgramOffer({ quizPath, className = "" }: { quizPath: s
             </Link>
             <CheckoutButton sku="report-workbook-bundle" returnTo={`/workbook/${p.slug}`}
               className="inline-flex items-center justify-center gap-2 bg-white border-2 border-slate-200 text-slate-800 font-extrabold text-lg px-8 py-4 rounded-2xl hover:border-slate-400 disabled:opacity-70">
-              All 4 weeks · €49
+              All 4 weeks + 6 more programmes · €49
             </CheckoutButton>
           </div>
           <p className="text-xs font-bold text-slate-400 mt-4">
-            €49 opens every programme on the site, and each new one as it opens. One payment, 7-day refund.
+            The Pattern Pass: €49 opens all 7 programmes, and each new one as it opens. One payment, 7-day refund.
           </p>
         </div>
       </div>

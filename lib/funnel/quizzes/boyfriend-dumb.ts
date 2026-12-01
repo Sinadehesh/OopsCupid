@@ -296,7 +296,7 @@ export const boyfriendDumbQuiz: QuizDefinition = {
     id: "boyfriend-scorecard",
     name: "His Can't-or-Won't Scorecard",
     subtitle: "4 verdicts with your receipts · the reaction decoder · the 7-Day Can't-or-Won't Week",
-    price: 1.99,
+    price: 4.99,
     bullets: [
       "Can't or won't, on all 4 fronts: errands, housework, the planning nobody sees, and what he does when you point it out.",
       "Your receipts: every flagged answer quoted back under its verdict, so you can say “here's the pattern” instead of “you never help.”",
@@ -310,7 +310,7 @@ export const boyfriendDumbQuiz: QuizDefinition = {
     id: "zero-nagging-scripts",
     name: "The “You're Just Better at It” Comeback Pack",
     subtitle: "12 lines he actually says, each with a calm reply and a firmer follow-up",
-    price: 2.99,
+    price: 8.99,
     bullets: [
       "12 lines he actually says, each with a calm reply and a firmer follow-up",
       "The Who-Does-What list, thinking jobs included, to fill in together",
@@ -341,8 +341,8 @@ export const boyfriendDumbQuiz: QuizDefinition = {
       a: "No. It's for fun and self-reflection. It reads the pattern in what you've seen, not what's going on in his head, and it can't diagnose anyone. If something in your relationship feels frightening or controlling rather than just annoying, talk to someone you trust or a professional.",
     },
     {
-      q: "What's in the €1.99 scorecard?",
-      a: "Your verdict on each of the 4 fronts with the answers behind it quoted back, a decoder for what his reaction means, and the 7-Day Can't-or-Won't Week: hand back 3 whole jobs, one line to say on Day 3, and what to watch each day. It's a one-time €1.99 with no subscription, and the basic result is always free.",
+      q: "What's in the €4.99 scorecard?",
+      a: "Your verdict on each of the 4 fronts with the answers behind it quoted back, a decoder for what his reaction means, and the 7-Day Can't-or-Won't Week: hand back 3 whole jobs, one line to say on Day 3, and what to watch each day. It's a one-time €4.99 with no subscription, and the basic result is always free.",
     },
   ],
   related: {

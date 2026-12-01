@@ -142,7 +142,7 @@ for (const r of quiz.results) {
 assert.equal(Object.keys(quiz.playbooks ?? {}).length, quiz.results.length, "no orphan playbooks");
 assert.ok(quiz.unlock.bullets.some((b) => /8 classic lines/.test(b)));
 assert.equal(quiz.unlock.name, "The Frenemy Decoder");
-assert.equal(quiz.unlock.price, 1.99);
+assert.equal(quiz.unlock.price, 4.99);
 
 /* ---------------------------------------------------------------- script pack & bump */
 
@@ -155,7 +155,7 @@ for (const s of pack.scripts) assert.ok(s.scenario && s.why && s.first && s.firm
 for (const id of ["good-news", "boyfriend", "jealous", "group-chat", "ditched"]) assert.ok(pack.scripts.some((s) => s.id === id), `required script ${id}`);
 assert.deepEqual(pack.scripts.slice(0, 3).map((s) => s.id), ["good-news", "boyfriend", "ditched"], "strongest three first (checkout preview)");
 assert.equal(quiz.orderBump.name, "The Classy Clapback Pack");
-assert.equal(quiz.orderBump.price, 2.99);
+assert.equal(quiz.orderBump.price, 8.99);
 const quoted = [...(quiz.orderBump.pitch ?? "").matchAll(/“([^”]+)”/g)].map((m) => m[1]);
 assert.ok(quoted.length >= 2, "pitch names real scripts");
 for (const q of quoted) assert.ok(pack.scripts.some((s) => s.scenario === q), `pitch quotes a real script: “${q}”`);

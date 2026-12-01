@@ -42,7 +42,7 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
         if (cancelled || !d) return;
         const reads: string[] = Array.isArray(d.reads) ? d.reads : [];
         const ids: string[] = [];
-        // The €9.99 report unlocks every report on the site, this one included, and a
+        // The €19.99 report unlocks every report on the site, this one included, and a
         // Quick Read bought here before this page became a funnel quiz still counts.
         if (d.premiumReport || reads.includes(`${slug}:breakdown`) || reads.includes(slug)) ids.push(quiz.unlock.id);
         if (d.premiumReport || reads.includes(`${slug}:scripts`)) ids.push(quiz.orderBump.id);

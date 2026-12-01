@@ -52,16 +52,18 @@ export interface StripeProduct {
 export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
   "premium-report": {
     sku: "premium-report",
-    priceId: "price_1UI5sNLxuKpAU8j4ZpfR1jRz",
-    displayPrice: "€9.99",
-    name: "Premium Report Unlock",
+    // €19.99 since Dec 2026, sent as inline price_data. The old €9.99 dashboard
+    // Price was price_1UI5sNLxuKpAU8j4ZpfR1jRz.
+    amount: 1999,
+    displayPrice: "€19.99",
+    name: "All Reports Unlock",
     grants: { premiumReport: true, workbook: false, coaching: false },
   },
   "report-workbook-bundle": {
     sku: "report-workbook-bundle",
     priceId: "price_1UI5soLxuKpAU8j45s8h90pd",
     displayPrice: "€49",
-    name: "Premium Report + Guided Programmes",
+    name: "The Pattern Pass",
     grants: { premiumReport: true, workbook: true, coaching: false },
   },
   "ultimate-bundle": {
@@ -82,8 +84,8 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     sku: "quick-read",
     // No dashboard Price: the amount goes to Checkout as inline price_data,
     // decided here on the server like every other price.
-    amount: 299,
-    displayPrice: "€2.99",
+    amount: 899,
+    displayPrice: "€8.99",
     name: "Quick Read",
     grants: { premiumReport: false, workbook: false, coaching: false, read: true },
   },
@@ -94,28 +96,28 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     name: "OopsCupid Guide",
     grants: { premiumReport: false, workbook: false, coaching: false, read: true },
   },
-  // The 12-question quizzes (components/funnel): a €1.99 breakdown, with an
-  // opt-in €2.99 script pack as an order bump or as an upsell afterwards.
+  // The 12-question quizzes (components/funnel): a €4.99 breakdown, with an
+  // opt-in €8.99 script pack as an order bump or as an upsell afterwards.
   // Bought together they are one Checkout line, so the bump never needs a
   // second payment. Each unlocks only the quiz page it was bought on.
   breakdown: {
     sku: "breakdown",
-    amount: 199,
-    displayPrice: "€1.99",
+    amount: 499,
+    displayPrice: "€4.99",
     name: "OopsCupid Quiz Breakdown",
     grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true },
   },
   "breakdown-scripts": {
     sku: "breakdown-scripts",
-    amount: 498,
-    displayPrice: "€4.98",
+    amount: 1398,
+    displayPrice: "€13.98",
     name: "OopsCupid Quiz Breakdown + Script Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true, scripts: true },
   },
   scripts: {
     sku: "scripts",
-    amount: 299,
-    displayPrice: "€2.99",
+    amount: 899,
+    displayPrice: "€8.99",
     name: "OopsCupid Script Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, scripts: true },
   },

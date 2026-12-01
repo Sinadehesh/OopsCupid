@@ -3,9 +3,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Lock, Sparkles, Loader2, MessageCircle, Eye, Footprints, LifeBuoy, Copy, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
- * THE €2.99 QUICK READ
+ * THE QUICK READ
  *
  * Priced for the moment it appears: she has just seen her own result and
  * wants to know what it means for her. One tap, Apple Pay or Google Pay,
@@ -169,7 +170,7 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
         beforeCheckout={() => savePending(input.slug, pending)}
         className="relative w-full min-h-[62px] bg-[#FF4FA3] text-white font-black text-xl rounded-2xl flex items-center justify-center gap-2 border-[2.5px] border-white shadow-[4px_4px_0_#ffffff] active:shadow-[1px_1px_0_#ffffff] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-100 disabled:opacity-70"
       >
-        Unlock my read · €2.99
+        Unlock my read · {STRIPE_PRODUCTS["quick-read"].displayPrice}
       </CheckoutButton>
       <p className="relative text-center text-xs font-bold text-white/55 mt-3">
         Apple Pay, Google Pay or card · appears right here in seconds · one-off, no subscription
@@ -182,7 +183,7 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
           beforeCheckout={() => savePending(input.slug, pending)}
           className="text-sm font-extrabold text-[#F5DD90] hover:underline disabled:opacity-70"
         >
-          Or unlock every read and every full report on the site · €9.99
+          Or unlock every read and every full report on the site · {STRIPE_PRODUCTS["premium-report"].displayPrice}
         </CheckoutButton>
       </div>
     </div>

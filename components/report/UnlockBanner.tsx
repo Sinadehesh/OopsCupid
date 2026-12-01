@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Sparkles, ShieldCheck, Clock, FileText, MessageSquare, Map } from "lucide-react";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 interface UnlockBannerProps {
   primaryStyle?: string;
@@ -58,7 +59,7 @@ export default function UnlockBanner({ primaryStyle = "Anxious Preoccupied" }: U
              Unlock Everything Now
            </Link>
            <div className="text-center md:text-left">
-             <div className="text-white text-3xl font-extrabold">$19.99</div>
+             <div className="text-white text-3xl font-extrabold">{STRIPE_PRODUCTS["premium-report"].displayPrice}</div>
              <div className="text-slate-400 text-sm font-bold uppercase tracking-widest mt-1">One-Time Payment</div>
            </div>
         </div>
@@ -67,7 +68,7 @@ export default function UnlockBanner({ primaryStyle = "Anxious Preoccupied" }: U
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-slate-400 font-medium">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-green-400" />
-            <span><strong>7-Day Guarantee:</strong> 100% money back if it's not accurate.</span>
+            <span><strong>7-Day Money-Back Guarantee:</strong> full refund within 7 days, no questions asked.</span>
           </div>
           <div className="hidden sm:block w-1 h-1 bg-slate-600 rounded-full"></div>
           <div className="flex items-center gap-2">

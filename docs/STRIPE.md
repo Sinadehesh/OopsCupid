@@ -47,8 +47,8 @@ renders. Then open the report in a private window and confirm it is
 
 | SKU | Price | Deliverable | Fulfilment |
 |---|---|---|---|
-| `premium-report` | €9.99 | Full in-app report | Automatic (entitlement cookie) |
-| `report-workbook-bundle` | €49 | Report + 6-week in-app workbook | Automatic |
+| `premium-report` | €19.99 | Every in-app report, read and guide | Automatic (entitlement cookie) |
+| `report-workbook-bundle` | €49 | The Pattern Pass: every report + all 7 programmes | Automatic |
 | `ultimate-bundle` | €59 | Both + 60-min session | **Manual**: send scheduling link |
 | `clarity-call` | €49 | 60-min 1:1 session | **Manual**: send scheduling link |
 | `reset-program` | €179 | 4 × 1:1 sessions | **Manual**: send scheduling link |
