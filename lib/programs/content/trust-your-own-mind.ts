@@ -20,7 +20,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 1,
         title: "What actually happened",
-        minutes: 12,
+        minutes: 14,
         technique: "Grounding · behavioural self-monitoring",
         intro:
           "Start with the smallest possible thing: one event, described so plainly that nobody could dispute it. Not what it meant, not whether you overreacted. Just what happened.",
@@ -50,11 +50,43 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             why: "Researchers call this source monitoring: judging where a memory came from. Stress and repeated contradiction both make it harder, which is why a written record made on the day is worth more than any amount of certainty after the fact.",
           },
           {
+            id: "event-belief-before",
+            kind: "belief",
+            statement: "If I remember it differently from him, I'm probably wrong.",
+            phase: "before",
+          },
+
+          {
+            id: "event-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah is 34, a physio, and has lived with Adam for three years. This is the first thing she wrote, and then what she wrote instead.",
+            steps: [
+              {
+                label: "First try",
+                text: "On Tuesday Adam twisted everything again and made me look stupid in front of his brother.",
+              },
+              {
+                label: "Facts only: when, where, the exact words",
+                text: "Tuesday, about 7pm, at his brother's flat. I said we'd agreed to leave by nine because I'm on an early shift. Adam said \"We never agreed that. You always do this.\" His brother laughed. I said \"Okay\" and we left at eleven.",
+              },
+            ],
+            note: "Her first try may well be true, but \"twisted everything\" and \"made me look stupid\" are about meaning, and meaning is easy to argue with. The second version is what a camera would have caught. Nobody can argue with it later, including the part of her that starts to doubt it.",
+          },
+          {
             id: "one-event",
             kind: "reflect",
             prompt: "Describe one thing that happened this week between you. Facts only: when, where, and the exact words, as close as you can get them.",
             hint: "Leave out what you think it meant. That comes later.",
             placeholder: "Tuesday, about 9pm, kitchen. I said I was upset he'd cancelled. He said…",
+          },
+          {
+            id: "event-belief-after",
+            kind: "belief",
+            statement: "If I remember it differently from him, I'm probably wrong.",
+            phase: "after",
+            pair: "event-belief-before",
           },
           {
             id: "fact-or-story",
@@ -72,7 +104,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 2,
         title: "The sentences that end conversations",
-        minutes: 12,
+        minutes: 13,
         technique: "Psychoeducation · pattern recognition",
         intro:
           "Most manipulation does not sound dramatic. It sounds like ordinary sentences that happen to end the conversation before the thing you raised is dealt with. Today is about learning to hear them.",
@@ -108,6 +140,24 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             },
           },
           {
+            id: "hardest-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah ticked five of the eight. She picked the one that still stings a day later.",
+            steps: [
+              {
+                label: "The one that lands hardest",
+                text: "\"You're too sensitive.\" It gets me because part of me already believes it.",
+              },
+              {
+                label: "What I usually do right after",
+                text: "Go quiet, then say sorry, then spend the evening being extra easy-going so he isn't annoyed with me. Whatever I'd brought up never comes back.",
+              },
+            ],
+            note: "Her last sentence is the one to look for in yours. What she had raised, a comment he made about her friend Nat, never got an answer. The sentence did its job: it ended the conversation.",
+          },
+          {
             id: "lands-hardest",
             kind: "reflect",
             prompt: "Which one lands hardest for you, and what do you usually do in the moment right after you hear it?",
@@ -119,7 +169,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 3,
         title: "Your body knew first",
-        minutes: 12,
+        minutes: 13,
         technique: "Interoceptive awareness · baseline measure",
         intro:
           "Before you had words for it, your body was already reacting. Learning to read that reaction gives you information that nobody can talk you out of.",
@@ -161,6 +211,23 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             high: "completely",
           },
           {
+            id: "body-example",
+            kind: "example",
+            person: "Leah",
+            situation: "Leah thought back to Sunday lunch at Adam's parents' house.",
+            steps: [
+              {
+                label: "What my body did",
+                text: "As we pulled up he said \"Try not to be weird today.\" My stomach dropped and my face went hot. I was quiet all through lunch, watching every word I said.",
+              },
+              {
+                label: "What it noticed that I only worked out later",
+                text: "That I hadn't done anything. He said it out of nowhere, just before we went in, when I couldn't answer back. I only put that together on the drive home.",
+              },
+            ],
+            note: "Her body reacted in a second. Her thinking took the whole afternoon to catch up. That gap is normal, and it is why the signals are worth knowing: they arrive first.",
+          },
+          {
             id: "last-time",
             kind: "reflect",
             prompt: "Think of the last time your body reacted before you understood why. What did it notice that you only worked out later?",
@@ -171,7 +238,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 4,
         title: "Facts, feelings, stories",
-        minutes: 14,
+        minutes: 15,
         technique: "CBT · separating observation from interpretation",
         intro:
           "Arguments you cannot win usually mix three different things together. Pulling them apart is one of the most useful skills in this whole programme.",
@@ -184,6 +251,12 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "A fact is what a camera would catch. A feeling is what happened inside you. A story is the meaning either of you puts on it.",
               "Manipulation almost always works on the story. \"You're overreacting\" is a story about your feeling. \"That never happened\" is a story that tries to overwrite a fact. When you know which kind of statement you are dealing with, you know which ones are up for debate. Your feelings are not. The facts should not be.",
             ],
+          },
+          {
+            id: "story-belief-before",
+            kind: "belief",
+            statement: "When he says I'm overreacting, I probably am.",
+            phase: "before",
           },
           {
             id: "sort-statements",
@@ -212,13 +285,20 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               balanced: "Asking once after two silent hours is a normal question. Being called controlling for it is his story, not a fact about me.",
             },
           },
+          {
+            id: "story-belief-after",
+            kind: "belief",
+            statement: "When he says I'm overreacting, I probably am.",
+            phase: "after",
+            pair: "story-belief-before",
+          },
         ],
         takeaway: "Your feelings are not up for debate, and the facts should not be. Only the stories are.",
       },
       {
         day: 5,
         title: "Start the record",
-        minutes: 12,
+        minutes: 14,
         technique: "Self-monitoring · written log",
         intro:
           "This is the habit the rest of the programme rests on. Five minutes a day, a record of what happened, written on the day it happened.",
@@ -233,6 +313,28 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "Keep it somewhere private: a notes app with a passcode, an email draft to yourself, or a notebook he will not read. If you share devices or he checks your phone, choose a place he does not have access to.",
             ],
             why: "Writing on the day fixes the memory before it can be rewritten. It also, over time, shows you the pattern in a way single moments never can.",
+          },
+          {
+            id: "entries-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah's first three entries. She keeps them in an email draft to herself, in an account Adam doesn't use. Her first go at the first one was \"He was horrible about Nat again and made me feel guilty for going out.\"",
+            steps: [
+              {
+                label: "Mon 3rd",
+                text: "7pm, hallway. I said I was meeting Nat on Friday. He said \"Again? She doesn't even like me.\" I said I'd be back by ten. He didn't answer.",
+              },
+              {
+                label: "Wed 5th",
+                text: "9.30pm, by text. He asked \"Why did it take you 40 minutes to reply?\" I'd been in the shower. I explained and said sorry.",
+              },
+              {
+                label: "Thu 6th",
+                text: "8pm, sofa. I said I thought we'd agreed to see his brother on Sunday. He said \"We never agreed that, you're making things up again.\" I said maybe I'd got it wrong.",
+              },
+            ],
+            note: "Her first go was true to how it felt, but it would not have held up three weeks later. The rewrite will. She still wrote down how she felt, on a separate line underneath each entry.",
           },
           {
             id: "first-entries",
@@ -268,7 +370,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 1,
         title: "Why doubt sticks",
-        minutes: 13,
+        minutes: 14,
         technique: "Psychoeducation · formulation",
         intro:
           "If you are clever and capable and still found yourself doubting your own memory, that is not a contradiction. Understanding why is the first step to it working less.",
@@ -283,6 +385,24 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "That is why it can feel as though you did this to yourself. You did not. You were responding reasonably to someone who kept telling you that your version was wrong.",
             ],
             why: "The sociologist Paige Sweet has shown that gaslighting works best where one person already has more social credibility, for example being seen as the calm, rational one. The doubt draws on stereotypes that already exist, which is part of why it is so effective and so hard to name.",
+          },
+          {
+            id: "first-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah had to go back nearly three years to find it. It was so small she had almost forgotten it.",
+            steps: [
+              {
+                label: "The first small thing I let go",
+                text: "About two months in, he told a table of my friends that I'd begged him to come out that night. I'd asked once. When I mentioned it later, he said I was remembering it wrong, and laughed.",
+              },
+              {
+                label: "What made it seem not worth arguing about",
+                text: "It was one word in a pub story. Arguing about it felt petty, and he was so sure. I remember thinking: maybe I did sound keen. It's the first time I can remember deciding his version was probably the right one.",
+              },
+            ],
+            note: "Nothing about it was big, which is exactly why she let it go. That is how the read above describes it starting: something small, said confidently, that does not seem worth a fight.",
           },
           {
             id: "small-first",
@@ -312,7 +432,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 2,
         title: "Hot and cold",
-        minutes: 14,
+        minutes: 16,
         technique: "Psychoeducation · intermittent reinforcement",
         intro:
           "The part of this that makes the least sense from outside is why the good days make it harder to see the bad ones clearly. There is a reason, and it is not that you are weak.",
@@ -346,6 +466,31 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             },
           },
           {
+            id: "good-belief-before",
+            kind: "belief",
+            statement: "A few good days mean I was wrong to be upset.",
+            phase: "before",
+          },
+
+          {
+            id: "good-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah had always thought of this weekend as proof that things were fine. This time she wrote down the week before it too.",
+            steps: [
+              {
+                label: "The last really good stretch",
+                text: "Three weekends ago. He booked the Italian place we went to on our first date, bought me flowers, and was funny and kind all weekend. I felt like I had the old Adam back.",
+              },
+              {
+                label: "What came just before it",
+                text: "The Wednesday before, I'd said I might go and stay at my sister Becca's for a few days because I needed a break. He barely spoke to me for two days. Then on Friday, flowers.",
+              },
+            ],
+            note: "The weekend was real, and she is allowed to have enjoyed it. Writing down what came before showed where it sat: straight after she started to step back. That makes it part of the cycle, not the end of it.",
+          },
+          {
             id: "last-good",
             kind: "reflect",
             prompt: "Describe the last really good stretch between you. What came just before it?",
@@ -360,13 +505,20 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               { text: "I was wrong to be upset.", because: "The good days do not reach back and undo the bad ones. Both happened." },
             ],
           },
+          {
+            id: "good-belief-after",
+            kind: "belief",
+            statement: "A few good days mean I was wrong to be upset.",
+            phase: "after",
+            pair: "good-belief-before",
+          },
         ],
         takeaway: "A good day is real, and it is not evidence. Both can be true at once.",
       },
       {
         day: 3,
         title: "Where you learned to doubt yourself",
-        minutes: 15,
+        minutes: 16,
         technique: "Schema work · early messages",
         intro:
           "Some people are much more vulnerable to being talked out of their own experience, and it usually started long before this relationship. This session is gentle. Go at your own pace.",
@@ -401,6 +553,24 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             },
           },
           {
+            id: "rule-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah noticed that \"you're too sensitive\" was on this list and on the one from week 1. She kept her answer to two lines, which was enough for one day.",
+            steps: [
+              {
+                label: "Who first taught me my version might not count",
+                text: "Mum, I think. When I got upset as a kid she'd say \"You're too sensitive, that's not what happened,\" even when I'd seen it. Keeping her calm was everyone's job.",
+              },
+              {
+                label: "What I'd say to my younger self",
+                text: "You weren't too sensitive. You saw what you saw, and you were allowed to be upset about it.",
+              },
+            ],
+            note: "She did not need to blame her mum or work out her whole childhood. One honest line about where the rule came from, and one kind line back, is plenty for a session like this.",
+          },
+          {
             id: "who-first",
             kind: "reflect",
             prompt: "Who first taught you that your version of events might not count? What would you say to your younger self now?",
@@ -412,7 +582,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 4,
         title: "What staying protects",
-        minutes: 14,
+        minutes: 16,
         technique: "Motivational interviewing · decisional balance",
         intro:
           "This is not a session about leaving. It is about being honest with yourself about why things are the way they are. Mixed feelings are normal, and they are information.",
@@ -426,6 +596,28 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "Pushing yourself to decide before you are ready usually backfires. Looking clearly at both sides, without deciding anything, is what actually moves people forward.",
             ],
             why: "Motivational interviewing, developed by William Miller and Stephen Rollnick, treats ambivalence as a normal stage of change rather than a failure of will. Writing out both sides tends to shift people further than being told what to do.",
+          },
+          {
+            id: "balance-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah's first answer to the first question was \"nothing, really\". That was the angry answer, not the true one, so she started again.",
+            steps: [
+              {
+                label: "What staying gives me",
+                text: "He can be so funny and kind. Three years together, our flat, his family, who I love. Not having to start again at 34.",
+              },
+              {
+                label: "What staying costs me",
+                text: "Choir. Seeing Nat properly. A lot of my confidence: I second-guess myself at work now, which I never used to.",
+              },
+              {
+                label: "What scares me about things changing",
+                text: "That if anything changes, I'll find out it was me all along. And that if nothing changes, it will be like this for ever.",
+              },
+            ],
+            note: "Both lists are honest, and neither one decides anything. She did not try to make one longer than the other. Seeing both written down, in her own words, was the whole exercise.",
           },
           { id: "stay-good", kind: "reflect", prompt: "What does staying give you, honestly? What would you miss?" },
           { id: "stay-cost", kind: "reflect", prompt: "What does staying cost you? What have you given up to keep things calm?" },
@@ -443,7 +635,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 5,
         title: "The cost ledger",
-        minutes: 12,
+        minutes: 13,
         technique: "Behavioural audit · values contact",
         intro:
           "One of the quietest effects of this kind of relationship is how much you stop doing, without ever deciding to. Today you take stock.",
@@ -467,6 +659,23 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               few: "Notice these. They are not small. They are pieces of you that went quiet.",
               many: "That is a lot of your life that has gone quiet. None of it was taken in one go, which is exactly why it was so hard to notice.",
             },
+          },
+          {
+            id: "miss-example",
+            kind: "example",
+            person: "Leah",
+            situation: "Leah ticked six. One of them she had not let herself think about in months.",
+            steps: [
+              {
+                label: "What I miss the most",
+                text: "Singing. I was in a community choir on Tuesday nights for six years.",
+              },
+              {
+                label: "When I last did it",
+                text: "The Christmas concert, nearly two years ago. After that, Tuesdays kept clashing with things Adam wanted to do, and I stopped going.",
+              },
+            ],
+            note: "Nobody told her to quit, and she never decided to. It went quiet one Tuesday at a time, which is why she had not noticed until she wrote the date down.",
           },
           {
             id: "miss-most",
@@ -496,7 +705,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 1,
         title: "The one-sentence rule",
-        minutes: 13,
+        minutes: 15,
         technique: "Behavioural skill · disengaging from reality disputes",
         intro:
           "You cannot win an argument about what happened with someone who is willing to deny it. So this week, you stop having that argument.",
@@ -512,6 +721,26 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             why: "This is a form of what DBT calls radical acceptance: accepting that you cannot control his account, and redirecting your energy to what you can control, which is your own response.",
           },
           {
+            id: "sentence-belief-before",
+            kind: "belief",
+            statement: "If he won't agree with me, I can't be sure it happened.",
+            phase: "before",
+          },
+
+          {
+            id: "sentence-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah's first draft was a paragraph: that she had the texts from Thursday to prove it, that he always does this, that she was not making it up. Then she cut it down to something she could say with her heart pounding.",
+            steps: [
+              { label: "Name the disagreement", text: "We remember that differently" },
+              { label: "Hold your ground, gently", text: "I know what I heard" },
+              { label: "Leave the argument", text: "I'm going to leave it there" },
+            ],
+            note: "The texts would have turned it into an argument about the texts, and about whether she was obsessive for keeping them. The short version needs nothing from Adam: not agreement, not an apology. She says it once, calmly, and then she leaves the room.",
+          },
+          {
             id: "my-sentence",
             kind: "script",
             prompt: "Build your own version. Keep it short enough to say calmly when your heart is pounding.",
@@ -521,6 +750,13 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               { key: "hold", label: "Hold your ground, gently", placeholder: "I know what I heard" },
               { key: "exit", label: "Leave the argument", placeholder: "I'm not going to argue about it" },
             ],
+          },
+          {
+            id: "sentence-belief-after",
+            kind: "belief",
+            statement: "If he won't agree with me, I can't be sure it happened.",
+            phase: "after",
+            pair: "sentence-belief-before",
           },
           {
             id: "practise",
@@ -533,7 +769,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 2,
         title: "Low reactivity, and when not to use it",
-        minutes: 14,
+        minutes: 15,
         technique: "Communication skill · safety judgement",
         intro:
           "Sometimes the most protective thing you can do is become less interesting to argue with. Sometimes it is not. Today is about telling the difference.",
@@ -564,6 +800,23 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             after: "None of the feeding responses are wrong to feel. They just hand him the next move.",
           },
           {
+            id: "grey-example",
+            kind: "example",
+            person: "Leah",
+            situation: "Leah answered the second question first, before she let herself plan anything.",
+            steps: [
+              {
+                label: "Where being less reactive would protect me",
+                text: "The texts about bills and the flat, and the \"why did it take you so long to reply?\" ones. I can answer \"Paid it\" or \"Was at work\" and stop there, instead of sending a long message explaining myself.",
+              },
+              {
+                label: "Anywhere it would not feel safe",
+                text: "I'm not frightened of him, so I can try it. If that ever changed, I know this isn't the tool, and I'd ring Refuge before I tried anything at all.",
+              },
+            ],
+            note: "That order matters. If your honest answer to the second question is yes, or you are not sure, start with a specialist service, not with this skill. Being boring on purpose is for everyday logistics, not a way to manage someone you are afraid of.",
+          },
+          {
             id: "where-use",
             kind: "reflect",
             prompt: "Where in your life right now would being less reactive protect you? And is there anywhere it would not feel safe?",
@@ -574,7 +827,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 3,
         title: "A second opinion",
-        minutes: 13,
+        minutes: 14,
         technique: "Reality testing · social reconnection",
         intro:
           "Isolation is what lets doubt grow. The antidote is simple and hard: telling someone you trust what is happening, and hearing what they think.",
@@ -587,6 +840,28 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "When you are inside a confusing situation, everything is filtered through the last thing you were told. Someone outside it has no stake in either version, and can often say in one sentence what you have been circling for months.",
               "You do not need to tell them everything, and you do not need them to tell you what to do. You are borrowing their eyes for a moment.",
             ],
+          },
+          {
+            id: "trust-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah's first list was empty, because she was only counting people she speaks to every week. Then she read the question again.",
+            steps: [
+              {
+                label: "Nat",
+                text: "Friends since uni. We haven't properly talked since her birthday, which Adam didn't want to go to. She has never once repeated anything I've told her.",
+              },
+              {
+                label: "Becca, my sister",
+                text: "She'd believe me straight away. She'd also want to fix it, so I'd tell her first that I only need her to listen.",
+              },
+              {
+                label: "Sandra at work",
+                text: "Not close, but she asked me once if I was okay, and she meant it.",
+              },
+            ],
+            note: "\"Even if you have not spoken in a while\" is in the question for a reason. Three names, one of them a maybe, is a real list, and this week's experiment only needs one of them.",
           },
           {
             id: "who-trust",
@@ -607,7 +882,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 4,
         title: "Boundaries that hold",
-        minutes: 15,
+        minutes: 17,
         technique: "DBT · DEAR MAN interpersonal effectiveness",
         intro:
           "A boundary is not a demand about what he does. It is a statement about what you will do. That is why it can hold even when he disagrees.",
@@ -621,6 +896,27 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "The key to a boundary that holds is the last part: what you will do if it is crossed. \"If you raise your voice, I will leave the room and we can talk later\" is a boundary. \"Stop shouting at me\" is a request he can ignore.",
             ],
             why: "DEAR MAN comes from Marsha Linehan's dialectical behaviour therapy. It is one of the most tested interpersonal skills there is, precisely because it separates what you ask for from what you do.",
+          },
+          {
+            id: "boundary-belief-before",
+            kind: "belief",
+            statement: "A boundary only counts if he agrees to it.",
+            phase: "before",
+          },
+
+          {
+            id: "boundary-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah wrote hers about the arguments over plans. Her first draft of the last line was \"I'll leave you\", which she did not mean and could not keep.",
+            steps: [
+              { label: "Describe the facts", text: "you tell me I'm making things up about plans we made" },
+              { label: "How you feel", text: "confused, and like I'm going mad" },
+              { label: "What you need", text: "us to accept that we remember it differently, and leave it there" },
+              { label: "What you will do", text: "say \"I'm going to stop here\" and go for a walk round the block" },
+            ],
+            note: "The rewrite is small, entirely hers, and takes her out of the room rather than into a bigger fight. That is what makes it a boundary rather than a threat. If saying a boundary out loud would not feel safe with your partner, you do not have to say it: it can simply be what you do, and a specialist service can help you plan the rest.",
           },
           {
             id: "my-boundary",
@@ -644,13 +940,20 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               { text: "\"You'd better start treating me with respect.\"", because: "It is a fair wish, but it depends on him, and it is vague enough to be argued with." },
             ],
           },
+          {
+            id: "boundary-belief-after",
+            kind: "belief",
+            statement: "A boundary only counts if he agrees to it.",
+            phase: "after",
+            pair: "boundary-belief-before",
+          },
         ],
         takeaway: "A boundary is about what you will do, which is why it is the one thing he cannot argue you out of.",
       },
       {
         day: 5,
         title: "The experiment",
-        minutes: 13,
+        minutes: 15,
         technique: "CBT · behavioural experiment",
         intro:
           "This week you use one of your skills on purpose and watch what happens. Not to change him, but to learn what is actually true.",
@@ -664,6 +967,28 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "A behavioural experiment is a small, safe test. You write down what you expect, you try it, and you compare. Sometimes the fear was right, and that is important to know. Often it was bigger than reality.",
             ],
             why: "Behavioural experiments are one of the most effective tools in cognitive therapy for changing beliefs, because experience persuades us in a way argument never does.",
+          },
+          {
+            id: "experiment-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah picked a low-stakes moment on purpose: an ordinary evening at home, about weekend plans, with a way out of the room. She used her one sentence.",
+            steps: [
+              {
+                label: "What I predicted, and how bad",
+                text: "He'll keep on at me until I give in and say sorry, like always, and the whole evening will be ruined. 8 out of 10.",
+              },
+              {
+                label: "What actually happened, facts first",
+                text: "Thursday, 8pm. He said \"We never said Saturday, you're imagining it again.\" I said \"We remember that differently. I'm going to leave it there,\" and went to run a bath. He said \"Typical\" and sulked for the evening. The next morning he brought it up once. I said the same sentence, and he dropped it.",
+              },
+              {
+                label: "What I learned",
+                text: "It was about a 4, not an 8. He didn't agree, and I didn't need him to: Saturday was in my record. The hardest part was not saying sorry.",
+              },
+            ],
+            note: "Choose your moment the way she did: small, ordinary, and with a way out of the room. If you think holding your ground could make him frightening or dangerous, skip this experiment. That fear is information to take to a specialist service, not something to test.",
           },
           {
             id: "main-experiment",
@@ -695,7 +1020,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 1,
         title: "What you actually value",
-        minutes: 14,
+        minutes: 15,
         technique: "ACT · values clarification",
         intro:
           "After a long time organising your life around someone else's moods, it can be hard to remember what you actually care about. Today you find out again.",
@@ -730,6 +1055,21 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             after: "Look at your Essential column. Those are what you are walking back towards.",
           },
           {
+            id: "value-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Friendship went into Leah's Essential column straight away. Her first try at the action was \"be a better friend\".",
+            steps: [
+              { label: "The value", text: "Friendship" },
+              {
+                label: "One small thing this week",
+                text: "Ring Nat on Thursday on my walk home from work, and ask about her new job before I say anything about me.",
+              },
+            ],
+            note: "\"Be a better friend\" is a value dressed up as a plan. A day, a person and one thing to do turns it into something she will know she did. And, like the value itself, nobody can argue her out of it.",
+          },
+          {
             id: "value-action",
             kind: "reflect",
             prompt: "Pick one of your essential values. What is one small thing you could do this week that is in line with it?",
@@ -740,7 +1080,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 2,
         title: "Talking to yourself like a friend",
-        minutes: 14,
+        minutes: 15,
         technique: "Compassion-focused · self-compassion break",
         intro:
           "Many people who have been gaslit end up doing the criticism themselves. Today you practise the opposite.",
@@ -753,6 +1093,12 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "Kristin Neff describes self-compassion in three parts. Mindfulness: noticing that this is hard, without exaggerating or dismissing it. Common humanity: remembering that other people go through this too, that you are not uniquely foolish. Kindness: speaking to yourself the way you would to a friend in the same place.",
               "It is not self-pity and it is not letting yourself off the hook. People who are kinder to themselves actually take more responsibility, because mistakes stop feeling like a verdict on their worth.",
             ],
+          },
+          {
+            id: "kind-belief-before",
+            kind: "belief",
+            statement: "I'm stupid for not seeing it sooner.",
+            phase: "before",
           },
           {
             id: "compassion-break",
@@ -775,13 +1121,20 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             prompt: "Write to yourself as a close friend would, someone who knows everything that has happened and is completely on your side.",
             opening: "Dear me,",
           },
+          {
+            id: "kind-belief-after",
+            kind: "belief",
+            statement: "I'm stupid for not seeing it sooner.",
+            phase: "after",
+            pair: "kind-belief-before",
+          },
         ],
         takeaway: "The voice that doubts you is not the only voice you have. You can choose which one to listen to.",
       },
       {
         day: 3,
         title: "Your early warning signs",
-        minutes: 13,
+        minutes: 14,
         technique: "Relapse prevention · personal plan",
         intro:
           "The doubt will come back sometimes. That is not failure; it is how recovery works. What matters is catching it early.",
@@ -800,6 +1153,19 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "Going quiet in arguments again",
               "Trusting his version over mine",
             ],
+          },
+          {
+            id: "plan-example",
+            kind: "example",
+            person: "Leah",
+            situation:
+              "Leah's first try at the sign was \"when I start believing him again\". Then she realised that is where a slip ends up, not where it starts.",
+            steps: [
+              { label: "Your earliest sign", text: "hearing myself say \"maybe I got it wrong\" before I've looked at my record" },
+              { label: "One thing you'll do", text: "read the last two weeks of my record before I say anything else" },
+              { label: "Who you'll talk to", text: "Nat, who knows what the record is for" },
+            ],
+            note: "A phrase she hears herself say is something she can actually catch, in the moment. The earlier and more specific the sign, the easier the plan is to use.",
           },
           {
             id: "plan",
@@ -856,10 +1222,10 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
       {
         day: 5,
         title: "The person you're coming back to",
-        minutes: 15,
-        technique: "Integration · future-self letter",
+        minutes: 20,
+        technique: "Integration · future-self letter · skills card",
         intro:
-          "Four weeks ago you started writing down what happened. Today, the last session, you write to the person you are becoming.",
+          "Four weeks ago you started writing down what happened. Today, in the last session and the longest, at about twenty minutes, you write to the person you are becoming, then put everything you have learned on one card you can keep. If you are short of time, do the card in a second sitting.",
         blocks: [
           {
             id: "future-letter",
@@ -880,6 +1246,65 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             id: "keep",
             kind: "reflect",
             prompt: "Of everything in this programme, what is the one thing you are going to keep doing?",
+          },
+          {
+            id: "skills-card",
+            kind: "skills",
+            title: "Back to your own mind",
+            skills: [
+              {
+                name: "The sentences that end conversations",
+                when: "Something you raised turns into a conversation about you: your memory, your tone, how sensitive you are.",
+                how: "Name the move to yourself (rewriting it, turning it back on you, \"it was a joke\"), then ask: did the thing I raised get an answer?",
+              },
+              {
+                name: "Facts, feelings, stories",
+                when: "You are told you are overreacting, or that something never happened.",
+                how: "Pull it apart. A fact is what a camera would catch. Your feeling is yours and not up for debate. Only the story is.",
+              },
+              {
+                name: "Keep the record",
+                when: "The same day anything happens that you might later be told did not.",
+                how: "One line: date, time, the exact words, what you did. Facts only, somewhere private he cannot get to. Read it before you accept a new version.",
+              },
+              {
+                name: "The one-sentence rule",
+                when: "You are being pulled into an argument about what happened.",
+                how: "Say it once, calmly: \"We remember that differently. I know what I heard.\" Then move on or leave the room. You do not need him to agree.",
+              },
+              {
+                name: "Low reactivity, and when not to use it",
+                when: "Everyday logistics you cannot step away from yet, like bills, a shared flat or handovers.",
+                how: "Brief, neutral, factual answers. It is never a safety plan: if you are afraid of how he reacts, talk to Refuge first, free on 0808 2000 247.",
+              },
+              {
+                name: "A second opinion",
+                when: "You catch yourself checking your memory with him, or the doubt is getting louder.",
+                how: "Tell someone who would believe you and not repeat it. You are borrowing their eyes for a moment, not asking them to decide anything.",
+              },
+              {
+                name: "Boundaries that hold",
+                when: "The same thing keeps happening, and asking him to stop has not worked.",
+                how: "Say what you will do, not what he must do: \"If it turns to how I'm too sensitive, I'll end the conversation and we can pick it up tomorrow.\" Then do it.",
+              },
+            ],
+            prompts: [
+              {
+                key: "signs",
+                label: "My early warning signs that the doubt is coming back",
+                placeholder: "Start from your list on day 3 of this week. For example: saying \"maybe I got it wrong\" before I've checked my record, or apologising before I know what I did.",
+              },
+              {
+                key: "instead",
+                label: "What I'll do instead",
+                placeholder: "Read the last two weeks of my record, use my one sentence if I need it, and leave the room if it keeps going.",
+              },
+              {
+                key: "tell",
+                label: "Who I'll tell, and what I'll ask them to do",
+                placeholder: "My sister. If I start saying I probably imagined it, she can ask me: what does your record say?",
+              },
+            ],
           },
         ],
         takeaway: "You were never the unreliable one. You just needed somewhere to write it down.",

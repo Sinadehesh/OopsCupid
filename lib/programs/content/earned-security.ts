@@ -25,7 +25,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 1,
         title: "The alarm that won't switch off",
-        minutes: 12,
+        minutes: 14,
         technique: "Attachment psychoeducation · grounding",
         intro:
           "Before changing anything, it helps to understand what is actually happening when a late reply ruins your afternoon. It is not that you are needy. It is a system doing its job too well.",
@@ -56,6 +56,28 @@ export const EARNED_SECURITY: Week[] = [
             ],
           },
           {
+            id: "reply-belief-before",
+            kind: "belief",
+            statement: "If they take hours to reply, something is wrong.",
+            phase: "before",
+          },
+          {
+            id: "alarm-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya is 29, works in a busy pharmacy, and has been with Tom for seven months. He is a site manager, and his phone lives in the van for most of the day. She wrote this on Wednesday evening, about Tuesday.",
+            steps: [
+              { label: "When it last went off", text: "Tuesday, on my lunch break, at about quarter to one." },
+              { label: "What set it off, first try", text: "Tom ignored me all afternoon after I'd told him I missed him." },
+              {
+                label: "What set it off, plainly",
+                text: "At 12.40 I sent \"miss you, are we still on for Friday?\". It showed as read at ten to one. No reply. He answered at 5.15: \"sorry, nightmare on site, yes Friday, miss you too x\".",
+              },
+            ],
+            note: "\"Ignored me\" was the alarm talking: it had already decided what the silence meant. The plain version is just times and words, and it shows what actually set the alarm off: \"read, no reply\". By the time Tom answered, it had been going for four and a half hours.",
+          },
+          {
             id: "last-alarm",
             kind: "reflect",
             prompt: "When did the alarm last go off? Describe what set it off, as plainly as you can.",
@@ -71,13 +93,20 @@ export const EARNED_SECURITY: Week[] = [
               { text: "Nothing. I'm just being silly.", because: "You are not being silly. The feeling is real. It is just not a reliable reading of the situation." },
             ],
           },
+          {
+            id: "reply-belief-after",
+            kind: "belief",
+            statement: "If they take hours to reply, something is wrong.",
+            phase: "after",
+            pair: "reply-belief-before",
+          },
         ],
         takeaway: "The alarm is real. It is just not always right. Those are two different things.",
       },
       {
         day: 2,
         title: "Your protest moves",
-        minutes: 13,
+        minutes: 14,
         technique: "Pattern mapping",
         intro:
           "When the alarm goes off, everyone has their moves: things we do to force closeness back. They usually backfire, and we usually do them anyway. Today you name yours.",
@@ -111,6 +140,28 @@ export const EARNED_SECURITY: Week[] = [
               few: "These are your moves. You will notice them faster now, often before you have finished doing them.",
               many: "That is a lot of energy going into managing the alarm. None of these make you a bad partner. They make you someone who has been very frightened of losing people.",
             },
+          },
+          {
+            id: "moves-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya ticked four moves. She nearly named double texting as her main one, because it felt less embarrassing to admit. Going quiet was the one she actually used most.",
+            steps: [
+              {
+                label: "The move I use most",
+                text: "Going quiet. If Tom is slow to reply, I make myself slower and keep my answers short, to see if he notices.",
+              },
+              {
+                label: "What I wanted to happen",
+                text: "For him to notice I'd gone cool, ask what was wrong, and make a bit of a fuss of me.",
+              },
+              {
+                label: "What actually happened",
+                text: "He didn't notice for a day and a half. Then he asked \"you okay?\", I said \"fine\", and we had a stiff, quiet evening where I was cross that he hadn't guessed.",
+              },
+            ],
+            note: "A test like this can only be passed by someone who reads your mind. Pick the move you really use most, not the one that is easiest to admit. Week 3 turns a move like this into a plain request.",
           },
           {
             id: "move-result",
@@ -163,7 +214,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 4,
         title: "The spiral in your body",
-        minutes: 12,
+        minutes: 13,
         technique: "Interoception · distress tolerance",
         intro:
           "The alarm is not just in your head. It is in your chest and stomach and hands, and sometimes the fastest way to quieten it is through the body, not through reasoning.",
@@ -196,6 +247,18 @@ export const EARNED_SECURITY: Week[] = [
               few: "These are your first signals. When you notice them, that is the moment to bring the body down, before you do anything else.",
               many: "Your body is working very hard. That is exhausting, and it is also why the body-first skills will help you most.",
             },
+          },
+          {
+            id: "body-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya's first try at the signal was \"when I start panicking\", which is far too late to catch. She went back over Tuesday lunchtime and looked for what came first.",
+            steps: [
+              { label: "Your earliest signal", text: "a tight band under my ribs, and my hand going to my pocket before I've decided anything" },
+              { label: "One body-first thing", text: "go to the staff toilet, splash cold water on my face, and do five slow breaths out" },
+            ],
+            note: "Both parts fit a working day: two minutes, at work, without anyone noticing. A plan that needs a bath and a free evening will not get used at quarter to one on a Tuesday.",
           },
           {
             id: "body-plan",
@@ -262,7 +325,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 1,
         title: "Where the alarm was set",
-        minutes: 15,
+        minutes: 16,
         technique: "Attachment origins · reflection",
         intro:
           "The sensitivity of your alarm was set early, by what closeness was like for you growing up. This session is gentle. Stop whenever you need to.",
@@ -298,6 +361,21 @@ export const EARNED_SECURITY: Week[] = [
             },
           },
           {
+            id: "young-me-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya's mum was loving and nearly always exhausted. Her dad worked away for weeks at a time and was great fun when he was home, but he did not always ring when he said he would. She wrote one line, then one more.",
+            steps: [
+              { label: "First go", text: "That it wasn't my fault." },
+              {
+                label: "Closer to it",
+                text: "That when Dad didn't ring on the Wednesday like he'd said, it wasn't because of anything I'd done, and he was still coming home. And that I didn't have to be extra good all weekend to make him want to.",
+              },
+            ],
+            note: "\"It wasn't my fault\" is true, but it could belong to anyone. The second version is hers: it names the closeness she grew up watching, which came and went on its own timetable. Nobody is blamed in it, and two lines were enough for one day.",
+          },
+          {
             id: "young-me",
             kind: "reflect",
             prompt: "What did younger you need to hear about closeness, that nobody said?",
@@ -309,7 +387,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 2,
         title: "Why hot and cold hooks you",
-        minutes: 14,
+        minutes: 16,
         technique: "Psychoeducation · intermittent reinforcement",
         intro:
           "If you have noticed that you are most drawn to people who are hard to read, there is a reason. It is not your taste. It is your alarm.",
@@ -323,7 +401,34 @@ export const EARNED_SECURITY: Week[] = [
               "Compare someone who is reliably warm. The alarm has nothing to react to. No highs, no lows, no relief. To a sensitive alarm, that can feel flat, even boring, which is exactly the wrong conclusion.",
               "This is why anxiously attached people so often end up with avoidant partners. The avoidant partner's pulling away keeps the alarm busy, and the alarm mistakes that for passion.",
             ],
-            why: "The principle is intermittent reinforcement: unpredictable rewards produce stronger attachment than reliable ones. It is well established in learning research, and it applies to people as much as to anything else.",
+            why: "In learning research going back to B. F. Skinner, behaviour rewarded on an unpredictable schedule (intermittent reinforcement) is harder to stop than behaviour rewarded every time. Donald Dutton and Susan Painter described a similar pull in relationships where warmth and coldness alternate.",
+          },
+          {
+            id: "calm-belief-before",
+            kind: "belief",
+            statement: "If I feel calm with someone, the spark isn't there.",
+            phase: "before",
+          },
+          {
+            id: "drawn-example",
+            kind: "example",
+            person: "Priya",
+            situation: "Priya listed the three people she has been most drawn to, and how predictable their warmth was.",
+            steps: [
+              {
+                label: "Callum, two years in my twenties",
+                text: "Warm for a fortnight, then distant for days with no explanation. I never knew which version I'd get, and I thought about him all the time. Predictable: hardly ever.",
+              },
+              {
+                label: "Jake, a few months last year",
+                text: "Lovely on dates, vanished in between, then came back as if nothing had happened. I was hooked. Predictable: no.",
+              },
+              {
+                label: "Tom, now",
+                text: "Slow to reply on work days, but he always replies, and he does what he says he'll do. Some days I wonder if I'm as into him as I was into Callum. Predictable: very.",
+              },
+            ],
+            note: "The two she thought about most were the two she could least predict. The one she wonders about is the one who has never left her guessing. That does not prove Tom is right for her. It does mean that feeling calm with him is not evidence against him.",
           },
           {
             id: "drawn-to",
@@ -340,13 +445,20 @@ export const EARNED_SECURITY: Week[] = [
               { text: "I don't deserve someone that nice.", because: "That is a story the alarm tells, not a fact. You are allowed reliable warmth." },
             ],
           },
+          {
+            id: "calm-belief-after",
+            kind: "belief",
+            statement: "If I feel calm with someone, the spark isn't there.",
+            phase: "after",
+            pair: "calm-belief-before",
+          },
         ],
         takeaway: "Relief is not the same as love. Calm is not the same as boredom.",
       },
       {
         day: 3,
         title: "The stories anxiety tells",
-        minutes: 14,
+        minutes: 16,
         technique: "CBT · cognitive distortions",
         intro:
           "The alarm has a small number of favourite stories, and it tells them again and again. Once you can recognise them, they lose a lot of their power.",
@@ -360,6 +472,12 @@ export const EARNED_SECURITY: Week[] = [
               "Each of these is a normal thing for a mind to do under threat. The trick is not to stop having them, but to recognise them as stories rather than facts.",
             ],
             why: "These thinking patterns were catalogued by Aaron Beck and later popularised by David Burns. Being able to label a thought as, say, mind reading, creates just enough distance to question it.",
+          },
+          {
+            id: "story-belief-before",
+            kind: "belief",
+            statement: "When I'm sure what they're thinking, I'm usually right.",
+            phase: "before",
           },
           {
             id: "label-sort",
@@ -377,9 +495,38 @@ export const EARNED_SECURITY: Week[] = [
             after: "Notice which story you tell most. That is the one to watch for this week.",
           },
           {
+            id: "story-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya's first go at the evidence was \"it's been right loads of times\". Then she went back through her alarm log and her messages with Tom since Christmas, and counted.",
+            steps: [
+              {
+                label: "The story my alarm tells most",
+                text: "Mind reading: \"he's annoyed with me\" or \"he's going off me\", usually when his messages are short.",
+              },
+              {
+                label: "When it was right",
+                text: "Once. In March he was annoyed that I'd cancelled on his friends at the last minute, and he was short with me. He told me so the next day, and we sorted it out in ten minutes.",
+              },
+              {
+                label: "When it was wrong",
+                text: "Nine times. He was tired, on site, out of signal, at five-a-side, or at his nephew's birthday.",
+              },
+            ],
+            note: "Her guess about the alarm's track record was itself a story. Counting turned it into evidence. And look at the one time it was right: he said so, they talked, and it was fine. Even when the alarm is right, it is rarely the emergency it feels like.",
+          },
+          {
             id: "my-story",
             kind: "reflect",
             prompt: "Which story does your alarm tell most often? What is the evidence it has actually been right, and how often has it been wrong?",
+          },
+          {
+            id: "story-belief-after",
+            kind: "belief",
+            statement: "When I'm sure what they're thinking, I'm usually right.",
+            phase: "after",
+            pair: "story-belief-before",
           },
         ],
         takeaway: "When you can name the story, you can stop mistaking it for the news.",
@@ -387,7 +534,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 4,
         title: "When anxious meets avoidant",
-        minutes: 14,
+        minutes: 15,
         technique: "EFT · pursue and withdraw",
         intro:
           "Many relationships get stuck in the same dance: one person reaches, the other retreats. Seeing the dance from above is the first step to stepping out of it.",
@@ -401,6 +548,24 @@ export const EARNED_SECURITY: Week[] = [
               "Neither of you is the villain. You are both trying to feel safe, in opposite ways. The cycle is the problem, not either person.",
             ],
             why: "Sue Johnson's emotionally focused therapy, one of the best-evidenced forms of couples therapy, centres on this cycle. Naming it together, as a shared enemy, often calms things more than any amount of arguing about who started it.",
+          },
+          {
+            id: "dance-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya's first draft was \"I try to talk and he shuts down\", which made her the reasonable one and Tom the problem. She rewrote it move by move.",
+            steps: [
+              {
+                label: "What I do when I feel distance",
+                text: "If he's quiet on a Sunday, I ask what's wrong. When he says \"nothing\", I ask again a different way, then suggest we \"just talk about it properly\".",
+              },
+              {
+                label: "What my partner does in response",
+                text: "Tom gets very interested in the football, says \"honestly, nothing, I'm just knackered\", and goes to bed early. I take that as proof something is wrong, and start again on Monday morning.",
+              },
+            ],
+            note: "Written like this, it is a loop with two people in it. Tom is not especially distant: the more she presses, the more he wants air, and the more he wants air, the more she presses. Either of them can start to step out of it.",
           },
           {
             id: "dance-map",
@@ -427,7 +592,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 5,
         title: "What reassurance can and can't do",
-        minutes: 14,
+        minutes: 16,
         technique: "Maintenance cycle · reassurance seeking",
         intro:
           "Asking for reassurance is completely human. The trouble is the kind of relief it gives, and how quickly it wears off.",
@@ -444,9 +609,37 @@ export const EARNED_SECURITY: Week[] = [
             why: "Thomas Joiner and colleagues found that excessive reassurance seeking tends to push people away over time, and is linked to lower mood. It is a well-documented example of a strategy that helps in the moment and hurts in the long run.",
           },
           {
+            id: "reassure-belief-before",
+            kind: "belief",
+            statement: "If I got enough reassurance, I'd finally feel secure.",
+            phase: "before",
+          },
+          {
+            id: "reassure-example",
+            kind: "example",
+            person: "Priya",
+            situation: "Priya answered this twice: once from memory, and once after scrolling back through a week of messages with Tom.",
+            steps: [
+              { label: "How often, from memory", text: "Not that often. Maybe when something's actually up." },
+              {
+                label: "How often, after checking",
+                text: "Nine times in seven days, some version of \"are we okay?\", \"you're not annoyed?\" or \"do you still fancy me?\". Plus twice on the phone.",
+              },
+              { label: "How long the relief lasts", text: "Anywhere from ten minutes to an evening. By the next morning I wanted to hear it again." },
+            ],
+            note: "She was not counting to tell herself off. She was checking how well reassurance works for her, and the answer was: very well, very briefly. That is the loop in the reading above, and it is what next week's skills are for.",
+          },
+          {
             id: "ask-how-often",
             kind: "reflect",
             prompt: "Roughly how often do you seek reassurance, and how long does the relief last?",
+          },
+          {
+            id: "reassure-belief-after",
+            kind: "belief",
+            statement: "If I got enough reassurance, I'd finally feel secure.",
+            phase: "after",
+            pair: "reassure-belief-before",
           },
           {
             id: "alarm-w2",
@@ -472,7 +665,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 1,
         title: "Delay, don't deny",
-        minutes: 13,
+        minutes: 14,
         technique: "Urge surfing",
         intro:
           "You do not have to fight the urge to send another message. You just have to let it pass before you decide. Urges rise, peak and fall, if you let them.",
@@ -503,6 +696,19 @@ export const EARNED_SECURITY: Week[] = [
             ],
           },
           {
+            id: "surf-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya's first rule was \"never double text again\". It lasted a day and a half. She rewrote it as a delay instead of a ban.",
+            steps: [
+              { label: "The urge", text: "send a second message, or open Tom's chat to see if he's been online" },
+              { label: "How long", text: "twenty" },
+              { label: "What you do meanwhile", text: "a lap round the block, with my phone left behind" },
+            ],
+            note: "A ban starts a fight she will lose sooner or later. A delay only asks for twenty minutes, and afterwards she is still free to send it. That week she sent it anyway twice, calmly. The other times, by the end of the twenty minutes, she no longer wanted to.",
+          },
+          {
             id: "surf-rule",
             kind: "script",
             prompt: "Your delay rule.",
@@ -519,7 +725,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 2,
         title: "Asking instead of testing",
-        minutes: 15,
+        minutes: 16,
         technique: "DBT · DEAR MAN",
         intro:
           "Protest moves are indirect ways of asking for something. Today you practise asking directly, which is more frightening and far more likely to work.",
@@ -533,6 +739,20 @@ export const EARNED_SECURITY: Week[] = [
               "DBT offers a structure for asking clearly: Describe the situation, Express how you feel, Assert what you want, Reinforce why it matters to both of you. Then stay calm, stay confident, and be willing to negotiate.",
             ],
             why: "DEAR MAN comes from Marsha Linehan's dialectical behaviour therapy. Direct requests feel riskier to an anxious alarm, but partners respond to them far better than to tests, and securely attached people ask for things this way.",
+          },
+          {
+            id: "ask-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya turned her going-quiet move into a request. Her first draft of the ask was \"it would really help me if you weren't so distant\", which Tom could not act on, so she made it smaller.",
+            steps: [
+              { label: "Describe", text: "you're on site all day and I don't hear from you until the evening" },
+              { label: "Express", text: "on edge, and I start making up stories about why" },
+              { label: "Assert", text: "you sent one message at lunchtime, even just a thumbs up" },
+              { label: "Reinforce", text: "I'd stop going quiet on you in the evenings, and you'd get the relaxed version of me" },
+            ],
+            note: "\"Less distant\" asked Tom to change how he is. \"One message at lunchtime\" asks for one thing, at one time, that he can say yes or no to. He said yes and forgot twice in the first week, which they could talk about calmly, because it was clear what they had agreed.",
           },
           {
             id: "my-ask",
@@ -557,7 +777,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 3,
         title: "Soothe first, then reach out",
-        minutes: 13,
+        minutes: 14,
         technique: "DBT · self-soothing",
         intro:
           "Reaching out from a calm place and reaching out from a spiral are completely different experiences, for you and for them. Today you build a way to get calm first.",
@@ -592,6 +812,20 @@ export const EARNED_SECURITY: Week[] = [
             },
           },
           {
+            id: "soothe-example",
+            kind: "example",
+            person: "Priya",
+            situation: "A Thursday night. Tom had said he would ring after five-a-side, and by nine he had not.",
+            steps: [
+              { label: "What I sent from the spiral", text: "\"Fine. Clearly you've got better things to do.\"" },
+              {
+                label: "What I might have said after soothing first",
+                text: "After a shower and a tea: \"Missed you tonight. Ring me tomorrow? x\" Or nothing until the morning, when I'd have found out his phone had died at football.",
+              },
+            ],
+            note: "The need is the same in both: I want to hear from you. The first version hides it inside a punishment and invites a defence. The second says it plainly and leaves the door open.",
+          },
+          {
             id: "soothe-then",
             kind: "reflect",
             prompt: "Think of the last time you reached out from a spiral. If you had soothed yourself first, what might you have said differently?",
@@ -602,7 +836,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 4,
         title: "The reply experiment",
-        minutes: 13,
+        minutes: 15,
         technique: "CBT · behavioural experiment",
         intro:
           "This is the week's big test. You put one of the alarm's predictions to the test, safely, and see what actually happens.",
@@ -614,7 +848,36 @@ export const EARNED_SECURITY: Week[] = [
             body: [
               "The alarm makes confident predictions: if I don't send another message, they'll forget about me. If I don't check, something bad will happen. Because you always act on these, you never find out whether they are true.",
               "An experiment breaks that. You predict, you hold back, you watch. You are not trying to prove the alarm wrong. You are trying to find out what is true.",
+              "Rate the belief below now, before you start. Once you have done the experiment, come back here, write down what happened, and rate it again.",
             ],
+          },
+          {
+            id: "exp-belief-before",
+            kind: "belief",
+            statement: "If I don't send another message, they'll forget about me.",
+            phase: "before",
+          },
+          {
+            id: "exp-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya ran the experiment on a Thursday. She sent Tom a photo of a new café at lunchtime and did not follow it up. She rated the belief at 85% before and 50% after.",
+            steps: [
+              {
+                label: "Before: what I predicted",
+                text: "He won't reply until tomorrow, it'll be one word when he does, and I'll know he's going off me. Anxiety: 8 out of 10.",
+              },
+              {
+                label: "After: what actually happened",
+                text: "The first hour was a 7. I put my phone in my locker for the afternoon. He replied at 6.20: \"ooh, take me there Saturday?\". By then I was about a 3.",
+              },
+              {
+                label: "So: what it tells me",
+                text: "The alarm was wrong about the timing, wrong about the tone and wrong about what it meant. It was right that the first hour would be hard, and that hour passed.",
+              },
+            ],
+            note: "50% is not 0%, and it does not need to be. One test moved the belief a long way. Each one after it gives the alarm more real evidence to learn from.",
           },
           {
             id: "reply-exp",
@@ -623,6 +886,13 @@ export const EARNED_SECURITY: Week[] = [
             predictPrompt: "What do you predict will happen, and how anxious will you feel, from 0 to 10?",
             resultPrompt: "What actually happened, and how anxious did you actually feel?",
             learnPrompt: "What does this tell you about the alarm's predictions?",
+          },
+          {
+            id: "exp-belief-after",
+            kind: "belief",
+            statement: "If I don't send another message, they'll forget about me.",
+            phase: "after",
+            pair: "exp-belief-before",
           },
           {
             id: "exp-confidence",
@@ -637,7 +907,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 5,
         title: "When calm feels boring",
-        minutes: 13,
+        minutes: 14,
         technique: "Exposure to security",
         intro:
           "One of the strangest parts of recovering from attachment anxiety is that security can feel dull at first. Today is about learning to stay with it.",
@@ -650,6 +920,23 @@ export const EARNED_SECURITY: Week[] = [
               "If your system is used to the highs and lows of uncertain love, steady love can feel like something is missing. The pull is to find the missing intensity: to create drama, to pick at the relationship, to be drawn back to someone unavailable.",
               "The skill is to notice that pull, name it as the old setting, and stay. Calm becomes comfortable with practice, the same way anything unfamiliar does. The flatness passes. What is underneath it is safety.",
             ],
+          },
+          {
+            id: "calm-moment-example",
+            kind: "example",
+            person: "Priya",
+            situation: "Priya nearly wrote \"lovely\" and left it there. Then she wrote what it was actually like.",
+            steps: [
+              {
+                label: "The moment",
+                text: "Saturday morning at Tom's. He was making toast, I was reading on the sofa, and nobody needed to say anything.",
+              },
+              {
+                label: "What it was like, honestly",
+                text: "Nice for about ten minutes. Then restless, as if I should be checking something. I picked up my phone and looked at Callum's Instagram for the first time in months. Then I put it down and went and sat with Tom.",
+              },
+            ],
+            note: "The honest version has a pull toward the old, hot-and-cold kind of feeling in it, right in the middle of a safe morning. That is the old setting reaching for something familiar. She noticed it, named it, and stayed, which is the whole skill.",
           },
           {
             id: "calm-moments",
@@ -688,7 +975,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 1,
         title: "What you value in love",
-        minutes: 14,
+        minutes: 15,
         technique: "ACT · values",
         intro:
           "Anxiety tends to make every relationship decision about one question: will they stay? This session asks a different one: what kind of partner do you want to be, and to have?",
@@ -721,6 +1008,21 @@ export const EARNED_SECURITY: Week[] = [
             after: "Compare your Essential column with the people you have been drawn to. Where do they match, and where do they not?",
           },
           {
+            id: "values-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya's Essential column was honesty, kindness, fun and independence. Her first answer to the question below used none of them.",
+            steps: [
+              { label: "First go", text: "Someone who isn't so needy, and doesn't check her phone every five minutes." },
+              {
+                label: "From my values",
+                text: "Honest when something bothers me, instead of going quiet. Kind, including when I'm tired. Fun to be around. Curious about Tom's day rather than combing it for clues. And someone with my own life, who goes to pottery on Tuesdays whatever he's doing.",
+              },
+            ],
+            note: "Her first go described the fear: what she did not want to be. The second describes her, in the words from her Essential column. Each one is a direction she can choose on any given day, whatever Tom does.",
+          },
+          {
             id: "values-partner",
             kind: "reflect",
             prompt: "What kind of partner do you want to be, when you are not frightened?",
@@ -731,7 +1033,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 2,
         title: "Becoming your own safe base",
-        minutes: 14,
+        minutes: 16,
         technique: "Compassion-focused · the compassionate self",
         intro:
           "The deepest shift in earned security is this: some of the safety you have been looking for in other people can come from inside you.",
@@ -745,6 +1047,12 @@ export const EARNED_SECURITY: Week[] = [
               "You can build one. Compassion-focused therapy does it by practising a compassionate self: imagining the wisest, kindest, strongest version of yourself, and letting that version speak to the frightened part.",
             ],
             why: "Compassion-focused therapy was developed by Paul Gilbert. It is particularly helpful for people whose inner voice is critical or frightened, because it trains a different, soothing response to distress.",
+          },
+          {
+            id: "base-belief-before",
+            kind: "belief",
+            statement: "Only hearing from them can calm me down.",
+            phase: "before",
           },
           {
             id: "compassionate-self",
@@ -762,9 +1070,31 @@ export const EARNED_SECURITY: Week[] = [
             ],
           },
           {
+            id: "base-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya did this on an evening when Tom had gone quiet. The first words that came were not compassionate at all, so she went back to the posture in the timer and listened again.",
+            steps: [
+              { label: "What came out first", text: "Get a grip. You're nearly thirty and you're upset about a text." },
+              {
+                label: "What my compassionate self said",
+                text: "Of course you're frightened. For years love came and went without warning, and you learned to watch for it. You're not in that house now. Tom said he'd ring, and even if he doesn't tonight, you'll be okay until the morning. Put the kettle on.",
+              },
+            ],
+            note: "The first voice was the old critic, borrowing the compassionate self's lines. That happens, especially at first. The giveaway is the tone: a compassionate self is never contemptuous. The second voice is warm, knows her history, and does not need Tom to make the evening safe.",
+          },
+          {
             id: "inner-words",
             kind: "reflect",
             prompt: "What did your compassionate self want to say to the anxious part of you?",
+          },
+          {
+            id: "base-belief-after",
+            kind: "belief",
+            statement: "Only hearing from them can calm me down.",
+            phase: "after",
+            pair: "base-belief-before",
           },
         ],
         takeaway: "Some of the safety you have been searching for can come from inside.",
@@ -772,7 +1102,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 3,
         title: "Your early warning signs",
-        minutes: 13,
+        minutes: 14,
         technique: "Relapse prevention",
         intro:
           "The alarm will go off again. That is not failure. What matters is noticing early and reaching for what works.",
@@ -793,6 +1123,19 @@ export const EARNED_SECURITY: Week[] = [
             ],
           },
           {
+            id: "relapse-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "Priya's first answer for her earliest sign was \"asking Tom if we're okay\". Then she realised several things happen before that, and picked the first one.",
+            steps: [
+              { label: "Your earliest sign", text: "myself opening Tom's chat to see if he's been online, when I have nothing to say" },
+              { label: "How you'll soothe first", text: "put my phone in another room for twenty minutes, splash cold water on my face and do five long breaths out" },
+              { label: "What you'll do next", text: "ask once, plainly, for what I need: \"Can you ring me when you're done?\"" },
+            ],
+            note: "Nothing in her plan is new. The cold water is from week 1, and the twenty minutes and the plain ask are from week 3. Skills she has already practised are the ones most likely to be within reach on a bad night.",
+          },
+          {
             id: "relapse-plan",
             kind: "script",
             prompt: "Your plan.",
@@ -809,7 +1152,7 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 4,
         title: "Earning security",
-        minutes: 15,
+        minutes: 17,
         technique: "Narrative coherence",
         intro:
           "Research on earned security has found something striking: what matters most is not what happened to you, but whether you can tell the story of it clearly. Today you practise that.",
@@ -822,13 +1165,48 @@ export const EARNED_SECURITY: Week[] = [
               "Mary Main's work with the Adult Attachment Interview found that securely attached adults, including many who had difficult childhoods, can talk about their past in a way that is clear, balanced and makes sense. They can name what was hard without being overwhelmed by it or dismissing it.",
               "That kind of story is not something you are born with. It is something you build, by reflecting on what happened and what it did to you. You have been doing exactly that for three weeks.",
             ],
-            why: "People who became secure through later reflection and relationships are described in the research as earned secure. On most measures, they look much like people who were secure from the start.",
+            why: "Researchers using Mary Main's Adult Attachment Interview describe people who became secure through later reflection and relationships as earned secure (for example Roisman and colleagues, 2002). In those studies their own relationships looked much like those of people who were secure from the start.",
+          },
+          {
+            id: "always-belief-before",
+            kind: "belief",
+            statement: "Because of how I grew up, I'll always be anxious in love.",
+            phase: "before",
+          },
+          {
+            id: "coherence-example",
+            kind: "example",
+            person: "Priya",
+            situation:
+              "It took Priya three drafts. The first was one line: \"my childhood was fine\". The second was four angry paragraphs about her dad. This is the third.",
+            steps: [
+              {
+                label: "What closeness was like growing up",
+                text: "Mum was loving and nearly always exhausted. Dad worked away for weeks at a time. He was great fun at home, but he didn't always ring when he said he would, and I never knew which weeks he'd forget.",
+              },
+              {
+                label: "How it shaped my alarm",
+                text: "I learned to watch people for signs they were drifting, and to be extra good, extra fun and extra easy to keep them. With Callum that became checking his moods all day. With Tom it shows up as panicking over slow replies.",
+              },
+              {
+                label: "What I understand about it now",
+                text: "It made sense then: it was a little girl's way of keeping her dad close. I don't need it to be that loud any more, and most of the time I can see it starting now. Mum and Dad did their best with what they had, and so did I.",
+              },
+            ],
+            note: "Neither earlier draft was wrong. Each was honest, and each left half the picture out. The third names what was hard without drowning in it or brushing it off, which is what Mary Main meant by a coherent story.",
           },
           {
             id: "my-story-coherent",
             kind: "reflect",
             prompt: "Tell the story of your attachment, in a few sentences: what closeness was like growing up, how it shaped your alarm, and what you understand about it now.",
             rows: 8,
+          },
+          {
+            id: "always-belief-after",
+            kind: "belief",
+            statement: "Because of how I grew up, I'll always be anxious in love.",
+            phase: "after",
+            pair: "always-belief-before",
           },
           {
             id: "security-w4",
@@ -844,10 +1222,10 @@ export const EARNED_SECURITY: Week[] = [
       {
         day: 5,
         title: "A letter to the anxious part",
-        minutes: 15,
-        technique: "Integration",
+        minutes: 20,
+        technique: "Integration · skills card",
         intro:
-          "Your alarm has been trying to protect you your whole life. In this last session, you write to it.",
+          "Your alarm has been trying to protect you your whole life. In this last session, the longest at about twenty minutes, you write to it, take a last reading, and then put everything you have learned on one card you can keep. If you are short of time, do the card in a second sitting.",
         blocks: [
           {
             id: "anxious-letter",
@@ -869,6 +1247,65 @@ export const EARNED_SECURITY: Week[] = [
             id: "keep-doing",
             kind: "reflect",
             prompt: "Of everything in these four weeks, what is the one thing you will keep doing?",
+          },
+          {
+            id: "skills-card",
+            kind: "skills",
+            title: "Steady when the alarm goes off",
+            skills: [
+              {
+                name: "Body first",
+                when: "Your chest tightens, or your hand goes to your phone before you have decided anything.",
+                how: "Cold water on your face, or five long breaths out, in for four and out for six, before you pick up your phone.",
+              },
+              {
+                name: "The thought record",
+                when: "A thought like \"they're losing interest\" arrives feeling like knowing.",
+                how: "Name the story (mind reading, fortune telling, personalising), then write what happened, the thought, the evidence for and against, and a version that fits all of it.",
+              },
+              {
+                name: "Delay, don't deny",
+                when: "You want to send another message, or check when they were last online.",
+                how: "Name the urge, ride the wave for your delay time with your phone out of reach, then decide calmly whether to send it.",
+              },
+              {
+                name: "Soothe first, then reach out",
+                when: "You need to reach out, but you are still in the spiral.",
+                how: "Use your soothing kit, something to see, hear, smell, taste or touch, until you are calmer, so the reaching is connection, not rescue.",
+              },
+              {
+                name: "Asking instead of testing",
+                when: "You catch yourself going quiet, picking a fight or setting a test to see if they care.",
+                how: "DEAR MAN: describe the situation, say how you feel, ask for one thing they can actually do, say why it helps you both, and say it once.",
+              },
+              {
+                name: "Letting calm in",
+                when: "Things are steady and you feel flat, restless, or drawn to someone hard to read.",
+                how: "Name the pull as the old setting, not missing love, and stay with the calm a little longer each time.",
+              },
+              {
+                name: "Your compassionate self",
+                when: "The anxious part is frightened and the critic joins in.",
+                how: "Picture the wisest, kindest version of you, and let them speak to the frightened part: \"Of course you're scared. You can be okay while you wait.\"",
+              },
+            ],
+            prompts: [
+              {
+                key: "signs",
+                label: "My early warning signs that the old setting is taking over",
+                placeholder: "Start from your list on day 3 of this week. For example: checking when they were last online, or dropping my own plans in case they're free.",
+              },
+              {
+                key: "instead",
+                label: "What I'll do instead",
+                placeholder: "Cold water on my face, phone in another room for twenty minutes, then ask once, plainly, if I still need something.",
+              },
+              {
+                key: "tell",
+                label: "Who I'll tell, and what I'll ask them to do",
+                placeholder: "My sister. If I start sending her screenshots to decode, she can ask me: is this a fire, or is it toast?",
+              },
+            ],
           },
         ],
         takeaway: "The alarm was never your enemy. It just needed someone to tell it you are safe now.",

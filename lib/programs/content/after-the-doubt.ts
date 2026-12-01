@@ -27,7 +27,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 1,
         title: "What you have actually noticed",
-        minutes: 14,
+        minutes: 15,
         technique: "Evidence log",
         intro:
           "Suspicion blurs everything together: things you saw, things you heard, things you imagined at 2am. Today you start separating them, calmly, on paper.",
@@ -42,6 +42,24 @@ export const AFTER_THE_DOUBT: Week[] = [
               "Some of what you write may genuinely be worrying. Some may shrink on paper. Either way, you will know more than you do now.",
             ],
             why: "Separating observations from interpretations is a basic step in cognitive behavioural therapy. It matters here because people are poor at judging deception from behaviour in the moment: a large 2006 review by Charles Bond and Bella DePaulo found people detect lies at about 54% accuracy, barely better than chance.",
+          },
+          {
+            id: "log-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena is 34 and has lived with Dan for four years. She wrote her log on a Thursday morning, after a Wednesday night spent awake waiting for him to come home.",
+            steps: [
+              {
+                label: "First try",
+                text: "He's been weird since January. Always \"working late\". Glued to his phone. Lying about where he goes. Doesn't fancy me any more.",
+              },
+              {
+                label: "Facts only, with rough dates",
+                text: "Since mid-January: home after ten most Wednesdays, says it's the new project. February: talked about a colleague, Nina, a lot; since March, not once. March: takes his phone from room to room and puts it face down on the table. Late March: said he'd been at the pub with Chris; a week later Chris's girlfriend mentioned Chris had been in Leeds that weekend. Since about February: fewer hugs, and he's snapped at me twice when I asked about work.",
+              },
+            ],
+            note: "Her first try was all readings: \"weird\", \"glued\", \"lying\". The facts were in there, buried. On paper, three months of dread came down to five things she had actually seen. Some of them may still be worth asking about. Now she can see which.",
           },
           {
             id: "noticed",
@@ -71,7 +89,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 2,
         title: "The checking spiral",
-        minutes: 13,
+        minutes: 14,
         technique: "Pattern recognition",
         intro:
           "Checking feels like doing something about the doubt. Today you look honestly at what it actually does.",
@@ -107,6 +125,24 @@ export const AFTER_THE_DOUBT: Week[] = [
             },
           },
           {
+            id: "checks-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena kept a tally in her notes app for one ordinary Tuesday, before deciding anything about it.",
+            steps: [
+              {
+                label: "How many times a day",
+                text: "Twenty-three. Mostly his last seen, a few times who's liked his photos, and once Nina's page. Wednesdays are worse. I'd have guessed five.",
+              },
+              {
+                label: "Five minutes after a check",
+                text: "If there's nothing, relief for a minute, then \"that doesn't prove anything\". If there's something, like him being online late, a sick feeling and a new question. Either way I'm checking again within the hour.",
+              },
+            ],
+            note: "Her guess was five and the tally said twenty-three, which is why it is worth counting rather than guessing. And look at the second line: finding nothing and finding something both ended in the next check. That is the loop.",
+          },
+          {
             id: "check-count",
             kind: "reflect",
             prompt: "Roughly how many times a day do you check something? How do you feel five minutes after a check?",
@@ -117,7 +153,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 3,
         title: "Suspicion in your body",
-        minutes: 12,
+        minutes: 13,
         technique: "Interoception",
         intro:
           "Suspicion is not only thoughts. It lives in your stomach and chest and hands, and it often drives the checking before you have decided anything.",
@@ -161,6 +197,18 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "calm-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's first answer for the signal was \"when I get anxious\". By then her phone is already in her hand, so she looked for something earlier.",
+            steps: [
+              { label: "Your earliest signal", text: "the heat in my face when a \"running late x\" message comes in" },
+              { label: "What you'll do first", text: "put my phone on the hall shelf, go out to the back step and do the breathing" },
+            ],
+            note: "A signal that comes before the checking gives her a few seconds to choose. \"When I get anxious\" was true, but it arrived too late to use.",
+          },
+          {
             id: "calm-plan",
             kind: "script",
             prompt: "Your first move, next time it hits.",
@@ -176,7 +224,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 4,
         title: "Facts, fears and stories",
-        minutes: 15,
+        minutes: 16,
         technique: "CBT · separating",
         intro:
           "Every suspicion is a mix of three things: what happened, what you fear, and the story that joins them up. Today you pull them apart.",
@@ -190,6 +238,12 @@ export const AFTER_THE_DOUBT: Week[] = [
               "The story feels most real because it is the most detailed. But detail is something your mind supplies, not something you observed. Pulling the three apart does not mean the fear is wrong. It means you can see what you actually know.",
             ],
             why: "Thought records from Aaron Beck's cognitive therapy separate the situation from the automatic thought and the evidence. In suspicion, doing this on paper is one of the few ways to stop your mind presenting a guess as a memory.",
+          },
+          {
+            id: "sep-belief-before",
+            kind: "belief",
+            statement: "I feel it so strongly, it must be true.",
+            phase: "before",
           },
           {
             id: "sep-sort",
@@ -216,6 +270,13 @@ export const AFTER_THE_DOUBT: Week[] = [
               evidence: "For: they turned the screen away, they've been distant. Against: they told me on Friday a friend is going through a breakup. They left the phone on the table all evening. My ex did this, not them.",
               balanced: "Something might be going on, and I don't know what. Turning a screen away is worth asking about. It isn't proof of anything by itself.",
             },
+          },
+          {
+            id: "sep-belief-after",
+            kind: "belief",
+            statement: "I feel it so strongly, it must be true.",
+            phase: "after",
+            pair: "sep-belief-before",
           },
         ],
         takeaway: "Only the facts are things you know. Keep them separate from the story.",
@@ -280,7 +341,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 1,
         title: "Where the suspicion comes from",
-        minutes: 14,
+        minutes: 15,
         technique: "Formulation",
         intro:
           "Suspicion has two possible sources, and often both are at work: something real in this relationship, and something old in you. Today you look at both, fairly.",
@@ -310,6 +371,28 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "source-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's first answer was one line: \"All of it is him. He's the one acting differently.\" Then she tried again, splitting it in two.",
+            steps: [
+              {
+                label: "What this partner has actually done",
+                text: "The Wednesdays, every week since January, and the weekend he said he was with Chris. Those are real, and I'm allowed to ask about them.",
+              },
+              {
+                label: "What might be turning up the volume",
+                text: "When I was twelve my dad had an affair and our whole house went quiet for a year. Then Marco, my ex, was seeing someone else for most of a year and told me I was paranoid whenever I asked. So when Dan is late, my body goes straight to \"here we go again\".",
+              },
+              {
+                label: "My honest split",
+                text: "About half and half. The facts are Dan's. How loud they are is partly Dad and Marco.",
+              },
+            ],
+            note: "Neither half cancels the other. Her history does not make the Wednesdays imaginary, and the Wednesdays do not make her history irrelevant. Seeing both is what lets her ask Dan about Dan.",
+          },
+          {
             id: "source-split",
             kind: "reflect",
             prompt: "Honestly: how much of your suspicion comes from what this partner has actually done, and how much might be amplified by what happened before?",
@@ -321,7 +404,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 2,
         title: "Why checking never settles it",
-        minutes: 13,
+        minutes: 15,
         technique: "Reassurance cycle",
         intro:
           "If checking worked, you would have checked once and been done. Today you look at why it never settles the question.",
@@ -338,6 +421,12 @@ export const AFTER_THE_DOUBT: Week[] = [
             why: "This is the reassurance cycle described in cognitive models of anxiety and obsessive doubt. Adam Radomsky and colleagues found in 2006 that repeated checking \"really does cause memory distrust\", to quote the title of their study.",
           },
           {
+            id: "cycle-belief-before",
+            kind: "belief",
+            statement: "If I check one more time, I'll finally feel sure.",
+            phase: "before",
+          },
+          {
             id: "cycle-check",
             kind: "check",
             question: "You checked their phone last night and found nothing. This morning the doubt is back. What is the most accurate reading?",
@@ -348,9 +437,31 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "last-check-example",
+            kind: "example",
+            person: "Elena",
+            situation: "Elena wrote this on a Thursday morning, about the night before.",
+            steps: [
+              { label: "What set it off", text: "A \"don't wait up\" message at 9pm." },
+              { label: "What I found", text: "Nothing. He'd last been online at quarter past eight, before the meeting he'd mentioned." },
+              {
+                label: "How long the relief lasted",
+                text: "About ten minutes. Then I thought: that doesn't mean anything, he could just be careful. I checked again at eleven, at midnight and at one, and I was more wound up at one than at nine.",
+              },
+            ],
+            note: "Finding nothing did not settle anything. The doubt just moved the goalposts, which is what Radomsky's experiments found: the more you check, the less you trust what you saw. She is not writing it down to tell herself off, only to see the loop.",
+          },
+          {
             id: "last-check",
             kind: "reflect",
             prompt: "Describe your last check: what set it off, what you found, and how long the relief lasted.",
+          },
+          {
+            id: "cycle-belief-after",
+            kind: "belief",
+            statement: "If I check one more time, I'll finally feel sure.",
+            phase: "after",
+            pair: "cycle-belief-before",
           },
         ],
         takeaway: "The doubt coming back is the loop, not a clue.",
@@ -358,7 +469,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 3,
         title: "When your gut is right",
-        minutes: 14,
+        minutes: 16,
         technique: "Evidence weighting",
         intro:
           "Sometimes the gut is right. Sometimes it is fear. Today you learn which kinds of signs deserve more weight, and which deserve less.",
@@ -373,6 +484,12 @@ export const AFTER_THE_DOUBT: Week[] = [
               "None of these are proof. But a cluster of them, lasting months, deserves to be taken seriously, and a direct conversation.",
             ],
             why: "Reviews of lie-detection research, including Bond and DePaulo's 2006 analysis of over two hundred studies, found that people judge deception from behaviour barely better than chance. Verifiable inconsistencies over time are much more informative than how someone looks when answering.",
+          },
+          {
+            id: "gut-belief-before",
+            kind: "belief",
+            statement: "I can tell when they're lying by watching their face.",
+            phase: "before",
           },
           {
             id: "weight-sort",
@@ -390,9 +507,34 @@ export const AFTER_THE_DOUBT: Week[] = [
             after: "Weaker signs are worth noticing but not building on. Stronger signs, especially together and over time, are worth a direct conversation.",
           },
           {
+            id: "weights-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena went back to her log from week 1 and split it. It got shorter, and more serious, at the same time.",
+            steps: [
+              {
+                label: "Stronger signs",
+                text: "Home after ten most Wednesdays, for three months now, never explained beyond \"the project\". The Chris weekend: his story didn't match what Chris's girlfriend said, though that was only once. Less closeness since February.",
+              },
+              {
+                label: "Weaker signs",
+                text: "His face when I asked about Nina. The phone face down. Snapping when he's tired. Him smiling at something on his phone on the sofa.",
+              },
+            ],
+            note: "Her weaker list was the one keeping her up at night: faces, pauses, smiles. Her stronger list is shorter, and it is about patterns she has seen over months. That is the list worth a direct conversation, and that is what week 3 is for.",
+          },
+          {
             id: "my-weights",
             kind: "reflect",
             prompt: "Go back to your evidence log from day 1. Which items are stronger signs, and which are weaker?",
+          },
+          {
+            id: "gut-belief-after",
+            kind: "belief",
+            statement: "I can tell when they're lying by watching their face.",
+            phase: "after",
+            pair: "gut-belief-before",
           },
         ],
         takeaway: "Trust patterns you have seen over time more than moments you have read into.",
@@ -400,7 +542,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 4,
         title: "Need to know versus want to know",
-        minutes: 13,
+        minutes: 14,
         technique: "Clarifying",
         intro:
           "When you are suspicious, you want to know everything: who, when, where, how often. Today you work out what you actually need to know to make your decision.",
@@ -431,6 +573,23 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "need-example",
+            kind: "example",
+            person: "Elena",
+            situation: "Elena's first list ran to eleven questions, most of them written at 2am. These are the first six.",
+            steps: [
+              {
+                label: "First go",
+                text: "Who is she? What does she look like? How did they meet? What do they talk about? Has he said things about me? Where do they go?",
+              },
+              {
+                label: "The one to three I truly need",
+                text: "Is there someone else? If there was, is it over? Does he want to be in this with me, and work on it?",
+              },
+            ],
+            note: "None of the first list would change what she does next, and several would leave pictures she could not unsee. All three on the second list would. Notice, too, that the first list assumes the answer. The second does not.",
+          },
+          {
             id: "my-need",
             kind: "reflect",
             prompt: "What are the one to three things you truly need to know to decide what to do?",
@@ -441,7 +600,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 5,
         title: "The cost ledger",
-        minutes: 12,
+        minutes: 13,
         technique: "Behavioural audit",
         intro:
           "Living in suspicion has a cost, whatever the truth is. Today you count it.",
@@ -455,6 +614,20 @@ export const AFTER_THE_DOUBT: Week[] = [
               "Counting it is not about blaming yourself. It is about seeing that staying in limbo is also a choice, with a price, and that it may be time to do something different.",
             ],
             why: "A cost audit is a standard behavioural therapy tool. Ongoing, spread-out costs are easy to underweight compared with the immediate fear of a hard conversation, which is part of why people stay stuck in limbo.",
+          },
+          {
+            id: "ledger-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's ledger. Her first go at the third line was \"a paranoid mess\", which is a label, not a cost, so she wrote down something she actually does.",
+            steps: [
+              { label: "Sleep, health, focus", text: "most Wednesday nights, awake until he's home and then until two" },
+              { label: "Life, work, friends", text: "the end of Rosa's birthday, which I left early to be home before him, and a mistake on a client invoice I would never normally make" },
+              { label: "Who it has made you", text: "asks him a question and then watches his face instead of listening to the answer" },
+              { label: "What you want back", text: "evenings where I read a book and lose track of the time" },
+            ],
+            note: "\"A paranoid mess\" was harsh and told her nothing. \"Watches his face instead of listening\" is specific, and it is something she can change, whatever Dan has or has not done.",
           },
           {
             id: "ledger",
@@ -502,7 +675,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 1,
         title: "Asking directly",
-        minutes: 15,
+        minutes: 16,
         technique: "DBT · DEAR MAN",
         intro:
           "Checking is a way of asking without asking. Today you script the real question, so it comes out clearly rather than as an accusation or a hint.",
@@ -517,6 +690,23 @@ export const AFTER_THE_DOUBT: Week[] = [
               "If you are afraid of how your partner might react to being asked, do not do this alone. Talk to a specialist service first.",
             ],
             why: "DEAR MAN comes from Marsha Linehan's Dialectical Behaviour Therapy: Describe, Express, Assert, Reinforce, stay Mindful, Appear confident, Negotiate. It is designed for asking for something important while keeping your self-respect.",
+          },
+          {
+            id: "ask-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's first draft was \"I know you've been lying about Wednesdays, and I know about the Chris weekend.\" She rewrote it line by line, and chose a Sunday morning walk to say it, not a Wednesday at 11pm.",
+            steps: [
+              {
+                label: "What you have seen, facts only",
+                text: "Since January you've been home after ten most Wednesdays. And in March you said you'd been at the pub with Chris, and then I heard he was in Leeds that weekend.",
+              },
+              { label: "How it has made you feel", text: "Anxious, and lonely. I've started watching you instead of talking to you, and I hate it." },
+              { label: "Your clear question", text: "Is something going on with someone else? I'd rather know than keep guessing." },
+              { label: "Why honesty matters", text: "I can deal with a hard answer. What I can't keep doing is living in my own head." },
+            ],
+            note: "Her first draft claimed a certainty she does not have, and would have started a fight about the word \"lying\". The rewrite gives him the facts and one question he can actually answer. She asked it once, calmly.",
           },
           {
             id: "ask-script",
@@ -551,7 +741,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 2,
         title: "Stopping the checking",
-        minutes: 13,
+        minutes: 15,
         technique: "Response prevention",
         intro:
           "The fastest way out of the checking loop is to stop checking and let the doubt rise and fall on its own. Today you set that up.",
@@ -565,6 +755,19 @@ export const AFTER_THE_DOUBT: Week[] = [
               "Make it easier on yourself. Delete the location app. Log out of the accounts you check. Put a rule in place: no checking after 9pm, or not for a whole day. If you slip, start again. Slipping is part of it.",
             ],
             why: "Exposure and response prevention, developed from the work of Victor Meyer in the 1960s and refined by Edna Foa and others, is the best-supported treatment for compulsive checking. The response prevention part, not doing the check, is what lets the anxiety fall on its own.",
+          },
+          {
+            id: "rp-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's first version was \"I'll try not to check so much.\" \"Try\" and \"so much\" left every door open, so she made each line concrete.",
+            steps: [
+              { label: "The check you'll stop", text: "checking his last seen, and looking at Nina's page" },
+              { label: "What you'll change", text: "turn off my own last seen in WhatsApp, which hides his too, and delete Instagram from my phone until the end of the month" },
+              { label: "What you'll do instead", text: "go out on the back step, do the breathing, and text Rosa one word: \"urge\"" },
+            ],
+            note: "Each line closes a door: the checks are named, they are harder to do, and the urge has somewhere else to go. She will probably slip, most likely on a Wednesday, and the rules will still be there the next morning.",
           },
           {
             id: "rp-rules",
@@ -582,6 +785,12 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "urge-belief-before",
+            kind: "belief",
+            statement: "If I don't check, the urge will keep building until I can't stand it.",
+            phase: "before",
+          },
+          {
             id: "urge-timer",
             kind: "timer",
             title: "Riding the urge",
@@ -595,13 +804,20 @@ export const AFTER_THE_DOUBT: Week[] = [
               "Rate it again. It usually drops when nothing is done.",
             ],
           },
+          {
+            id: "urge-belief-after",
+            kind: "belief",
+            statement: "If I don't check, the urge will keep building until I can't stand it.",
+            phase: "after",
+            pair: "urge-belief-before",
+          },
         ],
         takeaway: "An urge to check is a feeling, not an instruction. Let it pass.",
       },
       {
         day: 3,
         title: "Getting the answer you need",
-        minutes: 13,
+        minutes: 14,
         technique: "Communication skill",
         intro:
           "After you ask, the conversation can go several ways. Today you prepare for each, so you are not ambushed by any of them.",
@@ -631,6 +847,18 @@ export const AFTER_THE_DOUBT: Week[] = [
             after: "Engaging with the facts is not the same as being innocent, and avoiding them is not the same as being guilty. But it tells you whether an honest conversation is possible.",
           },
           {
+            id: "avoid-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena prepared for the answer she dreaded most: Dan getting angry and calling her paranoid, the way Marco used to. Her first go was \"I hear that you're upset, but that's exactly what someone hiding something would say.\"",
+            steps: [
+              { label: "What they're feeling", text: "hurt that I'd think that of you, and angry that I didn't say something sooner" },
+              { label: "The specific facts", text: "the Wednesdays, and the weekend you said you were with Chris" },
+            ],
+            note: "Her first go met his feelings with an accusation, which would have turned the talk into a fight about her. The second takes his feelings seriously and still keeps the question on the table. She does not need to win. She needs to find out whether he can talk about the facts.",
+          },
+          {
             id: "if-avoid",
             kind: "script",
             prompt: "If they avoid the facts, what will you say?",
@@ -646,7 +874,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 4,
         title: "What you will do with it",
-        minutes: 14,
+        minutes: 16,
         technique: "Decision planning",
         intro:
           "People often ask the question without deciding what they will do with the answer. Today you plan it in advance, while you are calm.",
@@ -663,6 +891,19 @@ export const AFTER_THE_DOUBT: Week[] = [
             why: "Planning responses to likely scenarios in advance is a standard part of decision support and of safety planning. Decisions made in shock tend to be ones people later regret, in either direction.",
           },
           {
+            id: "plan-yes-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Planning for the worst felt to Elena like jinxing it. She did it anyway, on a calm Saturday, so that she would not be working it out at midnight.",
+            steps: [
+              { label: "That night", text: "go to Rosa's, with the overnight bag from the top of the wardrobe" },
+              { label: "Who you'll call", text: "Rosa that night, and Hana on the Monday, because she has been through this and won't tell me what to do" },
+              { label: "Give yourself time", text: "at least two weeks have passed, and never after a night with no sleep" },
+            ],
+            note: "None of this decides anything. It means that if the answer is the one she fears, the next twelve hours are already planned, and the big decisions can wait for a clearer head.",
+          },
+          {
             id: "plan-yes",
             kind: "script",
             prompt: "If they tell you something is going on.",
@@ -672,6 +913,24 @@ export const AFTER_THE_DOUBT: Week[] = [
               { key: "person", label: "Who you'll call", placeholder: "Priya" },
               { key: "until", label: "Give yourself time", placeholder: "at least a week has passed" },
             ],
+          },
+          {
+            id: "plan-no-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's first answer to what would rebuild trust was \"him texting me every time he leaves work\". Then she noticed what that was.",
+            steps: [
+              {
+                label: "What would rebuild trust",
+                text: "him telling me about his week without me asking, and bringing me along to the project drinks he keeps mentioning, for the next few months",
+              },
+              {
+                label: "If you don't believe them",
+                text: "say so once, calmly, and ask him to see a couples counsellor with me. If he won't, decide by the end of September.",
+              },
+            ],
+            note: "A text every time he left work would have turned him into her checking: a check-in on demand is still a check, and the loop would have carried on. Openness he offers, not openness she extracts, is what trust can grow from.",
           },
           {
             id: "plan-no",
@@ -689,7 +948,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 5,
         title: "The no-checking experiment",
-        minutes: 12,
+        minutes: 14,
         technique: "Behavioural experiment",
         intro:
           "This week's last session is a direct test of the loop: a set period of no checking at all.",
@@ -701,8 +960,37 @@ export const AFTER_THE_DOUBT: Week[] = [
             body: [
               "Your doubt predicts that if you stop checking, something terrible will slip past you, or the anxiety will become unbearable. Test it. Pick a period, a day or three days, and check nothing.",
               "Write down what you predict, then what happens. Most people find the anxiety peaks early and then eases, and that nothing they needed to know was missed.",
+              "Rate the belief below now, before you start. Come back when your period is over, write down what happened, and rate it again.",
             ],
             why: "Behavioural experiments are a core technique in cognitive behavioural therapy. Testing the prediction that checking keeps you safe is one of the most direct ways to loosen its grip.",
+          },
+          {
+            id: "exp-belief-before",
+            kind: "belief",
+            statement: "If I stop checking, I'll miss something I need to know.",
+            phase: "before",
+          },
+          {
+            id: "exp-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena chose Wednesday to Friday, on purpose, because Wednesdays are the worst. She rated the belief at 85% before and 35% after.",
+            steps: [
+              {
+                label: "Before: what my doubt predicted",
+                text: "By Wednesday night I'll be at 9 out of 10 and won't sleep. If something happens, I'll miss it, and I'll be the last to know.",
+              },
+              {
+                label: "After: what actually happened",
+                text: "Wednesday evening was an 8. At half nine I nearly put Instagram back on my phone, and went out on the back step instead. By the time he got in I was at a 6. Thursday was a 4, Friday a 3. I slept through on Thursday for the first time since February. Nothing new happened, and nothing got past me.",
+              },
+              {
+                label: "So: what I learned",
+                text: "The anxiety peaks and comes down on its own. Checking wasn't keeping me safe. It was keeping me on duty.",
+              },
+            ],
+            note: "Her prediction was half right: the first night was hard. The rest did not come true. She found out nothing new about Dan this week. She found out something about the checking, which was the point.",
           },
           {
             id: "no-check-exp",
@@ -711,6 +999,13 @@ export const AFTER_THE_DOUBT: Week[] = [
             predictPrompt: "What do you predict will happen? How bad will the anxiety get, from 0 to 10?",
             resultPrompt: "What actually happened? How bad did it get, and when was it worst?",
             learnPrompt: "What does this tell you about checking?",
+          },
+          {
+            id: "exp-belief-after",
+            kind: "belief",
+            statement: "If I stop checking, I'll miss something I need to know.",
+            phase: "after",
+            pair: "exp-belief-before",
           },
           {
             id: "week3-notice",
@@ -732,7 +1027,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 1,
         title: "Trust, with evidence",
-        minutes: 13,
+        minutes: 14,
         technique: "Values",
         intro:
           "Whatever the truth turns out to be, you will need to trust someone again, or trust this person again. Today is about what trust actually rests on.",
@@ -762,6 +1057,18 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "trust-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's first draft was \"I could trust again if he never gave me a reason to worry.\" Then she saw that it would keep her on duty for good, scanning for the reason.",
+            steps: [
+              { label: "What you'd need to see", text: "him telling me his plans before I ask, and doing what he said he'd do, week after week" },
+              { label: "For how long", text: "six months, and then I'll look at it again" },
+            ],
+            note: "\"Never a reason to worry\" is a promise nobody can keep, and the only way to test it is to keep watching. The rewrite is something she will notice in ordinary moments, without going looking for it.",
+          },
+          {
             id: "trust-script",
             kind: "script",
             prompt: "Put it into words.",
@@ -777,7 +1084,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 2,
         title: "Your worth, whatever they did",
-        minutes: 13,
+        minutes: 15,
         technique: "Self-esteem work",
         intro:
           "Suspicion, and especially betrayal, can make you feel not enough. Today is about separating what someone else did from what you are worth.",
@@ -793,6 +1100,12 @@ export const AFTER_THE_DOUBT: Week[] = [
             why: "Research on infidelity, including large surveys summarised by the psychologist Shirley Glass, found that many people who have affairs describe their own marriages as happy. Infidelity is often driven by opportunity and the unfaithful partner's own needs, not by a lack in the other person.",
           },
           {
+            id: "worth-belief-before",
+            kind: "belief",
+            statement: "If they cheated, it would mean I wasn't enough.",
+            phase: "before",
+          },
+          {
             id: "worth-timer",
             kind: "timer",
             title: "The friend's voice",
@@ -806,9 +1119,31 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "worth-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena wrote her first go without noticing how harsh it was. Then she pictured Rosa in her place, and wrote it again.",
+            steps: [
+              { label: "First go", text: "You should have seen this coming. You've been boring and clingy for a year. No wonder." },
+              {
+                label: "In the friend's voice",
+                text: "Whatever Dan has or hasn't done, it isn't a score of you. You've been frightened for months and you've still been kind and honest. You don't have to earn being treated well.",
+              },
+            ],
+            note: "She would never say the first one to Rosa. The second is what she would actually say. It felt strange to write it to herself, and she kept it anyway.",
+          },
+          {
             id: "worth-reflect",
             kind: "reflect",
             prompt: "What would you say to that friend? Write it to yourself.",
+          },
+          {
+            id: "worth-belief-after",
+            kind: "belief",
+            statement: "If they cheated, it would mean I wasn't enough.",
+            phase: "after",
+            pair: "worth-belief-before",
           },
         ],
         takeaway: "What someone else chose is about them. Your worth was never on trial.",
@@ -816,7 +1151,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 3,
         title: "Your early warning signs",
-        minutes: 12,
+        minutes: 13,
         technique: "Relapse prevention",
         intro:
           "The checking urge will come back, especially when you are tired, lonely or reminded of something. Today you plan for that.",
@@ -845,6 +1180,19 @@ export const AFTER_THE_DOUBT: Week[] = [
             ],
           },
           {
+            id: "relapse-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena's plan, written for Wednesdays. Her first sign was \"when I check his last seen\", until she realised that by then the slip has already happened, and something comes before it.",
+            steps: [
+              { label: "Your earliest sign", text: "Wednesday afternoon, when I start working out what time he'll be home" },
+              { label: "What you'll do", text: "keep Wednesday evenings booked, the pottery class or dinner with Rosa, with my phone in my bag" },
+              { label: "What you'll remember", text: "checking never once made me surer, and the three days I didn't check were the calmest since January" },
+            ],
+            note: "The earlier the sign, the easier the plan is to use. Doing sums about his train home is far easier to interrupt than a scroll at 1am.",
+          },
+          {
             id: "relapse-plan",
             kind: "script",
             prompt: "Your plan.",
@@ -861,7 +1209,7 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 4,
         title: "Staying or going, on purpose",
-        minutes: 15,
+        minutes: 16,
         technique: "Motivational interviewing",
         intro:
           "Four weeks ago you measured three things. Today you measure them again, and look honestly at the decision in front of you.",
@@ -903,6 +1251,21 @@ export const AFTER_THE_DOUBT: Week[] = [
             compareTo: { week: 1, day: 5, id: "clarity-baseline", label: "At the end of week 1" },
           },
           {
+            id: "balance-example",
+            kind: "example",
+            person: "Elena",
+            situation:
+              "Elena asked Dan at the end of week 3. He said there was no one else and explained the Wednesdays; the Chris weekend, he said, was a mix-up over dates. She believes some of it, is unsure about the rest, and may never know for certain.",
+            steps: [
+              { label: "Staying: what you gain", text: "four good years, our flat, and the chance to find out whether we can rebuild this" },
+              { label: "Staying: what you risk", text: "being back on duty every Wednesday for years" },
+              { label: "Going: what you gain", text: "evenings that are mine again, and an end to wondering" },
+              { label: "Going: what you risk", text: "walking away from something that could have healed, partly because of Dad and Marco" },
+              { label: "Your next step", text: "keep my no-checking rules, ask Dan to see a couples counsellor with me, and decide by the end of September" },
+            ],
+            note: "Her first version had gains only for staying and risks only for going, because going frightened her. Filling in all four honestly did not make the decision for her. It made it hers. And her next step has a date on it, which is what turns limbo into a decision.",
+          },
+          {
             id: "balance",
             kind: "script",
             prompt: "Your honest balance.",
@@ -925,10 +1288,10 @@ export const AFTER_THE_DOUBT: Week[] = [
       {
         day: 5,
         title: "A letter to yourself",
-        minutes: 15,
-        technique: "Integration",
+        minutes: 20,
+        technique: "Integration · skills card",
         intro:
-          "The last session. You write to yourself as you were on day 1, and say what you know now.",
+          "The last session, and the longest, at about twenty minutes. You write to yourself as you were on day 1, and say what you know now. Then you put everything you have learned on one card you can keep. If you are short of time, do the card in a second sitting.",
         blocks: [
           {
             id: "letter-read",
@@ -950,6 +1313,65 @@ export const AFTER_THE_DOUBT: Week[] = [
             id: "what-changed",
             kind: "reflect",
             prompt: "What has changed since week 1, in how you feel and in what you know?",
+          },
+          {
+            id: "skills-card",
+            kind: "skills",
+            title: "Off duty: quit the checking",
+            skills: [
+              {
+                name: "Facts, fears and stories",
+                when: "A worry starts turning into a whole film in your head.",
+                how: "Write down only what you saw or heard, with rough dates. Give the fear and the story their own columns, and leave the meaning for a calmer day.",
+              },
+              {
+                name: "Out of threat mode",
+                when: "Your stomach drops, or your hand reaches for the phone before you have decided anything.",
+                how: "Phone face down, out of reach. In through your nose for four, out through your mouth for six, feet on the floor, for ninety seconds before anything else.",
+              },
+              {
+                name: "Riding the urge",
+                when: "The urge to check arrives.",
+                how: "Rate it from 0 to 10, watch it without acting on it, breathe out slowly, then rate it again. An urge is a feeling, not an instruction.",
+              },
+              {
+                name: "Your no-checking rules",
+                when: "A hard day is coming, or the checks start creeping back.",
+                how: "Name the check you have stopped, keep it hard to do, and know exactly what you will do instead when the urge comes. A slip is a slip: start again the next morning.",
+              },
+              {
+                name: "Patterns over moments",
+                when: "You catch yourself reading a face, a pause or a smile.",
+                how: "Give weight to changes you have seen directly, that last and that repeat. Notice single moments, but do not build on them.",
+              },
+              {
+                name: "Asking directly",
+                when: "Checking has become a way of asking without asking.",
+                how: "DEAR MAN, once, at a calm moment: the facts you have seen, how it has made you feel, one clear question about what you need to know, and why honesty matters. If you are afraid of how they will react, talk to a specialist service first.",
+              },
+              {
+                name: "The friend's voice",
+                when: "The doubt turns into \"I'm not enough\".",
+                how: "Picture a close friend going through exactly this, notice the protective feeling, and say to yourself what you would say to her.",
+              },
+            ],
+            prompts: [
+              {
+                key: "signs",
+                label: "My early warning signs that I'm back on duty",
+                placeholder: "Start from your list on day 3 of this week. For example: working out what time they'll be home, or putting back an app I deleted.",
+              },
+              {
+                key: "instead",
+                label: "What I'll do instead",
+                placeholder: "Phone on the hall shelf, ninety seconds of slow out-breaths, then ride the urge and rate it again.",
+              },
+              {
+                key: "tell",
+                label: "Who I'll tell, and what I'll ask them to do",
+                placeholder: "My sister. If I start asking her what she thinks a message means, she can ask me: are you back on duty?",
+              },
+            ],
           },
         ],
         takeaway: "You can stand on your own two feet, whatever the truth is.",

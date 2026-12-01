@@ -26,7 +26,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 1,
         title: "Your type, mapped",
-        minutes: 14,
+        minutes: 15,
         technique: "Pattern mapping across relationships",
         intro:
           "Most people know they have a type. Fewer have ever written it down. Today you put the last few people side by side and look for the thread.",
@@ -41,6 +41,28 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "That part is smaller than all of it, and it is also the only part you control. That is why it is worth four weeks.",
             ],
             why: "Clinicians call this building a formulation: laying out a pattern across several situations so it can be seen as a whole. It is the first step in most structured therapies, because it is very hard to change something you only ever see one piece of at a time.",
+          },
+          {
+            id: "type-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess is 29 and teaches Year 4. She did this on a Sunday evening, with a cup of tea and her phone in another room. She used initials and kept each line short.",
+            steps: [
+              {
+                label: "A, when I was 23",
+                text: "Started: twelve years older, picked me out at a work leaving do and made me feel like the most interesting person there. Ended: a year and a half of being corrected, then A went back to their ex.",
+              },
+              {
+                label: "C, when I was 25",
+                text: "Started: just out of a long relationship, sad and funny, told me their whole life on the first night. Ended: two years of lending money and sorting out their problems, then they left, saying I mothered them.",
+              },
+              {
+                label: "L, last year",
+                text: "Started: messaged every day for three weeks and said I was different from anyone they'd ever met. Ended: eight months of hot and cold, and in March they just stopped replying.",
+              },
+            ],
+            note: "Her first draft of C's ending was \"I was too much for them\". She swapped it for what actually happened: blaming herself was the old habit, and it hides the pattern. Side by side, the three look different on the surface. But all three started fast, and with all three she spent the rest of it trying to get the start back.",
           },
           {
             id: "last-three",
@@ -82,7 +104,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 2,
         title: "Chemistry is not compatibility",
-        minutes: 12,
+        minutes: 14,
         technique: "Psychoeducation · intensity",
         intro:
           "The people who give you the strongest spark are not always the people who are good for you. Today is about why, and it involves a wobbly bridge in Canada.",
@@ -97,6 +119,12 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "The same thing happens in dating. Someone who keeps you guessing, who might reply and might not, who is wonderful one day and distant the next, keeps your heart pounding. That feels like chemistry. A lot of it is uncertainty.",
             ],
             why: "The study is Dutton and Aron (1974), and it is the classic demonstration of what psychologists call misattribution of arousal: a racing heart gets credited to whatever is nearby. It explains why intensity is such a poor guide to whether a relationship will be good for you.",
+          },
+          {
+            id: "chem-belief-before",
+            kind: "belief",
+            statement: "If the chemistry is strong, it must be right.",
+            phase: "before",
           },
           {
             id: "chem-sort",
@@ -126,9 +154,38 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             ],
           },
           {
+            id: "spark-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess picked L, because nobody else came close. Her first answer to the last part was \"a bit, maybe\". Then she scrolled back through their old messages.",
+            steps: [
+              {
+                label: "The person with the strongest chemistry",
+                text: "L. Off the scale, from the first night.",
+              },
+              {
+                label: "How much of it was them",
+                text: "Some of it. L is quick and funny, and when they were paying attention it felt like standing in a spotlight.",
+              },
+              {
+                label: "How much was not knowing where I stood",
+                text: "Most of it, honestly. The best feeling I ever had with L was the first message after four days of nothing. That isn't them. That's relief.",
+              },
+            ],
+            note: "She did not decide the feeling was fake, or that L was a monster. She split it into two parts and saw that the bigger part was the bridge, not the person. That split is the whole skill of this session.",
+          },
+          {
             id: "strongest-spark",
             kind: "reflect",
             prompt: "Think of the person you had the strongest chemistry with. How much of that feeling was them, and how much was not knowing where you stood?",
+          },
+          {
+            id: "chem-belief-after",
+            kind: "belief",
+            statement: "If the chemistry is strong, it must be right.",
+            phase: "after",
+            pair: "chem-belief-before",
           },
         ],
         takeaway: "Chemistry tells you about your nervous system. Compatibility tells you about the person.",
@@ -136,7 +193,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 3,
         title: "The red flags you already saw",
-        minutes: 13,
+        minutes: 15,
         technique: "Retrospective review",
         intro:
           "Almost everyone who ends up hurt can name something they noticed early and talked themselves out of. Today you find yours, not to feel stupid, but to learn how your mind explains things away.",
@@ -151,6 +208,30 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "This is not stupidity. It is how every human mind works. The skill you are building is not noticing more. It is believing what you notice sooner.",
             ],
             why: "Psychologists call this confirmation bias: once we want something to be true, we give more weight to evidence that supports it and explain away evidence against it. It is one of the most reliable findings in the study of judgement, and nobody is immune to it.",
+          },
+          {
+            id: "flags-belief-before",
+            kind: "belief",
+            statement: "I never see the red flags until it's too late.",
+            phase: "before",
+          },
+          {
+            id: "flags-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess picked A. It took her a while to find the moment, and then she remembered exactly where she was sitting.",
+            steps: [
+              {
+                label: "What I noticed in the first month",
+                text: "At dinner with A's friends, I said I'd never been to Italy. A laughed and said \"bless her\" to the table. My face went hot and I hardly spoke for the rest of the night.",
+              },
+              {
+                label: "How I talked myself out of it",
+                text: "I told myself A was only teasing and I was being too sensitive. And that someone that impressive choosing me meant I should toughen up.",
+              },
+            ],
+            note: "She did see it: her face went hot. The noticing was never the problem. \"I'm being too sensitive\" was the explanation, and it is on the list below. Noticing and staying did not make A's behaviour her fault. It just means she knew more, sooner, than she had given herself credit for.",
           },
           {
             id: "first-month",
@@ -184,13 +265,20 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             prompt: "What would you say now to the version of you who noticed it and let it go?",
             hint: "Be kind. You were doing your best with what you knew then.",
           },
+          {
+            id: "flags-belief-after",
+            kind: "belief",
+            statement: "I never see the red flags until it's too late.",
+            phase: "after",
+            pair: "flags-belief-before",
+          },
         ],
         takeaway: "The skill is not seeing more. It is believing what you see, sooner.",
       },
       {
         day: 4,
         title: "What you were getting",
-        minutes: 14,
+        minutes: 15,
         technique: "Functional analysis",
         intro:
           "Patterns stick because they pay something. Not enough, and at a high price, but something. Today you find out what yours was paying you in.",
@@ -225,6 +313,19 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               few: "Now you know the currency. The work from here is finding other ways to earn it.",
               many: "The pattern has been doing a lot of jobs for you. That is why it has been so hard to leave, and why it makes sense to replace it slowly rather than just resist it.",
             },
+          },
+          {
+            id: "payoff-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess's first answer to the top line was \"nothing, it was just bad luck\". Then she thought about the night L first told her she was different from anyone they'd met, and wrote this.",
+            steps: [
+              { label: "What you get", text: "chosen, like I'd won someone nobody else could get" },
+              { label: "What you avoid", text: "ordinary, and on my own in my flat on a Sunday" },
+              { label: "The price", text: "years of feeling like I was on probation" },
+            ],
+            note: "\"Bad luck\" explains nothing and changes nothing. \"Chosen\" tells her what she was really after, and that is a need she can meet in other ways. That is the next question.",
           },
           {
             id: "payoff-script",
@@ -309,7 +410,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 1,
         title: "Familiar is not the same as good",
-        minutes: 14,
+        minutes: 15,
         technique: "Schema chemistry",
         intro:
           "The strongest pull is often toward people who feel familiar. Today you look at what they are familiar from.",
@@ -344,6 +445,28 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             },
           },
           {
+            id: "schema-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess ticked \"I have to earn love\" and \"People I love will leave\". Then she asked herself where she had first felt the way L made her feel.",
+            steps: [
+              {
+                label: "The feeling I get with my type",
+                text: "Waiting to find out which version of them I'm getting today, and working hard to get the good one.",
+              },
+              {
+                label: "Where I first learned it",
+                text: "At home, I think. Dad was the fun one. Some evenings he'd come in, put music on and dance us round the kitchen. Other evenings he'd go straight out to the shed and not say a word.",
+              },
+              {
+                label: "Who or what it reminds me of",
+                text: "Me at eight, listening to how the front door shut to work out which dad was home. I got very good at reading the room, and at being the easy, cheerful one.",
+              },
+            ],
+            note: "She did not write that her dad was a bad father. He was not, and he had a lot on. An ordinary, up-and-down kind of love, met at the age when you are learning what love is, can be enough to make someone like L feel like home.",
+          },
+          {
             id: "where-from",
             kind: "reflect",
             prompt: "Where did you first learn the feeling you get with your type? Who or what does it remind you of?",
@@ -365,7 +488,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 2,
         title: "The rescuer role",
-        minutes: 13,
+        minutes: 14,
         technique: "Schema · self-sacrifice",
         intro:
           "Some people are drawn to the ones who need fixing. If that is you, today is about why being needed can feel so much like being loved.",
@@ -407,6 +530,18 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             hint: "Often the honest answer is something like \"useless\", \"unimportant\" or \"afraid they'd leave\".",
           },
           {
+            id: "rescue-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess's answer to the question above was \"useless, and scared they'd go\". C needed her more than anyone she has dated, and left anyway. She wrote this for whoever comes next.",
+            steps: [
+              { label: "Someone you have rescued", text: "the next person I date, however hard a time they've had" },
+              { label: "The rescuing move you will drop", text: "fixing problems they haven't asked me to fix, like the CV I rewrote for C at midnight" },
+            ],
+            note: "Her first try at the second line was \"helping so much\", which she could never catch herself doing. \"Fixing problems they haven't asked me to fix\" is something she can notice in the moment, and stop.",
+          },
+          {
             id: "care-not-carry",
             kind: "script",
             prompt: "Separate caring from carrying.",
@@ -422,7 +557,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 3,
         title: "Potential versus record",
-        minutes: 15,
+        minutes: 17,
         technique: "CBT · evidence",
         intro:
           "Many people do not fall for a person. They fall for who that person could be. Today you learn to date the record instead of the trailer.",
@@ -437,6 +572,12 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "What someone has done, repeatedly, is the best guide you have to what they will do next. People can change, but it takes their own effort, sustained over time, and it rarely happens because someone loved them enough.",
             ],
             why: "Research on habits, including a well-known review by Judith Ouellette and Wendy Wood in 1998, found that past behaviour predicts future behaviour best when the behaviour is repeated and automatic. Intentions and promises predict much less.",
+          },
+          {
+            id: "potential-belief-before",
+            kind: "belief",
+            statement: "They'll change once they're with the right person.",
+            phase: "before",
           },
           {
             id: "potential-sort",
@@ -465,9 +606,34 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             },
           },
           {
+            id: "record-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Three weeks ago L got back in touch: \"hey stranger, been thinking about you\". Tess wrote a first go, then crossed out everything L had only said.",
+            steps: [
+              {
+                label: "First go",
+                text: "L says they've changed. They've been doing a lot of work on themselves, they miss me, and they want to take me to the coast in the summer.",
+              },
+              {
+                label: "Only what they did",
+                text: "Messaged four times, all after eleven at night. Suggested a drink, then moved it twice. Liked a photo of mine from two years ago.",
+              },
+            ],
+            note: "Her first go was all trailer. Once she kept only what L did, the last month looked a lot like the eight months before it. That does not mean L can never change. It means the record is the evidence she has, and so far it has not changed.",
+          },
+          {
             id: "last-month",
             kind: "reflect",
             prompt: "Think of someone you are interested in now, or the last person you were. Write only what they did in the last month, not what they said.",
+          },
+          {
+            id: "potential-belief-after",
+            kind: "belief",
+            statement: "They'll change once they're with the right person.",
+            phase: "after",
+            pair: "potential-belief-before",
           },
         ],
         takeaway: "Date the person in front of you, not the one they might become.",
@@ -475,7 +641,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 4,
         title: "Why calm feels boring",
-        minutes: 13,
+        minutes: 15,
         technique: "Arousal and attraction",
         intro:
           "If steady people bore you, it is not because you are shallow. It is because your nervous system has learned to crave a particular kind of hit.",
@@ -490,6 +656,12 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "A steady person never gives you the relief, because they never took anything away. So at first they can feel flat. It is not that they offer less. It is that they do not put you through the drop before the high.",
             ],
             why: "B. F. Skinner showed that rewards given on an unpredictable schedule produce some of the most persistent behaviour of any pattern he studied. Researchers studying why people stay attached to partners who treat them badly, notably Donald Dutton and Susan Painter, point to the same mechanism.",
+          },
+          {
+            id: "calm-belief-before",
+            kind: "belief",
+            statement: "Steady people are boring.",
+            phase: "before",
           },
           {
             id: "kind-reaction",
@@ -521,9 +693,33 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             ],
           },
           {
+            id: "calm-example",
+            kind: "example",
+            person: "Tess",
+            situation: "Tess thought of E, a friend of her friend Bex from climbing. They went for one drink last spring.",
+            steps: [
+              {
+                label: "The calm, steady person I dismissed",
+                text: "E asked good questions, walked me to my bus and texted the next day to say they'd had a nice time. I told Bex it was like having a drink with a cousin, and never replied.",
+              },
+              {
+                label: "What I might have missed",
+                text: "Someone who'd have been just as nice on the tenth date as on the first. There was no knot in my stomach, and I think I read that as no feeling at all.",
+              },
+            ],
+            note: "She is not saying E was the one. She is saying she never found out, because the missing drop felt like a missing spark.",
+          },
+          {
             id: "calm-reflect",
             kind: "reflect",
             prompt: "Has there ever been a calm, steady person you dismissed? Looking back, what might you have missed?",
+          },
+          {
+            id: "calm-belief-after",
+            kind: "belief",
+            statement: "Steady people are boring.",
+            phase: "after",
+            pair: "calm-belief-before",
           },
         ],
         takeaway: "Calm is not the absence of chemistry. It is the absence of fear, and it takes a while to recognise.",
@@ -531,7 +727,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 5,
         title: "The cost ledger",
-        minutes: 13,
+        minutes: 14,
         technique: "Behavioural audit",
         intro:
           "Today you count what the pattern has cost. Not to punish yourself, but because the costs are easy to forget when the pull comes back.",
@@ -545,6 +741,19 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "Writing the costs down gives you something to read when your memory is being selective. It is a note from the clear-headed you to the pulled-in you.",
             ],
             why: "Memory is not a neutral recording. We tend to remember emotional peaks and endings more than the long stretches in between, which the psychologist Daniel Kahneman called the peak-end rule. A written ledger corrects for it.",
+          },
+          {
+            id: "ledger-example",
+            kind: "example",
+            person: "Tess",
+            situation: "Tess's first go at the time line was \"a few bad months here and there\". Then she added it up.",
+            steps: [
+              { label: "Time", text: "about four years with A, C and L, plus the months after each one getting over them" },
+              { label: "Friendships", text: "the Wednesday quiz with my uni friends, which I stopped going to when A called it childish, and Bex's hen do, which I left early because C was having a bad night" },
+              { label: "How you see yourself", text: "believing I'm the kind of person people get bored of" },
+              { label: "What you want back", text: "the me who sang in the car and laughed at her own jokes" },
+            ],
+            note: "\"A few bad months\" is the memory problem from the read above: the highs stay vivid and the long stretches in between shrink. Adding it up corrected it. This is the page she will read the next time L messages at eleven at night.",
           },
           {
             id: "ledger",
@@ -592,7 +801,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 1,
         title: "Your non-negotiables",
-        minutes: 15,
+        minutes: 16,
         technique: "ACT · values-based criteria",
         intro:
           "Most people have a long list of what they want and no clear idea of what they will not accept. Today you flip that around.",
@@ -627,6 +836,19 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             ],
           },
           {
+            id: "three-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess's first draft was \"Kind. Funny. Good chemistry.\" Funny went on her wish list, chemistry came off altogether, and she turned \"kind\" into things she could actually watch someone do.",
+            steps: [
+              { label: "First", text: "Does what they say they'll do, including small things, like ringing when they said they would" },
+              { label: "Second", text: "Is still kind to me when they're annoyed, not just when they're happy" },
+              { label: "Third", text: "Is actually free to be with someone: not just out of something, not \"not ready\", not seeing anyone else" },
+            ],
+            note: "Each one is something she could check within a month of meeting someone. Then she answered the next question: not one of A, C or L would have passed all three. A would have failed the second within a fortnight.",
+          },
+          {
             id: "my-three",
             kind: "script",
             prompt: "Your three non-negotiables. Write them as behaviours you could actually observe.",
@@ -648,7 +870,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 2,
         title: "The third-date calm score",
-        minutes: 12,
+        minutes: 13,
         technique: "Behavioural monitoring",
         intro:
           "How you feel during a date is loud. How you feel the day after is quieter and much more honest. Today you start paying attention to the second one.",
@@ -663,6 +885,20 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "The calm score is simple: after a date or a long conversation, notice how settled you feel and how much you were yourself. Track it over a few meetings. The trend matters more than any single score.",
             ],
             why: "Self-monitoring, writing down how you feel at set moments, is a basic tool of cognitive behavioural therapy. It works because in-the-moment feelings are vivid but unreliable, and a written record lets you see the pattern.",
+          },
+          {
+            id: "calm-score-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "L finally made the drink happen last Friday. Tess filled this in on the Sunday. Her first word for how her body felt was \"electric\", which was true, so she kept going until she had the rest of it.",
+            steps: [
+              { label: "Who", text: "L" },
+              { label: "How your body felt", text: "electric, then tight in the chest, and too wired to sleep until two" },
+              { label: "How much yourself, 0 to 100", text: "40" },
+              { label: "The next day", text: "replaying every word and checking whether they'd seen my story" },
+            ],
+            note: "Forty, because she laughed at things that were not funny and agreed with things she does not agree with. \"Electric\" was the during. The rest was the after, and the after is where the information is.",
           },
           {
             id: "calm-script",
@@ -703,7 +939,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 3,
         title: "Slowing it down",
-        minutes: 13,
+        minutes: 14,
         technique: "Pacing",
         intro:
           "Speed is one of the most reliable features of the wrong kind of relationship. Today you set your own pace in advance, so you are not deciding it mid-rush.",
@@ -739,6 +975,20 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             },
           },
           {
+            id: "pace-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "After last week, Tess messaged E to say sorry for going quiet last spring. E replied within the hour, and they have a walk planned for Saturday. She wrote her rules before it, while she was calm.",
+            steps: [
+              { label: "How many weeks", text: "eight" },
+              { label: "How often", text: "twice" },
+              { label: "What you protect", text: "the Wednesday quiz, which I've only just gone back to" },
+              { label: "What you will do", text: "say it once, kindly, and watch what they do with it" },
+            ],
+            note: "Her first draft of the last line was \"explain myself until they get it\". Explaining until someone agrees is how the old pace always won. Saying it once and watching turns the rule into information, whoever it is with.",
+          },
+          {
             id: "pace-rules",
             kind: "script",
             prompt: "Your pacing rules, set now while you are calm.",
@@ -760,7 +1010,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 4,
         title: "Saying the thing early",
-        minutes: 14,
+        minutes: 16,
         technique: "Early boundaries",
         intro:
           "How someone handles a small no in the first few weeks tells you a great deal about how they will handle a big one later. Today you learn to use that.",
@@ -773,8 +1023,27 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "Early on, most people hide their preferences so as not to seem difficult. They go along with the restaurant, the late nights, the plans that suit the other person. It feels easygoing. It also means you learn nothing about how they respond when you want something different.",
               "A small no is a free test. \"I'd rather not stay out late tonight.\" \"Can we do Saturday instead?\" \"I don't love that joke.\" A good partner takes it in their stride, maybe even likes knowing. A poor one sulks, pushes, guilt-trips or goes cold.",
               "You are not being difficult. You are gathering the most useful information there is, early, when it costs almost nothing.",
+              "Rate the belief below now, before you start. Come back once you have tried it, write down what happened, and rate it again.",
             ],
             why: "Assertiveness training, stating needs clearly without aggression, is a core part of several evidence-based therapies, including DBT's interpersonal effectiveness skills. Using it early in dating turns it from a skill into an early warning system.",
+          },
+          {
+            id: "no-belief-before",
+            kind: "belief",
+            statement: "If I say what I want early on, they'll lose interest.",
+            phase: "before",
+          },
+          {
+            id: "preference-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "At twenty to eleven on a school night, L messaged asking to come round. Tess's first draft back was \"haha I'd love to but I'm so boring, work tomorrow, sorry!! unless you really want to?\". Then she wrote this instead.",
+            steps: [
+              { label: "Your preference", text: "meet for a coffee on Saturday morning than have you come round tonight" },
+              { label: "A short reason, optional", text: "I've got a class of thirty at half eight" },
+            ],
+            note: "The first draft apologised three times and left the door open. The second says what she wants once, with no apology and no \"unless\". How L takes it is the experiment below, and either way it tells her something.",
           },
           {
             id: "preference-script",
@@ -795,6 +1064,13 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             learnPrompt: "What did their response tell you about them? What did saying it tell you about you?",
           },
           {
+            id: "no-belief-after",
+            kind: "belief",
+            statement: "If I say what I want early on, they'll lose interest.",
+            phase: "after",
+            pair: "no-belief-before",
+          },
+          {
             id: "no-check",
             kind: "check",
             question: "On the third date you say you'd rather head home early. They say \"wow, okay, boring\" and go quiet for the rest of the evening. What's the most useful reading?",
@@ -810,7 +1086,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 5,
         title: "Date differently, once",
-        minutes: 12,
+        minutes: 13,
         technique: "Behavioural experiment",
         intro:
           "Knowing the pattern is one thing. Doing one thing differently and seeing what happens is what actually changes it.",
@@ -840,6 +1116,28 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             ],
           },
           {
+            id: "experiment-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess picked the first experiment: a second date with E, the steady one she never replied to last spring. They went for a walk by the canal on Saturday.",
+            steps: [
+              {
+                label: "Before: what my pattern predicted",
+                text: "It'll be nice and dull. I'll be home by nine wishing I was out with L. I believe that about 8 out of 10.",
+              },
+              {
+                label: "After: what actually happened",
+                text: "The first twenty minutes were a bit awkward. Then we got onto our worst ever jobs and I laughed properly. When I said I'd rather not go on for a drink, E said \"good call\" and walked me to the bus. No fireworks. I slept well, and the next morning I wanted to tell them something funny from work.",
+              },
+              {
+                label: "So: what I learned",
+                text: "My prediction was wrong about the evening, if not about the fireworks. \"Boring\" might really have meant \"not anxious\". One walk proves nothing, so I've said yes to another.",
+              },
+            ],
+            note: "Her result was mixed, which is what makes it believable. And notice how E took her small no: \"good call\", and the evening carried on. When she said no to L on Tuesday, L replied \"wow ok, didn't realise you'd got so busy\" and went quiet for two days.",
+          },
+          {
             id: "date-different",
             kind: "experiment",
             task: "Do the experiment you picked, once, this week.",
@@ -867,7 +1165,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 1,
         title: "What you are worth",
-        minutes: 14,
+        minutes: 16,
         technique: "Self-esteem work",
         intro:
           "What you believe you deserve sets the floor for what you accept. Today is about raising the floor.",
@@ -881,6 +1179,27 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "This is not fixed by telling yourself you are amazing. It shifts through two slower things: looking at real evidence of your value, and learning to treat yourself with the kindness you would offer a friend.",
             ],
             why: "The psychologist Mark Leary's sociometer theory suggests self-esteem works like a gauge of how valued we feel by others. When that gauge has read low for a long time, less can start to feel like enough. Kristin Neff's research on self-compassion shows that being kind to yourself, rather than simply thinking positively, is linked to more stable self-worth.",
+          },
+          {
+            id: "worth-belief-before",
+            kind: "belief",
+            statement: "I should be grateful for anyone who wants me.",
+            phase: "before",
+          },
+          {
+            id: "valued-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess got stuck at two. Her first list said \"reliable, I guess\" and \"good with kids, but that's my job\". So she asked herself what Bex would say, and what had actually happened.",
+            steps: [
+              { label: "1. Loyal", text: "I sat with Bex every evening for a week when her dad was in hospital." },
+              { label: "2. Funny", text: "My class made me a card that said \"best at doing the voices\" when I read to them." },
+              { label: "3. Honest", text: "I told my brother his business plan had a hole in it, kindly, and a year later he thanked me." },
+              { label: "4. Calm in a crisis", text: "I was the one who rang the ambulance when a parent collapsed at sports day." },
+              { label: "5. Generous with my time", text: "I've helped three friends move flat in two years, and I bring biscuits." },
+            ],
+            note: "Her first list had a \"but\" in it. Each real example takes the \"but\" away, because it is something that happened, not an opinion about herself. Evidence is harder to argue with than praise.",
           },
           {
             id: "valued-for",
@@ -912,13 +1231,20 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               { key: "because", label: "Why", placeholder: "that's how I treat the people I love" },
             ],
           },
+          {
+            id: "worth-belief-after",
+            kind: "belief",
+            statement: "I should be grateful for anyone who wants me.",
+            phase: "after",
+            pair: "worth-belief-before",
+          },
         ],
         takeaway: "What you think you deserve sets the floor. Raise the floor.",
       },
       {
         day: 2,
         title: "Enough on your own",
-        minutes: 13,
+        minutes: 14,
         technique: "Values · independence",
         intro:
           "The fear of being alone makes people settle. Today you look at that fear directly, and at what a good life looks like with nobody in it but you.",
@@ -960,6 +1286,27 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             },
           },
           {
+            id: "single-example",
+            kind: "example",
+            person: "Tess",
+            situation: "Tess's first go was \"happy, travelling more, less stressed\", which could be anyone's year. She made it hers.",
+            steps: [
+              {
+                label: "What I'm doing",
+                text: "Parkrun with Bex most Saturdays, and I've finally done the pottery course I've talked about for three years. Lisbon is booked for May, and I'm going whether or not anyone comes with me.",
+              },
+              {
+                label: "Who is around",
+                text: "The Wednesday quiz lot. My nephew, who stays over once a month. Bex, who I see because I want to, not to debrief about someone.",
+              },
+              {
+                label: "What I'm proud of",
+                text: "That I said no to L and meant it, and that I stopped putting my life on hold until someone picked me.",
+              },
+            ],
+            note: "Nothing in her year needs a partner. Someone good could join it, but nobody needs to rescue her from it, and a life like that is much harder for the wrong person to talk their way into.",
+          },
+          {
             id: "good-single-year",
             kind: "reflect",
             prompt: "Describe a good year for you, a year from now, in which you are still single. Be specific: what are you doing, who is around, what are you proud of?",
@@ -971,7 +1318,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 3,
         title: "Your early warning signs",
-        minutes: 13,
+        minutes: 14,
         technique: "Relapse prevention",
         intro:
           "The pull will come back. Probably in a very attractive form. Today you plan for that day, while your head is clear.",
@@ -1002,6 +1349,19 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             ],
           },
           {
+            id: "relapse-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess wrote her plan for the next time someone like L turns up. Her first earliest sign was \"when I start seeing someone like L\", until she realised how much happens before that.",
+            steps: [
+              { label: "Your earliest sign", text: "that I'm rereading old messages late at night, or telling Bex \"it's different this time\"" },
+              { label: "What you will do", text: "reread my cost ledger, and wait until the next day before I reply to anyone running hot and cold" },
+              { label: "Who you will tell", text: "Bex, the whole story, not the edited one" },
+            ],
+            note: "The earlier the sign, the easier the plan is to use. Telling Bex the whole story matters as much as the rest: \"I've stopped telling friends the full story\" was on her list of signs too.",
+          },
+          {
             id: "relapse-plan",
             kind: "script",
             prompt: "Your plan, for when you notice it.",
@@ -1027,7 +1387,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 4,
         title: "What you choose now",
-        minutes: 12,
+        minutes: 13,
         technique: "Commitment",
         intro:
           "Four weeks ago you took three measures. Today you take them again, and then you write down what you choose from here.",
@@ -1068,6 +1428,19 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             compareTo: { week: 1, day: 5, id: "calm-baseline", label: "At the end of week 1" },
           },
           {
+            id: "commit-example",
+            kind: "example",
+            person: "Tess",
+            situation:
+              "Tess's first go at the top line was \"good people\". She rewrote each line until it was something she would recognise on an ordinary Tuesday night.",
+            steps: [
+              { label: "Who you choose", text: "keep their word and are glad to see my friends" },
+              { label: "When you give it time", text: "the spark is slow but I'm still myself the next day, like after the walk with E" },
+              { label: "When you walk away", text: "someone sulks at a small no, like L's two days of silence over a coffee" },
+            ],
+            note: "\"Good people\" was a wish. Each of these is an if-then she can check against what someone actually does, which is what turns it into a plan.",
+          },
+          {
             id: "commitment",
             kind: "script",
             prompt: "What you choose, from now on.",
@@ -1088,10 +1461,10 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
       {
         day: 5,
         title: "A letter to the next you",
-        minutes: 15,
-        technique: "Integration",
+        minutes: 20,
+        technique: "Integration · skills card",
         intro:
-          "The last session. You write to the version of you who meets someone new, a month or a year from now, and tell yourself what you know.",
+          "The last session, and the longest, at about twenty minutes. You write to the version of you who meets someone new, a month or a year from now, and tell yourself what you know. Then you put everything you have learned on one card you can keep. If you are short of time, do the card in a second sitting.",
         blocks: [
           {
             id: "letter-read",
@@ -1114,6 +1487,65 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
             id: "what-changed",
             kind: "reflect",
             prompt: "What has changed in how you see your pattern since week 1?",
+          },
+          {
+            id: "skills-card",
+            kind: "skills",
+            title: "Not my type anymore",
+            skills: [
+              {
+                name: "Chemistry is not compatibility",
+                when: "You feel a strong pull toward someone, especially someone who keeps you guessing.",
+                how: "Split it in two: how they make you feel, and how they behave. Ask how much of the spark is just not knowing where you stand.",
+              },
+              {
+                name: "Believe what you see, sooner",
+                when: "You hear yourself explaining something away: they're just stressed, I'm being too sensitive.",
+                how: "Treat the excuse as a flag of its own. Write down what you actually noticed, and ask what you would tell a friend.",
+              },
+              {
+                name: "Potential versus record",
+                when: "You catch yourself waiting for who they could become.",
+                how: "Write only what they did in the last month, not what they said. Decide on the record, not the trailer.",
+              },
+              {
+                name: "Your non-negotiables",
+                when: "Someone new is starting to matter to you.",
+                how: "Check them against your three, written as behaviours you can see. A strong spark is not a reason to make an exception.",
+              },
+              {
+                name: "The third-date calm score",
+                when: "After a date or a long conversation.",
+                how: "Notice how your body felt, how much you were yourself, and how you spent the next day. Trust the trend over a few meetings, not one electric evening.",
+              },
+              {
+                name: "Slowing it down",
+                when: "It starts moving fast: texting all day, every night together, big plans early.",
+                how: "Keep the pacing rules you set while calm: how often you see them, what you protect, and what you do if they push.",
+              },
+              {
+                name: "The small no test",
+                when: "The first few weeks with someone new.",
+                how: "Say one small, honest preference early, once and without apologising. How they take it is the information.",
+              },
+            ],
+            prompts: [
+              {
+                key: "signs",
+                label: "My early warning signs that the old pull is back",
+                placeholder: "Start from your list on day 3 of this week. For example: making excuses on their behalf, or quietly dropping one of my non-negotiables.",
+              },
+              {
+                key: "instead",
+                label: "What I'll do instead",
+                placeholder: "Reread my cost ledger, wait a day before I reply, and check them against my three non-negotiables.",
+              },
+              {
+                key: "tell",
+                label: "Who I'll tell, and what I'll ask them to do",
+                placeholder: "My best friend. If I start explaining their behaviour to her, she can ask me: is that the record, or the trailer?",
+              },
+            ],
           },
         ],
         takeaway: "You know your pattern now. That changes what it can do to you.",

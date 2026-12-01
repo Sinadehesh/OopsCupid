@@ -27,7 +27,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 1,
         title: "The moment you pull away",
-        minutes: 12,
+        minutes: 14,
         technique: "Pattern recognition",
         intro:
           "Self-sabotage feels random from the inside. It rarely is. It usually starts at a particular moment, often just as something is going well. Today you find yours.",
@@ -63,6 +63,24 @@ export const LETTING_PEOPLE_IN: Week[] = [
             },
           },
           {
+            id: "shift-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia is 29, teaches Year 4, and has been seeing Tom for four months. She wrote this on a Tuesday, two days after leaving his flat early on Sunday morning.",
+            steps: [
+              {
+                label: "The last time it happened",
+                text: "Sunday morning at Tom's. He was making pancakes and humming, and suddenly everything about him got on my nerves: the humming, his slippers, the way he says \"babe\". I said I had marking to do and left before eleven. I didn't have any marking.",
+              },
+              {
+                label: "What had just happened, right before",
+                text: "On Saturday night, in bed, he told me he'd been talking to his mum about me and she wants to meet me. I said \"aw, that's nice\" and changed the subject. I thought the problem was the humming until I wrote down the night before.",
+              },
+            ],
+            note: "Her first draft began \"he was being really annoying\". Writing down the night before found the small thing, and it was a good thing: he had told his mum about her. That is the kind of link to look for in yours.",
+          },
+          {
             id: "last-shift",
             kind: "reflect",
             prompt: "Describe the last time it happened. What had just happened, right before you felt the shift?",
@@ -85,7 +103,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 2,
         title: "Your exit moves",
-        minutes: 13,
+        minutes: 14,
         technique: "Behaviour mapping",
         intro:
           "Everyone who keeps people at a distance has a set of moves. Some are loud, some are nearly invisible. Today you name yours.",
@@ -122,6 +140,24 @@ export const LETTING_PEOPLE_IN: Week[] = [
             },
           },
           {
+            id: "exit-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia's most-used move is the quiet one. Her first go at the second line was \"I'm just busy, he knows what teaching's like\". That was her explanation, so she tried again, the way Tom would tell it to a friend.",
+            steps: [
+              {
+                label: "My most-used move",
+                text: "Going slow to reply. After a good weekend I leave Tom's messages for hours, then send something short like \"ha yeah\".",
+              },
+              {
+                label: "What it looks like from their side",
+                text: "We have a lovely weekend, and on Monday she goes quiet. I ask how her day was and get \"fine x\" six hours later. I don't know if I've done something, or if she's going off me, and I can't ask without sounding needy.",
+              },
+            ],
+            note: "From her side, it was being busy. From his, it is someone going cold for no reason he can see. Nobody is lying in either version, but only the second one shows what the move costs.",
+          },
+          {
             id: "their-side",
             kind: "reflect",
             prompt: "Pick your most-used move. What does it look like from the other person's side?",
@@ -133,7 +169,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 3,
         title: "Closeness in the body",
-        minutes: 13,
+        minutes: 15,
         technique: "Interoception",
         intro:
           "Before the thought \"I need to get out of this\", there is usually a feeling in the body. Learning to catch that feeling gives you a few seconds of choice.",
@@ -182,6 +218,19 @@ export const LETTING_PEOPLE_IN: Week[] = [
             ],
           },
           {
+            id: "edge-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia wrote her plan for the next evening at Tom's. Her first try at the signal was \"when I'm already annoyed with him\", which is too late: by then the move has started. So she went looking for something earlier.",
+            steps: [
+              { label: "Your earliest body signal", text: "my shoulders creeping up and a hot, tight feeling in my chest, usually when he puts his arm round me on the sofa" },
+              { label: "What you'll do instead", text: "go to the bathroom, do the five-four-three grounding, then come back and sit next to him for a bit longer" },
+              { label: "The exit move you'll skip", text: "suddenly remembering marking I have to do, and going home" },
+            ],
+            note: "\"Already annoyed\" is the middle of the move. Shoulders going up comes before it, while there is still a choice. Look for the earliest thing you can feel, not the first thing you notice.",
+          },
+          {
             id: "edge-plan",
             kind: "script",
             prompt: "Your plan for the edge.",
@@ -202,7 +251,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 4,
         title: "The stories about needing people",
-        minutes: 15,
+        minutes: 17,
         technique: "CBT · beliefs",
         intro:
           "Underneath the moves are a few beliefs about what happens when you let someone in. Today you catch one and test it.",
@@ -233,6 +282,38 @@ export const LETTING_PEOPLE_IN: Week[] = [
             ],
           },
           {
+            id: "real-me-belief-before",
+            kind: "belief",
+            statement: "If they see the real me, they'll leave.",
+            phase: "before",
+          },
+          {
+            id: "record-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia used a Thursday when she cried at Tom's after a bad parents' evening. Her first try at the last line was \"Tom would never leave me\". She did not believe it, so she rewrote it using only what had actually happened.",
+            steps: [
+              {
+                label: "What happened",
+                text: "After a bad parents' evening I cried at Tom's. He hugged me and made tea and let me talk. The next day I told him I'd \"just been tired\" and didn't answer his message asking how I was.",
+              },
+              {
+                label: "What went through your head",
+                text: "He's seen me fall apart now. He'll realise I'm hard work, and he'll start going off me.",
+              },
+              {
+                label: "What actually supports it, and what does not",
+                text: "For: when I was little, crying usually got \"oh, not again\". Against: Tom stayed up with me until one, and texted first thing to check on me. Nothing he did said I was too much. The only person who went cold afterwards was me.",
+              },
+              {
+                label: "A more complete way to see it",
+                text: "Being seen upset felt exposing, and that was uncomfortable. What Tom actually did was look after me. The belief was expecting him to leave, and I was the one who pulled away.",
+              },
+            ],
+            note: "\"Tom would never leave me\" was the opposite belief, not a balanced one, and it fell over as soon as she read it back. The rewrite only uses things that happened, which is why it held. There is a second, shorter example in the exercise below if you want one.",
+          },
+          {
             id: "belief-record",
             kind: "thoughts",
             prompt: "Take a recent moment when one of these beliefs was running, and pull it apart.",
@@ -242,6 +323,13 @@ export const LETTING_PEOPLE_IN: Week[] = [
               evidence: "For: people have judged me before. Against: she's seen me at my worst before and stayed. She offered, which means she wanted to. I felt worse alone.",
               balanced: "Letting her come would have been uncomfortable, not dangerous. The rule protected me from something she wasn't going to do.",
             },
+          },
+          {
+            id: "real-me-belief-after",
+            kind: "belief",
+            statement: "If they see the real me, they'll leave.",
+            phase: "after",
+            pair: "real-me-belief-before",
           },
         ],
         takeaway: "An old rule can feel like a fact. It is still only a rule, and rules can be tested.",
@@ -306,7 +394,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 1,
         title: "Why closeness feels dangerous",
-        minutes: 14,
+        minutes: 15,
         technique: "Avoidant deactivation",
         intro:
           "Nobody is born wary of closeness. The wariness was learned, and it was learned for good reasons. Today you look at where yours came from.",
@@ -321,6 +409,21 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "This is not about blaming anyone. Most parents did the best they could with what they had. It is about seeing that your guard was built for a place you no longer live.",
             ],
             why: "Mary Ainsworth's research in the 1970s found that infants whose caregivers were consistently uncomfortable with their distress learned to hide it. A 1977 study by Alan Sroufe and Everett Waters found that these infants looked calm while their heart rates showed they were not. Later research traced how such early strategies carry into adult relationships.",
+          },
+          {
+            id: "origins-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia kept to a general picture, as the hint below suggests. Her first go was one line. Then she made it specific, without going anywhere she did not want to go.",
+            steps: [
+              { label: "First go", text: "It was fine. Mum and Dad were just busy." },
+              {
+                label: "Made specific",
+                text: "Dad worked away a lot and Mum had three of us. When I was upset she'd sigh and say \"don't make a fuss, Nadia, I've got enough on.\" I'm the eldest, so I learned to sort myself out and help with my brothers instead. I don't remember anyone being cross. I remember being the easy one.",
+              },
+            ],
+            note: "\"Busy\" was true, and it was also a way of not looking. The second answer does not blame her mum, who was stretched thin. It just shows where \"handle it alone\" was learned, which is all this question asks.",
           },
           {
             id: "needed-someone",
@@ -362,7 +465,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 2,
         title: "Independence as armour",
-        minutes: 13,
+        minutes: 15,
         technique: "Schema work",
         intro:
           "Independence is a strength. Armour is something else: independence you cannot take off, even when you want to. Today you tell them apart.",
@@ -376,6 +479,12 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "Armour looks like independence from outside. From inside, it feels like you cannot let anyone help, cannot let anyone see you struggle, and always keep one foot out of the door. It protects you from being let down, and it also keeps out the things you actually want.",
             ],
             why: "John Bowlby described \"compulsive self-reliance\": a pattern of insisting on doing everything alone, which he saw as a defence against the risk of needing someone who might not be there. Schema therapy describes related patterns around emotional deprivation and mistrust.",
+          },
+          {
+            id: "armour-belief-before",
+            kind: "belief",
+            statement: "If I let someone close, I'll lose myself.",
+            phase: "before",
           },
           {
             id: "armour-sort",
@@ -395,9 +504,34 @@ export const LETTING_PEOPLE_IN: Week[] = [
             after: "Healthy independence is something you can choose to set down. Armour is something you cannot take off. The aim is not to lose your independence. It is to get your choice back.",
           },
           {
+            id: "armour-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia did the sort first. Her first answer to the second question was \"nothing, I'm fine on my own\", which is exactly what armour would say. So she looked at what she had put in each pile and tried again.",
+            steps: [
+              {
+                label: "What it protects me from",
+                text: "Needing someone who turns out to be too busy or too tired for me. Asking and getting a sigh. And ending up like Mum, whose whole life went on everyone else.",
+              },
+              {
+                label: "What it keeps out that I'd actually like",
+                text: "Tom looking after me when I'm ill. Telling Bea, my best friend, the real version of my week, not the funny one. Someone knowing my bad days, not just my good ones.",
+              },
+            ],
+            note: "Everything in her healthy-independence pile can stay: her own friends, her own decisions, her evenings alone, her Tuesday netball. None of it has to go for Tom to come closer. Letting someone in and losing yourself are not the same move.",
+          },
+          {
             id: "armour-reflect",
             kind: "reflect",
             prompt: "What does your armour protect you from? And what does it keep out that you would actually like?",
+          },
+          {
+            id: "armour-belief-after",
+            kind: "belief",
+            statement: "If I let someone close, I'll lose myself.",
+            phase: "after",
+            pair: "armour-belief-before",
           },
         ],
         takeaway: "You can keep your independence and still take the armour off.",
@@ -405,7 +539,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 3,
         title: "Testing people",
-        minutes: 14,
+        minutes: 16,
         technique: "Functional analysis",
         intro:
           "Some people pull away. Others push, to see whether the other person will hold on. Today is about the tests, and the question hidden inside each one.",
@@ -441,6 +575,25 @@ export const LETTING_PEOPLE_IN: Week[] = [
             },
           },
           {
+            id: "tests-belief-before",
+            kind: "belief",
+            statement: "If they really cared, they'd pass my tests.",
+            phase: "before",
+          },
+          {
+            id: "test-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia's most common test is picking a fight. Her first try at the real question was \"why can't he just be on time?\", which is the fight again, not the question. So she asked herself what she had wanted him to say.",
+            steps: [
+              { label: "The test", text: "pick a fight about something small, like Tom being twenty minutes late, when really I'd been looking forward to seeing him all day" },
+              { label: "The real question", text: "\"am I still worth turning up for, now you know me better?\"" },
+              { label: "What usually happens", text: "he says sorry, I stay cold, he goes quiet and leaves early, and I think: see, he doesn't really care" },
+            ],
+            note: "Read the last line again. Tom failed the test because of the test: he was answering the fight, because the question was hidden inside it. Asked straight, it is a question he could actually answer.",
+          },
+          {
             id: "test-script",
             kind: "script",
             prompt: "Decode your most common test.",
@@ -455,13 +608,20 @@ export const LETTING_PEOPLE_IN: Week[] = [
               { key: "result", label: "What usually happens", placeholder: "they get fed up, and I feel proved right" },
             ],
           },
+          {
+            id: "tests-belief-after",
+            kind: "belief",
+            statement: "If they really cared, they'd pass my tests.",
+            phase: "after",
+            pair: "tests-belief-before",
+          },
         ],
         takeaway: "A test is a question in disguise. Ask the question instead.",
       },
       {
         day: 4,
         title: "What leaving costs you",
-        minutes: 12,
+        minutes: 14,
         technique: "Cost ledger",
         intro:
           "Every exit brings relief. The relief is loud and immediate. The cost is quiet and arrives later. Today you add up the cost.",
@@ -475,6 +635,26 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "What it does not register is the long-term price. The relationships that ended before they started. The friends who stopped asking. The version of you that never got to be known.",
             ],
             why: "In learning theory this is negative reinforcement: a behaviour that removes discomfort gets stronger, even when it causes harm later. It is the same mechanism that keeps avoidance going in anxiety problems, and why writing down the costs matters.",
+          },
+          {
+            id: "cost-belief-before",
+            kind: "belief",
+            statement: "Pulling away keeps me safe.",
+            phase: "before",
+          },
+          {
+            id: "ledger-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia's ledger. Her first answer for people was \"nobody really, they just weren't right for me\". Then she wrote the names down.",
+            steps: [
+              { label: "People", text: "Ollie, who I ended it with by text the week he asked me to move in, and Kemi from work, who stopped inviting me out after I cancelled four times in a row" },
+              { label: "Time or chances", text: "most of my twenties, starting over at about month three" },
+              { label: "What it made you believe", text: "that I'm just not built for long relationships" },
+              { label: "What you want back", text: "someone who knows the boring, real version of me and isn't going anywhere" },
+            ],
+            note: "\"They weren't right for me\" may have been true of one of them. Written as a list, the same exit at the same point, again and again, looks less like bad luck and more like the loop.",
           },
           {
             id: "leave-ledger",
@@ -494,6 +674,13 @@ export const LETTING_PEOPLE_IN: Week[] = [
             ],
           },
           {
+            id: "cost-belief-after",
+            kind: "belief",
+            statement: "Pulling away keeps me safe.",
+            phase: "after",
+            pair: "cost-belief-before",
+          },
+          {
             id: "got-away",
             kind: "reflect",
             prompt: "Is there someone you pushed away that you still think about? What would you do differently now?",
@@ -504,7 +691,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 5,
         title: "What pulling away protects",
-        minutes: 14,
+        minutes: 16,
         technique: "Formulation",
         intro:
           "This week you have looked at the triggers, the beliefs, the body, the tests and the costs. Today you put them together into one loop, so you can see where to break it.",
@@ -518,6 +705,22 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "A loop has several places to break it. You have already started on some: noticing the trigger, calming the body, questioning the belief. Next week you practise breaking it at the move itself.",
             ],
             why: "A formulation is the map a therapist builds with a client to show how triggers, thoughts, feelings and behaviours keep each other going. Writing your own is one of the most useful things you can do in self-guided work.",
+          },
+          {
+            id: "loop-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia wrote her loop from the Sunday she left Tom's early. Her first try at the belief was \"I'm just not that into him\". That is where the loop ends up, not the belief that starts it, so she looked again.",
+            steps: [
+              { label: "The trigger", text: "Tom tells me his mum wants to meet me" },
+              { label: "The belief", text: "once people really know me, they find me hard work and go" },
+              { label: "The feeling", text: "trapped, and a bit sick" },
+              { label: "The move", text: "find everything about him irritating and leave early with made-up marking" },
+              { label: "The relief", text: "light, like I can breathe again" },
+              { label: "The cost", text: "he gets hurt and careful around me, and it feels like more proof it was never going to work" },
+            ],
+            note: "With \"I'm not that into him\" in the middle, the loop had no way out except leaving. With the real belief there, she can see three places to break it: the moment he says something close, the tight chest, and the urge to go.",
           },
           {
             id: "my-loop",
@@ -568,7 +771,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 1,
         title: "Ten minutes longer",
-        minutes: 13,
+        minutes: 16,
         technique: "Exposure · tolerance",
         intro:
           "Every time you leave when the feeling peaks, your brain learns that leaving is what made it stop. Today you teach it something new: the feeling passes on its own.",
@@ -585,6 +788,12 @@ export const LETTING_PEOPLE_IN: Week[] = [
             why: "Exposure is one of the most effective techniques in psychology for fear and avoidance. The psychologist Michelle Craske's work on inhibitory learning shows that what matters is discovering that the feared outcome does not happen, which only happens if you stay long enough to find out.",
           },
           {
+            id: "wave-belief-before",
+            kind: "belief",
+            statement: "If I don't get out when the urge peaks, it will just keep building.",
+            phase: "before",
+          },
+          {
             id: "ride-wave",
             kind: "timer",
             title: "Riding the wave",
@@ -599,6 +808,28 @@ export const LETTING_PEOPLE_IN: Week[] = [
             ],
           },
           {
+            id: "ten-more-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia tried it on a Wednesday evening at Tom's. He got his laptop out to look at cottages for a holiday next summer, and she felt the urge to say she was tired and go home.",
+            steps: [
+              {
+                label: "Before: what I predicted",
+                text: "If I stay, the trapped feeling will keep getting worse until I snap at him about something. The urge will get to about 9.",
+              },
+              {
+                label: "After: what actually happened",
+                text: "It got to about 8 while he was scrolling through cottages. I went to the bathroom and did the grounding, and when I came back it was more like 5. Twenty minutes later we were arguing about whether Wales counts as a holiday abroad, and it was about 2. I stayed the night.",
+              },
+              {
+                label: "So: what I learned about the urge",
+                text: "It peaks and drops on its own, and faster than I thought. Leaving was never what made it stop. It just meant I never got to see it stop.",
+              },
+            ],
+            note: "She did not have to feel fine to stay. She stayed with the urge at 8 and found out what it did next. That is the whole exercise, and ten minutes is enough to start.",
+          },
+          {
             id: "ten-more",
             kind: "experiment",
             task: "Next time you feel the urge to leave, end a conversation, go quiet or change the subject when someone is close, stay ten more minutes first.",
@@ -606,13 +837,20 @@ export const LETTING_PEOPLE_IN: Week[] = [
             resultPrompt: "What actually happened? How strong did the urge get, and what happened to it?",
             learnPrompt: "What does this tell you about the urge?",
           },
+          {
+            id: "wave-belief-after",
+            kind: "belief",
+            statement: "If I don't get out when the urge peaks, it will just keep building.",
+            phase: "after",
+            pair: "wave-belief-before",
+          },
         ],
         takeaway: "The urge to leave rises and falls on its own. You do not have to act at the peak.",
       },
       {
         day: 2,
         title: "Naming a return time",
-        minutes: 12,
+        minutes: 13,
         technique: "Communication skill",
         intro:
           "Needing space is fine. Vanishing is what does the damage. Today you learn the sentence that turns one into the other.",
@@ -627,6 +865,19 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "Then keep the promise. The return is what builds trust. Each time you come back when you said you would, the space becomes safer for both of you.",
             ],
             why: "John Gottman's research on couples found that when people are overwhelmed in conflict, a break of at least twenty minutes helps them calm down, but the break works best when both people know it is a pause and not an exit.",
+          },
+          {
+            id: "return-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia wrote hers for the end of a long week, when her usual move is to go quiet until Monday. Her first draft was \"I need some space, I'll be in touch\", which has no way back in it.",
+            steps: [
+              { label: "Why, briefly", text: "recharge after a full-on week at school" },
+              { label: "How you'll come back", text: "ring you" },
+              { label: "When", text: "on Saturday afternoon" },
+            ],
+            note: "\"I'll be in touch\" would have left Tom guessing all weekend. \"Saturday afternoon\" gives him something to hold on to, and gives her something to keep. She rang at four, and he said it was the first Friday night in a while he had not spent wondering what he had done.",
           },
           {
             id: "return-script",
@@ -664,7 +915,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 3,
         title: "Letting someone help",
-        minutes: 12,
+        minutes: 13,
         technique: "Graded exposure",
         intro:
           "For someone who handles everything alone, accepting help is its own kind of exposure. Today you build a ladder, and take the first step up it.",
@@ -696,6 +947,18 @@ export const LETTING_PEOPLE_IN: Week[] = [
             ],
           },
           {
+            id: "help-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia's first pick came from Very hard: letting Tom look after her the next time she is ill. She moved down to Hard, to something she would actually do this week.",
+            steps: [
+              { label: "Who", text: "Tom" },
+              { label: "What", text: "building the bookcase that's been in its box in my hallway since March, and I won't take over halfway through" },
+            ],
+            note: "Very hard can wait. A step she will take this week teaches her more than one she keeps putting off. And the last part, not taking over, is where the real practice is: letting him do it his way, slightly wonky shelf and all.",
+          },
+          {
             id: "help-plan",
             kind: "script",
             prompt: "Pick one from Easy or Hard. Not Very hard, yet.",
@@ -716,7 +979,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 4,
         title: "Saying one true thing",
-        minutes: 13,
+        minutes: 14,
         technique: "Vulnerability practice",
         intro:
           "Intimacy is not built by grand confessions. It is built by small true things, said and received well. Today you say one.",
@@ -730,6 +993,21 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "If you tend to keep things back, you do not need to start with your deepest secret. Start with something slightly truer than you usually say. \"I was nervous about tonight.\" \"I actually really missed you.\" \"That comment hurt a bit.\"",
             ],
             why: "Harry Reis and Phillip Shaver's intimacy process model describes closeness as built through disclosure met with responsiveness. In a 1997 study led by Arthur Aron, pairs of strangers who took turns answering gradually more personal questions for 45 minutes felt markedly closer than pairs who made small talk.",
+          },
+          {
+            id: "true-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia drafted hers for Tom. Her first draft was a joke, which is how she usually says anything that matters.",
+            steps: [
+              { label: "First draft", text: "\"Fair warning, I'm a bit of a nightmare when things are going well, haha.\"" },
+              {
+                label: "Your true thing",
+                text: "\"When you said your mum wanted to meet me, I got scared, and that's why I left early that Sunday. It wasn't the humming.\"",
+              },
+            ],
+            note: "The joke asks him to laugh it off. The true version is small and specific, and it gives him something real to answer. It does not need to be her deepest secret. It only needs to be a little truer than she usually says.",
           },
           {
             id: "true-thing",
@@ -754,7 +1032,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 5,
         title: "The closeness experiment",
-        minutes: 12,
+        minutes: 15,
         technique: "Behavioural experiment",
         intro:
           "Your guard makes predictions about what happens if you move closer. This week's last session is a direct test of one of them.",
@@ -766,6 +1044,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
             body: [
               "\"If I say I missed them, I'll look desperate.\" \"If I stay the whole weekend, I'll feel trapped.\" \"If I plan something next month, I'm locked in.\" These predictions feel like facts because you have always avoided testing them.",
               "Pick one closeness move and try it once. Write down what you predict, then what happens. You may be surprised. If you are not, you have learned something real too.",
+              "Rate the belief below now, before you start. Come back once you have done your move, write down what happened, and rate it again.",
             ],
             why: "Behavioural experiments are a core technique in cognitive behavioural therapy. Testing a prediction in real life tends to shift beliefs more than arguing with them.",
           },
@@ -784,12 +1063,47 @@ export const LETTING_PEOPLE_IN: Week[] = [
             ],
           },
           {
+            id: "closeness-belief-before",
+            kind: "belief",
+            statement: "If I let them get closer, it will go wrong.",
+            phase: "before",
+          },
+          {
+            id: "closeness-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia picked \"Introduce them to a friend\" and asked Tom to come for a drink with Bea, her best friend since university. She rated the belief at 75% before and 45% after.",
+            steps: [
+              {
+                label: "Before: what my guard predicted",
+                text: "It'll be awkward, Bea will find him boring, and afterwards it will feel as if my whole life has his name on it. I believe it about 7 out of 10.",
+              },
+              {
+                label: "After: what actually happened",
+                text: "I was jumpy for the first half hour and kept checking my phone. Then they found out they both hate coriander and spent ten minutes on it. Bea texted me later: \"he's lovely, and you were softer with him\". The next day I had a wobble, a sort of \"this is getting real\" feeling. I told Tom I'd had a nice time instead of going quiet, and the wobble passed.",
+              },
+              {
+                label: "So: what it tells me about the prediction",
+                text: "My guard predicted a disaster and got an awkward half hour. The wobble came, and it went without me doing anything with it. Closer was uncomfortable. It didn't go wrong.",
+              },
+            ],
+            note: "Her result was not perfect, which is what makes it believable. She was still jumpy, and she still had a wobble. What did not happen was the thing her guard predicted.",
+          },
+          {
             id: "closeness-exp",
             kind: "experiment",
             task: "Do the closeness move you picked, once, this week.",
             predictPrompt: "What does your guard predict will happen? How strongly do you believe it, from 0 to 10?",
             resultPrompt: "What actually happened?",
             learnPrompt: "What does that tell you about the prediction?",
+          },
+          {
+            id: "closeness-belief-after",
+            kind: "belief",
+            statement: "If I let them get closer, it will go wrong.",
+            phase: "after",
+            pair: "closeness-belief-before",
           },
           {
             id: "week3-notice",
@@ -811,7 +1125,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 1,
         title: "What you want from closeness",
-        minutes: 13,
+        minutes: 14,
         technique: "ACT · values",
         intro:
           "The part of you that runs has been making a lot of decisions. Today you hear from the part that wants to stay.",
@@ -841,6 +1155,18 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "Freedom within closeness",
               "Not having to be strong all the time",
             ],
+          },
+          {
+            id: "values-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia's first try was \"I want to be close to someone, but I'll probably always want to run.\" The \"but\" let the fear have the last word, so she wrote it again, with both halves allowed.",
+            steps: [
+              { label: "What you want", text: "be known on my bad days, not just my good ones" },
+              { label: "The fear that will come along", text: "scared that I'll be too much" },
+            ],
+            note: "Her want is specific enough to recognise when it happens: Tom making tea after parents' evening was exactly this. And the fear is in the sentence too. It has not gone anywhere. It just is not the one deciding.",
           },
           {
             id: "values-script",
@@ -898,7 +1224,7 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 3,
         title: "Your early warning signs",
-        minutes: 13,
+        minutes: 14,
         technique: "Relapse prevention",
         intro:
           "The urge to run will come back, probably when things are going well. Today you plan for that, while your head is clear.",
@@ -927,6 +1253,19 @@ export const LETTING_PEOPLE_IN: Week[] = [
               "I'm rehearsing how I'd end it",
               "I'm testing them again",
             ],
+          },
+          {
+            id: "relapse-example",
+            kind: "example",
+            person: "Nadia",
+            situation:
+              "Nadia's plan for the next time things with Tom get good. Her first sign was \"when I start thinking about ending it\", until she saw that the fault-finding starts days before that.",
+            steps: [
+              { label: "Your earliest sign", text: "a list of small things about him starting up in my head, like the humming or his slippers" },
+              { label: "What you'll do", text: "do the grounding, reread my loop from week 2, and ask myself what just got closer" },
+              { label: "What you'll say", text: "\"I'm a bit in my head this week. It's not you. Are we still on for Thursday?\"" },
+            ],
+            note: "A mental list of someone's faults is easy to miss, because it feels like noticing rather than doing. That is what makes it a good early sign: it turns up days before anything she would regret.",
           },
           {
             id: "relapse-plan",
@@ -1015,10 +1354,10 @@ export const LETTING_PEOPLE_IN: Week[] = [
       {
         day: 5,
         title: "A letter to your guarded self",
-        minutes: 15,
-        technique: "Integration",
+        minutes: 20,
+        technique: "Integration · skills card",
         intro:
-          "The last session. You write to the part of you that has kept people at a distance, and tell it what you have learned.",
+          "The last session, and the longest, at about twenty minutes. You write to the part of you that has kept people at a distance, and tell it what you have learned. Then you put the skills from these four weeks on one card you can keep. If you are short of time, do the card in a second sitting.",
         blocks: [
           {
             id: "letter-read",
@@ -1041,6 +1380,65 @@ export const LETTING_PEOPLE_IN: Week[] = [
             id: "what-changed",
             kind: "reflect",
             prompt: "What has changed in how you see your pulling away since week 1?",
+          },
+          {
+            id: "skills-card",
+            kind: "skills",
+            title: "Stay, and let them in",
+            skills: [
+              {
+                name: "Write your loop",
+                when: "The warmth suddenly goes flat, or you start finding fault, just as things are going well.",
+                how: "Ask what happened just before; it is often something good. Then name the loop: trigger, belief, feeling, move, relief, cost. Seeing where you are in it shows you where to break it.",
+              },
+              {
+                name: "Back inside the window",
+                when: "Your body says \"too much\": trapped, restless, irritable, or suddenly numb or tired.",
+                how: "Feet on the floor and a slow breath out, then five things you can see, four you can hear, three you can feel, two you can smell, one more slow breath. Nothing needs deciding right now.",
+              },
+              {
+                name: "Ten minutes longer",
+                when: "The urge to leave, go quiet or change the subject peaks while someone is close.",
+                how: "Stay ten more minutes first. Rate the urge from 0 to 10 and watch it rise and fall on its own, without doing anything with it.",
+              },
+              {
+                name: "Naming a return time",
+                when: "You genuinely need space, or you can feel yourself about to vanish.",
+                how: "Take the space and say when you'll be back: \"I need some space to recharge. I'm not going anywhere. I'll call you tomorrow evening.\" Then keep the promise.",
+              },
+              {
+                name: "Ask the question instead",
+                when: "You feel the pull to pick a fight, go cold or be at your worst to see if they stay.",
+                how: "Decode the test: find the real question under it, like \"am I still worth turning up for?\", and ask that, straight.",
+              },
+              {
+                name: "Letting someone help",
+                when: "Someone offers to help, or you are about to struggle on alone out of habit.",
+                how: "One step from Easy or Hard on your ladder: let one person help with one thing, don't take over halfway, and notice how it feels to receive.",
+              },
+              {
+                name: "Saying one true thing",
+                when: "You catch yourself joking, deflecting or keeping something back from someone close.",
+                how: "Say one small thing a little truer than usual, like \"I was nervous about tonight\", and notice how they respond.",
+              },
+            ],
+            prompts: [
+              {
+                key: "signs",
+                label: "My early warning signs that I'm starting to pull away",
+                placeholder: "Start from your list on day 3 of this week. For example: a list of their faults running in my head, or suddenly being very busy.",
+              },
+              {
+                key: "instead",
+                label: "What I'll do instead",
+                placeholder: "Do the grounding, stay ten more minutes, then send a return-time message instead of going quiet.",
+              },
+              {
+                key: "tell",
+                label: "Who I'll tell, and what I'll ask them to do",
+                placeholder: "My closest friend. If I start listing everything that's wrong with someone, she can ask me: did they just get closer?",
+              },
+            ],
           },
         ],
         takeaway: "You can let people in and still be safe. That is the whole point.",

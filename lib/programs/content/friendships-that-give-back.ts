@@ -26,7 +26,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 1,
         title: "Your friendship map",
-        minutes: 13,
+        minutes: 15,
         technique: "Social mapping",
         intro:
           "Most people have never looked at their friendships all at once. Today you draw the map: who is close, who is further out, and who is only there out of habit.",
@@ -40,6 +40,24 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "Trouble usually starts when someone sits in an inner ring out of history or habit, while the way they treat you belongs much further out. Mapping it makes that visible.",
             ],
             why: "The anthropologist Robin Dunbar found that human social networks tend to form layers of roughly 5 intimate friends, 15 close friends and 50 good friends, each layer requiring more time and trust than the one outside it. You have limited room in the inner rings, which is why who sits there matters.",
+          },
+          {
+            id: "map-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace is 33 and works shifts in a busy pharmacy. She drew her map on her phone on a Sunday night, initials only, the way the exercise asks.",
+            steps: [
+              {
+                label: "My inner circle",
+                text: "N (Nell, from my first job), my sister, and J. Then I looked at J again. I haven't told Jess anything hard in about two years. I just listen to hers.",
+              },
+              {
+                label: "Close mainly out of history or habit",
+                text: "J, if I'm honest: fourteen years, since halls at uni. M from my old gym, who I only hear from when she needs a lift. And the uni group chat, which mostly runs because I keep it going.",
+              },
+            ],
+            note: "Her first map put Jess in the inner circle without a second thought, because that is where she has always been. Asking \"would I actually tell her something hard?\" moved her. History kept her in. How the friendship works now did not.",
           },
           {
             id: "inner-circle",
@@ -68,7 +86,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 2,
         title: "Who drains, who restores",
-        minutes: 12,
+        minutes: 14,
         technique: "Energy audit",
         intro:
           "You can tell a lot about a friendship from how you feel on the way home. Today you run an energy audit.",
@@ -101,6 +119,28 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             after: "Now put names next to these in your head. The friend you thought of for \"drains me\" came to mind fast, didn't they?",
           },
           {
+            id: "energy-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace thought back to the last time she saw each friend, and how she felt on the bus home.",
+            steps: [
+              {
+                label: "Restores me most",
+                text: "Nell. We had a curry two weeks ago and I came home feeling like myself. She asked how the restructure at work was going, then asked a follow-up question, then remembered the answer a week later.",
+              },
+              {
+                label: "Drains me most",
+                text: "Jess. Brunch last Saturday was three hours about her landlord and her ex. I mentioned my promotion interview and she said \"oh good luck\" and went straight back to the ex. I spent the evening on the sofa replaying it.",
+              },
+              {
+                label: "The difference in how they treat me",
+                text: "Nell is curious about my life. Jess is fond of me, I think, but mostly needs an audience. With Nell I talk about half the time. With Jess it's more like a tenth.",
+              },
+            ],
+            note: "Her first try at the last line was \"Jess just has more going on at the moment\". That might explain one brunch, not a year of them. What is worth writing down is how each friend treats you, not how busy their life is.",
+          },
+          {
             id: "energy-reflect",
             kind: "reflect",
             prompt: "Which friend restores you most, and which drains you most? What is the difference in how each of them treats you?",
@@ -111,7 +151,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 3,
         title: "The one-sided signs",
-        minutes: 13,
+        minutes: 15,
         technique: "Pattern recognition",
         intro:
           "No friendship is perfectly even. Some are so uneven that you are carrying it alone. Today you learn the signs.",
@@ -125,6 +165,12 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "A one-sided friendship does not even out. You always initiate. You always listen. Your news gets a quick \"aw\" before the conversation swings back to them. When you needed them, they were busy.",
             ],
             why: "The sociologist Alvin Gouldner described the norm of reciprocity in 1960: a near-universal expectation that help and kindness are returned over time. When it is broken repeatedly, people tend to feel used, even when they cannot say exactly why.",
+          },
+          {
+            id: "sensitive-belief-before",
+            kind: "belief",
+            statement: "I'm probably just being too sensitive about this friendship.",
+            phase: "before",
           },
           {
             id: "onesided-signs",
@@ -147,9 +193,34 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             },
           },
           {
+            id: "onesided-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace ticked six of the nine signs for Jess. Then she wrote down the last time she had needed her, facts only.",
+            steps: [
+              {
+                label: "The last time I needed them",
+                text: "In March, when Dad was in hospital for his heart operation. I texted Jess from the hospital car park to say I was scared.",
+              },
+              {
+                label: "What happened",
+                text: "She replied \"oh no!! thinking of you x\". The next morning she asked if I could still look over her CV. She never asked how the operation went. Nell drove over that evening with soup.",
+              },
+            ],
+            note: "For months Grace had told herself she was being oversensitive. Written down, it was not a feeling any more: it was a text, a CV and a question that never came. One bad day does not make a friendship, but a day like that alongside six signs out of nine is worth taking seriously.",
+          },
+          {
             id: "last-needed",
             kind: "reflect",
             prompt: "Think of the last time you needed that friend. What happened?",
+          },
+          {
+            id: "sensitive-belief-after",
+            kind: "belief",
+            statement: "I'm probably just being too sensitive about this friendship.",
+            phase: "after",
+            pair: "sensitive-belief-before",
           },
         ],
         takeaway: "Friendship evens out over time. If it never does, you are not in a friendship, you are providing a service.",
@@ -157,7 +228,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 4,
         title: "Your role in the group",
-        minutes: 12,
+        minutes: 14,
         technique: "Role analysis",
         intro:
           "In most friend groups everyone ends up with a role. Some roles are fun. Some quietly wear you out. Today you name yours.",
@@ -190,6 +261,24 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               few: "That is your job in the group. Ask yourself whether you chose it, or it chose you.",
               many: "You are doing a lot of work to keep the group running. Some of that may be love. Some of it may be fear of what happens if you stop.",
             },
+          },
+          {
+            id: "role-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace is the organiser of her uni group chat: six women, fourteen years. She books the birthday dinners, plans the weekend away every September, and has hosted Christmas dinner four years running.",
+            steps: [
+              {
+                label: "What I think would happen",
+                text: "Probably nothing for a few weeks. Then someone would say \"we should do something!\" and nobody would book it.",
+              },
+              {
+                label: "What I'm afraid would happen",
+                text: "That they'd carry on fine without me and I'd find out from photos. That I'm only in the group because I'm useful.",
+              },
+            ],
+            note: "Her first answer was \"the group would fall apart\", which made stopping sound irresponsible. Splitting it into what she thinks and what she fears showed where the weight really was: not the group, but the fear of being left out. That fear gets tested in week 3.",
           },
           {
             id: "role-stop",
@@ -258,7 +347,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 1,
         title: "Why you give first",
-        minutes: 14,
+        minutes: 16,
         technique: "Schema · self-sacrifice",
         intro:
           "Givers are not born. They are usually made, early, by learning that being useful is the safest way to be loved. Today you look at how you learned it.",
@@ -293,6 +382,21 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             },
           },
           {
+            id: "give-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace ticked four of the rules above. Then she tried to answer the question below, and needed two goes.",
+            steps: [
+              { label: "First go", text: "I don't know. I've always just been like this." },
+              {
+                label: "Second go",
+                text: "When I was nine, Mum started working nights at a care home. I made my brothers' packed lunches and got them to school. Mum would come in and say \"what would I do without you, Gracie?\" and I loved hearing it. I don't remember anyone asking what I needed, and I don't think I'd have known what to say.",
+              },
+            ],
+            note: "\"I've always been like this\" makes the rule sound like her personality. The second go shows a job she was given young, was good at, and was loved for. It does not blame her mum, who was doing her best. It just shows where \"useful equals safe\" came from.",
+          },
+          {
             id: "where-learned",
             kind: "reflect",
             prompt: "When did you first learn that being helpful was the way to be loved or kept safe?",
@@ -304,7 +408,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 2,
         title: "Guilt versus obligation",
-        minutes: 14,
+        minutes: 16,
         technique: "CBT · beliefs",
         intro:
           "Givers often feel guilty whenever they do anything for themselves. Today you learn to tell real guilt, which is useful, from false guilt, which is just the old rules talking.",
@@ -321,6 +425,38 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             why: "The psychoanalyst Karen Horney called it \"the tyranny of the should\": rigid inner rules about how we must be. Cognitive therapy treats \"should\" statements as a common thinking trap, and thought records are the standard way of loosening them.",
           },
           {
+            id: "guilt-belief-before",
+            kind: "belief",
+            statement: "Saying no makes me a bad friend.",
+            phase: "before",
+          },
+          {
+            id: "guilt-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "This year Grace told the group she would not host Christmas dinner, after four years in a row. She filled in a thought record that evening.",
+            steps: [
+              {
+                label: "What happened",
+                text: "I posted in the group chat that I couldn't host this year. Jess replied \"oh. I thought you liked doing it\". Two people put a thumbs up, and then nobody said anything for an hour.",
+              },
+              {
+                label: "What went through your head",
+                text: "They think I'm selfish. I've ruined Christmas. I'm a bad friend.",
+              },
+              {
+                label: "What actually supports it, and what does not",
+                text: "For: Jess sounded put out, and the chat went quiet. Against: I've hosted four years running and nobody has offered once. I told them six weeks ahead. Within the hour, Lou offered to do it at hers. Nobody said anything unkind.",
+              },
+              {
+                label: "A more complete way to see it",
+                text: "Jess is disappointed, and that's uncomfortable. But I didn't break any of my values. Saying no to hosting is not saying no to them.",
+              },
+            ],
+            note: "Her first balanced thought was \"fine, but I'll host next year to make up for it\". That is the old rule in disguise: it still treats the no as a debt. The rewrite lets the no be fair as it stands.",
+          },
+          {
             id: "guilt-record",
             kind: "thoughts",
             prompt: "Take a recent time you felt guilty for not giving a friend something. Pull it apart.",
@@ -330,6 +466,13 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               evidence: "For: she sounded disappointed. Against: I've helped her move twice before. She has other friends and a car. I've been exhausted for weeks. She didn't come to my birthday.",
               balanced: "I disappointed her, which is uncomfortable, but I didn't break any of my values. Resting when I'm exhausted is allowed.",
             },
+          },
+          {
+            id: "guilt-belief-after",
+            kind: "belief",
+            statement: "Saying no makes me a bad friend.",
+            phase: "after",
+            pair: "guilt-belief-before",
           },
           {
             id: "guilt-check",
@@ -347,7 +490,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 3,
         title: "The friend who can't be happy for you",
-        minutes: 13,
+        minutes: 15,
         technique: "Envy and rivalry",
         intro:
           "You can learn more about a friend from how they react to your good news than to your bad. Today is about that moment.",
@@ -377,6 +520,24 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             after: "Notice which kind your draining friend usually gives. And notice which kind you give them.",
           },
           {
+            id: "goodnews-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace got the promotion to pharmacy manager in the spring. Looking back, she noticed she had told Nell that evening, and Jess three weeks later.",
+            steps: [
+              {
+                label: "Who I hide good news from",
+                text: "Jess. I only told her about the promotion because it came up.",
+              },
+              {
+                label: "What happens when I share it",
+                text: "She said \"nice, more money then\" and asked if I'd heard what her manager had said to her. When I ran my first half marathon she said \"rather you than me\". Nell turned up with a cake that said \"Manager\" in wonky icing.",
+              },
+            ],
+            note: "Grace had been telling herself she just forgot to mention things to Jess. She had not forgotten. Without deciding to, she had learned that her good news landed better elsewhere. Noticing that is not disloyal. It is a record of how the friendship works, kept without her realising.",
+          },
+          {
             id: "hide-news",
             kind: "reflect",
             prompt: "Is there a friend you have started hiding good news from? What happens when you share it?",
@@ -387,7 +548,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 4,
         title: "The role you got stuck in",
-        minutes: 13,
+        minutes: 15,
         technique: "Family roles",
         intro:
           "The role you play with friends often started much earlier, at home. Today you trace it back.",
@@ -417,6 +578,21 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             ],
           },
           {
+            id: "family-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace picked \"Looking after a parent or siblings\" and \"Being the easy one\". Then she looked for the same job in her friendships.",
+            steps: [
+              { label: "First go", text: "Not really anywhere. My friends are adults." },
+              {
+                label: "Looking again",
+                text: "Everywhere. I'm the one who notices when someone has gone quiet in the group chat and messages them privately. I book the table so nobody else has to. When Jess has a crisis, I'm the one she rings at midnight, a bit like Mum coming in after a night shift and telling me all about it.",
+              },
+            ],
+            note: "Same job, new places: the packed lunches became the restaurant bookings. Seeing the link does not mean she has to stop caring about people. It means she can choose which parts of the job she still wants.",
+          },
+          {
             id: "same-role",
             kind: "reflect",
             prompt: "Where does that same job show up in your friendships now?",
@@ -427,7 +603,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 5,
         title: "The cost ledger",
-        minutes: 12,
+        minutes: 14,
         technique: "Behavioural audit",
         intro:
           "Givers are good at counting what they owe and bad at counting what it costs them. Today you do the second sum.",
@@ -440,6 +616,19 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "Giving to a one-sided friendship costs time, money and energy, and it also costs you the friendships you did not have room for. Every Friday spent propping up someone who never asks how you are is a Friday you did not spend with someone who would.",
             ],
             why: "Behaviour therapists call this a cost-benefit audit. Writing down the real costs matters because people consistently underweight slow, spread-out costs compared with the immediate discomfort of changing something.",
+          },
+          {
+            id: "ledger-example",
+            kind: "example",
+            person: "Grace",
+            situation: "Grace did the sum for her friendship with Jess. It took her two goes to be honest about the second line.",
+            steps: [
+              { label: "Time", text: "most Sunday evenings on the phone, about two hours, plus the midnight calls" },
+              { label: "Money or favours", text: "£350 lent towards a deposit last year that hasn't come back, two house moves, and a CV I rewrote twice" },
+              { label: "How it makes you feel", text: "useful but invisible, like a very kind helpline" },
+              { label: "What it crowds out", text: "seeing Nell more than once a month, and a quiet Sunday night before a week of early shifts" },
+            ],
+            note: "Her first version of the money line was \"nothing really, it's not about money\". Adding up a year of favours told a different story. Counting the cost is not petty. It is the sum you need in order to decide fairly.",
           },
           {
             id: "ledger",
@@ -487,7 +676,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 1,
         title: "No, without a reason",
-        minutes: 12,
+        minutes: 14,
         technique: "Assertiveness",
         intro:
           "Givers tend to wrap every no in three reasons and an apology. Today you practise a shorter version.",
@@ -501,6 +690,19 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "A kind, plain no does not need a reason. \"I can't make it this time, but have a great night.\" If they push, repeat it calmly, word for word. You do not owe a debate.",
             ],
             why: "The psychologist Manuel Smith's 1975 book When I Say No, I Feel Guilty popularised the \"broken record\" technique: calmly repeating the same short answer instead of justifying it. It is still taught in assertiveness training.",
+          },
+          {
+            id: "no-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Mel, from Grace's old gym, messaged to ask for a lift to the airport at 5am on Saturday, the morning after one of Grace's late shifts. Grace's first draft of a reply was four lines long.",
+            steps: [
+              { label: "A warm opener", text: "Hope the trip is amazing!" },
+              { label: "The no, no reason", text: "I can't do the airport run this time." },
+              { label: "Your broken record line", text: "I can't this time, but have the best week." },
+            ],
+            note: "The first draft said sorry three times and explained the late shift, the early alarm and the slow puncture. That gave Mel three problems to solve, starting with \"I'll buy you a coffee on the way!\" The plain version is just as kind, and gives her nothing to argue with.",
           },
           {
             id: "no-script",
@@ -527,7 +729,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 2,
         title: "Asking for something back",
-        minutes: 12,
+        minutes: 14,
         technique: "Behavioural experiment",
         intro:
           "Givers almost never ask. Which means they never find out who would have said yes. Today you ask for one thing.",
@@ -541,6 +743,18 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "Keep it small and specific. \"Could you come with me to look at a flat on Thursday?\" \"Can I talk to you about something that's been bothering me?\" The answer, and how it is given, is information.",
             ],
             why: "Studies by Francis Flynn and Vanessa Bohns found that people consistently underestimate how likely others are to agree to a request for help, in some experiments by as much as half. Givers tend to assume a no that would never have come.",
+          },
+          {
+            id: "ask-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace decided to ask Jess for something, for the first time in years. Her first draft was \"No worries at all if not, but if you ever had a spare minute at some point, maybe you could help me with something?\"",
+            steps: [
+              { label: "What you'll ask for", text: "come with me to see the flat I'm thinking of buying, and tell me honestly what you think" },
+              { label: "When", text: "this Saturday at eleven" },
+            ],
+            note: "The first draft was so vague and so apologetic that a no would have cost Jess nothing, and a yes would have told Grace nothing. Small, specific and with a time, it is easy to say yes to, and the answer actually means something.",
           },
           {
             id: "ask-script",
@@ -566,7 +780,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 3,
         title: "Fade or conversation",
-        minutes: 14,
+        minutes: 16,
         technique: "Decision skill",
         intro:
           "Not every difficult friendship needs a confrontation, and not every one should quietly fade. Today you decide, friend by friend, which it needs.",
@@ -583,6 +797,12 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             why: "Weighing options against each other before acting, rather than deciding in the heat of the moment, is a core skill in both motivational interviewing and DBT. Writing out the choices makes it much harder for guilt alone to decide.",
           },
           {
+            id: "decide-belief-before",
+            kind: "belief",
+            statement: "Either I put up with it, or I lose the friendship.",
+            phase: "before",
+          },
+          {
             id: "decide-sort",
             kind: "sort",
             prompt: "For each situation, which option usually fits best?",
@@ -597,10 +817,35 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             after: "These are rules of thumb, not laws. You know your friends. The point is to choose deliberately, not to let guilt choose for you.",
           },
           {
+            id: "decide-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Jess said yes to the flat viewing, then cancelled an hour before. That afternoon Grace's verdict was \"end it\". By the next morning it was \"forget it, it's fine\". Then she went through her map properly.",
+            steps: [
+              {
+                label: "Jess: repair",
+                text: "Fourteen years, and she sat with me in A&E all night when I broke my wrist in second year. She may not even see how one-sided it has got, because I have never once told her. One honest conversation first.",
+              },
+              {
+                label: "Mel: fade",
+                text: "We only really talk when she needs a lift or a favour. There's nothing to repair and nothing bad enough to end. Slower replies, and fewer yeses.",
+              },
+            ],
+            note: "Swinging between \"end it\" and \"it's fine\" in one day is the all-or-nothing trap that three options are there to break. With repair, fade and end all on the table, Jess got a conversation instead of a verdict, and Mel got a quiet step back instead of a scene.",
+          },
+          {
             id: "my-decisions",
             kind: "reflect",
             prompt: "Go through the friends on your map who drain you. For each, write repair, fade or end, and one line on why.",
             rows: 6,
+          },
+          {
+            id: "decide-belief-after",
+            kind: "belief",
+            statement: "Either I put up with it, or I lose the friendship.",
+            phase: "after",
+            pair: "decide-belief-before",
           },
         ],
         takeaway: "Repair, fade or end. Choose on purpose, one friend at a time.",
@@ -608,7 +853,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 4,
         title: "The hard talk, scripted",
-        minutes: 15,
+        minutes: 16,
         technique: "DBT · DEAR MAN",
         intro:
           "If a friendship is worth repairing, it probably needs one honest conversation. Today you script it, so it does not come out as a blow-up or a mumble.",
@@ -623,6 +868,20 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "That is DEAR MAN. It sounds formal, but in practice it just stops the conversation sliding into blame or apology.",
             ],
             why: "DEAR MAN comes from Marsha Linehan's Dialectical Behaviour Therapy, where it is taught as a core interpersonal effectiveness skill for asking for what you need while keeping the relationship and your self-respect.",
+          },
+          {
+            id: "dearman-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace wrote her script for Jess. Her first line was \"You only ever think about yourself\", which is a label, so she rewrote it as something Jess could recognise.",
+            steps: [
+              { label: "The facts", text: "I've arranged the last six times we've met up, and when we're together we mostly talk about what's going on with you." },
+              { label: "How you feel", text: "I feel a bit invisible, and I miss how we used to be." },
+              { label: "What you'd like", text: "Could you pick the next place and the date? And when I tell you something, I'd love you to ask me about it." },
+              { label: "Why it helps you both", text: "You've been my friend for fourteen years and I want plenty more. I think it would feel better for both of us if it went both ways." },
+            ],
+            note: "The label has gone, but nothing true has been taken out. \"Six times\" is a fact Jess can check for herself. \"You only think about yourself\" is a verdict she would have spent the whole conversation fighting.",
           },
           {
             id: "dearman-script",
@@ -657,7 +916,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 5,
         title: "The reciprocity experiment",
-        minutes: 12,
+        minutes: 15,
         technique: "Behavioural experiment",
         intro:
           "One clean test of a friendship: stop initiating for a while, and see who reaches out. Today you set it up.",
@@ -670,8 +929,37 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "If you always make the plans and send the first message, you never find out whether the friendship would exist without your effort.",
               "For two weeks, stop initiating with one or two friends. Reply warmly when they get in touch, but do not start the contact yourself. Then see what happens.",
               "Whatever the result, it is useful. If they reach out, the friendship is more two-way than it felt. If they do not, you know how much of it was you.",
+              "Rate the belief below now, before you start. When the two weeks are up, come back to this page, write down what happened, and rate it again.",
             ],
             why: "A behavioural experiment tests a belief by changing what you do and observing the result, a core technique in cognitive behavioural therapy. Here the belief being tested is \"this friendship would carry on without my effort\".",
+          },
+          {
+            id: "recip-belief-before",
+            kind: "belief",
+            statement: "If I stop giving first, nobody will stay.",
+            phase: "before",
+          },
+          {
+            id: "recip-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace ran the experiment with Jess and the uni group chat. For two weeks she started no conversations and booked nothing, and replied warmly to everything that came in. She rated the belief at 85% before and 45% after.",
+            steps: [
+              {
+                label: "Before: who I predicted would get in touch",
+                text: "Nobody in the group will message for the whole two weeks. Jess will only get in touch if she needs something.",
+              },
+              {
+                label: "After: who actually got in touch",
+                text: "The chat went silent for five days, which was horrible. Then Lou messaged to ask if I was okay because I'd \"gone quiet\", and suggested a walk. Sian booked a table for her own birthday, a first. Jess messaged twice: once to ask if I knew a good removal firm, once with a meme at 1am. She didn't ask how I was.",
+              },
+              {
+                label: "So: what I learned",
+                text: "Some of them do come towards me when I stop running everything, especially Lou, who I'd hardly noticed. Jess mostly doesn't. That isn't nobody. It's information about who.",
+              },
+            ],
+            note: "Her result was mixed, and that is what made it believable. The belief said nobody would stay. The evidence said some people would, and showed her which ones.",
           },
           {
             id: "recip-exp",
@@ -680,6 +968,13 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             predictPrompt: "Who do you predict will get in touch, and who won't?",
             resultPrompt: "Who actually got in touch? What happened?",
             learnPrompt: "What does this tell you about those friendships?",
+          },
+          {
+            id: "recip-belief-after",
+            kind: "belief",
+            statement: "If I stop giving first, nobody will stay.",
+            phase: "after",
+            pair: "recip-belief-before",
           },
           {
             id: "week3-notice",
@@ -701,7 +996,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 1,
         title: "What you want from a friend",
-        minutes: 13,
+        minutes: 15,
         technique: "ACT · values",
         intro:
           "You have spent a lot of time on what friends want from you. Today is about what you want from them.",
@@ -715,6 +1010,12 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               "All three are fine. The trouble comes when you give a friendship of use the loyalty of a friendship of character. Knowing what you want from each friend helps you invest in the right places.",
             ],
             why: "Aristotle's account is in the Nicomachean Ethics. Acceptance and Commitment Therapy adds the modern idea of choosing how you act by your values, rather than by guilt or habit.",
+          },
+          {
+            id: "want-belief-before",
+            kind: "belief",
+            statement: "Wanting something back from my friends is selfish.",
+            phase: "before",
           },
           {
             id: "want-values",
@@ -732,6 +1033,18 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             ],
           },
           {
+            id: "want-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace's first draft was \"I want friends who don't need too much from me\". That is about avoiding something, not wanting something, so she tried again.",
+            steps: [
+              { label: "What you want from them", text: "ask about my life and remember the answer, are glad when things go well for me, and sometimes make the plan" },
+              { label: "What you want to give", text: "turns up when it matters and listens properly, but not at midnight before an early shift, and not at the cost of myself" },
+            ],
+            note: "Read back, nothing in her first line is more than she already gives other people every week. That is what \"even over time\" looks like once it is written down.",
+          },
+          {
             id: "want-script",
             kind: "script",
             prompt: "Say it plainly.",
@@ -741,13 +1054,20 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
               { key: "be", label: "What you want to give", placeholder: "turns up, but not at the cost of myself" },
             ],
           },
+          {
+            id: "want-belief-after",
+            kind: "belief",
+            statement: "Wanting something back from my friends is selfish.",
+            phase: "after",
+            pair: "want-belief-before",
+          },
         ],
         takeaway: "You are allowed to want things from a friendship too.",
       },
       {
         day: 2,
         title: "Finding your people",
-        minutes: 13,
+        minutes: 15,
         technique: "Social activation",
         intro:
           "Stepping back from draining friendships leaves space. Today you plan how to fill some of it, slowly and on purpose.",
@@ -777,6 +1097,19 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             ],
           },
           {
+            id: "people-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace's first plan was \"make some new friends\", which is a hope rather than a plan. Then she remembered Lou's walk, and the Saturday running group she had stopped going to.",
+            steps: [
+              { label: "What you'll do", text: "go back to the Saturday morning running group, and stay for the coffee afterwards" },
+              { label: "How often", text: "Saturday" },
+              { label: "One invitation you'll accept", text: "Lou's walk, the next time she suggests one, instead of saying I'm busy" },
+            ],
+            note: "Jeffrey Hall's estimate of around 50 hours to become casual friends means a run and a coffee once a week is a plan measured in months. That is normal. It is not a sign that it isn't working.",
+          },
+          {
             id: "people-plan",
             kind: "script",
             prompt: "Your plan.",
@@ -793,7 +1126,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 3,
         title: "Your early warning signs",
-        minutes: 12,
+        minutes: 14,
         technique: "Relapse prevention",
         intro:
           "Old habits come back, especially when someone needs you. Today you plan for that.",
@@ -823,6 +1156,19 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             ],
           },
           {
+            id: "relapse-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace wrote her plan for a moment she knows is coming: the group chat asking who is booking the September weekend away. Her first sign was \"when I've already said yes\", until she realised something happens before that.",
+            steps: [
+              { label: "Your earliest sign", text: "my thumb already on the booking site before anyone has asked me to do it" },
+              { label: "What you'll do", text: "reply \"let me check and get back to you\", wait a day, and then offer to do one job, not all of them" },
+              { label: "What you'll remember", text: "when I stopped organising, Sian booked her own birthday and Lou came looking for me" },
+            ],
+            note: "\"When I've already said yes\" is too late to use. Going back one step, to before anyone has even asked, gave her time to choose.",
+          },
+          {
             id: "relapse-plan",
             kind: "script",
             prompt: "Your plan.",
@@ -839,7 +1185,7 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 4,
         title: "Letting go well",
-        minutes: 14,
+        minutes: 16,
         technique: "Grief and endings",
         intro:
           "Stepping back from a friendship is a loss, even when it is the right choice. Today you let yourself grieve it, and measure how far you have come.",
@@ -855,9 +1201,40 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             why: "The grief researcher Kenneth Doka coined the term \"disenfranchised grief\" for losses that are not openly acknowledged or supported by others. The end of a friendship is often one of them.",
           },
           {
+            id: "grief-belief-before",
+            kind: "belief",
+            statement: "If I miss them, stepping back must have been a mistake.",
+            phase: "before",
+          },
+          {
+            id: "grief-example",
+            kind: "example",
+            person: "Grace",
+            situation:
+              "Grace had the conversation with Jess. Jess was hurt, then sorry, and was better for about a month before things drifted back. Grace has moved her out of the inner circle: still a friend, no longer the first call.",
+            steps: [
+              {
+                label: "What I'll genuinely miss",
+                text: "Being known by someone since we were nineteen. Her laugh. The two of us in halls eating toast at 2am. Assuming she'd be the one beside me at every big moment.",
+              },
+              {
+                label: "What I'm glad to put down",
+                text: "Sunday nights on the phone. Being the helpline at midnight. Waiting, every single time, for her to ask how I am.",
+              },
+            ],
+            note: "Both lists are true at once. The missing is real, and it is grief for something that mattered, not proof she chose wrong. Grace still sees Jess, less often and mostly with the group, and enjoys her more than she has in years.",
+          },
+          {
             id: "grief-reflect",
             kind: "reflect",
             prompt: "What will you genuinely miss about a friendship you are stepping back from? What are you glad to put down?",
+          },
+          {
+            id: "grief-belief-after",
+            kind: "belief",
+            statement: "If I miss them, stepping back must have been a mistake.",
+            phase: "after",
+            pair: "grief-belief-before",
           },
           {
             id: "drain-final",
@@ -890,10 +1267,10 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
       {
         day: 5,
         title: "A letter to the friend you deserve",
-        minutes: 15,
-        technique: "Integration",
+        minutes: 20,
+        technique: "Integration · skills card",
         intro:
-          "The last session. You write to a friend you have not met yet, or have not recognised, and tell them what you are looking for.",
+          "The last session, and the longest, at about twenty minutes. You write to a friend you have not met yet, or have not recognised, and tell them what you are looking for. Then you put everything you have learned on one card you can keep. If you are short of time, do the card in a second sitting.",
         blocks: [
           {
             id: "letter-read",
@@ -916,6 +1293,65 @@ export const FRIENDSHIPS_THAT_GIVE_BACK: Week[] = [
             id: "what-changed",
             kind: "reflect",
             prompt: "What has changed in how you see your friendships since week 1?",
+          },
+          {
+            id: "skills-card",
+            kind: "skills",
+            title: "Friendship that runs both ways",
+            skills: [
+              {
+                name: "The walk home",
+                when: "You can't tell whether a friendship is good for you, or a new one is just starting.",
+                how: "Notice how you feel on the way home: lighter and more yourself, or smaller and tired. Trust the pattern over several meetings, not one evening.",
+              },
+              {
+                name: "Guilt versus obligation",
+                when: "Guilt hits after you say no, rest, or don't reply straight away.",
+                how: "Ask: did I break one of my values, or did I just not give someone what they wanted? If it's the first, put it right. If it's the second, let it pass.",
+              },
+              {
+                name: "No, without a reason",
+                when: "A friend asks for something you don't want to give, or you're not sure yet.",
+                how: "A warm opener, then a plain no with no reason. If they push, repeat it word for word. Not sure yet? \"Let me check and get back to you.\"",
+              },
+              {
+                name: "Asking for something back",
+                when: "A friendship only runs your way, or you're assuming a no that hasn't come.",
+                how: "Ask for one small, specific thing, with a when. The answer, and how it is given, is information.",
+              },
+              {
+                name: "The reciprocity experiment",
+                when: "You suspect you're the one carrying a friendship.",
+                how: "For two weeks, start no contact and make no plans, but reply warmly. Then see who reaches out.",
+              },
+              {
+                name: "Repair, fade or end",
+                when: "A friendship keeps draining you, and guilt is about to decide for you.",
+                how: "Choose on purpose, one friend at a time. For a repair, script the hard talk with DEAR MAN: the facts, how you feel, one clear ask, and why it helps you both.",
+              },
+              {
+                name: "Finding your people",
+                when: "Stepping back has left space, or you feel lonely.",
+                how: "Pick one thing you do every week with the same people, and say yes to one invitation. Give it the hours: months, not one great evening.",
+              },
+            ],
+            prompts: [
+              {
+                key: "signs",
+                label: "My early warning signs that I'm back to giving first",
+                placeholder: "Start from your list on day 3 of this week. For example: saying yes before I've checked, or being the one who starts every conversation again.",
+              },
+              {
+                key: "instead",
+                label: "What I'll do instead",
+                placeholder: "Reply \"let me check and get back to you\", wait a day, then offer one thing, not everything. And ask for one small thing back.",
+              },
+              {
+                key: "tell",
+                label: "Who I'll tell, and what I'll ask them to do",
+                placeholder: "The friend who restores me most. If I start running everything again, they can ask me: did you choose this, or did it choose you?",
+              },
+            ],
           },
         ],
         takeaway: "You know what a good friend looks like now. Look for it, and be it.",
