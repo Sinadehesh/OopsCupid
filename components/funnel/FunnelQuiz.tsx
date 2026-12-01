@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import QuizEngine from "@/components/funnel/QuizEngine";
 import { funnelQuiz, skuFor } from "@/lib/funnel/registry";
+import type { Playbook, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { currentVia } from "@/lib/creators";
 import {
   trackCheckoutClick,
@@ -14,33 +15,49 @@ import {
   trackShare,
 } from "@/lib/track";
 
+const SITE = "https://www.oopscupid.com";
+
 /**
- * The funnel quiz on a live page, wired to the site's money path:
- * checkout posts only a SKU to /api/checkout (prices are server-side), and
- * what she owns comes from the signed cookie via /api/access, never from
- * localStorage. Answers are saved in localStorage by the engine, so the
- * result is still there when Stripe sends her back through /unlocked.
+ * The funnel quiz on a live page, wired to the site's money path.
+ *
+ * - Checkout posts only a SKU to /api/checkout; prices are server-side.
+ * - What she owns comes from the signed cookie via /api/access.
+ * - The paid content itself (playbooks, script pack) is NOT in this bundle:
+ *   it is fetched from /api/funnel/content, which checks the cookie again.
+ * - Answers are saved in localStorage by the engine, so the result is still
+ *   there when Stripe sends her back through /unlocked.
  */
-export default function FunnelQuiz({ slug }: { slug: string }) {
+export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: ScriptPreviewData }) {
   const quiz = funnelQuiz(slug)!;
   const [owned, setOwned] = useState<string[]>([]);
+  const [content, setContent] = useState<{ playbooks?: Record<string, Playbook> | null; scriptPack?: ScriptPack | null }>();
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/access", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
+    (async () => {
+      try {
+        const res = await fetch("/api/access", { cache: "no-store" });
+        const d = res.ok ? await res.json().catch(() => null) : null;
         if (cancelled || !d) return;
         const reads: string[] = Array.isArray(d.reads) ? d.reads : [];
         const ids: string[] = [];
-        // The €9.99 report unlocks every report on the site, this one included.
-        if (d.premiumReport || reads.includes(slug)) ids.push(quiz.unlock.id);
+        // The €9.99 report unlocks every report on the site, this one included, and a
+        // Quick Read bought here before this page became a funnel quiz still counts.
+        if (d.premiumReport || reads.includes(`${slug}:breakdown`) || reads.includes(slug)) ids.push(quiz.unlock.id);
         if (d.premiumReport || reads.includes(`${slug}:scripts`)) ids.push(quiz.orderBump.id);
+        if (ids.length === 0) return;
         setOwned(ids);
-      })
-      .catch(() => {
+        setPending(true);
+        const c = await fetch(`/api/funnel/content?slug=${encodeURIComponent(slug)}`, { cache: "no-store" });
+        const data = c.ok ? await c.json().catch(() => null) : null;
+        if (!cancelled && data) setContent({ playbooks: data.playbooks, scriptPack: data.scriptPack });
+      } catch {
         /* fail closed: nothing unlocked */
-      });
+      } finally {
+        if (!cancelled) setPending(false);
+      }
+    })();
     return () => {
       cancelled = true;
     };
@@ -54,21 +71,28 @@ export default function FunnelQuiz({ slug }: { slug: string }) {
       );
       const path = `/${slug}`;
       trackCheckoutClick(path, sku);
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sku, returnTo: path, via: currentVia() }),
-      });
-      // The static export (GitHub Pages / the Android app) has no API routes.
-      if (res.status === 404) {
-        window.location.href = `https://www.oopscupid.com${path}`;
+      let res: Response;
+      try {
+        res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sku, returnTo: path, via: currentVia() }),
+        });
+      } catch {
+        throw new Error("Couldn't reach checkout. Check your connection and try again.");
+      }
+      // The static export (GitHub Pages / the Android app) has no API routes: hosts answer
+      // 404 or 405, often with an HTML page. Send her to the website to pay there.
+      const json = (res.headers.get("content-type") ?? "").includes("application/json");
+      if (res.status === 404 || res.status === 405 || !json) {
+        window.location.href = `${SITE}${path}`;
         return;
       }
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.url) throw new Error(data?.error ?? "Checkout is unavailable right now. Please try again.");
       window.location.href = data.url;
-      // Keep the modal busy while the browser leaves for Stripe.
-      await new Promise(() => {});
+      // Keep the button busy while the browser leaves for Stripe; give up after a few seconds.
+      await new Promise((r) => setTimeout(r, 5000));
     },
     [quiz, slug]
   );
@@ -91,10 +115,14 @@ export default function FunnelQuiz({ slug }: { slug: string }) {
     <QuizEngine
       quiz={quiz}
       owned={owned}
+      content={content}
+      contentPending={pending}
+      scriptPreview={preview}
+      notice={owned.includes(quiz.unlock.id) ? "✅ You already have access here. Take the quiz and your full breakdown opens at the end." : undefined}
       onCheckout={onCheckout}
       onEvent={onEvent}
       currency={{ symbol: "€", code: "EUR" }}
-      shareUrl={`https://www.oopscupid.com/${slug}`}
+      shareUrl={`${SITE}/${slug}`}
       guarantee="Not useful? Email us within 7 days for a full refund, no questions asked."
       showFaq={false}
     />

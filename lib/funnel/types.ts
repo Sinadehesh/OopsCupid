@@ -175,6 +175,13 @@ export interface Script {
   firmer: string;
 }
 
+/** The public part of a script pack: scenario names and a few sample first lines, safe to ship to every visitor. */
+export interface ScriptPreviewData {
+  scenarios: { id: string; scenario: string }[];
+  /** First replies by script id, only for the samples shown at checkout. */
+  samples: Record<string, string>;
+}
+
 export interface ScriptPack {
   title: string;
   intro: string;

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { scoreOf, receiptOf, breakdownOf, freeSampleOf, type Answers } from "../../lib/funnel/scoring";
 import type { Counts, OptionKey } from "../../lib/funnel/types";
-import { avoidantQuiz as quiz, avoidantResult, PATTERN_MIN, LEAD_MIN } from "../../lib/funnel/quizzes/avoidant";
+import { avoidantResult, PATTERN_MIN, LEAD_MIN } from "../../lib/funnel/quizzes/avoidant";
+import { avoidantQuiz as quiz } from "./withPaid";
 
 const LETTERS: OptionKey[] = ["A", "B", "C"];
 const RESULT_IDS = ["avoidant", "low-investment", "mixed", "interested"];

@@ -1,5 +1,4 @@
 import type { Counts, QuizDefinition } from "../types";
-import { pickMePlaybooks, clapbackScriptPack } from "./pick-me-products";
 
 // Quiz: "Is My Friend a Pick Me? The Pick-Me Girl Test"
 // Taken ABOUT a friend: "she" is the friend, "you" is the quiz-taker. Nothing identifies the friend,
@@ -291,8 +290,7 @@ export const pickMeQuiz: QuizDefinition = {
       "Plus the 4-question check before you send anything, and 5 calm replies for when she pushes back (“it was just a joke!”)",
     ],
   },
-  playbooks: pickMePlaybooks,
-  scriptPack: clapbackScriptPack,
+  // Paid content is served by /api/funnel/content after an entitlement check: lib/funnel/paid.ts.
   shareMode: "about-friend",
   shareText: "Took the Pick-Me Girl Test about a friend (no names 🤐). Verdict: {title}. Take it about yours (or yourself, if you're brave): {url}",
   faq: [

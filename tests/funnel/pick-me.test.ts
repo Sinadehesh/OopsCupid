@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { scoreOf, receiptOf, breakdownOf, freeSampleOf, type Answers } from "../../lib/funnel/scoring";
 import type { OptionKey } from "../../lib/funnel/types";
-import { pickMeQuiz as quiz, pickMeResult } from "../../lib/funnel/quizzes/pick-me";
+import { pickMeResult } from "../../lib/funnel/quizzes/pick-me";
+import { pickMeQuiz as quiz } from "./withPaid";
 
 const LETTERS: OptionKey[] = ["A", "B", "C"];
 

@@ -1,5 +1,4 @@
 import type { QuizDefinition } from "../types";
-import { makeCanOrWontProducts } from "./can-or-wont-products";
 import { resolveCanOrWont } from "./boyfriend-dumb";
 
 // Quiz: "Is My Girlfriend Dumb… or Just a Silly Goose?" (/quiz/is-my-girlfriend-dumb)
@@ -14,7 +13,6 @@ const opts = (a: string, b: string, c: string) => [
   { key: "C" as const, text: c, points: 0 },
 ];
 
-const products = makeCanOrWontProducts({ he: "she", him: "her", his: "her", himself: "herself", partner: "girlfriend" });
 
 export const girlfriendDumbQuiz: QuizDefinition = {
   id: "is-my-girlfriend-dumb",
@@ -293,8 +291,7 @@ export const girlfriendDumbQuiz: QuizDefinition = {
     pitch:
       "12 word-for-word replies to the lines you keep hearing, from “Why didn't you remind me?” to “I'm just bad at laundry,” each with a calm version and a firmer one for when she tries it twice. Plus the Who-Does-What list to fill in together.",
   },
-  playbooks: products.playbooks,
-  scriptPack: products.scriptPack,
+  // Paid content is served by /api/funnel/content after an entitlement check: lib/funnel/paid.ts.
   faq: [
     {
       q: "Is my girlfriend dumb, or just a silly goose?",

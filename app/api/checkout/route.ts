@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getStripe, siteUrl } from "@/lib/stripe/server";
 import { STRIPE_PRODUCTS, isSku } from "@/lib/stripe/products";
 import { cleanVia } from "@/lib/creators";
+import { isFunnelSlug } from "@/lib/funnel/slugs";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +33,15 @@ export async function POST(req: NextRequest) {
       typeof returnTo === "string" && returnTo.startsWith("/") && !returnTo.startsWith("//")
         ? returnTo
         : "/";
+
+    // A funnel-quiz product only means something on its own quiz page: refuse
+    // the pair before taking money for an entitlement that would be dropped.
+    if (product.grants.breakdown || product.grants.scripts) {
+      const slug = safeReturn.split(/[?#]/)[0].replace(/^\//, "");
+      if (!isFunnelSlug(slug)) {
+        return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+      }
+    }
 
     const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({

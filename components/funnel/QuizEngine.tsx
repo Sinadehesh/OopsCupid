@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import type { CheckoutItem, ExtraSection, FaqItem, Playbook, QuizDefinition, QuizOption, QuizResult, ScriptPack } from "@/lib/funnel/types";
+import type { CheckoutItem, ExtraSection, FaqItem, Playbook, QuizDefinition, QuizOption, QuizResult, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { breakdownOf, fill, freeSampleOf, receiptOf, scoreOf, type Answers, type Breakdown, type Score } from "@/lib/funnel/scoring";
 
 /** Fill {A} {B} {C} {total} from the per-dimension counts (summed). */
@@ -53,6 +53,16 @@ function useMoney() {
 function useTrack() {
   const { onEvent } = useContext(Settings);
   return (event: string, params: Record<string, unknown> = {}) => {
+    // A reload or the return trip from Stripe must not count the same view twice.
+    if (event === "result_view" || event === "paywall_view") {
+      try {
+        const key = `funnel:seen:${event}:${String(params.quiz_id)}:${String(params.result_id)}`;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, "1");
+      } catch {
+        /* private mode: count it */
+      }
+    }
     window.gtag?.("event", event, params);
     try {
       onEvent?.(event, params);
@@ -122,12 +132,15 @@ async function copyText(text: string) {
 }
 
 /** UK/EU buyers must expressly agree to instant access (and losing the 14-day cancellation right). */
+const EU_TZ =
+  /^(Europe|Arctic)\/|^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)$|^Asia\/(Nicosia|Famagusta)$|^Indian\/(Reunion|Mayotte)$|^America\/(Guadeloupe|Martinique|Cayenne|Marigot|St_Barthelemy)$|^(UTC|GMT|Etc\/.+|WET|CET|MET|EET|GB|GB-Eire|Eire|Iceland|Portugal|Poland)$/;
 function inUkOrEu() {
+  // Unknown or privacy-masked time zones count as EU, like the site's consent banner.
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-    return tz.startsWith("Europe/") || tz === "Atlantic/Canary" || tz === "Atlantic/Madeira" || tz === "Atlantic/Azores";
+    return !tz || EU_TZ.test(tz);
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -153,6 +166,14 @@ export interface QuizEngineProps {
   onEvent?: (event: string, params: Record<string, unknown>) => void;
   /** Render the FAQ inside the engine (default true). Hosts that render it server-side pass false. */
   showFaq?: boolean;
+  /** Paid content fetched from the server after an entitlement check. Falls back to quiz.playbooks / quiz.scriptPack. */
+  content?: { playbooks?: Record<string, Playbook> | null; scriptPack?: ScriptPack | null };
+  /** True while that content is being fetched. */
+  contentPending?: boolean;
+  /** Public peek at the script pack (scenario names and sample first lines), used when the pack itself isn't loaded. */
+  scriptPreview?: ScriptPreviewData;
+  /** A short line shown on the intro, e.g. that she already has access here. */
+  notice?: string;
 }
 
 type Stage = "intro" | "questions" | "analysing" | "result";
@@ -169,6 +190,10 @@ export default function QuizEngine({
   currency,
   onEvent,
   showFaq = true,
+  content,
+  contentPending,
+  scriptPreview,
+  notice,
 }: QuizEngineProps) {
   const symbol = currency?.symbol ?? "$";
   const code = currency?.code ?? "USD";
@@ -185,6 +210,10 @@ export default function QuizEngine({
         onEmailCapture={onEmailCapture}
         consent={consent}
         showFaq={showFaq}
+        content={content}
+        contentPending={contentPending}
+        scriptPreview={scriptPreview}
+        notice={notice}
       />
     </Settings.Provider>
   );
@@ -200,9 +229,15 @@ function Engine({
   onEmailCapture,
   consent = "auto",
   showFaq = true,
+  content,
+  contentPending = false,
+  scriptPreview,
+  notice,
 }: QuizEngineProps) {
   const track = useTrack();
-  const trackBeginCheckout = useBeginCheckout();
+  const playbooks = content?.playbooks ?? quiz.playbooks;
+  const pack = content?.scriptPack ?? quiz.scriptPack;
+  const preview = scriptPreview ?? (quiz.scriptPack ? previewFromPack(quiz.scriptPack) : undefined);
   const hasUnlock = unlocked || owned.includes(quiz.unlock.id);
   const hasScripts = owned.includes(quiz.orderBump.id);
   const storageKey = `quiz:${quiz.id}`;
@@ -210,7 +245,7 @@ function Engine({
   const [answers, setAnswers] = useState<Answers>({});
   const [seed, setSeed] = useState(1);
   const [index, setIndex] = useState(0);
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState<false | "unlock" | "scripts">(false);
 
   // Restore a finished or half-finished quiz (e.g. coming back from checkout).
   useEffect(() => {
@@ -268,7 +303,7 @@ function Engine({
 
   return (
     <div className="mx-auto w-full max-w-xl px-4 py-8 text-[#1A1033] print:max-w-none print:py-0" style={{ color: INK }}>
-      {stage === "intro" && <Intro quiz={quiz} onStart={start} />}
+      {stage === "intro" && <Intro quiz={quiz} notice={notice} onStart={start} />}
       {stage === "questions" && (
         <Question quiz={quiz} index={index} seed={seed} answers={answers} onChoose={choose} onBack={back} />
       )}
@@ -279,15 +314,15 @@ function Engine({
           answers={answers}
           unlocked={hasUnlock}
           hasScripts={hasScripts}
+          playbooks={playbooks ?? undefined}
+          pack={pack ?? undefined}
+          preview={preview}
+          contentPending={contentPending}
           shareUrl={shareUrl}
           guarantee={guarantee}
           onEmailCapture={onEmailCapture}
-          onBuy={() => setCheckoutOpen(true)}
-          onBuyScripts={async () => {
-            const item = { item_id: quiz.orderBump.id, item_name: quiz.orderBump.name, price: quiz.orderBump.price };
-            trackBeginCheckout([item]);
-            await onCheckout?.([item], item.price);
-          }}
+          onBuy={() => setCheckoutOpen("unlock")}
+          onBuyScripts={() => setCheckoutOpen("scripts")}
           onRetake={retake}
         />
       )}
@@ -296,6 +331,8 @@ function Engine({
         <CheckoutModal
           quiz={quiz}
           result={scoreOf(quiz, answers).result}
+          mode={checkoutOpen}
+          preview={preview}
           onClose={() => setCheckoutOpen(false)}
           onCheckout={onCheckout}
           needsConsent={consent === "always" || (consent === "auto" && inUkOrEu())}
@@ -307,9 +344,10 @@ function Engine({
 
 /* ---------------------------------------------------------------- intro */
 
-function Intro({ quiz, onStart }: { quiz: QuizDefinition; onStart: () => void }) {
+function Intro({ quiz, notice, onStart }: { quiz: QuizDefinition; notice?: string; onStart: () => void }) {
   return (
     <section className={`${card} bg-[#FFF8EC] p-6 sm:p-8`}>
+      {notice && <p className="mb-4 rounded-lg border-2 border-[#1A1033] bg-[#BFE8C6] px-3 py-2 text-sm font-black">{notice}</p>}
       <p className="inline-block -rotate-2 rounded-lg border-2 border-[#1A1033] bg-[#FFE68A] px-2 py-0.5 text-[11px] font-black uppercase tracking-wider">
         {quiz.introBadge ?? `${quiz.questions.length} questions · about 2 min · free result`}
       </p>
@@ -435,6 +473,10 @@ function Result({
   answers,
   unlocked,
   hasScripts,
+  playbooks,
+  pack,
+  preview,
+  contentPending,
   shareUrl,
   guarantee,
   onEmailCapture,
@@ -446,6 +488,10 @@ function Result({
   answers: Answers;
   unlocked: boolean;
   hasScripts: boolean;
+  playbooks?: Record<string, Playbook>;
+  pack?: ScriptPack;
+  preview?: ScriptPreviewData;
+  contentPending: boolean;
   shareUrl?: string;
   guarantee?: string;
   onEmailCapture?: QuizEngineProps["onEmailCapture"];
@@ -498,13 +544,25 @@ function Result({
 
       {/* Paid breakdown: locked preview or unlocked content */}
       {unlocked ? (
-        <Unlocked quiz={quiz} answers={answers} breakdown={breakdown} playbook={quiz.playbooks?.[result.id]} storageKey={`quiz:${quiz.id}:litmus:${result.id}`} />
+        <Unlocked
+          quiz={quiz}
+          answers={answers}
+          breakdown={breakdown}
+          playbook={playbooks?.[result.id]}
+          pending={contentPending && !playbooks?.[result.id]}
+          storageKey={`quiz:${quiz.id}:litmus:${result.id}`}
+        />
       ) : (
         <Paywall quiz={quiz} result={result} breakdown={breakdown} guarantee={guarantee} onBuy={onBuy} />
       )}
 
-      {quiz.scriptPack && hasScripts && <ScriptPackView pack={quiz.scriptPack} />}
-      {quiz.scriptPack && unlocked && !hasScripts && (
+      {pack && hasScripts && <ScriptPackView pack={pack} />}
+      {!pack && hasScripts && contentPending && (
+        <p className={`${card} p-5 font-black`} aria-live="polite">
+          Opening your script pack…
+        </p>
+      )}
+      {preview && unlocked && !hasScripts && (
         <section className={`${card} bg-[#FFF8EC] p-6 print:hidden`} aria-labelledby="scripts-upsell">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -514,7 +572,7 @@ function Result({
             <BuyButton price={quiz.orderBump.price} onClick={onBuyScripts} />
           </div>
           {quiz.orderBump.pitch && <p className="mt-3 font-semibold">{quiz.orderBump.pitch}</p>}
-          <ScriptPreview pack={quiz.scriptPack} ids={result.bumpPreview} />
+          <ScriptPreview data={preview} ids={result.bumpPreview} />
         </section>
       )}
 
@@ -715,7 +773,7 @@ function ShareButtons({ quiz, result, score, url, text }: { quiz: QuizDefinition
   return (
     <div className="mt-6 grid gap-3 print:hidden sm:grid-cols-2">
       <button type="button" onClick={shareImage} className={`w-full rounded-xl bg-[#FFE68A] px-4 py-3 font-black ${pressable}`}>
-        {state === "saved" ? "Saved! Post it to your story 📲" : "📲 Share my result"}
+        {state === "saved" ? "Your image is downloading 📲" : "📲 Share my result"}
       </button>
       <button type="button" onClick={shareTextOnly} className={`w-full rounded-xl bg-white px-4 py-3 font-black ${pressable}`}>
         {state === "copied" ? "Copied! Paste it in the group chat 💅" : "📋 Copy for the group chat"}
@@ -916,14 +974,22 @@ function Unlocked({
   answers,
   breakdown,
   playbook,
+  pending = false,
   storageKey,
 }: {
   quiz: QuizDefinition;
   answers: Answers;
   breakdown: Breakdown;
   playbook?: Playbook;
+  pending?: boolean;
   storageKey: string;
 }) {
+  if (pending)
+    return (
+      <p className={`${card} p-6 font-black`} aria-live="polite">
+        Opening your breakdown…
+      </p>
+    );
   return (
     <section className={`${card} p-6 print:shadow-none`} aria-labelledby="breakdown-title">
       <div className="flex items-start justify-between gap-3">
@@ -1104,12 +1170,21 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
+/** The public part of a pack: every scenario name, plus sample first lines. */
+export function previewFromPack(pack: ScriptPack, sampleIds: string[] = []): ScriptPreviewData {
+  const ids = new Set([pack.scripts[0]?.id, ...sampleIds].filter(Boolean) as string[]);
+  return {
+    scenarios: pack.scripts.map((sc) => ({ id: sc.id, scenario: sc.scenario })),
+    samples: Object.fromEntries(pack.scripts.filter((sc) => ids.has(sc.id)).map((sc) => [sc.id, sc.first])),
+  };
+}
+
 /** A real peek at the pack: three scenario names and one full first reply. */
-function ScriptPreview({ pack, ids }: { pack: ScriptPack; ids?: string[] }) {
-  const picked = ids?.map((id) => pack.scripts.find((s) => s.id === id)).filter((s): s is ScriptPack["scripts"][number] => !!s) ?? [];
-  const shown = [...picked, ...pack.scripts.filter((s) => !picked.includes(s))].slice(0, 3);
-  const first = shown[0];
-  const rest = pack.scripts.length - shown.length;
+function ScriptPreview({ data, ids }: { data: ScriptPreviewData; ids?: string[] }) {
+  const picked = ids?.map((id) => data.scenarios.find((s) => s.id === id)).filter((s): s is ScriptPreviewData["scenarios"][number] => !!s) ?? [];
+  const shown = [...picked, ...data.scenarios.filter((s) => !picked.includes(s))].slice(0, 3);
+  const first = shown[0] && data.samples[shown[0].id] ? { first: data.samples[shown[0].id] } : undefined;
+  const rest = data.scenarios.length - shown.length;
   return (
     <div className="mt-3 text-sm">
       <p>
@@ -1179,12 +1254,17 @@ function ScriptPackView({ pack }: { pack: ScriptPack }) {
 function CheckoutModal({
   quiz,
   result,
+  mode,
+  preview,
   onClose,
   onCheckout,
   needsConsent,
 }: {
   quiz: QuizDefinition;
   result: QuizResult;
+  /** "unlock": the breakdown with the optional add-on. "scripts": the add-on on its own, after the breakdown. */
+  mode: "unlock" | "scripts";
+  preview?: ScriptPreviewData;
   onClose: () => void;
   onCheckout?: (items: CheckoutItem[], total: number) => void | Promise<void>;
   needsConsent: boolean;
@@ -1199,10 +1279,11 @@ function CheckoutModal({
   const [note, setNote] = useState("");
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  const items: CheckoutItem[] = [
-    { item_id: quiz.unlock.id, item_name: quiz.unlock.name, price: quiz.unlock.price },
-    ...(bump ? [{ item_id: quiz.orderBump.id, item_name: quiz.orderBump.name, price: quiz.orderBump.price }] : []),
-  ];
+  const scriptsItem: CheckoutItem = { item_id: quiz.orderBump.id, item_name: quiz.orderBump.name, price: quiz.orderBump.price };
+  const items: CheckoutItem[] =
+    mode === "scripts"
+      ? [scriptsItem]
+      : [{ item_id: quiz.unlock.id, item_name: quiz.unlock.name, price: quiz.unlock.price }, ...(bump ? [scriptsItem] : [])];
   const total = Math.round(items.reduce((s, i) => s + i.price, 0) * 100) / 100;
 
   useEffect(() => {
@@ -1211,15 +1292,19 @@ function CheckoutModal({
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Back from Stripe can restore this page from the back/forward cache with the button still busy.
+    const onShow = (e: PageTransitionEvent) => e.persisted && setBusy(false);
+    window.addEventListener("pageshow", onShow);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pageshow", onShow);
       document.body.style.overflow = prev;
     };
   }, [onClose]);
 
   const pay = async () => {
     if (needsConsent && !agreed) {
-      setNote("Please tick the box above so we can open your breakdown instantly.");
+      setNote(`Please tick the box above so we can open your ${mode === "scripts" ? "scripts" : "breakdown"} instantly.`);
       return;
     }
     trackBeginCheckout(items);
@@ -1251,21 +1336,33 @@ function CheckoutModal({
       >
         <div className="flex items-start justify-between gap-4">
           <h3 id="checkout-title" className="text-xl font-black leading-tight">
-            Your breakdown is one tap away 👀
+            {mode === "scripts" ? "Know exactly what to say 👀" : "Your breakdown is one tap away 👀"}
           </h3>
           <button type="button" onClick={onClose} aria-label="Close checkout" className="h-9 w-9 shrink-0 rounded-lg border-2 border-[#1A1033] text-lg font-black">
             ×
           </button>
         </div>
 
-        <div className="mt-5 flex items-start justify-between gap-3 rounded-xl border-2 border-[#1A1033] bg-[#FFF8EC] p-4">
-          <div>
-            <p className="font-black">{quiz.unlock.name}</p>
-            {quiz.unlock.subtitle && <p className="mt-1 text-sm opacity-70">{quiz.unlock.subtitle}</p>}
+        {mode === "scripts" ? (
+          <div className="mt-5 rounded-xl border-2 border-[#1A1033] bg-[#FFF8EC] p-4">
+            <div className="flex items-start justify-between gap-3">
+              <p className="font-black">{quiz.orderBump.name}</p>
+              <p className="font-black">{money(quiz.orderBump.price)}</p>
+            </div>
+            {quiz.orderBump.pitch && <p className="mt-1 text-sm">{quiz.orderBump.pitch}</p>}
+            {preview && <ScriptPreview data={preview} ids={result.bumpPreview} />}
           </div>
-          <p className="font-black">{money(quiz.unlock.price)}</p>
-        </div>
+        ) : (
+          <div className="mt-5 flex items-start justify-between gap-3 rounded-xl border-2 border-[#1A1033] bg-[#FFF8EC] p-4">
+            <div>
+              <p className="font-black">{quiz.unlock.name}</p>
+              {quiz.unlock.subtitle && <p className="mt-1 text-sm opacity-70">{quiz.unlock.subtitle}</p>}
+            </div>
+            <p className="font-black">{money(quiz.unlock.price)}</p>
+          </div>
+        )}
 
+        {mode === "unlock" && (
         <label
           className={`mt-4 block cursor-pointer rounded-xl border-[2.5px] border-dashed border-[#1A1033] p-4 transition-colors ${bump ? "bg-[#FFE68A]" : "bg-white hover:bg-[#FFF8EC]"}`}
         >
@@ -1292,10 +1389,11 @@ function CheckoutModal({
                   </span>
                 ))
               )}
-              {quiz.scriptPack && <ScriptPreview pack={quiz.scriptPack} ids={result.bumpPreview} />}
+              {preview && <ScriptPreview data={preview} ids={result.bumpPreview} />}
             </span>
           </span>
         </label>
+        )}
 
         <div className="mt-5 flex items-center justify-between border-t-2 border-[#1A1033] pt-4">
           <span className="font-black">Total</span>

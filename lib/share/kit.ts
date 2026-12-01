@@ -1,3 +1,5 @@
+import { isFunnelSlug } from "@/lib/funnel/slugs";
+import { funnelQuiz } from "@/lib/funnel/registry";
 import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 
@@ -78,6 +80,9 @@ const TYPE_TAGS = "#relationshiptok #quiz #datingadvice #personalityquiz";
 
 function tickEntry(t: (typeof TICK_TESTS)[number]): KitEntry {
   const seconds = t.items.length <= 12 ? 30 : 40;
+  // These pages now run the 12-question quiz (lib/funnel): say so on the pin.
+  const funnel = isFunnelSlug(t.slug) ? funnelQuiz(t.slug) : undefined;
+  const length = funnel ? "Free 2-minute quiz" : `Free ${seconds}-second quiz`;
   const url = `${SITE}/${t.slug}`;
   const pages = chunks(t.items.map((i) => i.text), 4);
   return {
@@ -87,7 +92,7 @@ function tickEntry(t: (typeof TICK_TESTS)[number]): KitEntry {
     emoji: t.emoji,
     bg: t.bg,
     fg: t.fg,
-    badge: `Free ${seconds}-second quiz`,
+    badge: length,
     pinLines: spread(t.items, 4).map((i) => i.text),
     pinStyle: "tick",
     pinMore: `+ ${t.items.length - 4} more inside. How many are true?`,
@@ -97,8 +102,8 @@ function tickEntry(t: (typeof TICK_TESTS)[number]): KitEntry {
       { kind: "end", title: "How many did you get?", sub: "Comment your number 👇 The full quiz is free:" },
     ],
     tiktok: `${t.question} ${t.emoji} Count how many are true and comment your number 👇 The free quiz is on oopscupid.com ${TICK_TAGS}`,
-    pinTitle: `${t.question} Free ${seconds}-second quiz`.slice(0, 100),
-    pinDescription: `${t.seo.description} Take it free at oopscupid.com.`.slice(0, 500),
+    pinTitle: `${t.question} ${length}`.slice(0, 100),
+    pinDescription: `${funnel?.seo?.metaDescription ?? t.seo.description} Take it free at oopscupid.com.`.slice(0, 500),
   };
 }
 

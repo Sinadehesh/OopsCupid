@@ -1,5 +1,5 @@
 import type { Counts, QuizDefinition } from "../types";
-import { makeCanOrWontProducts, type CanOrWontResultId } from "./can-or-wont-products";
+import type { CanOrWontResultId } from "./can-or-wont-products";
 
 // Quiz: "Is My Boyfriend Dumb… or Just Playing Dumb?" (/quiz/is-my-boyfriend-dumb)
 // A = "can, but won't", B = "genuinely can't" (golden retriever), C = "did it". Four results, picked by resolveCanOrWont.
@@ -38,7 +38,6 @@ export function resolveCanOrWont(counts: Counts): CanOrWontResultId {
   return "selective";
 }
 
-const products = makeCanOrWontProducts({ he: "he", him: "him", his: "his", himself: "himself", partner: "boyfriend" });
 
 export const boyfriendDumbQuiz: QuizDefinition = {
   id: "is-my-boyfriend-dumb",
@@ -319,8 +318,7 @@ export const boyfriendDumbQuiz: QuizDefinition = {
     pitch:
       "12 word-for-word replies to the lines you keep hearing, from “Why didn't you remind me?” to “I'm just bad at laundry,” each with a calm version and a firmer one for when he tries it twice. Plus the Who-Does-What list to fill in together.",
   },
-  playbooks: products.playbooks,
-  scriptPack: products.scriptPack,
+  // Paid content (playbooks, script pack) is served by /api/funnel/content after an entitlement check: lib/funnel/paid.ts.
   faq: [
     {
       q: "Is he dumb or playing dumb? The weaponized incompetence test",

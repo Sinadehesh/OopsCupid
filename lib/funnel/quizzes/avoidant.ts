@@ -1,5 +1,4 @@
 import type { Counts, QuizDefinition } from "../types";
-import { avoidantPlaybooks, noChaseScriptPack } from "./avoidant-products";
 
 // Quiz: "Is He Avoidant or Just Not Interested?" (GSC query: "is he avoidant or not interested quiz").
 // Every question has the same three answer types:
@@ -326,8 +325,7 @@ export const avoidantQuiz: QuizDefinition = {
       "Plus the 4-question check before you hit send and 6 bonus one-liners",
     ],
   },
-  playbooks: avoidantPlaybooks,
-  scriptPack: noChaseScriptPack,
+  // Paid content is served by /api/funnel/content after an entitlement check: lib/funnel/paid.ts.
   shareText:
     "Took the “is he avoidant or just not interested” quiz 💀 Got: {title} ({label}). {shareLine}\n\nYou've heard every update, so be honest: is it right? Take it about yours 👉 {url}",
   faq: [

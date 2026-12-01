@@ -5,6 +5,8 @@ import ClusterLinks from "@/components/seo/ClusterLinks";
 import { clusterForQuick } from "@/lib/seo/cluster";
 import { tickTestBySlug } from "@/lib/quizzes/tickTests";
 import { funnelQuiz } from "./registry";
+import { scriptPreviewFor } from "./paid";
+import { isFunnelSlug } from "./slugs";
 
 const baseUrl = "https://www.oopscupid.com";
 
@@ -45,8 +47,8 @@ export function FunnelPage({ slug }: { slug: string }) {
   return (
     <main className="min-h-screen bg-[#FAFAF7]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <FunnelQuiz slug={slug} />
-      <section className="bg-[#FFF4FA] border-t-[2.5px] border-[#1A1033]/10">
+      <FunnelQuiz slug={slug} preview={isFunnelSlug(slug) ? scriptPreviewFor(slug) : undefined} />
+      <section className="bg-[#FFF4FA] border-t-[2.5px] border-[#1A1033]/10 print:hidden">
         <div className="max-w-2xl mx-auto px-5 py-12 text-[#1A1033]">
           <h2 className="text-2xl md:text-3xl font-black leading-tight mb-3">{tick?.seo.about ?? quiz.title}</h2>
           <p className="text-[16px] font-semibold text-[#1A1033]/75 leading-relaxed mb-3">{quiz.seo?.metaDescription ?? quiz.subtitle}</p>
@@ -82,7 +84,8 @@ export function FunnelPage({ slug }: { slug: string }) {
               <FaqJsonLd items={faq.map(({ q, a }) => ({ q, a }))} />
             </>
           )}
-          {cluster && <ClusterLinks {...cluster} heading="Related quizzes" className="mt-10" />}
+          {/* A just-for-fun quiz gets no workbook link: it would read as a non sequitur. */}
+          {cluster && <ClusterLinks {...cluster} program={tick?.fun ? null : cluster.program} heading="Related quizzes" className="mt-10" />}
         </div>
       </section>
     </main>

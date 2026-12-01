@@ -1,3 +1,4 @@
+import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { FLAG_CARDS, type FlagCard } from "@/lib/quizzes/flagGame";
 import { KNOW_QUIZZES, type KnowQuiz } from "@/lib/knowme/knowme";
 import { TICK_GAMES } from "@/lib/quizzes/tickGames";
@@ -104,6 +105,8 @@ function bingoDeck(slug: string): Deck | null {
   // "Stamp everything he's done. Full line = BINGO." keeps only what follows the stamping.
   const rules = game.how.split(/(?<=\.)\s+/).slice(1).join(" ");
   const friends = /friend/.test(slug);
+  // Pages that now run the 12-question quiz instead of the stamp game.
+  const funnel = isFunnelSlug(slug);
   const tags = friends ? "#bingo #friendshiptok #besties #quiz" : "#bingo #relationshiptok #datingadvice #quiz";
   return {
     slug: `bingo-${slug}`,
@@ -114,9 +117,9 @@ function bingoDeck(slug: string): Deck | null {
     slides: [
       { kind: "hook", emoji: t.emoji, title: game.name, sub: `Screenshot the next slide and mark yours. ${rules}`.trim() },
       { kind: "bingo", name: game.name, items: t.items.map((i) => i.text) },
-      { kind: "end", title: "Got a BINGO? 👀", sub: "Comment how many you marked 👇 Play it free, with real stamps:" },
+      { kind: "end", title: "Got a BINGO? 👀", sub: funnel ? "Comment how many you marked 👇 Then take the free 2-minute quiz:" : "Comment how many you marked 👇 Play it free, with real stamps:" },
     ],
-    tiktok: `${game.name} ${t.emoji} Screenshot the card and mark yours. How many did you get? 👇 Play it free on oopscupid.com ${tags}`,
+    tiktok: `${game.name} ${t.emoji} Screenshot the card and mark yours. How many did you get? 👇 ${funnel ? "Take the free quiz" : "Play it free"} on oopscupid.com ${tags}`,
   };
 }
 

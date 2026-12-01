@@ -42,7 +42,9 @@ export interface StripeProduct {
     coaching: boolean;
     /** Unlocks the written read for the one quick test it was bought on. */
     read?: boolean;
-    /** Unlocks the script pack for the one quiz it was bought on. */
+    /** Unlocks the breakdown of the one funnel quiz it was bought on (lib/funnel/slugs.ts). */
+    breakdown?: boolean;
+    /** Unlocks the script pack of the one funnel quiz it was bought on. */
     scripts?: boolean;
   };
 }
@@ -101,14 +103,14 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     amount: 199,
     displayPrice: "€1.99",
     name: "OopsCupid Quiz Breakdown",
-    grants: { premiumReport: false, workbook: false, coaching: false, read: true },
+    grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true },
   },
   "breakdown-scripts": {
     sku: "breakdown-scripts",
     amount: 498,
     displayPrice: "€4.98",
     name: "OopsCupid Quiz Breakdown + Script Pack",
-    grants: { premiumReport: false, workbook: false, coaching: false, read: true, scripts: true },
+    grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true, scripts: true },
   },
   scripts: {
     sku: "scripts",

@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import type { Sku } from "./products";
 import { STRIPE_PRODUCTS } from "./products";
+import { isFunnelSlug } from "@/lib/funnel/slugs";
 
 /**
  * ENTITLEMENTS
@@ -68,8 +69,13 @@ export function mintAccessToken(
     const isGuide = readSlug.startsWith("guides/");
     if ((sku === "guide") === isGuide) reads.add(readSlug);
   }
-  // A script pack is recorded as "<slug>:scripts" for the quiz it was bought on.
-  if (grants.scripts && readSlug && !readSlug.startsWith("guides/")) reads.add(`${readSlug}:scripts`);
+  // A funnel quiz's breakdown and script pack are recorded as "<slug>:breakdown"
+  // and "<slug>:scripts", and only for the funnel quiz page they were bought on,
+  // so neither can open a Quick Read, a guide or another quiz.
+  if (readSlug && isFunnelSlug(readSlug)) {
+    if (grants.breakdown) reads.add(`${readSlug}:breakdown`);
+    if (grants.scripts) reads.add(`${readSlug}:scripts`);
+  }
   const claims: Entitlements = {
     sid: sessionId,
     sku,

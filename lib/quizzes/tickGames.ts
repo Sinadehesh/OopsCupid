@@ -12,6 +12,7 @@
  *    as picked.
  */
 
+import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { TYPE_QUIZZES } from "./typeQuizzes";
 
 export type TickMode = "bingo" | "receipt" | "tier";
@@ -88,6 +89,7 @@ export type Tier = 0 | 1 | 2;
 const TYPE_SLUGS = new Set(TYPE_QUIZZES.map((x) => x.slug));
 
 export function tileBadge(slug: string, fun?: boolean) {
+  if (isFunnelSlug(slug)) return "📝 2 min quiz";
   if (TYPE_SLUGS.has(slug)) return "🔮 which are you";
   const mode = TICK_GAMES[slug]?.mode;
   if (mode === "bingo") return "🎱 bingo";

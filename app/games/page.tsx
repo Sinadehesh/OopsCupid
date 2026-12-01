@@ -5,6 +5,7 @@ import { CHOICE_GAMES } from "@/lib/quizzes/choiceGames";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { VERSUS_GAMES } from "@/lib/quizzes/versus";
 import { TICK_GAMES } from "@/lib/quizzes/tickGames";
+import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { tickTestBySlug } from "@/lib/quizzes/tickTests";
 import MoreQuickTests from "@/components/tick/MoreQuickTests";
 import MerchCard from "@/components/shop/MerchCard";
@@ -30,7 +31,8 @@ const GAMES = [
   ...TYPE_QUIZZES.map((x) => ({ slug: x.slug, title: x.title, emoji: x.emoji, bg: x.bg, line: x.intro, tag: "new · which are you" })),
   ...CHOICE_GAMES.map((g) => ({ slug: g.slug, title: g.title, emoji: g.emoji, bg: g.bg, line: g.intro, tag: `${g.rounds.length} rounds` })),
   ...VERSUS_GAMES.map((g) => ({ slug: g.slug, title: g.title, emoji: g.emoji, bg: g.bg, line: g.intro, tag: "2 players" })),
-  ...Object.entries(TICK_GAMES).map(([slug, g]) => {
+  // The four pages that now run the 12-question quiz are not games any more.
+  ...Object.entries(TICK_GAMES).filter(([slug]) => !isFunnelSlug(slug)).map(([slug, g]) => {
     const t = tickTestBySlug(slug)!;
     return { slug, title: g.name, emoji: t.emoji, bg: t.bg, line: t.question, tag: g.mode === "bingo" ? "bingo" : g.mode === "receipt" ? "receipt" : "tier list" };
   }),

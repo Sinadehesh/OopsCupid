@@ -44,9 +44,25 @@ tap test on one page, point its `app/<slug>/page.tsx` at `TickPage` again.
 
 Amounts are set server-side in `lib/stripe/products.ts` (inline
 `price_data`, like `quick-read` and `guide`), so no Stripe dashboard work is
-needed. After payment `/unlocked` verifies the session and the cookie
-records `<slug>` and/or `<slug>:scripts` in `reads`. The €9.99
-`premium-report` still unlocks everything, these included.
+needed. `/api/checkout` refuses these SKUs on any page that isn't a funnel
+quiz (`lib/funnel/slugs.ts`). After payment `/unlocked` verifies the session
+and the cookie records `<slug>:breakdown` and/or `<slug>:scripts` in
+`reads`, for that funnel page only, so a breakdown can never open a Quick
+Read, a guide or another quiz (`tests/funnel/entitlements.test.ts`). The
+€9.99 `premium-report` still unlocks everything, these included, and a
+Quick Read bought on one of these pages before the switch opens its
+breakdown.
+
+## The paid content never ships to the browser
+
+The quiz definitions the browser loads hold only the free parts. The
+playbooks (7-day plan, decoders) and script packs live in
+`lib/funnel/paid.ts`, which only the server imports. `/api/funnel/content`
+returns them after checking the signed cookie; the page passes the client
+only a public preview (scenario names and the sample first line shown at
+checkout). Never import `lib/funnel/paid.ts` from a client component. To
+check after a build: none of the long strings in the `*-products.ts` files
+should appear under `.next/static`.
 
 ## Rules this copy follows (see also PAID-CONTENT.md)
 

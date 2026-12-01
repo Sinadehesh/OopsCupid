@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { breakdownOf, freeSampleOf, receiptOf, scoreOf } from "../../lib/funnel/scoring";
 import type { Counts, OptionKey, QuizDefinition } from "../../lib/funnel/types";
-import { boyfriendDumbQuiz, resolveCanOrWont } from "../../lib/funnel/quizzes/boyfriend-dumb";
-import { girlfriendDumbQuiz } from "../../lib/funnel/quizzes/girlfriend-dumb";
+import { resolveCanOrWont } from "../../lib/funnel/quizzes/boyfriend-dumb";
+import { boyfriendDumbQuiz, girlfriendDumbQuiz } from "./withPaid";
 import { CAN_OR_WONT_RESULT_IDS } from "../../lib/funnel/quizzes/can-or-wont-products";
 
 // Both Can't-or-Won't editions: structure, the result rule, receipts, products and copy guardrails.
