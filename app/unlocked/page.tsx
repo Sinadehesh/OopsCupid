@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, Loader2, AlertTriangle, CalendarClock, ArrowRight } from "lucide-react";
+import { CheckCircle2, Loader2, AlertTriangle, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { trackPurchase } from "@/lib/track";
 
@@ -19,7 +19,6 @@ function UnlockedInner() {
   const next = params.get("next") || "/";
 
   const [state, setState] = useState<"verifying" | "ok" | "failed">("verifying");
-  const [sku, setSku] = useState<string | null>(null);
 
   useEffect(() => {
     if (!sessionId) {
@@ -38,7 +37,6 @@ function UnlockedInner() {
           // The only event that represents money. Fired here rather than
           // on the button so it counts verified payments, not intents.
           trackPurchase(data.sku ?? "unknown");
-          setSku(data.sku ?? null);
           setState("ok");
           // Local hint for instant UI; the httpOnly cookie is what the
           // server actually trusts.
@@ -56,7 +54,6 @@ function UnlockedInner() {
     })();
   }, [sessionId, next, router]);
 
-  const coaching = sku === "clarity-call" || sku === "reset-program" || sku === "ultimate-bundle";
 
   return (
     <main className="min-h-[70vh] flex items-center justify-center px-6 py-20 bg-[#F7F4ED]">
@@ -79,16 +76,6 @@ function UnlockedInner() {
               Your receipt is on its way by email. Taking you to your report now…
             </p>
 
-            {coaching && (
-              <div className="bg-white border border-[#EC8A66]/30 rounded-2xl p-6 text-left flex gap-4 mb-8">
-                <CalendarClock className="w-6 h-6 text-[#E07850] shrink-0 mt-0.5" />
-                <p className="text-[#3A556C] font-medium text-sm leading-relaxed">
-                  <strong className="block mb-1">Your session still needs booking.</strong>
-                  We&apos;ll email your scheduling link within 24 hours. If it hasn&apos;t arrived,
-                  reply to your Stripe receipt and we&apos;ll sort it immediately.
-                </p>
-              </div>
-            )}
 
             <Link
               href={next}

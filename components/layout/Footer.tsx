@@ -49,7 +49,6 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-[15px] text-[#1A1033] font-black mb-6">Work With Us</h3>
             <ul className="space-y-4">
-              <li><Link href="/coaching" className={linkClass}>1:1 Clarity Coaching</Link></li>
               <li><Link href="/quizzes" className={linkClass}>All Free Quizzes</Link></li>
               <li><Link href="/creators" className={linkClass}>Creators: earn 30%</Link></li>
               <li><Link href="/privacy" className={linkClass}>Privacy Policy</Link></li>

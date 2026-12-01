@@ -1,24 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import { Lock, FileText, ShieldCheck, ArrowRight, AlertTriangle, Heart, Brain, Zap, CheckCircle2, Loader2, Eye, ChevronRight } from "lucide-react";
+import { Lock, FileText, ShieldCheck, AlertTriangle, Heart, Brain, Zap, CheckCircle2, Eye, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import { FIRST_DATE_KIT_META } from "@/lib/kits/meta";
+import CheckoutButton from "@/components/offers/CheckoutButton";
 
-export default function AttractionFreeResult({ profile, onUnlock, isGenerating = false }: { profile: any, onUnlock: () => void, isGenerating?: boolean }) {
-  const [isUnlocking, setIsUnlocking] = useState(false);
+// onUnlock is kept for the caller's signature; payment now goes through CheckoutButton.
+export default function AttractionFreeResult({ profile, isGenerating = false }: { profile: any, onUnlock?: () => void, isGenerating?: boolean }) {
+  // The add-on is opt-in: never pre-ticked (EU/UK consumer law).
   const [bumpAccepted, setBumpAccepted] = useState(false);
 
   // Fallback for demo purposes
   const topTrait = profile?.archetype || "The Empathic Rescuer";
   
-  const handleUnlockClick = () => {
-    setIsUnlocking(true);
-    setTimeout(() => {
-      onUnlock();
-    }, 1500);
-  };
-
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] overflow-hidden font-sans bg-[#020617] selection:bg-rose-500/30">
       
@@ -133,26 +129,22 @@ export default function AttractionFreeResult({ profile, onUnlock, isGenerating =
                   </div>
                   <div>
                     <p className="text-sm font-black text-slate-900 mb-0.5">
-                      <span className="text-amber-600">Wait!</span> Add the 'First Date Cheat Sheet' (+$7)
+                      <span className="text-amber-600">Yes, add</span> {FIRST_DATE_KIT_META.title} (+{STRIPE_PRODUCTS["first-date-kit"].displayPrice})
                     </p>
                     <p className="text-xs font-medium text-slate-600 leading-snug">
-                      Get a simple list of 7 tiny things toxic men do on a first date.
+                      {FIRST_DATE_KIT_META.pitch}
                     </p>
                   </div>
                 </button>
 
                 {/* Main CTA */}
-                <button 
-                  onClick={handleUnlockClick} 
-                  disabled={isUnlocking} 
+                <CheckoutButton
+                  sku={bumpAccepted ? "report-first-date" : "premium-report"}
+                  returnTo="/attraction-patterns/premium"
                   className="w-full h-16 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-xl font-black text-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 disabled:opacity-80 disabled:cursor-not-allowed"
                 >
-                  {isUnlocking ? (
-                    <><Loader2 className="w-6 h-6 animate-spin" /> Preparing File...</>
-                  ) : (
-                    <>Unlock My Master-File <ArrowRight className="w-6 h-6" /></>
-                  )}
-                </button>
+                  Unlock My Master-File · {STRIPE_PRODUCTS[bumpAccepted ? "report-first-date" : "premium-report"].displayPrice}
+                </CheckoutButton>
 
                 {/* Refund policy */}
                 <div className="mt-6 flex items-start gap-3 bg-emerald-50 p-3.5 rounded-xl border border-emerald-100">

@@ -8,8 +8,6 @@ import {
 import RiskGauge from "@/components/report/charts/RiskGauge";
 import SubscaleRadar from "@/components/report/charts/SubscaleRadar";
 import SignalFrequency from "@/components/report/charts/SignalFrequency";
-import CoachingUpsell from "@/components/offers/CoachingUpsell";
-import { scoreToSeverity } from "@/lib/offers/catalog";
 import type { Dossier } from "@/lib/report/dossier";
 import { insightFor, intensityLabel, tierOf } from "@/lib/report/dossier";
 import { hasEvidence } from "@/lib/report/evidence";
@@ -420,7 +418,6 @@ export default function PremiumDossier({
           </section>
         )}
 
-        <CoachingUpsell severity={scoreToSeverity(dossier.score)} topicLabel={dossier.topicLabel ?? "your results"} />
       </main>
     </div>
   );

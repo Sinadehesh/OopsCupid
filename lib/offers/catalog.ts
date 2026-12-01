@@ -5,15 +5,11 @@ import { STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
  * CENTRAL OFFER CATALOG, the value ladder behind every funnel.
  *
  * Ladder logic (ascending commitment):
- *   1. TRIPWIRE, low-ticket PDF playbook (existing Gumroad products)
- *   2. CORE, topic bundle / course (existing Gumroad bundles)
- *   3. COACHING, 1:1 clarity session (highest margin, sold through
- *                  Stripe Checkout by sku)
- *   4. PROGRAM, multi-week coaching program (backend offer, pitched
- *                  on the coaching page and after a clarity session)
+ *   1. The premium report for the quiz (or every report, €19.99)
+ *   2. The Pattern Pass: every report plus all seven programmes (€49)
  *
- * Coaching and the programme are Stripe SKUs. The playbook and course
- * rungs still carry their legacy Gumroad links. Every offer lives here,
+ * Coaching was retired in Dec 2026. The topic playbook and course rungs
+ * below still carry legacy links and are not sold. Every offer lives here,
  * one file to update, every funnel picks it up.
  */
 
@@ -36,41 +32,6 @@ export interface Offer {
   bullets: string[];
   cta: string;
 }
-
-// ── COACHING OFFERS (shared across all topics) ─────────────────────────────
-
-export const CLARITY_CALL: Offer & { sku: Sku } = {
-  id: "clarity-call",
-  sku: "clarity-call",
-  kind: "coaching",
-  name: "60-Minute Clarity Session",
-  tagline: "Your results, decoded live, with a plan you leave with.",
-  price: "€49",
-  anchorPrice: "€120+ typical coaching rate",
-  bullets: [
-    "We walk through your exact quiz results together, no generic advice",
-    "You leave with a written 14-day action plan for your situation",
-    "Ask anything: scripts, boundaries, whether to stay or go",
-    "Video or voice-only; your choice, fully private",
-  ],
-  cta: "Book My Clarity Session",
-};
-
-export const RESET_PROGRAM: Offer & { sku: Sku } = {
-  id: "reset-program",
-  sku: "reset-program",
-  kind: "program",
-  name: "The 4-Week Pattern Reset",
-  tagline: "Four weekly 1:1 sessions to break the cycle for good.",
-  price: "€179",
-  bullets: [
-    "Week 1: map your pattern and its triggers",
-    "Week 2: boundary scripts and live practice",
-    "Week 3: rewire the 'chemistry' that picks the wrong people",
-    "Week 4: your relapse-proof plan, in writing",
-  ],
-  cta: "Start My 4-Week Reset",
-};
 
 // ── TOPIC LADDERS (tripwire + core per quiz topic) ─────────────────────────
 
@@ -327,9 +288,8 @@ export type Severity = "low" | "moderate" | "high";
 export interface OfferStack {
   playbook: Offer;
   course: Offer;
-  coaching: Offer;
   /** Which rung to visually feature, based on result severity. */
-  featured: "playbook" | "course" | "coaching";
+  featured: "playbook" | "course";
 }
 
 /**
@@ -342,8 +302,7 @@ export function getOfferStack(topic: QuizTopic, severity: Severity): OfferStack 
   return {
     playbook: ladder.playbook,
     course: ladder.course,
-    coaching: CLARITY_CALL,
-    featured: severity === "high" ? "coaching" : severity === "moderate" ? "course" : "playbook",
+    featured: severity === "low" ? "playbook" : "course",
   };
 }
 
@@ -356,11 +315,9 @@ export function scoreToSeverity(score: number): Severity {
 
 // ── DECOY-PRICED 3-TIER LADDER ──────────────────────────────────────────────
 //
-// Tier 1 anchors the low end. Tier 2 (report + workbook) is the DECOY:
-// priced deliberately close to Tier 3 so that Tier 3, which adds a €49
-// coaching session for €10 more, reads as the obvious best value.
-// The decoy isn't a trick offer: it's real and buyable; it just makes the
-// comparison easy. One Gumroad product per tier (see docs/MONETIZATION.md).
+// Two real tiers: the report on its own, or the Pattern Pass (every report
+// plus all seven programmes). Coaching was removed in Dec 2026: it is not a
+// service we provide.
 
 export interface DecoyTier {
   offer: Offer;
@@ -393,7 +350,7 @@ export function getDecoyTiers(topic: QuizTopic): DecoyTier[] {
     id: "report-workbook-bundle",
     sku: "report-workbook-bundle",
     kind: "course",
-    name: "Report + Guided Programmes",
+    name: "The Pattern Pass",
     tagline: "The full report plus four-week guided programmes that work on the pattern itself.",
     price: "€49",
     bullets: [
@@ -402,29 +359,12 @@ export function getDecoyTiers(topic: QuizTopic): DecoyTier[] {
       "A written review of each week, based on what you actually wrote",
       "One payment, no subscription, work through it at your own pace",
     ],
-    cta: "Get Report + Workbook",
-  };
-
-  const tier3: Offer = {
-    id: "ultimate-bundle",
-    sku: "ultimate-bundle",
-    kind: "program",
-    name: "The Ultimate Bundle",
-    tagline: "Everything above, plus a live 1:1 session on YOUR results.",
-    price: "€59",
-    bullets: [
-      "Everything in the Report + Workbook tier",
-      `A 60-minute 1:1 Clarity Session (${CLARITY_CALL.price} on its own)`,
-      "A written 14-day action plan you keep",
-      "Priority email access for follow-up questions",
-    ],
-    cta: "Get Everything + Coaching",
+    cta: "Get the Pattern Pass",
   };
 
   return [
     { offer: tier1, role: "base" },
-    { offer: tier2, role: "decoy" },
-    { offer: tier3, role: "best", badge: "Best Value, coaching for €10 more" },
+    { offer: tier2, role: "best", badge: "Most complete" },
   ];
 }
 

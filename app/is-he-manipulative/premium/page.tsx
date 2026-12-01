@@ -3,8 +3,6 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import ManipulationMasterReport from "@/components/report/ManipulationMasterReport";
 import OfferLadder from "@/components/offers/OfferLadder";
-import CoachingUpsell from "@/components/offers/CoachingUpsell";
-import { scoreToSeverity } from "@/lib/offers/catalog";
 import PremiumGate from "@/components/report/PremiumGate";
 import YourAnswersSection from "@/components/report/premium/YourAnswersSection";
 import ProgramOffer from "@/components/program/ProgramOffer";
@@ -78,12 +76,8 @@ export default function ManipulationPremiumPage() {
         <OfferLadder
           topic="manipulation"
           score={score}
-          heading="Your Next Move, Three Ways"
+          heading="Your Next Move"
           subheading="Pick the level of support that matches how serious your results are. One-time payment, no subscription."
-        />
-        <CoachingUpsell
-          severity={scoreToSeverity(score)}
-          topicLabel="the tactics being used on you"
         />
       </>
     </PremiumGate>

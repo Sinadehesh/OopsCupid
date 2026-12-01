@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import CheckoutButton from "@/components/offers/CheckoutButton";
-import CoachingUpsell from "@/components/offers/CoachingUpsell";
 import ProgramOffer from "@/components/program/ProgramOffer";
 
 /** Per-axis explanations at each band, every bar carries its own interpretation. */
@@ -464,8 +463,6 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
             replaced a card that sold Earned Security, an anxiety programme,
             to readers whose result is mostly about pulling away. */}
         <ProgramOffer quizPath="/why-do-i-sabotage-relationships" className="!px-0" />
-        {/* COACHING UPSELL, highest rung of the ladder */}
-        <CoachingUpsell severity="moderate" topicLabel="your sabotage pattern" />
 
         {/* ── CROSS-SELL ── */}
         <div className="bg-white rounded-3xl border-2 border-[#086788] p-8 md:p-12 text-center shadow-md">

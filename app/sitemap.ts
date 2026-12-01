@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/friends",
     "/workbook",
     "/articles",
-    "/coaching",
     "/articles/manipulation-science",
     "/articles/is-my-friend-toxic",
     "/privacy",
@@ -57,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     changeFrequency: "weekly" as const,
     priority:
-      route === "" ? 1 : route === "/things-he-says" || TICK_TESTS.some((t) => route === `/${t.slug}`) ? 0.9 : route === "/coaching" ? 0.9 : 0.7,
+      route === "" ? 1 : route === "/things-he-says" || TICK_TESTS.some((t) => route === `/${t.slug}`) ? 0.9 : 0.7,
   }));
 
   // Every quiz & article funnel comes from the registry, adding a quiz

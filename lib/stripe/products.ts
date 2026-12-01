@@ -14,14 +14,14 @@
 export type Sku =
   | "premium-report"
   | "report-workbook-bundle"
-  | "ultimate-bundle"
-  | "clarity-call"
-  | "reset-program"
   | "quick-read"
   | "guide"
   | "breakdown"
   | "breakdown-scripts"
-  | "scripts";
+  | "scripts"
+  | "programme"
+  | "first-date-kit"
+  | "report-first-date";
 
 export interface StripeProduct {
   sku: Sku;
@@ -46,6 +46,10 @@ export interface StripeProduct {
     breakdown?: boolean;
     /** Unlocks the script pack of the one funnel quiz it was bought on. */
     scripts?: boolean;
+    /** Unlocks the one guided programme it was bought on (/workbook/<slug>). */
+    programme?: boolean;
+    /** Unlocks the First Date Kit (/kits/first-date-kit). */
+    kit?: boolean;
   };
 }
 
@@ -66,20 +70,6 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     name: "The Pattern Pass",
     grants: { premiumReport: true, workbook: true, coaching: false },
   },
-  "ultimate-bundle": {
-    sku: "ultimate-bundle",
-    priceId: "price_1UI5srLxuKpAU8j4bqRDtd4F",
-    displayPrice: "€59",
-    name: "The Ultimate Bundle",
-    grants: { premiumReport: true, workbook: true, coaching: true },
-  },
-  "clarity-call": {
-    sku: "clarity-call",
-    priceId: "price_1UI5scLxuKpAU8j4Kgz2ZjPL",
-    displayPrice: "€49",
-    name: "60-Minute Clarity Session",
-    grants: { premiumReport: false, workbook: false, coaching: true },
-  },
   "quick-read": {
     sku: "quick-read",
     // No dashboard Price: the amount goes to Checkout as inline price_data,
@@ -88,6 +78,30 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     displayPrice: "€8.99",
     name: "Quick Read",
     grants: { premiumReport: false, workbook: false, coaching: false, read: true },
+  },
+  // One guided programme on its own, bought on that programme's page. The
+  // €49 Pattern Pass (report-workbook-bundle) opens all seven.
+  programme: {
+    sku: "programme",
+    amount: 1900,
+    displayPrice: "€19",
+    name: "OopsCupid Guided Programme",
+    grants: { premiumReport: false, workbook: false, coaching: false, programme: true },
+  },
+  // The First Date Kit: €7 on its own, or as the add-on with the attraction report.
+  "first-date-kit": {
+    sku: "first-date-kit",
+    amount: 700,
+    displayPrice: "€7",
+    name: "The First Date Field Kit",
+    grants: { premiumReport: false, workbook: false, coaching: false, kit: true },
+  },
+  "report-first-date": {
+    sku: "report-first-date",
+    amount: 2699,
+    displayPrice: "€26.99",
+    name: "All Reports Unlock + The First Date Field Kit",
+    grants: { premiumReport: true, workbook: false, coaching: false, kit: true },
   },
   guide: {
     sku: "guide",
@@ -120,13 +134,6 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     displayPrice: "€8.99",
     name: "OopsCupid Script Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, scripts: true },
-  },
-  "reset-program": {
-    sku: "reset-program",
-    priceId: "price_1UI5sfLxuKpAU8j4dIM5BeNe",
-    displayPrice: "€179",
-    name: "The 4-Week Pattern Reset",
-    grants: { premiumReport: false, workbook: false, coaching: true },
   },
 };
 

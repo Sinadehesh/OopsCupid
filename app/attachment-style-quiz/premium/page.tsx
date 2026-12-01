@@ -45,9 +45,6 @@ export default function PremiumAttachmentReportPage() {
   const [userData, setUserData] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
   
-  // Coaching States
-  const [isClaiming, setIsClaiming] = useState(false);
-  const [isClaimed, setIsClaimed] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -86,25 +83,6 @@ export default function PremiumAttachmentReportPage() {
 
     fetchData();
   }, []);
-
-  const handleClaimCoaching = async () => {
-    setIsClaiming(true);
-    // Ping API to update lead record
-    try {
-      await fetch('/api/leads/coaching', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: userData?.email || 'unknown', type: 'attachment_coaching' })
-      }).catch(() => console.log("Coaching API mocked successfully."));
-      
-      setTimeout(() => {
-        setIsClaimed(true);
-        setIsClaiming(false);
-      }, 1000);
-    } catch(err) {
-      setIsClaiming(false);
-    }
-  };
 
   if (error) {
     return (
@@ -210,35 +188,6 @@ export default function PremiumAttachmentReportPage() {
               {renderSubcategory("Paternal Dynamic", <Users/>, premiumData.subcategories?.father, userData.profile?.attachment?.father, "#fe5d9f")}
               {renderSubcategory("Romantic Bleed", <Heart/>, premiumData.subcategories?.romantic, userData.profile?.attachment?.romantic, "#dd1c1a")}
               {renderSubcategory("Workplace Bleed", <Briefcase/>, premiumData.subcategories?.work, userData.profile?.attachment?.work, "#06aed5")}
-            </div>
-
-            {/* Coaching Offer */}
-            <div className="bg-white border-2 border-[#f0c808] rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden mt-12">
-              <h2 className="text-3xl md:text-4xl font-black mb-4 text-[#086788]">Stop Guessing. Start Rewiring.</h2>
-              <p className="text-lg font-medium text-[#086788]/80 mb-6">
-                You have the data. Now you need execution. This isn't a fluffy therapy session to talk about your feelings. This is a tactical, 1-on-1 coaching session based on your exact profile above to give you behavioral steps you can use today.
-              </p>
-            
-              <div className="flex items-center gap-4 mb-8">
-                <span className="text-5xl font-black text-[#086788]">Free</span>
-                <div className="flex flex-col">
-                  <span className="text-sm font-black text-[#dd1c1a] uppercase tracking-widest">Included With Premium</span>
-                </div>
-              </div>
-
-              {isClaimed ? (
-                <div className="bg-[#06aed5]/10 border border-[#06aed5]/30 p-6 rounded-xl flex items-center gap-4">
-                  <CheckCircle2 className="w-8 h-8 text-[#06aed5] shrink-0" />
-                  <div>
-                    <p className="font-black text-[#086788] text-lg">Request Confirmed!</p>
-                    <p className="text-sm font-medium text-[#086788]/80">We've updated your file. Check your email shortly for scheduling instructions.</p>
-                  </div>
-                </div>
-              ) : (
-                <button onClick={handleClaimCoaching} disabled={isClaiming} className="w-full min-h-[64px] bg-[#f0c808] text-[#086788] rounded-xl font-black text-xl transition-all shadow-md hover:-translate-y-1 flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer">
-                  {isClaiming ? "Sending Request..." : "Yes, I'm Interested In Coaching"} <Zap className="w-6 h-6" />
-                </button>
-              )}
             </div>
 
             {/* Final Push Cross-Sell */}

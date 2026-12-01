@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getAI, aiModel, aiConfigured, aiProviderName } from "@/lib/ai/client";
 import { programBySlug } from "@/lib/programs/registry";
 import { tidy } from "@/lib/ai/tidy";
-import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
+import { ACCESS_COOKIE, readAccessToken, ownsProgramme } from "@/lib/stripe/access";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -169,7 +169,7 @@ export async function POST(req: NextRequest) {
   // cheapest conversion lever on the site. It still needs at least two
   // days of her own writing (checked below), so it cannot be run empty.
   const claims = readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value);
-  if (week > 1 && !claims?.workbook) {
+  if (week > 1 && !ownsProgramme(claims, workbook)) {
     return NextResponse.json({ error: "This review is part of the workbook bundle." }, { status: 402 });
   }
 

@@ -90,7 +90,7 @@ export interface Dossier {
   plan: ActionStep[];
   /** Answers to the questions a buyer asks after reading. */
   faq?: { q: string; a: string }[];
-  /** Phrase the coaching upsell uses, e.g. "his pattern of stonewalling". */
+  /** Phrase used when naming her result in offers, e.g. "his pattern of stonewalling". */
   topicLabel?: string;
   /**
    * The buyer's own answers, quoted back. Optional only because not every

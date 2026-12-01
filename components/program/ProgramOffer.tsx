@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { programForQuiz } from "@/lib/programs/registry";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
  * The next step after a report: the programme that works on what the
@@ -42,14 +43,19 @@ export default function ProgramOffer({ quizPath, className = "" }: { quizPath: s
               className="inline-flex items-center justify-center gap-2 text-white font-extrabold text-lg px-8 py-4 rounded-2xl" style={{ backgroundColor: p.accent }}>
               Start week 1, free <ArrowRight className="w-5 h-5" />
             </Link>
-            <CheckoutButton sku="report-workbook-bundle" returnTo={`/workbook/${p.slug}`}
+            <CheckoutButton sku="programme" returnTo={`/workbook/${p.slug}`}
               className="inline-flex items-center justify-center gap-2 bg-white border-2 border-slate-200 text-slate-800 font-extrabold text-lg px-8 py-4 rounded-2xl hover:border-slate-400 disabled:opacity-70">
-              All 4 weeks + 6 more programmes · €49
+              All 4 weeks · {STRIPE_PRODUCTS.programme.displayPrice}
             </CheckoutButton>
           </div>
-          <p className="text-xs font-bold text-slate-400 mt-4">
-            The Pattern Pass: €49 opens all 7 programmes, and each new one as it opens. One payment, 7-day refund.
-          </p>
+          <div className="text-sm font-bold text-slate-500 mt-4">
+            Or get{" "}
+            <CheckoutButton sku="report-workbook-bundle" returnTo={`/workbook/${p.slug}`} compact
+              className="inline font-extrabold underline underline-offset-4 text-slate-800 disabled:opacity-70">
+              the Pattern Pass: all 7 programmes + every report, {STRIPE_PRODUCTS["report-workbook-bundle"].displayPrice}
+            </CheckoutButton>
+            . One payment, 7-day refund.
+          </div>
         </div>
       </div>
     </section>

@@ -29,6 +29,19 @@ assert.deepEqual(reads("quick-read", "is-he-a-player"), ["is-he-a-player"]);
 assert.deepEqual(reads("guide", "guides/some-guide"), ["guides/some-guide"]);
 assert.deepEqual(reads("guide", "is-he-a-player"), [], "a guide still cannot open a test read");
 
+// A single programme opens only that programme; the kit opens the kit.
+const { ownsProgramme } = await import("../../lib/stripe/access");
+assert.deepEqual(reads("programme", "workbook/hold-steady"), ["programmes/hold-steady"]);
+const prog = readAccessToken(mintAccessToken("cs_p", "programme", null, "workbook/loving-someone-who-pulls-away"));
+assert.equal(ownsProgramme(prog, "loving-someone-who-pulls-away"), true);
+assert.equal(ownsProgramme(prog, "earned-security"), false, "one programme does not open another");
+assert.equal(prog?.workbook, false);
+assert.deepEqual(reads("programme", "is-he-avoidant"), [], "a programme bought off a programme page records nothing");
+assert.deepEqual(reads("first-date-kit", "kits/first-date-kit"), ["kits/first-date-kit"]);
+const bundle = readAccessToken(mintAccessToken("cs_k", "report-first-date", null, "attraction-patterns/premium"));
+assert.equal(bundle?.premiumReport, true);
+assert.ok(bundle?.reads?.includes("kits/first-date-kit"));
+
 // Purchases add up.
 assert.deepEqual(reads("scripts", "is-he-avoidant", ["is-he-avoidant:breakdown"]).sort(), ["is-he-avoidant:breakdown", "is-he-avoidant:scripts"]);
 

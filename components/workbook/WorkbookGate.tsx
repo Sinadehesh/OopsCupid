@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Lock, Loader2, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
  * WORKBOOK GATE
@@ -29,6 +30,7 @@ export default function WorkbookGate({
   programTitle = "the workbook",
   lockedWeeks = "Weeks 2 to 6",
   lockedCount = "35 more daily exercises",
+  programSlug,
 }: {
   week: number;
   children: React.ReactNode;
@@ -37,6 +39,8 @@ export default function WorkbookGate({
   programTitle?: string;
   lockedWeeks?: string;
   lockedCount?: string;
+  /** The programme being read: a single-programme purchase opens just this one. */
+  programSlug?: string;
 }) {
   const [status, setStatus] = useState<"checking" | "granted" | "denied">(
     week <= FREE_WEEKS ? "granted" : "checking"
@@ -59,7 +63,9 @@ export default function WorkbookGate({
           return;
         }
         const data = await res.json().catch(() => ({}));
-        if (!cancelled) setStatus(data?.workbook ? "granted" : "denied");
+        const reads: string[] = Array.isArray(data?.reads) ? data.reads : [];
+        const owns = data?.workbook || (programSlug ? reads.includes(`programmes/${programSlug}`) : false);
+        if (!cancelled) setStatus(owns ? "granted" : "denied");
       } catch {
         if (!cancelled) setStatus("denied");
       }
@@ -68,7 +74,7 @@ export default function WorkbookGate({
     return () => {
       cancelled = true;
     };
-  }, [week]);
+  }, [week, programSlug]);
 
   if (status === "checking") {
     return (
@@ -94,17 +100,15 @@ export default function WorkbookGate({
             The rest of {programTitle}
           </h1>
           <p className="text-slate-600 font-medium leading-relaxed mb-7">
-            Week 1 is free and yours to keep. {lockedWeeks} are part of the
-            bundle, which also opens every other programme on the site and your
-            full report.
+            Week 1 is free and yours to keep. Open {lockedWeeks.toLowerCase()} of
+            this programme on its own, or get the Pattern Pass: all seven
+            programmes and every report.
           </p>
 
           <ul className="space-y-2.5 mb-8">
             {[
               `${lockedWeeks}, ${lockedCount}`,
               "A written review of each week, quoting what you wrote",
-              "Every other programme on the site, as each one opens",
-              "Your complete premium report",
               "A year of access on this device, one payment, no subscription",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-sm font-semibold text-slate-700">
@@ -114,12 +118,23 @@ export default function WorkbookGate({
             ))}
           </ul>
 
+          {programSlug && (
+            <CheckoutButton
+              sku="programme"
+              returnTo={returnTo ?? `/workbook/${programSlug}`}
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl transition-all shadow-md hover:-translate-y-0.5 disabled:opacity-70"
+            >
+              Unlock this programme · {STRIPE_PRODUCTS.programme.displayPrice}
+            </CheckoutButton>
+          )}
           <CheckoutButton
             sku="report-workbook-bundle"
             returnTo={returnTo ?? "/workbook"}
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl transition-all shadow-md hover:-translate-y-0.5 disabled:opacity-70"
+            className={programSlug
+              ? "mt-3 w-full inline-flex items-center justify-center gap-2 bg-white border-2 border-[#EC8A66] text-[#E07850] font-extrabold text-base py-3.5 rounded-2xl disabled:opacity-70"
+              : "w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl transition-all shadow-md hover:-translate-y-0.5 disabled:opacity-70"}
           >
-            Unlock the full workbook, €49
+            The Pattern Pass: all 7 programmes + every report · {STRIPE_PRODUCTS["report-workbook-bundle"].displayPrice}
           </CheckoutButton>
 
           <p className="text-xs font-bold text-slate-400 mt-4 text-center">

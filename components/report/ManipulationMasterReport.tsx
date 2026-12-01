@@ -170,7 +170,7 @@ export default function ManipulationMasterReport({ data }: any) {
         </div>
       </div>
 
-      {/* Offer ladder + coaching are appended by the premium page itself. */}
+      {/* The offer ladder is appended by the premium page itself. */}
     </div>
   );
 }

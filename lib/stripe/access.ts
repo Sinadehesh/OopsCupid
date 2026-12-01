@@ -72,6 +72,11 @@ export function mintAccessToken(
   // A funnel quiz's breakdown and script pack are recorded as "<slug>:breakdown"
   // and "<slug>:scripts", and only for the funnel quiz page they were bought on,
   // so neither can open a Quick Read, a guide or another quiz.
+  // A single programme is recorded as "programmes/<slug>", for the programme
+  // page it was bought on (the checkout route only allows live programmes).
+  const programme = readSlug?.match(/^workbook\/([a-z0-9-]+)/)?.[1];
+  if (grants.programme && programme) reads.add(`programmes/${programme}`);
+  if (grants.kit) reads.add(`kits/first-date-kit`);
   if (readSlug && isFunnelSlug(readSlug)) {
     if (grants.breakdown) reads.add(`${readSlug}:breakdown`);
     if (grants.scripts) reads.add(`${readSlug}:scripts`);
@@ -126,6 +131,12 @@ export const ACCESS_COOKIE_OPTIONS = {
   path: "/",
   maxAge: TTL_DAYS * 24 * 60 * 60,
 };
+
+/** Can this visitor use weeks 2-4 of a programme? The Pattern Pass, or that programme on its own. */
+export function ownsProgramme(claims: Entitlements | null, slug: string): boolean {
+  if (!claims) return false;
+  return claims.workbook || Boolean(claims.reads?.includes(`programmes/${slug}`));
+}
 
 /** Can this visitor see the written read for a quick test? */
 export function canRead(claims: Entitlements | null, slug: string): boolean {

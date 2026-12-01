@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { Download, Share2, ShieldAlert, EyeOff, FileText, Video, ArrowRight, Target, BrainCircuit, Activity, Search, AlertOctagon, Zap, ShieldQuestion, Fingerprint, CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
-import CoachingUpsell from "@/components/offers/CoachingUpsell";
 import SignalFrequency from "@/components/report/charts/SignalFrequency";
 
 /**
@@ -80,7 +79,6 @@ const SEVERITY = (score: number) =>
 
 export default function PremiumReport({ data, handleShare }: { data: any, handleShare: any }) {
   const [mounted, setMounted] = useState(false);
-  const [zoomStatus, setZoomStatus] = useState<"idle" | "loading" | "booked">("idle");
   
   useEffect(() => setMounted(true), []);
 
@@ -111,28 +109,6 @@ export default function PremiumReport({ data, handleShare }: { data: any, handle
     if (score >= 20) return "bg-rose-50 border-rose-100";
     if (score >= 15) return "bg-orange-50 border-orange-100";
     return "bg-emerald-50 border-emerald-100";
-  };
-
-  // Live Audit Booking Handler
-  const handleZoomBooking = async () => {
-    setZoomStatus("loading");
-    
-    try {
-      // Secretly save the booking request to the database
-      const targetEmail = data?.email || "anonymous_audit@oopscupid.com"; // Fallback if email wasn't passed directly in data
-      await fetch('/api/leads/coaching', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: targetEmail })
-      });
-    } catch (err) {
-      console.error("Booking error", err);
-    }
-    
-    // Artificial 1.5s delay so the user feels the "processing" happen
-    setTimeout(() => {
-      setZoomStatus("booked");
-    }, 1500);
   };
 
   return (
@@ -370,13 +346,6 @@ export default function PremiumReport({ data, handleShare }: { data: any, handle
       {/* UPSELLS (BOTTOM PLACEMENT FOR HIGH CONVERSION) */}
       {/* ========================================================= */}
       <div className="border-t-[1px] border-slate-200 pt-20 pb-10 print:hidden">
-        {/* A "Detective Playbook" ($10.99, "was $49") and a call with "our
-            clinical experts" stood here. The playbook does not exist and its
-            button did nothing; nobody on the calls is a clinician. Both were
-            shown to people who had just paid. The real coaching offer is
-            below. */}
-        {/* COACHING UPSELL, highest rung of the ladder */}
-        <CoachingUpsell topicLabel="your attraction pattern" />
 
         {/* ECOSYSTEM LOOP */}
         <div className="bg-rose-50 border-2 border-rose-100 rounded-[2.5rem] p-12 text-center relative overflow-hidden">

@@ -6,8 +6,6 @@ import {
   TrendingUp, ChevronDown, Star, CheckCircle2, BookOpen, Zap, Lock,
   BarChart3, Fingerprint, ClipboardCheck,
 } from "lucide-react";
-import CoachingUpsell from "@/components/offers/CoachingUpsell";
-import { scoreToSeverity } from "@/lib/offers/catalog";
 import RiskGauge from "@/components/report/charts/RiskGauge";
 import SubscaleRadar from "@/components/report/charts/SubscaleRadar";
 import SignalFrequency from "@/components/report/charts/SignalFrequency";
@@ -651,11 +649,6 @@ export default function InfidelityPremiumReport({ data }: { data: ReportData }) 
             until then. */}
         <ProgramOffer quizPath="/is-he-cheating" className="!px-0" />
 
-        {/* COACHING UPSELL, highest-margin rung of the ladder */}
-        <CoachingUpsell
-          severity={scoreToSeverity(data.score)}
-          topicLabel="his behavior and your options"
-        />
 
         {/* CLOSING SEAL */}
         <div className={`${cfg.bg} rounded-[32px] p-8 text-center border ${cfg.border} relative overflow-hidden`}>

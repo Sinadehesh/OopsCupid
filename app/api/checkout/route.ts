@@ -3,6 +3,7 @@ import { getStripe, siteUrl } from "@/lib/stripe/server";
 import { STRIPE_PRODUCTS, isSku } from "@/lib/stripe/products";
 import { cleanVia } from "@/lib/creators";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
+import { programBySlug } from "@/lib/programs/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,13 @@ export async function POST(req: NextRequest) {
       const slug = safeReturn.split(/[?#]/)[0].replace(/^\//, "");
       if (!isFunnelSlug(slug)) {
         return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+      }
+    }
+
+    if (product.grants.programme) {
+      const slug = safeReturn.match(/^\/workbook\/([a-z0-9-]+)/)?.[1];
+      if (!slug || programBySlug(slug)?.status !== "live") {
+        return NextResponse.json({ error: "Choose a programme first." }, { status: 400 });
       }
     }
 

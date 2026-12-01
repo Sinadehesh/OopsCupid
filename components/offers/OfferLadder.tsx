@@ -19,13 +19,13 @@ const KIND_LABEL = {
 } as const;
 
 /**
- * DECOY-PRICED 3-TIER LADDER (see lib/offers/catalog.ts getDecoyTiers).
+ * TWO-TIER LADDER (see lib/offers/catalog.ts getDecoyTiers).
  *
  * Psychology at work:
  * - No invented "bought separately" or strike-through figures: each
  *   tier shows only the price Stripe actually charges.
- * - DECOY EFFECT: Tier 2 at €49 exists to be compared away: Tier 3 adds
- *   a €49 coaching session for €10 more, making it the obvious pick.
+ * - Two real tiers: the report, or the Pattern Pass with every report and
+ *   all seven programmes. Coaching was retired in Dec 2026.
  * - SEVERITY FRAMING: a small "matched to your score" tag personalizes
  *   the recommendation without changing the honest default (best value).
  */
@@ -54,7 +54,7 @@ export default function OfferLadder({
         <p className="text-slate-500 font-medium text-lg max-w-2xl mx-auto">{subheading}</p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6 items-stretch">
+      <div className="grid md:grid-cols-2 gap-6 items-stretch">
         {tiers.map(({ offer, role, badge }) => {
           const featured = role === "best";
           const Icon = KIND_ICON[offer.kind];

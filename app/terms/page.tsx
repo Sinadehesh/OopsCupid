@@ -94,13 +94,8 @@ export default function TermsPage() {
             paid with. Refunds go back to your original payment method, usually within 5 to 10 business days.
           </p>
 
-          <h3>7.3 Coaching Sessions</h3>
-          <p>
-            If a coaching session isn&apos;t useful, say so within its first 15 minutes and the session is
-            refunded in full.
-          </p>
 
-          <h3>7.4 General</h3>
+          <h3>7.3 General</h3>
           <p>
             We may decline a refund where there is clear evidence of abuse or fraud, for example repeatedly
             buying and refunding the same product. Nothing in these Terms affects your statutory rights as a

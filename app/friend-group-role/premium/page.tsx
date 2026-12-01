@@ -158,8 +158,6 @@ export default function FriendRolePremiumPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [profile, setProfile] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isClaiming, setIsClaiming] = useState(false);
-  const [isClaimed, setIsClaimed] = useState(false);
 
   useEffect(() => {
     try {
@@ -176,18 +174,6 @@ export default function FriendRolePremiumPage() {
     }
     setIsLoading(false);
   }, []);
-
-  const handleClaimCoaching = async () => {
-    setIsClaiming(true);
-    try {
-      await fetch("/api/leads/coaching", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "friend_role_coaching" }),
-      }).catch(() => {});
-      setTimeout(() => { setIsClaimed(true); setIsClaiming(false); }, 1000);
-    } catch { setIsClaiming(false); }
-  };
 
   if (isLoading) {
     return (
@@ -323,33 +309,6 @@ export default function FriendRolePremiumPage() {
               </div>
             </div>
           )}
-
-          {/* COACHING OFFER */}
-          <div className="bg-white border-2 border-[#FFB400] rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
-            <h2 className="text-3xl font-extrabold mb-3 text-[#0D2C54]">Step Out of the Box They Put You In.</h2>
-            <p className="text-lg font-medium text-[#0D2C54]/75 mb-6">
-              You have the data. A 1-on-1 coaching session based on your exact profile will give you tactical steps to redefine your role, set boundaries, and change how your group relates to you, without losing anyone.
-            </p>
-            <div className="flex items-center gap-4 mb-8">
-              <span className="text-5xl font-black text-[#0D2C54]">Free</span>
-              <div>
-                <span className="text-sm font-black text-[#FF495C] uppercase tracking-widest">Included With Premium</span>
-              </div>
-            </div>
-            {isClaimed ? (
-              <div className="bg-[#06aed5]/10 border border-[#06aed5]/30 p-6 rounded-xl flex items-center gap-4">
-                <CheckCircle2 className="w-8 h-8 text-[#06aed5] shrink-0" />
-                <div>
-                  <p className="font-black text-[#0D2C54] text-lg">Request Confirmed!</p>
-                  <p className="text-sm font-medium text-[#0D2C54]/70">Check your email shortly for scheduling.</p>
-                </div>
-              </div>
-            ) : (
-              <button onClick={handleClaimCoaching} disabled={isClaiming} className="w-full min-h-[64px] bg-[#FFB400] text-[#0D2C54] rounded-xl font-black text-xl transition-all shadow-md hover:-translate-y-1 flex items-center justify-center gap-3 disabled:opacity-50">
-                {isClaiming ? "Sending Request..." : "Yes, I Want Coaching"} <Zap className="w-6 h-6" />
-              </button>
-            )}
-          </div>
 
           {/* CROSS SELL */}
           <div className="bg-white border-2 border-[#00A6ED] p-8 md:p-12 rounded-3xl shadow-md text-center">

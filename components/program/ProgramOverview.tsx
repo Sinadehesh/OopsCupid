@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Lock, ShieldCheck, Clock } from "lucide-react";
 import type { Program } from "@/lib/programs/types";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import { doneSessions } from "./progress";
 
 export default function ProgramOverview({ program }: { program: Program }) {
@@ -12,7 +13,7 @@ export default function ProgramOverview({ program }: { program: Program }) {
   const [owned, setOwned] = useState(false);
   useEffect(() => {
     setDone(doneSessions(program.slug));
-    fetch("/api/access").then((r) => (r.ok ? r.json() : null)).then((a) => setOwned(!!a?.workbook)).catch(() => {});
+    fetch("/api/access").then((r) => (r.ok ? r.json() : null)).then((a) => setOwned(!!a?.workbook || (Array.isArray(a?.reads) && a.reads.includes(`programmes/${program.slug}`)))).catch(() => {});
   }, [program.slug]);
 
   const live = program.status === "live";
@@ -43,9 +44,9 @@ export default function ProgramOverview({ program }: { program: Program }) {
               {done.length === 0 ? "Start week 1, free" : nextUp ? `Continue: week ${nextUp.week}, session ${nextUp.day}` : "Revisit a session"} <ArrowRight className="w-5 h-5" />
             </Link>
             {!owned && (
-              <CheckoutButton sku="report-workbook-bundle" returnTo={`/workbook/${program.slug}`}
+              <CheckoutButton sku="programme" returnTo={`/workbook/${program.slug}`}
                 className="inline-flex items-center justify-center gap-2 bg-white border-2 border-slate-200 text-slate-800 font-extrabold text-lg px-8 py-4 rounded-2xl hover:border-slate-400 disabled:opacity-70">
-                Unlock all 4 weeks · €49
+                Unlock all 4 weeks · {STRIPE_PRODUCTS.programme.displayPrice}
               </CheckoutButton>
             )}
           </div>

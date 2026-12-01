@@ -48,6 +48,7 @@ export default function SessionView({
       programTitle={program.title}
       lockedWeeks={locked}
       lockedCount={`${(program.totalWeeks - 1) * 5} more sessions`}
+      programSlug={program.slug}
     >
       <SessionProvider place={{ program: program.slug, week: week.week, day: session.day }}>
         <div className="min-h-screen bg-[#FAFAF7] pb-24">

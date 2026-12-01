@@ -49,11 +49,15 @@ renders. Then open the report in a private window and confirm it is
 |---|---|---|---|
 | `premium-report` | €19.99 | Every in-app report, read and guide | Automatic (entitlement cookie) |
 | `report-workbook-bundle` | €49 | The Pattern Pass: every report + all 7 programmes | Automatic |
-| `ultimate-bundle` | €59 | Both + 60-min session | **Manual**: send scheduling link |
-| `clarity-call` | €49 | 60-min 1:1 session | **Manual**: send scheduling link |
-| `reset-program` | €179 | 4 × 1:1 sessions | **Manual**: send scheduling link |
+| `programme` | €19 | One guided programme (the page it was bought on) | Automatic |
+| `first-date-kit` | €7 | The First Date Field Kit (/kits/first-date-kit) | Automatic |
+| `report-first-date` | €26.99 | All-reports unlock + the kit (attraction add-on) | Automatic |
 
-### Coaching purchases need a human
+### Coaching (retired Dec 2026)
+
+Coaching is no longer sold; the SKUs were removed. The notes below are history.
+
+#### Coaching purchases need a human
 
 Nothing schedules sessions automatically yet. Every coaching purchase is
 recorded with `needsScheduling = true` and logged loudly in Vercel as
