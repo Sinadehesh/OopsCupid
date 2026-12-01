@@ -27,7 +27,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 1,
         title: "Their pattern, mapped",
-        minutes: 13,
+        minutes: 14,
         technique: "Pattern mapping",
         intro:
           "Distance that feels random usually is not. Today you look at when your partner pulls away, so you can see the shape of it.",
@@ -62,6 +62,24 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             },
           },
           {
+            id: "pattern-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya is 31 and has been with Sam for just over a year. She wrote this on the Monday after he went quiet for most of a Sunday.",
+            steps: [
+              {
+                label: "The last time they went distant",
+                text: "Sunday. After lunch he was on his phone, gave me one-word answers, said he was tired and went home early. On Monday he took hours to reply, and then it was just \"yeah all good\".",
+              },
+              {
+                label: "What had happened just before",
+                text: "Saturday was lovely. We had dinner at my sister's, he was great with everyone, and on the walk home I said I could see us living together one day. He said \"maybe\" and changed the subject. I hadn't put the two together until I wrote it down.",
+              },
+            ],
+            note: "Her first draft said \"he went cold for no reason\". Writing down the day before showed a likely reason: the distance came straight after the closest they had been in weeks. That is the link to look for in yours.",
+          },
+          {
             id: "last-distance",
             kind: "reflect",
             prompt: "Describe the last time they went distant. What had happened just before?",
@@ -72,7 +90,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 2,
         title: "Your reaction to their distance",
-        minutes: 12,
+        minutes: 13,
         technique: "Self-monitoring",
         intro:
           "Their distance is half the picture. Your reaction to it is the other half, and it is the half you can change.",
@@ -107,6 +125,28 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             },
           },
           {
+            id: "reaction-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya's most common move is messaging more. This is the Monday after Sam's quiet Sunday.",
+            steps: [
+              {
+                label: "My most common move",
+                text: "Messaging more. I sent \"you okay?\" at nine, a funny video at ten, and \"did I do something?\" before lunch.",
+              },
+              {
+                label: "What I hoped would happen",
+                text: "That he'd reply properly, say sorry for being off, and we'd be back to normal by the evening.",
+              },
+              {
+                label: "What actually happened",
+                text: "He replied at six with \"just busy, why?\". I felt stupid and a bit sick. He was quieter for the rest of the week, not less.",
+              },
+            ],
+            note: "She does not tell herself off for it. She just puts the hope next to the result. The gap between those two lines is what this programme works on.",
+          },
+          {
             id: "reaction-result",
             kind: "reflect",
             prompt: "The last time you did your most common move, what did you hope would happen, and what actually happened?",
@@ -117,7 +157,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 3,
         title: "The pursue and withdraw dance",
-        minutes: 14,
+        minutes: 15,
         technique: "EFT · the cycle",
         intro:
           "Put the two halves together and you get a dance. Today you draw yours, because the dance is the problem, not either of you.",
@@ -131,6 +171,21 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "Each person is reacting to the other, and each feels like the reasonable one. That is why arguments about who started it never end. The cycle is the enemy, not your partner, and not you.",
             ],
             why: "Sue Johnson, who developed Emotionally Focused Therapy, calls this the pursue-withdraw cycle. The researcher Andrew Christensen, who studied it as the demand-withdraw pattern, found it is one of the most common and damaging patterns in couples in distress.",
+          },
+          {
+            id: "dance-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya filled in the same lines about Sam. Her first try at the top line was \"ignores me\", which is a judgement, so she changed it to what he actually does.",
+            steps: [
+              { label: "What they do", text: "go quiet for a day or two after we've had a really close weekend" },
+              { label: "What you feel", text: "panicky, like the floor's gone, and stupid for having been so happy on Saturday" },
+              { label: "What you do", text: "message every couple of hours and keep asking if we're okay" },
+              { label: "What they do next", text: "take longer and longer to reply, then say \"I'm just tired\"" },
+              { label: "What you feel next", text: "too much, and more panicky, so I message again" },
+            ],
+            note: "Her last line leads straight back to the first. That loop is the dance. Nobody is the villain in it: each move makes sense from the inside, and each one sets off the next.",
           },
           {
             id: "dance-script",
@@ -166,7 +221,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 4,
         title: "Everything you have tried",
-        minutes: 12,
+        minutes: 14,
         technique: "Review",
         intro:
           "You have probably tried a lot. Today you look honestly at what has worked, what has not, and what it has cost you.",
@@ -182,10 +237,53 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             why: "Family therapists at the Mental Research Institute in Palo Alto noticed in the 1970s that people often get stuck because their attempted solution keeps the problem going. Reviewing what has been tried is a standard first step in brief therapy.",
           },
           {
+            id: "tried-belief-before",
+            kind: "belief",
+            statement: "If I try hard enough, they'll stop pulling away.",
+            phase: "before",
+          },
+          {
+            id: "tried-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya's list, with a verdict next to each. She nearly left out the ones that embarrassed her, then put them in, because those were the ones she kept repeating.",
+            steps: [
+              {
+                label: "A long message explaining how I feel",
+                text: "Made it worse. He said he felt ambushed and went quiet for two days.",
+              },
+              {
+                label: "Being extra easy-going and never asking for anything",
+                text: "Made no difference to him. Made me feel like I was disappearing.",
+              },
+              {
+                label: "Sending him screenshots from an attachment book",
+                text: "Made it worse. He said he felt diagnosed.",
+              },
+              {
+                label: "Asking \"are we okay?\" when he goes quiet",
+                text: "Helped for about an hour, then made it worse.",
+              },
+              {
+                label: "A walk together, not talking about us",
+                text: "Helped. He was warmer afterwards, and he brought up the weekend himself.",
+              },
+            ],
+            note: "Four of her five efforts were some version of more: more words, more explaining, more reassurance-seeking. The one that helped asked the least of him. Most people find a surprise like that in their own list.",
+          },
+          {
             id: "tried-list",
             kind: "reflect",
             prompt: "List the things you have tried to get closer to your partner. Next to each, write: helped, made no difference, or made it worse.",
             rows: 7,
+          },
+          {
+            id: "tried-belief-after",
+            kind: "belief",
+            statement: "If I try hard enough, they'll stop pulling away.",
+            phase: "after",
+            pair: "tried-belief-before",
           },
           {
             id: "tried-cost",
@@ -254,7 +352,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 1,
         title: "Why they pull away",
-        minutes: 14,
+        minutes: 16,
         technique: "Avoidant deactivation",
         intro:
           "From the outside, their distance looks like not caring. From the inside, it usually feels very different. Today you look at it from their side.",
@@ -269,6 +367,30 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "Understanding this does not mean accepting everything. It means their distance is information about their history, not a ruling on your worth.",
             ],
             why: "Research following Mary Ainsworth's work found that children whose distress was consistently met with discomfort learned to hide it, and a 1977 study by Alan Sroufe and Everett Waters found these children looked calm while their heart rates showed they were not. Many avoidant adults show a similar gap between how calm they appear and how stressed they are.",
+          },
+          {
+            id: "avoid-belief-before",
+            kind: "belief",
+            statement: "Their distance means I'm too much.",
+            phase: "before",
+          },
+          {
+            id: "history-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya wrote only what Sam has actually told her or what she has seen, not guesses dressed up as facts.",
+            steps: [
+              {
+                label: "What I know",
+                text: "His dad left when he was nine. His mum worked two jobs and he says he \"basically raised himself\". He's told me, laughing, that nobody in his family hugs. When he broke his wrist at fourteen he didn't tell anyone for two days.",
+              },
+              {
+                label: "What fits what I see now",
+                text: "He goes quiet when he's ill or stressed and won't let me help. After a close weekend he needs his own space, as if being looked after makes him uneasy. I can't know that's why. It fits better than \"he's gone off me\".",
+              },
+            ],
+            note: "She did not write \"he's avoidant because of his dad\". She wrote what she knows and what it might explain, and left room for not knowing. That is enough, and it is fairer to both of them.",
           },
           {
             id: "their-history",
@@ -286,13 +408,20 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               { text: "I said it wrong.", because: "There is no wrong way to say it that causes a whole day of silence. This is about their response to closeness." },
             ],
           },
+          {
+            id: "avoid-belief-after",
+            kind: "belief",
+            statement: "Their distance means I'm too much.",
+            phase: "after",
+            pair: "avoid-belief-before",
+          },
         ],
         takeaway: "Their distance is information about their history, not a ruling on your worth.",
       },
       {
         day: 2,
         title: "Why you chase",
-        minutes: 13,
+        minutes: 14,
         technique: "Anxious activation",
         intro:
           "Now your side. If their distance sets off an alarm in you, today is about where that alarm comes from.",
@@ -322,6 +451,22 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             ],
           },
           {
+            id: "chase-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya finished the sentence three times, each time asking herself: and if that happened, what would be so bad about it?",
+            steps: [
+              { label: "First go", text: "If I don't reach for him, he'll think I don't care." },
+              { label: "One layer down", text: "If I don't reach for him, he'll drift off and I won't notice until it's too late." },
+              {
+                label: "Underneath that",
+                text: "If I don't reach for him, I'll find out I was never that important to him. Like when my dad's visits just faded out after the divorce, and nobody said anything.",
+              },
+            ],
+            note: "Her first answer was about Sam. The third was about her, and much older than this relationship. Asking \"and what would that mean?\" like this is the downward arrow, a technique David Burns set out in Feeling Good. One honest layer is plenty for today.",
+          },
+          {
             id: "chase-feel",
             kind: "reflect",
             prompt: "When they go quiet, what is the fear underneath the urge to chase? Finish the sentence: \"If I don't reach for them, ...\"",
@@ -332,7 +477,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 3,
         title: "Their work and yours",
-        minutes: 13,
+        minutes: 15,
         technique: "Responsibility",
         intro:
           "People in your position often carry the whole relationship. Today you hand back what is not yours.",
@@ -346,6 +491,12 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "Trying to do their work for them, by explaining their feelings, being endlessly patient or shrinking your needs, tends to let them off the hook and wear you down.",
             ],
             why: "Integrative Behavioural Couple Therapy, developed by Neil Jacobson and Andrew Christensen, combines acceptance of what a partner cannot easily change with clear change in what each person can. Knowing which is which is at the heart of it.",
+          },
+          {
+            id: "work-belief-before",
+            kind: "belief",
+            statement: "It's up to me to keep us close.",
+            phase: "before",
           },
           {
             id: "work-sort",
@@ -363,9 +514,34 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             after: "Your list is shorter than you have been carrying. That is the point.",
           },
           {
+            id: "work-example",
+            kind: "example",
+            person: "Maya",
+            situation: "Maya's answer, after doing the same sort.",
+            steps: [
+              { label: "First go", text: "Everything. The whole relationship." },
+              {
+                label: "Made specific",
+                text: "Always being the one who makes up after he's gone quiet. Explaining his silences to my friends, and to myself. Planning every weekend so he never has to. Bringing up every hard conversation, then apologising for bringing it up.",
+              },
+              {
+                label: "Which of those are his",
+                text: "Coming back after space, and telling me when he needs it. Some of the planning. Making up should be both of us, and explaining him to my friends isn't anyone's job.",
+              },
+            ],
+            note: "\"Everything\" was true as a feeling, but you cannot hand back everything. Specific things can be handed back, one at a time.",
+          },
+          {
             id: "work-hand-back",
             kind: "reflect",
             prompt: "What have you been carrying that is actually theirs to carry?",
+          },
+          {
+            id: "work-belief-after",
+            kind: "belief",
+            statement: "It's up to me to keep us close.",
+            phase: "after",
+            pair: "work-belief-before",
           },
         ],
         takeaway: "Do your half. Hand back theirs.",
@@ -373,7 +549,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 4,
         title: "Needs versus strategies",
-        minutes: 14,
+        minutes: 16,
         technique: "EFT · needs",
         intro:
           "Underneath the chasing is a need. Underneath their distance is probably one too. Today you find yours, because a need can be asked for in a way that a strategy cannot.",
@@ -387,6 +563,12 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "Most arguments in the dance are about strategies: texting, plans, time. The needs underneath, to feel close, to feel safe, to not feel like a burden, are often the same on both sides.",
             ],
             why: "Emotionally Focused Therapy works by helping partners move from reactive surface emotions, anger and protest, to the softer primary emotions and attachment needs underneath. Research on EFT has found that these softening moments are strongly linked to recovery in distressed couples.",
+          },
+          {
+            id: "needs-belief-before",
+            kind: "belief",
+            statement: "Wanting reassurance from them makes me needy.",
+            phase: "before",
           },
           {
             id: "my-needs",
@@ -403,6 +585,18 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             ],
           },
           {
+            id: "needs-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya took the move she is least proud of. Her first try at the need was \"for him to stop ignoring me\", which is still a strategy aimed at him, so she went one step softer.",
+            steps: [
+              { label: "Your move", text: "check when he was last online and ask why he's on his phone but not answering me" },
+              { label: "The need", text: "to know I still matter to him when he goes quiet, and that he's coming back" },
+            ],
+            note: "Read aloud, the second line is not needy. It is what almost anyone in a relationship wants. Sue Johnson, who co-developed EFT, argues that needing a partner's reassurance is a normal part of adult attachment, not a weakness.",
+          },
+          {
             id: "needs-script",
             kind: "script",
             prompt: "Translate one of your moves into the need underneath.",
@@ -412,13 +606,20 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               { key: "need", label: "The need", placeholder: "to know we're okay and they're coming back" },
             ],
           },
+          {
+            id: "needs-belief-after",
+            kind: "belief",
+            statement: "Wanting reassurance from them makes me needy.",
+            phase: "after",
+            pair: "needs-belief-before",
+          },
         ],
         takeaway: "A strategy invites a defence. A need, said softly, invites comfort.",
       },
       {
         day: 5,
         title: "The cost ledger",
-        minutes: 12,
+        minutes: 13,
         technique: "Behavioural audit",
         intro:
           "Loving someone who pulls away has a cost. Today you count yours, honestly.",
@@ -431,6 +632,19 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "Time spent waiting. Evenings ruined by silence. Friends you have seen less of. The version of you that was calm and confident before this. Counting the cost is not an argument for leaving. It is information you need, whatever you decide.",
             ],
             why: "A cost audit is a standard behavioural therapy tool. Slow, spread-out costs are easy to underweight against the immediate pain of changing something.",
+          },
+          {
+            id: "ledger-example",
+            kind: "example",
+            person: "Maya",
+            situation: "Maya's ledger. It took her two goes to be honest about the second line.",
+            steps: [
+              { label: "Time", text: "most evenings with my phone face up on the sofa, and about an hour a day re-reading our chats" },
+              { label: "Life, friends, work", text: "Thursday run club, which I haven't been to since March, and Jo, who I keep cancelling on in case Sam's free" },
+              { label: "How it makes you feel", text: "on edge, like a smaller, jumpier version of me" },
+              { label: "What you want back", text: "the version of me who could leave my phone in another room for a whole Sunday and not think about it" },
+            ],
+            note: "Her first version of the second line was \"not much, really\". Scrolling back through her calendar told a different story. Check yours the same way.",
           },
           {
             id: "ledger",
@@ -478,7 +692,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 1,
         title: "State, don't pursue",
-        minutes: 14,
+        minutes: 15,
         technique: "Gottman · softened start-up",
         intro:
           "How you start a conversation shapes where it ends. Today you learn to say what you feel once, calmly, instead of pursuing.",
@@ -508,6 +722,19 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             after: "Soft starts are not weak. They are the version that gets heard.",
           },
           {
+            id: "startup-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya's first draft was \"I felt like you didn't care when you ignored me all weekend.\" Then she rewrote it, line by line.",
+            steps: [
+              { label: "What you felt", text: "lonely, and a bit shut out" },
+              { label: "When, facts only", text: "we didn't speak from Saturday lunchtime until Sunday night" },
+              { label: "What you'd love", text: "a quick \"need a quiet one, speak tomorrow\" when you need space, so I'm not left guessing" },
+            ],
+            note: "\"Didn't care\" and \"ignored me\" are guesses about what was going on inside him, and they would have started a defence. \"We didn't speak\" is a fact he can agree with. She said it once, over coffee, and then let it be.",
+          },
+          {
             id: "startup-script",
             kind: "script",
             prompt: "Write your soft start.",
@@ -524,7 +751,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 2,
         title: "Space with a horizon",
-        minutes: 13,
+        minutes: 14,
         technique: "Communication skill",
         intro:
           "Your partner may genuinely need space. You need to know it will end. Today you work out how to ask for both.",
@@ -538,6 +765,18 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "You can ask for this directly, at a calm moment: \"I get that you need time on your own sometimes. I can give you that. What I need is to know when you'll be back, even roughly.\"",
             ],
             why: "John Gottman's research on flooding found that breaks during overwhelming conversations help, as long as both partners know it is a pause and not an exit, and the conversation is picked up again. Agreeing this in advance takes the panic out of it.",
+          },
+          {
+            id: "horizon-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya picked a calm Tuesday evening to say this, not the middle of a silence. Her first draft asked Sam to \"promise not to go quiet any more\".",
+            steps: [
+              { label: "What they need", text: "time on your own after a long week, without having to explain it straight away" },
+              { label: "What you need", text: "a message saying roughly when you'll be back in touch, even if it's just \"tomorrow evening\"" },
+            ],
+            note: "The first draft asked him to stop needing space, which he could not honestly promise. The rewrite asks only for an end time, which he could. Sam said yes, and only half kept to it in the first week, which is also information.",
           },
           {
             id: "horizon-script",
@@ -569,7 +808,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 3,
         title: "One specific ask",
-        minutes: 15,
+        minutes: 16,
         technique: "DBT · DEAR MAN",
         intro:
           "\"I need you to be more present\" is hard to act on. \"Could we have phones away at dinner?\" is easy. Today you turn a big need into one small, specific ask.",
@@ -583,6 +822,20 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "It also tells you something. A partner who can meet one small, clear ask is showing willingness. A partner who cannot manage even that is giving you information too.",
             ],
             why: "DEAR MAN, from Marsha Linehan's Dialectical Behaviour Therapy, is a structure for asking for something clearly: Describe, Express, Assert, Reinforce, stay Mindful, Appear confident, Negotiate.",
+          },
+          {
+            id: "ask-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya started with \"I need you to be more present\", which Sam could not act on. She shrank it until it was one thing he could say yes or no to.",
+            steps: [
+              { label: "The facts", text: "Most weeknights we eat with the TV on, then we're both on our phones until bed." },
+              { label: "How you feel", text: "I miss you, even though you're right there." },
+              { label: "One specific ask", text: "Could we go for a walk after dinner on Wednesdays, phones left at home?" },
+              { label: "Why it helps you both", text: "I think I'd stop chasing you the rest of the week, and you'd get a calmer me." },
+            ],
+            note: "Small enough that saying yes costs him little, and clear enough that she will know whether it happened. A yes, a no or a counter-offer each tells her something.",
           },
           {
             id: "ask-script",
@@ -615,7 +868,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 4,
         title: "Your own life back",
-        minutes: 13,
+        minutes: 14,
         technique: "Behavioural activation",
         intro:
           "When a relationship is this consuming, the rest of life shrinks. Today you start growing it back, for your own sake and because it changes the dance.",
@@ -645,6 +898,18 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             ],
           },
           {
+            id: "life-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya's first answer was \"get my life back\", which is a wish, not a plan. She picked two things she had dropped, small enough that she would actually do them.",
+            steps: [
+              { label: "First thing", text: "go back to Thursday run club, even if I'm the slowest one there" },
+              { label: "Second thing", text: "have dinner with Jo on Saturday, with my phone in my bag" },
+            ],
+            note: "Naming a day, and a place or a person, turns a wish into a plan. And notice the last line of the script: these happen whatever Sam is doing that week.",
+          },
+          {
             id: "life-plan",
             kind: "script",
             prompt: "Put two things back in your week.",
@@ -660,7 +925,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 5,
         title: "The no-chase experiment",
-        minutes: 12,
+        minutes: 14,
         technique: "Behavioural experiment",
         intro:
           "Your alarm predicts that if you stop chasing, you will lose them. This week's last session tests that, carefully.",
@@ -672,16 +937,52 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             body: [
               "The experiment is not punishment and not a game. You stay warm. You reply when they reach out. You just stop the extra reaching: no second message, no \"what's wrong?\", no checking.",
               "Then you watch what happens, in them and in you. Whatever happens is useful information.",
+              "Rate the belief below now, before you start. Come back at the end of the week, write down what happened, and rate it again.",
             ],
             why: "Behavioural experiments are a core technique in cognitive behavioural therapy. Testing the belief \"if I stop chasing, I'll lose them\" directly is one of the most effective ways to loosen it.",
+          },
+          {
+            id: "nochase-belief-before",
+            kind: "belief",
+            statement: "If I stop texting first, they'll disappear for good.",
+            phase: "before",
+          },
+          {
+            id: "nochase-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya ran the same experiment for a week. She stayed friendly, replied whenever Sam messaged, and sent no follow-ups. She rated the belief at 80% before and 40% after.",
+            steps: [
+              {
+                label: "Before: what my alarm predicted",
+                text: "He won't message first at all. By the weekend it will have fizzled out and I'll be the one who has to break the silence.",
+              },
+              {
+                label: "After: what actually happened",
+                text: "Monday and Tuesday were quiet and horrible. Twice I typed \"are we okay?\" and put it in my notes app instead. On Wednesday he sent me a meme. On Thursday he called on his way home, which he hasn't done in months. He was still quiet on Saturday.",
+              },
+              {
+                label: "So: what I learned",
+                text: "He didn't disappear. The gap felt much longer to me than it was. Some of his quiet is just him, and some of it, I think, was him getting away from my messages.",
+              },
+            ],
+            note: "Her result was mixed, which is what makes it believable. She did not need Sam to transform. She needed to find out whether her alarm's prediction came true, and mostly it did not.",
           },
           {
             id: "nochase-exp",
             kind: "experiment",
             task: "For one week, stay warm but stop chasing: no follow-up messages, no repeated questions, no checking.",
-            predictPrompt: "What does your alarm predict will happen? How strongly do you believe it, from 0 to 10?",
+            predictPrompt: "What does your alarm predict will happen, and by when?",
             resultPrompt: "What actually happened, in them and in you?",
             learnPrompt: "What does this tell you about the chase?",
+          },
+          {
+            id: "nochase-belief-after",
+            kind: "belief",
+            statement: "If I stop texting first, they'll disappear for good.",
+            phase: "after",
+            pair: "nochase-belief-before",
           },
           {
             id: "week3-notice",
@@ -703,7 +1004,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 1,
         title: "What you need to stay",
-        minutes: 13,
+        minutes: 14,
         technique: "ACT · values",
         intro:
           "You have spent a lot of time on what your partner needs. Today is about what you need, in order to stay.",
@@ -733,6 +1034,18 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             ],
           },
           {
+            id: "stay-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya's first draft put almost everything under flexible, because asking for anything felt greedy. Then she asked herself what she would tell Jo to hold out for, and two things moved across.",
+            steps: [
+              { label: "Flexible", text: "how often we see each other, whether he texts during the day, and how soon we move in together" },
+              { label: "Non-negotiable", text: "that he tells me when he needs space instead of just going dark, and that afterwards he comes back and we actually talk" },
+            ],
+            note: "Her non-negotiable line is short and specific. That makes it something Sam can actually meet, and something she can actually check.",
+          },
+          {
             id: "stay-script",
             kind: "script",
             prompt: "Separate the flexible from the non-negotiable.",
@@ -748,7 +1061,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 2,
         title: "Soothing yourself",
-        minutes: 13,
+        minutes: 14,
         technique: "Compassion-focused",
         intro:
           "Whatever your partner does, you need ways to calm your own alarm. Today you build them.",
@@ -763,6 +1076,12 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             why: "Paul Gilbert's compassion-focused therapy teaches people to activate the brain's soothing system deliberately, through warmth, slow breathing and kind self-talk, as a counterweight to the threat system.",
           },
           {
+            id: "soothe-belief-before",
+            kind: "belief",
+            statement: "I can't calm down until they reply.",
+            phase: "before",
+          },
+          {
             id: "soothe-timer",
             kind: "timer",
             title: "A hand on your chest",
@@ -774,6 +1093,13 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "And: \"I can be okay while I wait.\"",
               "Stay with the warmth for a few more breaths.",
             ],
+          },
+          {
+            id: "soothe-belief-after",
+            kind: "belief",
+            statement: "I can't calm down until they reply.",
+            phase: "after",
+            pair: "soothe-belief-before",
           },
           {
             id: "soothe-kit",
@@ -795,7 +1121,7 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 3,
         title: "Your early warning signs",
-        minutes: 12,
+        minutes: 13,
         technique: "Relapse prevention",
         intro:
           "The old dance will start again sometime. Today you plan for the moment you notice it.",
@@ -821,6 +1147,19 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
               "I'm going cold to punish them",
               "I'm shrinking what I ask for",
             ],
+          },
+          {
+            id: "relapse-example",
+            kind: "example",
+            person: "Maya",
+            situation:
+              "Maya's plan, written for the evenings when Sam goes quiet. Her first sign was \"when I send a second message\", until she realised something happens before that.",
+            steps: [
+              { label: "Your earliest sign", text: "opening our chat to see if he's been online, before I've even decided to" },
+              { label: "What you'll do", text: "put my phone in the kitchen drawer, do the ninety seconds with my hand on my chest, and text Jo if I need to say it to someone" },
+              { label: "What you'll remember", text: "he came back last time without me chasing, and chasing is what makes the gap longer" },
+            ],
+            note: "The earlier the sign, the easier the plan is to use. A thumb on the app is far easier to stop than a third message.",
           },
           {
             id: "relapse-plan",
@@ -906,10 +1245,10 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
       {
         day: 5,
         title: "A letter to yourself",
-        minutes: 15,
-        technique: "Integration",
+        minutes: 20,
+        technique: "Integration · skills card",
         intro:
-          "The last session. You write to yourself, for the next time the silence comes, and say what you know now.",
+          "The last session, and the longest, at about twenty minutes. You write to yourself, for the next time the silence comes, and say what you know now. Then you put everything you have learned on one card you can keep. If you are short of time, do the card in a second sitting.",
         blocks: [
           {
             id: "letter-read",
@@ -931,6 +1270,65 @@ export const LOVING_SOMEONE_WHO_PULLS_AWAY: Week[] = [
             id: "what-changed",
             kind: "reflect",
             prompt: "What has changed since week 1, in the dance and in you?",
+          },
+          {
+            id: "skills-card",
+            kind: "skills",
+            title: "Hold steady, don't chase",
+            skills: [
+              {
+                name: "Draw your dance",
+                when: "A quiet spell starts to feel like a verdict on you.",
+                how: "Name the loop: they pull back, your alarm goes off, you reach, they pull back further. The dance is the problem, not either of you.",
+              },
+              {
+                name: "A hand on your chest",
+                when: "Their silence feels like an emergency, before you do anything else.",
+                how: "Ninety seconds: a hand on your chest, in for four, out for six, and \"I can be okay while I wait.\"",
+              },
+              {
+                name: "Stop chasing, without going cold",
+                when: "You feel the urge to send a second message, ask \"what's wrong?\" again, or check when they were last online.",
+                how: "Stay warm and reply when they reach out, but send no follow-ups, repeat no questions and do no checking.",
+              },
+              {
+                name: "State, don't pursue",
+                when: "Something has hurt and needs saying.",
+                how: "Find the need under the move, then say it once, softly and without blame: \"I felt lonely when we didn't speak. I'd love a quick message next time.\" Then stop.",
+              },
+              {
+                name: "Space with a horizon",
+                when: "They say they need space, or you can see them going quiet.",
+                how: "Give the space and ask for a rough return time in one short line: \"Okay. Can you message me tomorrow so I know we're good?\"",
+              },
+              {
+                name: "One specific ask",
+                when: "A big need keeps leaking out as hints, complaints or questions.",
+                how: "DEAR MAN: describe the facts, say how you feel, ask for one small concrete thing, say why it helps you both, then watch what they do with it.",
+              },
+              {
+                name: "Your own life back",
+                when: "Your week starts shrinking around their attention.",
+                how: "Put two things back in your week that happen whatever they are doing, each with a day, and a place or a person.",
+              },
+            ],
+            prompts: [
+              {
+                key: "signs",
+                label: "My early warning signs that I'm back in the chase",
+                placeholder: "Start from your list on day 3 of this week. For example: opening their chat to see if they've been online, or cancelling my own plans in case they're free.",
+              },
+              {
+                key: "instead",
+                label: "What I'll do instead",
+                placeholder: "Phone in a drawer, ninety seconds with a hand on my chest, then write the message in my notes app instead of sending it.",
+              },
+              {
+                key: "tell",
+                label: "Who I'll tell, and what I'll ask them to do",
+                placeholder: "My sister. If I start asking her to decode their messages, she can ask me: are you chasing?",
+              },
+            ],
           },
         ],
         takeaway: "You cannot make them come closer. You can stop disappearing yourself.",
