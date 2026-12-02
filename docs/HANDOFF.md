@@ -1,0 +1,184 @@
+# Handoff: the Nov 30 – Dec 2, 2026 sales work
+
+Written for the next person or AI picking up this repository. It covers
+what was changed, how the money path works now, what still needs work, and
+what only the owner can do. Read this first, then the docs it points to.
+
+## The short version
+
+The site ranked and got clicks but did not sell. Over three days:
+
+1. **Four top-click quiz pages** got a 12-question quiz built to convert, on
+   the same URLs and title keywords.
+2. **Everything invented came off the sales pages:** reviews, discounts,
+   anchors, fake statistics and fake urgency.
+3. **Prices went up.** Coaching was removed.
+4. **Three new paid products:** a First Date Field Kit (€7), single
+   programmes (€19) and a Pattern Pass upgrade (€30).
+5. **All seven guided programmes were upgraded** with worked examples,
+   belief ratings and a Skills Card.
+6. **A Meta ads playbook** was written.
+
+Everything below is live on oopscupid.com (Vercel deploys `main`).
+
+## Commits, oldest first
+
+| Commit | What it did |
+|---|---|
+| `82358f3` | 12-question funnel quiz on `/is-my-boyfriend-stupid`, `/is-my-girlfriend-dumb`, `/is-my-friend-a-pick-me`, `/is-he-avoidant` (`lib/funnel`, `components/funnel`) |
+| `ccb3353` | Paid quiz content moved to the server (`lib/funnel/paid.ts`, `/api/funnel/content`); purchases scoped to their quiz; share kit and listings updated |
+| `545060f` | Removed invented social proof, fake price anchors, pre-ticked add-ons and made-up statistics from 18 files; new prices; programmes renamed |
+| `450483a` | Coaching retired; First Date Field Kit; €19 single programme; attraction quiz buy button fixed (it never took payment) |
+| `99c3ef9` | €30 Pattern Pass upgrade; programme offer after funnel results; purchase value sent to analytics; Meta ads playbook; new programme block types |
+| `3f8430e`, `3180619` | All seven programmes upgraded: worked examples, before/after belief ratings, Skills Card |
+| `4353e46` | Programme pages compute the session length instead of saying "12 minutes" |
+
+## Where things are documented
+
+- `docs/QUIZ-FUNNEL.md`: the funnel quiz pages, scoring and money.
+- `docs/STRIPE.md`: every SKU, how checkout and access work, account notes.
+- `docs/PAID-CONTENT.md`: the rule for what may be charged for. Follow it.
+- `docs/PROGRAMS.md`: programme structure and the rules for programme content.
+- `docs/growth/meta-ads.md`: Meta funnels, Pixel setup, ad copy, test plan.
+- `docs/growth/quiz-market-research.md`: click-ordered research behind the
+  quiz copy, including plans for the quizzes not built yet.
+
+## How the money path works now
+
+All prices live in `lib/stripe/products.ts`. Most are inline amounts sent
+to Stripe at checkout, so no Stripe dashboard change is needed when a price
+changes. The browser only ever sends a SKU.
+
+| SKU | Price | Unlocks |
+|---|---|---|
+| `breakdown` | €4.99 | The funnel quiz breakdown, for the page it was bought on |
+| `scripts` | €8.99 | That funnel quiz's script pack |
+| `breakdown-scripts` | €13.98 | Both, when the add-on is ticked at checkout |
+| `quick-read` | €8.99 | The written read on a tap test |
+| `guide` | €1.99 | One guide |
+| `premium-report` | €19.99 | Every report, read and guide on the site |
+| `first-date-kit` | €7 | `/kits/first-date-kit` |
+| `report-first-date` | €26.99 | Premium report + the kit (attraction quiz add-on) |
+| `programme` | €19 | One guided programme (the page it was bought on) |
+| `report-workbook-bundle` | €49 | The Pattern Pass: every programme + every report |
+| `pass-upgrade` | €30 | The Pattern Pass, only for someone who owns a single programme |
+
+After payment, `/unlocked` verifies the session with Stripe and sets a
+signed httpOnly cookie (`lib/stripe/access.ts`). Single-page purchases are
+recorded in the cookie's `reads` list:
+
+| Purchase | Key in `reads` |
+|---|---|
+| Funnel breakdown | `<slug>:breakdown` |
+| Funnel script pack | `<slug>:scripts` |
+| Single programme | `programmes/<slug>` |
+| First Date Field Kit | `kits/first-date-kit` |
+
+`/api/checkout` refuses a product on a page it doesn't belong to, and sells
+`pass-upgrade` only to a programme owner. `tests/funnel/entitlements.test.ts`
+covers all of this.
+
+**Rule that matters:** paid content must be rendered or returned by the
+server after the cookie check, never shipped in a client bundle. The funnel
+quizzes (`lib/funnel/paid.ts`, server only) and the kit
+(`app/kits/[slug]/page.tsx`) do this. Never import `lib/funnel/paid.ts` or
+`lib/kits/first-date.ts` from a client component.
+
+## Checks to run before every push
+
+- `npm run test:funnel`: 5 test files. Must pass.
+- `npx tsc --noEmit -p .`: there are **13 pre-existing errors**, in
+  ManipulationQuizEngine, ManipulationQuizWidget, GuideCards and
+  WorkbookAutosave. Add none.
+- `npx eslint <changed files>`: older files have pre-existing warnings.
+  Don't add new ones.
+- `npx next build` must pass. Vercel runs the same build.
+- `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so the build
+  will NOT catch type errors. Run tsc yourself.
+
+## Rules the owner has set
+
+- **No invented reviews, ratings, buyer counts, "was" prices, fake
+  discounts, countdowns or "limited time" claims.** This applies to ad copy
+  as well as the site.
+- **Add-ons are never pre-ticked.**
+- **Guarantee: a plain 7-day money-back guarantee** everywhere.
+  - EU/UK buyers see the legally required instant-access consent box at
+    checkout. That box is the only place the 14-day withdrawal right is
+    mentioned.
+  - Don't show different terms to US and EU visitors anywhere else.
+- **Coaching is not a service the site provides.** Don't bring it back.
+- **The page shows what's inside, not "worth €X".**
+- **Programme content:**
+  - no em dashes
+  - "draws on", never "clinically proven"
+  - every "why" names a real method or researcher
+  - no diagnosis of anyone
+
+## What still needs work (in priority order)
+
+1. **No real payment has been tested end to end.** Checkout sessions open
+   for every SKU on the live site. But nobody has yet paid, landed on
+   `/unlocked` and seen the content open. Do one real purchase and a refund
+   (see owner tasks).
+2. **Programme sessions and the €19.99 reports are still client-side.** The
+   programme session pages (`components/program/*`) and the premium report
+   pages (`PremiumGate`) gate in the browser. Their content therefore ships
+   in the page bundle and can be read without paying. Fixing this means
+   moving them to server rendering or an API, like the funnel quizzes and
+   the kit. This was already true before this work.
+3. **The GitHub Pages deploy has failed on every push since at least
+   Nov 24.** It is the static export plus the Android app; Vercel is
+   unaffected. The causes are:
+   - `scripts/prepare-pages-build.mjs` doesn't stub `saveWorkbookPage`
+   - `/pins/[file]` uses `force-dynamic`
+   - `/kit/pinterest.csv` uses `force-dynamic`
+
+   There may be more.
+4. **More quizzes to convert, in click order.** The research file has the
+   plan for each:
+   - `/are-you-the-therapist-friend`
+   - `/is-he-a-mamas-boy`
+   - `/am-i-scared-of-love` (philophobia)
+   - `/is-it-a-situationship`
+   - `/am-i-a-pick-me` (the self-test version)
+5. **No programme for the boyfriend/girlfriend quizzes**, the top two
+   click-getters. A mental-load programme would give them the €19 step that
+   the avoidant and pick-me quizzes have.
+6. **"Email me my result"** is built into the funnel engine
+   (`onEmailCapture`) but isn't wired on the live pages. It needs a server
+   route that stores the email and result id, with an unticked newsletter
+   box.
+7. **Small leftovers:**
+   - The friend-role report still has three tier cards that all buy the same
+     €19.99 report. It is honest now, but odd.
+   - A few older files have unused imports.
+
+## What only the owner can do
+
+1. **Test a real purchase:** buy the €4.99 breakdown on `/is-he-avoidant`
+   with a real card, check the content opens, then refund it in Stripe.
+2. **Stripe dashboard:**
+   - **Statement descriptor:** it still reads "RESULT FEE". Set it to
+     OOPSCUPID (see `docs/STRIPE.md`).
+   - **Payouts:** set them to automatic.
+   - **Support email:** add one.
+   - **Old products:** archive the €9.99 report price and the three coaching
+     products. They are no longer used.
+3. **Meta:**
+   - Create a Pixel.
+   - Verify oopscupid.com.
+   - Add the Pixel tags in GTM (container GTM-56PTMMXV) and publish.
+
+   Steps are in `docs/growth/meta-ads.md`.
+4. **Ads:** don't run the Nov 25 "his receipt" video ad to
+   `/is-my-boyfriend-stupid`. It shows the old tap game.
+5. **Search Console:** watch the four funnel pages for 2–4 weeks. If clicks
+   fall, reverting `82358f3` brings the tap games back (the old data is
+   still in `lib/quizzes/tickTests*`).
+6. **Trademarks:** check the new product names before printing them on
+   anything:
+   - programme names: Back to Your Own Mind, Steady Not Starving, Not My
+     Type Anymore, Let Them In, Mutual, Off Duty, Hold Steady Don't Chase
+   - The Pattern Pass
+   - The First Date Field Kit
