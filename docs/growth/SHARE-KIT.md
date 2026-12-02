@@ -1,0 +1,79 @@
+# Distribution: the share kit, creators, story cards and tracking
+
+The free-traffic side of the site, built Nov 2026. The sales side is in
+`docs/HANDOFF.md`; read that first. Everything here is live on oopscupid.com.
+
+## The share kit: `/kit`
+
+The owner's posting page (noindex, not linked from the site). Open it on a
+phone; every step is spelled out there.
+
+- **Today's two posts** (`components/share/TodayPost.tsx`): post 1 is a
+  play-along slideshow, post 2 a quiz slideshow, each list in its own daily
+  rotation. Save the slides, upload to TikTok as Photo, add a sound, paste
+  the caption. Same slides for Instagram in the 4:5 feed size.
+- **Play-along posts** (`lib/share/plays.ts`): the format small accounts got
+  300K to 6M views with in Nov 2026 (a vidIQ outlier search): she tests her
+  boyfriend or a friend, then comments the score. Red flag or green flag
+  (3 parts, from `lib/quizzes/flagGame.ts`), "Ask your boyfriend these" and
+  "Send this to your bestie" (from the friend quiz questions), and a bingo
+  card per bingo game. Funnel pages get "take the free 2-minute quiz" on
+  their bingo end slide.
+- **Quiz slideshows and Pinterest pins** (`lib/share/kit.ts`): one per type
+  quiz and tap test, generated from the quiz data. `/kit/pinterest.csv` is
+  Pinterest's bulk-upload file.
+- **Images** are drawn on request by `lib/share/art.tsx` (next/og):
+  `/slides/<slug>/<n>.png` (add `?size=feed` for 4:5), `/pins/<slug>.png`.
+- **Short addresses** for the last slide, easy to type from a phone:
+  `/flags`, `/bf`, `/bestie` (temporary redirects in `next.config.mjs`,
+  tagged `utm_source=slides`).
+- **Google checklist:** pages with no impressions, 10 inspection requests a
+  day, ticked off on the device (`components/share/IndexChecklist.tsx`).
+  `node scripts/indexnow.mjs <paths>` pings Bing and others after a deploy.
+- **Ready-made video ad** in `public/kit/ads/`: the Instagram one ("how well
+  does he know you?") is current. The TikTok "his receipt" ad shows the old
+  tap game for `/is-my-boyfriend-stupid`; it is off the kit and must not be
+  run until re-cut. The scripts that rendered both are not in the repo.
+
+## Story cards
+
+Every result has "Post to my story": a 1080x1920 card of her result
+(`/api/story`, `lib/share/story.ts`, `components/share/ResultShare.tsx`),
+shared as a file so it goes straight into Instagram or TikTok.
+
+## The friend quiz
+
+`/how-well-do-you-know-me` and `/how-well-does-your-boyfriend-know-you`
+(`lib/knowme/knowme.ts`): she answers ten questions about herself, sends the
+link, and each friend who takes it is offered their own. Nothing is stored;
+the answers travel inside the link.
+
+## Creators: 30% of sales
+
+- A creator's link is any page with `?via=name`. `components/layout/ViaCapture.tsx`
+  remembers it for 30 days (only where analytics consent allows), and
+  `/api/checkout` copies it into the Stripe session metadata as `via`.
+  Keep that field when changing checkout.
+- `/creators` is the public offer. Its earnings table reads prices from
+  `lib/stripe/products.ts`, so it follows any price change.
+- `/creators/stats?key=<CREATOR_STATS_KEY>` is the owner's view: sales and
+  commission per creator per month, read from Stripe net of refunds, plus
+  applications (leads with `quizType: "creator"`) and a link maker. Each
+  creator gets a private signed link that shows only their rows.
+  `CREATOR_STATS_KEY` must be set in Vercel for any of it to open.
+
+## Tracking and consent
+
+- Google Tag Manager `GTM-56PTMMXV` (GA4 inside it) loads from
+  `app/layout.tsx`. Consent Mode defaults to denied.
+- The banner (`components/layout/CookieBanner.tsx`) shows only where the
+  device time zone is in Europe. Elsewhere GTM loads unless Global Privacy
+  Control is on or she opted out in the footer. GTM never loads on `/survey`.
+- `lib/track.ts` pushes every event into the data layer, which is what the
+  Meta Pixel plan in `docs/growth/meta-ads.md` hooks into.
+
+## Owner's routine
+
+1. Two posts a day from `/kit`, replying to comments in the first hour.
+2. Ten creator messages a week (copy in `/kit`).
+3. Ten Google inspection requests a day (checklist in `/kit`).

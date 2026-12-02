@@ -42,6 +42,10 @@ Everything below is live on oopscupid.com (Vercel deploys `main`).
 - `docs/growth/meta-ads.md`: Meta funnels, Pixel setup, ad copy, test plan.
 - `docs/growth/quiz-market-research.md`: click-ordered research behind the
   quiz copy, including plans for the quizzes not built yet.
+- `docs/growth/SHARE-KIT.md`: the free-traffic side: the `/kit` posting
+  page, play-along slideshows, story cards, the friend quiz, the creator
+  programme (`?via=`, which checkout must keep passing to Stripe) and
+  Tag Manager consent.
 
 ## How the money path works now
 

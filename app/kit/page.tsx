@@ -25,12 +25,13 @@ export const metadata: Metadata = {
  * gaslit quiz" was landing on a game), then the silly quick quizzes, since
  * those get clicked, then tools, hubs, signs pages and workbooks.
  */
+/*
+ * The TikTok "his receipt" ad (public/kit/ads/oopscupid-tiktok-ad.mp4) is
+ * off this list: it shows the old 30-second tap game for "Is my boyfriend
+ * dumb?", and that page now runs the 2-minute quiz (docs/HANDOFF.md). It
+ * comes back once it is re-cut against the new quiz.
+ */
 const ADS = [
-  {
-    name: "TikTok: his receipt 🧾",
-    file: "oopscupid-tiktok-ad",
-    caption: "the receipt doesn't lie 🧾 test yours in 30 seconds at oopscupid.com #boyfriendtest #cluelessboyfriend #relationshipquiz #couplestiktok",
-  },
   {
     name: "Instagram Reels: how well does he know you? 💘",
     file: "oopscupid-instagram-ad",
@@ -154,10 +155,14 @@ export default function KitPage() {
         <TodayPost plays={PLAYS.map(todayEntry)} quizzes={KIT.map(todayEntry)} />
 
         <details className={`rounded-[22px] bg-white p-5 mb-4 ${stickerStatic}`}>
-          <summary className="text-lg cursor-pointer" style={display}>🎬 Ready-made ads: TikTok and Instagram</summary>
+          <summary className="text-lg cursor-pointer" style={display}>🎬 Ready-made video ad: Instagram</summary>
           <p className="mt-3 text-[15px] font-semibold leading-snug">
-            15 seconds each, phone-sized, with sound effects and no music. Add a trending song in the app, at low volume so the
+            15 seconds, phone-sized, with sound effects and no music. Add a trending song in the app, at low volume so the
             effects still come through.
+          </p>
+          <p className="mt-2 text-[14px] font-bold text-[#1A1033]/70 leading-snug">
+            The TikTok &quot;his receipt&quot; ad is off the list for now: it shows the old 30-second version of &quot;Is my
+            boyfriend dumb?&quot;, which is now a 2-minute quiz. Don&apos;t post it or run it as an ad until it&apos;s re-cut.
           </p>
           {ADS.map((ad) => (
             <div key={ad.file} className="mt-4 rounded-2xl bg-[#FFF4FA] p-3">
@@ -238,8 +243,22 @@ export default function KitPage() {
               Bio: <b>Free relationship quizzes 💘 oopscupid.com</b>
               <span className="ml-2 inline-block align-middle"><CopyButton text="Free relationship quizzes 💘 oopscupid.com" /></span>
             </li>
-            <li>Keep it a normal (personal) account: business accounts can&apos;t use most popular songs.</li>
-            <li>TikTok only allows a clickable link in your bio after 1,000 followers, so the slides show oopscupid.com instead.</li>
+            <li>
+              Switch to a <b>Business account</b>: Profile, then <b>☰</b>, <b>Settings and privacy</b>, <b>Account</b>,{" "}
+              <b>Switch to Business Account</b>. Pick the category <b>Entertainment</b>.
+            </li>
+            <li>
+              Back in <b>Edit profile</b>, tap <b>Website</b> and paste: <b>oopscupid.com/?utm_source=tiktok</b>
+              <span className="ml-2 inline-block align-middle"><CopyButton text="https://www.oopscupid.com/?utm_source=tiktok" /></span>
+            </li>
+            <li>
+              Why business: a normal account only gets a clickable link after 1,000 followers. The trade-off is that business
+              accounts choose from TikTok&apos;s business music list instead of every song; pick from its trending sounds.
+            </li>
+            <li>
+              No <b>Website</b> field? In some countries TikTok asks you to verify the business first. Post anyway: every
+              slideshow ends on a short address like oopscupid.com/bf.
+            </li>
           </ol>
         </details>
 

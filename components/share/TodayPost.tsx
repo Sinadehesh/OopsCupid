@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import SaveImagesButton from "./SaveImagesButton";
 import CopyButton from "./CopyButton";
 import { display } from "@/lib/ui/sticker";
@@ -28,16 +28,19 @@ const TABS = [
  * and a quiz slideshow, each list in its own order. Picked after mount
  * because the page is static and "today" is the visitor's.
  */
+/** Days since START in her own time zone; read only in the browser. */
+function dayNumber() {
+  const now = new Date();
+  return Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - START) / 86400000);
+}
+const noSubscribe = () => () => {};
+
 export default function TodayPost({ plays, quizzes }: { plays: TodayEntry[]; quizzes: TodayEntry[] }) {
-  const [day, setDay] = useState<number | null>(null);
+  // null while the static HTML hydrates, then today's number.
+  const day = useSyncExternalStore(noSubscribe, dayNumber, () => null);
   const [tab, setTab] = useState(0);
   // "Show me another" steps through each list separately.
   const [skip, setSkip] = useState([0, 0]);
-
-  useEffect(() => {
-    const now = new Date();
-    setDay(Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - START) / 86400000));
-  }, []);
 
   if (day === null) return <div className="h-[460px] rounded-[24px] bg-white/60 mb-8" />;
 

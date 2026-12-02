@@ -4,6 +4,7 @@ import { FaqJsonLd } from "@/components/seo/JsonLd";
 import CreatorApply from "@/components/creators/CreatorApply";
 import { stickerStatic, sticker, display } from "@/lib/ui/sticker";
 import { COMMISSION, VIA_DAYS } from "@/lib/creators";
+import { STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
 
 const PAGE_URL = "https://www.oopscupid.com/creators";
 const PCT = `${Math.round(COMMISSION * 100)}%`;
@@ -15,12 +16,23 @@ export const metadata: Metadata = {
 };
 
 const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
-const PRICES: [string, number][] = [
-  ["A personal quick read", 299],
-  ["A guide", 199],
-  ["The full report, which unlocks every guide", 999],
-  ["Report and workbooks bundle", 4900],
-];
+
+/** Prices come from the checkout's own table, so this list can't drift from what buyers pay. */
+const priceCents = (sku: Sku) => {
+  const p = STRIPE_PRODUCTS[sku];
+  return p.amount ?? Math.round(Number(p.displayPrice.replace(/[^0-9.]/g, "")) * 100);
+};
+const PRICES: [string, number][] = (
+  [
+    ["A quiz breakdown", "breakdown"],
+    ["The First Date Field Kit", "first-date-kit"],
+    ["A personal quick read", "quick-read"],
+    ["A script pack", "scripts"],
+    ["A guided programme", "programme"],
+    ["All Reports Unlock", "premium-report"],
+    ["The Pattern Pass: every programme and report", "report-workbook-bundle"],
+  ] as [string, Sku][]
+).map(([label, sku]) => [label, priceCents(sku)]);
 
 const FAQ = [
   {
