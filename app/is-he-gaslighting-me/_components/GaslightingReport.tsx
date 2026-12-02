@@ -1,8 +1,7 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
 import { CloudFog, ShieldAlert, Activity, BrainCircuit, Lock, Zap, ArrowRight, Sparkles, Star } from "lucide-react";
-import PremiumDossier from "@/components/report/premium/PremiumDossier";
-import { buildGaslightingDossier } from "../_lib/dossier";
+import ServerDossier from "@/components/report/premium/ServerDossier";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
@@ -105,7 +104,7 @@ export default function GaslightingReport({ result }: { result: any }) {
 
       {/* ── PREMIUM SECTION ── */}
       {isPremiumUnlocked ? (
-        <PremiumDossier dossier={buildGaslightingDossier(result)} />
+        <ServerDossier report="gaslighting" raw={result} />
       ) : (
         <div ref={paywallRef} className="scroll-mt-8">
 

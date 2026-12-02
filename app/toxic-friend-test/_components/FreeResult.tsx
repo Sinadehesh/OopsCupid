@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import PremiumDossier from "@/components/report/premium/PremiumDossier";
-import { buildToxicFriendDossier } from "../_lib/dossier";
+import ServerDossier from "@/components/report/premium/ServerDossier";
 import { MessageSquare, ShieldCheck } from "lucide-react";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
@@ -50,7 +49,7 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
 
   if (isUnlocked) {
     // Already paid? Show the full dossier, same content as /premium.
-    return <PremiumDossier dossier={buildToxicFriendDossier(data)} />;
+    return <ServerDossier report="toxicFriend" raw={data} />;
   }
 
   return (

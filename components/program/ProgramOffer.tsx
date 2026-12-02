@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { programForQuiz } from "@/lib/programs/registry";
+import { programMetaForQuiz } from "@/lib/programs/meta";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import PassButton from "@/components/program/PassButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
@@ -20,7 +20,9 @@ import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
  * workbook is to let somebody do a session of it.
  */
 export default function ProgramOffer({ quizPath, className = "" }: { quizPath: string; className?: string }) {
-  const p = programForQuiz(quizPath);
+  // The light list, never the registry: this component also runs in the
+  // browser, and the registry carries every session of every programme.
+  const p = programMetaForQuiz(quizPath);
   if (!p) return null;
 
   return (

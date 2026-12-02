@@ -125,18 +125,39 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
    for every SKU on the live site. But nobody has yet paid, landed on
    `/unlocked` and seen the content open. Do one real purchase and a refund
    (see owner tasks).
-2. **Programme sessions and the €19.99 reports are still client-side.** The
-   programme session pages (`components/program/*`) and the premium report
-   pages (`PremiumGate`) gate in the browser. Their content therefore ships
-   in the page bundle and can be read without paying. Fixing this means
-   moving them to server rendering or an API, like the funnel quizzes and
-   the kit. This was already true before this work.
+2. **Paid content moved to the server (Dec 2): mostly done.**
+   - **Programmes: done.** Session pages render per request
+     (`app/workbook/[program]/[week]/[day]/page.tsx`); weeks 2 to 4 are
+     only sent after `ownsProgramme` passes on the signed cookie. The
+     session text lives in `lib/programs/registry.ts` (`server-only`);
+     browser code uses the light list in `lib/programs/meta.ts`.
+     `ProgramOffer` used to import the registry from client components,
+     which shipped all 140 sessions to every quiz page.
+   - **9 of 15 reports: done.** The `PremiumRoute` reports (toxic friend,
+     friends bad, friends using you, gaslighting, bad guys, attraction,
+     attractor, attracted type, partner attachment) are built by
+     `/api/report/dossier` after the cookie check (`lib/report/builders.ts`,
+     `server-only`; `useDossier` and `ServerDossier` on the client). The
+     free results' "already paid" views use the same route.
+   - **Still client-side: 6 hand-built reports.** `attachment-style-quiz`,
+     `friend-group-role`, `is-he-cheating`, `is-he-manipulative`,
+     `why-do-i-attract-toxic-people` and `why-do-i-sabotage-relationships`
+     render their premium text from client components. Same fix needed.
+   - **Owner decision:** the attractor (`/who-is-attracted-to-me`,
+     `/what-kind-of-person-do-i-attract`), partner attachment and friends
+     using you quizzes show their full report free on the result page
+     (`QuizWidget`), while `/premium` sells it. Either make those results
+     a teaser or stop selling those reports.
+   - To check after a build: no long sentence from a paid file should
+     appear under `.next/static`.
 3. **The GitHub Pages deploy has failed on every push since at least
    Nov 24.** It is the static export plus the Android app; Vercel is
    unaffected. The causes are:
    - `scripts/prepare-pages-build.mjs` doesn't stub `saveWorkbookPage`
    - `/pins/[file]` uses `force-dynamic`
    - `/kit/pinterest.csv` uses `force-dynamic`
+   - since Dec 2, programme session pages are `force-dynamic` and
+     `lib/programs/registry.ts` is `server-only`
 
    There may be more.
 4. **More quizzes to convert, in click order.** The research file has the

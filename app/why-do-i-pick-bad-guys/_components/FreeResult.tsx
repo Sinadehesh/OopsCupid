@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import PremiumDossier from "@/components/report/premium/PremiumDossier";
-import { buildBadGuysDossier } from "../_lib/dossier";
+import ServerDossier from "@/components/report/premium/ServerDossier";
 import { Target, Lock, ArrowRight } from "lucide-react";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
@@ -14,7 +13,7 @@ export default function FreeResult({ data }: { data: any }) {
 
   // Already paid? Show the full dossier here rather than making them
   // navigate, same content as /why-do-i-pick-bad-guys/premium.
-  if (granted) return <PremiumDossier dossier={buildBadGuysDossier(data)} />;
+  if (granted) return <ServerDossier report="badGuys" raw={data} />;
 
   return (
     <div className="max-w-3xl mx-auto py-12 px-6 animate-in fade-in duration-700">

@@ -2,7 +2,6 @@
 
 import PremiumRoute from "@/components/report/premium/PremiumRoute";
 import { QUIZ_KEYS } from "@/lib/quizResults";
-import { buildToxicFriendDossier } from "../_lib/dossier";
 
 export default function ToxicFriendPremiumPage() {
   return (
@@ -10,7 +9,7 @@ export default function ToxicFriendPremiumPage() {
       storageKey={QUIZ_KEYS.toxicFriend}
       quizHref="/toxic-friend-test"
       quizName="Toxic Friend Test"
-      build={buildToxicFriendDossier}
+      report="toxicFriend"
     />
   );
 }

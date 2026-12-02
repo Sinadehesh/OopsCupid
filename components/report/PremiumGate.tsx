@@ -41,14 +41,17 @@ export default function PremiumGate({
    * report itself, see docs/PAID-CONTENT.md.
    */
   inclusions = DEFAULT_INCLUSIONS,
+  access,
 }: {
   children: React.ReactNode;
   returnTo: string;
   title?: string;
   blurb?: string;
   inclusions?: string[];
+  /** Already decided by the server: skip the browser check. */
+  access?: "granted" | "denied";
 }) {
-  const [status, setStatus] = useState<Status>("checking");
+  const [status, setStatus] = useState<Status>(access ?? "checking");
 
   // Fire once, when the paywall is actually shown. Comparing this against
   // checkout_click is what separates "nobody wants it" from "the price is
@@ -63,6 +66,7 @@ export default function PremiumGate({
   }, [status]);
 
   useEffect(() => {
+    if (access) return;
     let cancelled = false;
 
     (async () => {
@@ -89,7 +93,7 @@ export default function PremiumGate({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [access]);
 
   if (status === "checking") {
     return (

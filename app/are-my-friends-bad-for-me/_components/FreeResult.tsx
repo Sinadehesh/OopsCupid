@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import PremiumDossier from "@/components/report/premium/PremiumDossier";
-import { buildFriendsBadDossier } from "../_lib/dossier";
+import ServerDossier from "@/components/report/premium/ServerDossier";
 import { Lock, Download, Share2, ArrowRight, ShieldCheck } from "lucide-react";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
@@ -24,7 +23,7 @@ export default function FreeResult({ data }: { data: any }) {
   };
 
   // Already paid? Show the full audit here, same content as /premium.
-  if (granted) return <PremiumDossier dossier={buildFriendsBadDossier(data)} />;
+  if (granted) return <ServerDossier report="friendsBad" raw={data} />;
 
   return (
     <div className="max-w-3xl mx-auto py-12 px-6 animate-in fade-in duration-700">

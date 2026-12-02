@@ -6,6 +6,7 @@ import { Lock, Loader2, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import PassButton from "@/components/program/PassButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import { FREE_WEEKS } from "@/lib/programs/free";
 
 /**
  * WORKBOOK GATE
@@ -19,10 +20,9 @@ import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
  * teaser), it is what the workbook index already promises, and it is the
  * lead magnet. Weeks 2-6 are what the bundle actually buys.
  *
- * FREE_WEEKS is the whole control. Set it to 6 to make everything free
- * again, nothing else needs changing.
+ * FREE_WEEKS (lib/programs/free.ts) is the whole control. Set it to 6 to
+ * make everything free again, nothing else needs changing.
  */
-const FREE_WEEKS = 1;
 
 export default function WorkbookGate({
   week,
@@ -32,6 +32,7 @@ export default function WorkbookGate({
   lockedWeeks = "Weeks 2 to 6",
   lockedCount = "35 more daily exercises",
   programSlug,
+  access,
 }: {
   week: number;
   children: React.ReactNode;
@@ -42,13 +43,19 @@ export default function WorkbookGate({
   lockedCount?: string;
   /** The programme being read: a single-programme purchase opens just this one. */
   programSlug?: string;
+  /**
+   * The server's decision, from the signed cookie. Programme sessions pass
+   * it, so their paid content is only ever sent to someone who owns it;
+   * without it the gate asks /api/access from the browser.
+   */
+  access?: "granted" | "denied";
 }) {
   const [status, setStatus] = useState<"checking" | "granted" | "denied">(
-    week <= FREE_WEEKS ? "granted" : "checking"
+    access ?? (week <= FREE_WEEKS ? "granted" : "checking")
   );
 
   useEffect(() => {
-    if (week <= FREE_WEEKS) return;
+    if (access || week <= FREE_WEEKS) return;
     let cancelled = false;
 
     (async () => {
@@ -75,7 +82,7 @@ export default function WorkbookGate({
     return () => {
       cancelled = true;
     };
-  }, [week, programSlug]);
+  }, [week, programSlug, access]);
 
   if (status === "checking") {
     return (

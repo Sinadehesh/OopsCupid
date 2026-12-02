@@ -2,7 +2,7 @@ import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { SYMPTOM_PAGES } from "@/lib/seo/symptoms";
 import { quizRegistry } from "@/lib/quizzes/registry";
-import { programForQuiz } from "@/lib/programs/registry";
+import { programMetaForQuiz } from "@/lib/programs/meta";
 
 /**
  * TOPIC CLUSTERS: which pages belong together, for internal links that are
@@ -43,7 +43,7 @@ function readIn(full: string, except?: string): ClusterLink[] {
 
 /** The workbook written for this cluster's problem, if one is live. */
 function programIn(full: string): ClusterLink | null {
-  const p = programForQuiz(full);
+  const p = programMetaForQuiz(full);
   return p ? { href: `/workbook/${p.slug}`, label: p.title } : null;
 }
 

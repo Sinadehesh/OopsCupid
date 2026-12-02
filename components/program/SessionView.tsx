@@ -23,6 +23,7 @@ export default function SessionView({
   next,
   prev,
   isLastOfWeek,
+  access,
 }: {
   program: Pick<Program, "slug" | "title" | "accent" | "safety"> & { totalWeeks: number };
   week: Pick<Week, "week" | "theme">;
@@ -30,6 +31,8 @@ export default function SessionView({
   next: { week: number; day: number } | null;
   prev: { week: number; day: number } | null;
   isLastOfWeek: boolean;
+  /** Decided on the server for every session page. */
+  access?: "granted" | "denied";
 }) {
   const [done, setDone] = useState(false);
   const accent = program.accent;
@@ -49,6 +52,7 @@ export default function SessionView({
       lockedWeeks={locked}
       lockedCount={`${(program.totalWeeks - 1) * 5} more sessions`}
       programSlug={program.slug}
+      access={access}
     >
       <SessionProvider place={{ program: program.slug, week: week.week, day: session.day }}>
         <div className="min-h-screen bg-[#FAFAF7] pb-24">

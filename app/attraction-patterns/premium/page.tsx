@@ -2,7 +2,6 @@
 
 import PremiumRoute from "@/components/report/premium/PremiumRoute";
 import { QUIZ_KEYS } from "@/lib/quizResults";
-import { buildAttractionDossier } from "@/lib/report/quizzes/attraction";
 import KitCard from "@/components/kits/KitCard";
 
 export default function AttractionPremiumPage() {
@@ -12,7 +11,7 @@ export default function AttractionPremiumPage() {
       storageKey={QUIZ_KEYS.attraction}
       quizHref="/attraction-patterns"
       quizName="Attraction Patterns assessment"
-      build={buildAttractionDossier}
+      report="attraction"
     />
     <KitCard />
     </>

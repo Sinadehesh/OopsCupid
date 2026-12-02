@@ -2,7 +2,6 @@
 
 import PremiumRoute from "@/components/report/premium/PremiumRoute";
 import { QUIZ_KEYS } from "@/lib/quizResults";
-import { buildFriendUsedDossier } from "@/lib/report/quizzes/friendUsed";
 
 export default function FriendUsedPremiumPage() {
   return (
@@ -10,7 +9,7 @@ export default function FriendUsedPremiumPage() {
       storageKey={QUIZ_KEYS.friendUsed}
       quizHref="/are-your-friends-using-you"
       quizName="Are Your Friends Using You? assessment"
-      build={buildFriendUsedDossier}
+      report="friendUsed"
     />
   );
 }

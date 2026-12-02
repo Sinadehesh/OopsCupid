@@ -10,7 +10,7 @@ import { buildEvidence } from "@/lib/report/evidence";
 import { BAD_GUYS_QUESTIONS } from "../_data/questions";
 import ScriptsAndPlan from "@/components/report/premium/ScriptsAndPlan";
 import ProgramOffer from "@/components/program/ProgramOffer";
-import { buildBadGuysDossier } from "@/app/why-do-i-pick-bad-guys/_lib/dossier";
+import { useDossier } from "@/lib/report/useDossier";
 
 export default function PremiumToxicAttractionPage() {
   const router = useRouter();
@@ -29,6 +29,10 @@ export default function PremiumToxicAttractionPage() {
     }
     setLoading(false);
   }, []);
+
+  // The scripts and plan come from the sister quiz's report, built on the
+  // server for buyers only (/api/report/dossier).
+  const shared = useDossier("badGuys", data);
 
   const handleShare = async () => {
     try {
@@ -67,15 +71,8 @@ export default function PremiumToxicAttractionPage() {
   }
 
   // Reuse the shared dossier writing for the two sections this report was
-  // missing. Guarded: a stored result from an older build may not have the
-  // shape the builder expects, and a paid page must not white-screen.
-  let scriptsAndPlan: { scripts: any[]; plan: any[] } | null = null;
-  try {
-    const d = buildBadGuysDossier(data);
-    scriptsAndPlan = { scripts: d.scripts, plan: d.plan };
-  } catch {
-    scriptsAndPlan = null;
-  }
+  // missing. A result the builder can't read, or no access, leaves them out.
+  const scriptsAndPlan = shared.status === "ready" ? { scripts: shared.dossier.scripts, plan: shared.dossier.plan } : null;
 
   return (
     <PremiumGate returnTo="/why-do-i-attract-toxic-people/premium">

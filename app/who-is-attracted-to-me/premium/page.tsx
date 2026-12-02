@@ -2,7 +2,6 @@
 
 import PremiumRoute from "@/components/report/premium/PremiumRoute";
 import { QUIZ_KEYS } from "@/lib/quizResults";
-import { buildAttractorDossier } from "@/lib/report/quizzes/attractor";
 
 export default function AttractorPremiumPage() {
   return (
@@ -10,7 +9,7 @@ export default function AttractorPremiumPage() {
       storageKey={QUIZ_KEYS.attractor}
       quizHref="/who-is-attracted-to-me"
       quizName="Who Is Attracted To Me? assessment"
-      build={buildAttractorDossier}
+      report="attractor"
     />
   );
 }

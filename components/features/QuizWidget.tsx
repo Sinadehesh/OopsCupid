@@ -17,7 +17,7 @@ import { friendUsedQuestions } from "@/lib/psychometrics/friend-used/questions";
 import AttractionFreeResult from "@/app/attraction-patterns/_components/AttractionFreeResult";
 import InfidelityFreeResult from "@/app/is-he-cheating/_components/InfidelityFreeResult";
 import PremiumDossier from "@/components/report/premium/PremiumDossier";
-import { buildAttractionDossier } from "@/lib/report/quizzes/attraction";
+import ServerDossier from "@/components/report/premium/ServerDossier";
 import { buildAttractorDossier } from "@/lib/report/quizzes/attractor";
 import { buildPartnerAttachmentDossier } from "@/lib/report/quizzes/partnerAttachment";
 import { buildFriendUsedDossier } from "@/lib/report/quizzes/friendUsed";
@@ -391,7 +391,7 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
       }
       return (
         <div ref={topRef} className="w-full animate-in fade-in">
-          <PremiumDossier dossier={buildAttractionDossier(resultData.profile)} />
+          <ServerDossier report="attraction" raw={resultData.profile} />
           {programOffer}
           {emailOffer}
         </div>

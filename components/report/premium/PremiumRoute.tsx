@@ -7,7 +7,8 @@ import PremiumGate from "@/components/report/PremiumGate";
 import PremiumDossier from "@/components/report/premium/PremiumDossier";
 import ProgramOffer from "@/components/program/ProgramOffer";
 import { loadQuizResult } from "@/lib/quizResults";
-import type { Dossier } from "@/lib/report/dossier";
+import { useDossier } from "@/lib/report/useDossier";
+import type { ReportKey } from "@/lib/report/reportKeys";
 
 /**
  * The /premium route shell, shared by every quiz.
@@ -17,6 +18,9 @@ import type { Dossier } from "@/lib/report/dossier";
  *   2. not entitled     → PremiumGate shows the paywall
  *   3. entitled         → the full dossier
  *
+ * The dossier is built on the server (/api/report/dossier), which checks
+ * the access cookie first: the report's text is never in this page's code.
+ *
  * Reading the saved result BEFORE the gate is deliberate: someone who has
  * paid but never taken this particular quiz should be told to take it, not
  * shown an empty report.
@@ -25,12 +29,12 @@ export default function PremiumRoute<T>({
   storageKey,
   quizHref,
   quizName,
-  build,
+  report,
 }: {
   storageKey: string;
   quizHref: string;
   quizName: string;
-  build: (raw: T) => Dossier;
+  report: ReportKey;
 }) {
   const [raw, setRaw] = useState<T | null>(null);
   const [status, setStatus] = useState<"loading" | "missing" | "ready">("loading");
@@ -44,6 +48,8 @@ export default function PremiumRoute<T>({
       setStatus("missing");
     }
   }, [storageKey]);
+
+  const built = useDossier(report, status === "ready" ? raw : null);
 
   if (status === "loading") {
     return (
@@ -83,10 +89,36 @@ export default function PremiumRoute<T>({
     );
   }
 
-  let dossier: Dossier;
-  try {
-    dossier = build(raw);
-  } catch {
+  if (built.status === "loading") {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 bg-[#FAFAF7]">
+        <Loader2 className="w-10 h-10 text-slate-400 animate-spin" />
+        <p className="text-slate-500 font-bold">Loading your report…</p>
+      </div>
+    );
+  }
+
+  if (built.status === "locked") {
+    return (
+      <PremiumGate returnTo={`${quizHref}/premium`} access="denied">
+        {null}
+      </PremiumGate>
+    );
+  }
+
+  if (built.status === "error") {
+    return (
+      <div className="min-h-[70vh] flex items-center justify-center px-6 bg-[#FAFAF7]">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 shadow-sm p-8 text-center">
+          <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto mb-5" />
+          <h1 className="text-xl font-black text-slate-900 mb-3">Your report didn&apos;t load</h1>
+          <p className="text-slate-600 font-medium">Please refresh the page to try again. Your access is saved on this device.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (built.status === "unreadable") {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-6 bg-[#FAFAF7]">
         <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 shadow-sm p-8 text-center">
@@ -105,9 +137,9 @@ export default function PremiumRoute<T>({
   }
 
   return (
-    <PremiumGate returnTo={`${quizHref}/premium`}>
-      <PremiumDossier dossier={dossier} />
+    <>
+      <PremiumDossier dossier={built.dossier} />
       <ProgramOffer quizPath={quizHref} />
-    </PremiumGate>
+    </>
   );
 }
