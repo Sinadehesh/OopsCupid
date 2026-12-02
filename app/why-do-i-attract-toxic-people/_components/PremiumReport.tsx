@@ -1,5 +1,7 @@
-"use client";
-import React, { useEffect, useState } from "react";
+import "server-only";
+import React from "react";
+import PrintButton from "@/components/report/paid/PrintButton";
+import ShareButton from "@/components/report/paid/ShareButton";
 import { Download, Share2, ShieldAlert, EyeOff, FileText, Video, ArrowRight, Target, BrainCircuit, Activity, Search, AlertOctagon, Zap, ShieldQuestion, Fingerprint, CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import SignalFrequency from "@/components/report/charts/SignalFrequency";
@@ -77,10 +79,10 @@ const SEVERITY = (score: number) =>
     ? { label: "Moderate", chip: "bg-slate-500 text-white", frame: "Baseline defenses hold, but this slips when you're tired or lonely.", }
 : { label: "Stronghold", chip: "bg-emerald-600 text-white", frame: "This is a genuine strength, manipulation attempts through this angle tend to fail.", };
 
-export default function PremiumReport({ data, handleShare }: { data: any, handleShare: any }) {
-  const [mounted, setMounted] = useState(false);
-  
-  useEffect(() => setMounted(true), []);
+export default function PremiumReport({ data }: { data: any }) {
+  // Rendered on the server for buyers (app/actions/paidReport.tsx), so the
+  // rings and bars are drawn at their final values.
+  const mounted = true;
 
   const topTrait = data?.top1 || "The Hyper-Empathetic Rescuer";
   let subs = data?.sortedSubcategories || [];
@@ -123,12 +125,17 @@ export default function PremiumReport({ data, handleShare }: { data: any, handle
           <p className="text-slate-500 font-medium ml-11">Encrypted Psychological Analysis</p>
         </div>
         <div className="flex gap-3">
-          <button onClick={handleShare} className="flex items-center gap-2 bg-slate-100 text-slate-700 px-4 py-2 rounded-lg font-bold text-sm hover:bg-slate-200 transition-colors shadow-sm">
+          <ShareButton
+            title="My Toxic Attraction Profile"
+            text="I just uncovered my subconscious dating blind spots."
+            path="/why-do-i-attract-toxic-people"
+            className="flex items-center gap-2 bg-slate-100 text-slate-700 px-4 py-2 rounded-lg font-bold text-sm hover:bg-slate-200 transition-colors shadow-sm"
+          >
             <Share2 className="w-4 h-4" /> Share
-          </button>
-          <button onClick={() => window.print()} className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg font-bold text-sm hover:bg-slate-800 transition-colors shadow-md shadow-slate-900/20">
+          </ShareButton>
+          <PrintButton className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg font-bold text-sm hover:bg-slate-800 transition-colors shadow-md shadow-slate-900/20">
             <Download className="w-4 h-4" /> Save PDF
-          </button>
+          </PrintButton>
         </div>
       </div>
 

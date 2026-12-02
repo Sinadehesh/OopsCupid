@@ -1,11 +1,9 @@
-"use client";
-import React, { useState, useEffect } from "react";
-import {
-  ShieldAlert, Smartphone, Clock, Heart, Search,
-  Eye, AlertTriangle, Brain, MessageSquare, Target,
-  TrendingUp, ChevronDown, Star, CheckCircle2, BookOpen, Zap, Lock,
-  BarChart3, Fingerprint, ClipboardCheck,
-} from "lucide-react";
+import "server-only";
+import React from "react";
+import AssemblingGate from "@/components/report/paid/Assembling";
+import Accordion from "@/components/report/paid/Accordion";
+import DayChecklist from "@/components/report/paid/DayChecklist";
+import { ShieldAlert, Smartphone, Clock, Heart, Search, Eye, AlertTriangle, Brain, MessageSquare, Target, TrendingUp, Star, CheckCircle2, BarChart3, Fingerprint, ClipboardCheck } from "lucide-react";
 import RiskGauge from "@/components/report/charts/RiskGauge";
 import SubscaleRadar from "@/components/report/charts/SubscaleRadar";
 import SignalFrequency from "@/components/report/charts/SignalFrequency";
@@ -42,33 +40,8 @@ function SectionHeader({ no, kicker, title, icon: Icon }: { no: string; kicker: 
   );
 }
 
-/** "Compiling your blueprint" state, a paid report should feel assembled, not pasted. */
-function ReportAssembling({ accent }: { accent: string }) {
-  const steps = ["Decrypting your response data", "Scoring 5 behavioral vectors", "Matching deception archetypes", "Compiling your action protocol"];
-  const [step, setStep] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setStep((s) => Math.min(s + 1, steps.length - 1)), 420);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
-      <div className="relative w-24 h-24 mb-10">
-        <div className="absolute inset-0 rounded-full border-4 border-slate-200" />
-        <div className="absolute inset-0 rounded-full border-4 border-transparent animate-spin" style={{ borderTopColor: accent }} />
-        <Fingerprint className="absolute inset-0 m-auto w-10 h-10 text-slate-400" />
-      </div>
-      <h2 className="text-2xl md:text-3xl font-black text-slate-800 mb-8">Building Your Psychological Blueprint…</h2>
-      <div className="space-y-3 text-left">
-        {steps.map((s, i) => (
-          <div key={s} className={`flex items-center gap-3 transition-opacity duration-300 ${i <= step ? "opacity-100" : "opacity-30"}`}>
-            {i < step ? <CheckCircle2 className="w-5 h-5 text-emerald-500" /> : <div className="w-5 h-5 rounded-full border-2 border-slate-300 border-t-slate-500 animate-spin" />}
-            <span className="text-slate-600 font-bold text-sm">{s}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+/** The "compiling your blueprint" beat (components/report/paid/Assembling.tsx). */
+const ASSEMBLY_STEPS = ["Decrypting your response data", "Scoring 5 behavioral vectors", "Matching deception archetypes", "Compiling your action protocol"];
 
 const RISK_CFG = {
   SEVERE: {
@@ -211,182 +184,10 @@ function ScoreRing({ score, accent }: { score: number; accent: string }) {
     </div>
   );
 }
-
-// ── PLAYBOOKS ─────────────────────────────────────────────────────────────
-// The two playbooks are written but not yet produced as PDFs, so there is
-// nothing to deliver. Rather than link to a dead storefront, these render
-// as "in production", the same policy lib/offers/catalog.ts applies to
-// every SKU without a Stripe price.
-
-function PlaybooksUpsell({ accent }: { accent: string }) {
-  const [hovered, setHovered] = useState<"evidence" | "rebuild" | null>(null);
-
-  return (
-    <div className="bg-white rounded-[32px] border border-slate-200 shadow-sm overflow-hidden">
-      <div className="bg-slate-900 px-8 py-7 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white/70 text-xs font-black uppercase tracking-widest mb-4">
-          <BookOpen className="w-3.5 h-3.5" /> Recommended For You
-        </div>
-        <h2 className="text-2xl md:text-3xl font-black text-white mb-2">You Have The Diagnosis. Now What?</h2>
-        <p className="text-white/50 text-sm max-w-lg mx-auto leading-relaxed">
-          Two playbooks written specifically for women who suspect or have confirmed cheating. One for right now. One for what comes next.
-        </p>
-      </div>
-
-      <div className="p-6 md:p-8 space-y-5">
-
-        {/* PLAYBOOK 1 */}
-        <div
-          className={`relative rounded-3xl border-2 transition-all duration-200 overflow-hidden ${
-            hovered === "evidence" ? "border-rose-400 shadow-lg shadow-rose-100" : "border-slate-200"
-          }`}
-          onMouseEnter={() => setHovered("evidence")}
-          onMouseLeave={() => setHovered(null)}
-        >
-          <div className="absolute top-0 right-0 bg-rose-600 text-white text-xs font-black px-4 py-2 rounded-bl-2xl uppercase tracking-widest">
-            Most Urgent
-          </div>
-          <div className="p-7 md:p-8">
-            <div className="flex items-start gap-5 mb-6">
-              <div className="shrink-0 w-14 h-14 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-2xl">&#128373;&#65039;</div>
-              <div>
-                <h3 className="text-xl md:text-2xl font-black text-slate-900 leading-tight">Caught or Paranoid?</h3>
-                <p className="text-rose-600 font-bold text-sm mt-1">The Cheating Evidence Playbook</p>
-              </div>
-            </div>
-
-            <p className="text-slate-600 text-sm leading-relaxed mb-6">
-              This playbook is for the woman who suspects but does not yet have proof. You will learn exactly what counts as real evidence vs. coincidence, how to document without tipping him off, which confrontation approach matches your specific risk level, and how to protect yourself legally and emotionally before the conversation happens.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-              {[
-                { icon: "\uD83D\uDD0D", text: "What counts as real evidence, and what does not" },
-                { icon: "\uD83D\uDCCB", text: "The Silent Documentation Method, 7-day tracking template" },
-                { icon: "\uD83D\uDCF1", text: "How to check his digital footprint without him knowing" },
-                { icon: "\uD83D\uDCAC", text: "3 confrontation scripts matched to your risk level" },
-                { icon: "\u26A0\uFE0F", text: "The 5 things that make a cheater confess vs. double down" },
-                { icon: "\uD83D\uDEE1\uFE0F", text: "How to protect yourself before the confrontation" },
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-2.5 bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-                  <span className="text-lg shrink-0">{item.icon}</span>
-                  <span className="text-slate-700 text-xs font-semibold leading-snug">{item.text}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-slate-500 text-xs font-bold leading-snug">
-                Everything above is already covered in the report you are reading.
-              </p>
-              <span className="bg-slate-100 text-slate-500 font-black text-sm px-7 py-3.5 rounded-2xl flex items-center gap-2 shrink-0">
-                <Zap className="w-4 h-4" /> In production
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* PLAYBOOK 2 */}
-        <div
-          className={`relative rounded-3xl border-2 transition-all duration-200 overflow-hidden ${
-            hovered === "rebuild" ? "border-emerald-400 shadow-lg shadow-emerald-100" : "border-slate-200"
-          }`}
-          onMouseEnter={() => setHovered("rebuild")}
-          onMouseLeave={() => setHovered(null)}
-        >
-          <div className="absolute top-0 right-0 bg-emerald-600 text-white text-xs font-black px-4 py-2 rounded-bl-2xl uppercase tracking-widest">
-            For After
-          </div>
-          <div className="p-7 md:p-8">
-            <div className="flex items-start gap-5 mb-6">
-              <div className="shrink-0 w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-2xl">&#128739;</div>
-              <div>
-                <h3 className="text-xl md:text-2xl font-black text-slate-900 leading-tight">The Clean Break or The Comeback</h3>
-                <p className="text-emerald-600 font-bold text-sm mt-1">The Decision Playbook for After You Know</p>
-              </div>
-            </div>
-
-            <p className="text-slate-600 text-sm leading-relaxed mb-6">
-              Once you have the truth, the hardest question is what to do with it. This playbook gives you the decision framework: how to tell the difference between performed remorse and genuine accountability, what real relationship repair after infidelity requires (and whether he is capable of it), and how to leave cleanly if that is what you choose.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-              {[
-                { icon: "\u2696\uFE0F", text: "The Leave vs. Stay Decision Framework, 12 honest questions" },
-                { icon: "\uD83C\uDFAD", text: "Performed remorse vs. real accountability, how to tell the difference" },
-                { icon: "\uD83D\uDD01", text: "What genuine relationship repair after cheating actually requires" },
-                { icon: "\uD83D\uDEAA", text: "The Clean Exit Protocol, how to leave without drama or collapse" },
-                { icon: "\uD83E\uDDEA", text: "The 90-Day Accountability Test, can he actually change?" },
-                { icon: "\uD83D\uDCAA", text: "How to rebuild your self-trust after being deceived" },
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-2.5 bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-                  <span className="text-lg shrink-0">{item.icon}</span>
-                  <span className="text-slate-700 text-xs font-semibold leading-snug">{item.text}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-slate-500 text-xs font-bold leading-snug">
-                Not on sale yet; we will not charge for something we cannot send you today.
-              </p>
-              <span className="bg-slate-100 text-slate-500 font-black text-sm px-7 py-3.5 rounded-2xl flex items-center gap-2 shrink-0">
-                <Zap className="w-4 h-4" /> In production
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* BUNDLE */}
-        <div className="relative rounded-3xl bg-slate-900 overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at 60% 0%, #f43f5e18 0%, transparent 60%), radial-gradient(ellipse at 10% 100%, #10b98118 0%, transparent 60%)" }} />
-          <div className="relative z-10 p-7 md:p-8">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div className="flex-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/60 text-xs font-black uppercase tracking-widest mb-4">
-                  <Lock className="w-3 h-3" /> Bundle &amp; Save
-                </div>
-                <h3 className="text-2xl font-black text-white mb-2">Both Playbooks Together</h3>
-                <p className="text-white/50 text-sm leading-relaxed max-w-md">
-                  One tells you how to find out the truth. The other tells you what to do with it. Together, they are the complete roadmap from suspicion to clarity, whatever that clarity turns out to be.
-                </p>
-                <div className="flex flex-wrap gap-3 mt-5">
-                  {["Caught or Paranoid? Playbook", "Clean Break or Comeback Playbook", "Lifetime Access", "Instant Download"].map((item, i) => (
-                    <div key={i} className="flex items-center gap-1.5 text-white/60 text-xs font-bold">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="shrink-0 text-center">
-                <div className="text-white/40 text-xs font-black uppercase tracking-wider mb-4">Not yet available</div>
-                <span className="inline-flex items-center gap-2 bg-white/10 text-white/60 font-black text-sm px-8 py-4 rounded-2xl">
-                  <Star className="w-4 h-4 text-white/40" /> In production
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  );
-}
 // ─────────────────────────────────────────────────────────────────────────
 
 export default function InfidelityPremiumReport({ data }: { data: ReportData }) {
   const cfg = RISK_CFG[data.riskLevel];
-  const [open, setOpen] = useState<number | null>(null);
-  const [assembling, setAssembling] = useState(true);
-  const [checkedDays, setCheckedDays] = useState<Record<number, boolean>>({});
-
-  useEffect(() => {
-    const t = setTimeout(() => setAssembling(false), 1900);
-    return () => clearTimeout(t);
-  }, []);
-
-  if (assembling) return <ReportAssembling accent={cfg.accent} />;
 
   // short axis names so radar labels never clip; full context lives in the tooltip
   const RADAR_SHORT: Record<string, string> = {
@@ -401,9 +202,8 @@ export default function InfidelityPremiumReport({ data }: { data: ReportData }) 
     description: `${v.label}: ${v.desc}`,
   }));
 
-  const doneCount = Object.values(checkedDays).filter(Boolean).length;
-
   return (
+    <AssemblingGate accent={cfg.accent} title="Building Your Psychological Blueprint…" steps={ASSEMBLY_STEPS}>
     <div className="min-h-screen bg-[#f8fafc]">
       <div className="max-w-4xl mx-auto px-4 py-10 pb-24 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
 
@@ -540,29 +340,13 @@ export default function InfidelityPremiumReport({ data }: { data: ReportData }) 
           <blockquote className="border-l-4 rounded-r-2xl bg-slate-50 p-5 mb-6 text-slate-700 font-bold italic leading-relaxed" style={{ borderColor: cfg.accent }}>
             &ldquo;If you leave a confrontation apologizing for something he did, the conversation was engineered, not had.&rdquo;
           </blockquote>
-          <div className="space-y-4">
-            {[
+          <Accordion
+            items={[
               { label: "DARVO", full: "Deny, Attack, Reverse Victim and Offender", body: "When you raise a concern and he reacts by attacking your mental stability or trustworthiness, that is DARVO, a documented defense mechanism used to shift focus from his behavior to your reaction. A person with nothing to hide does not feel attacked by being asked a direct question." },
               { label: "Manufactured Conflict", full: "Picking fights to create justified distance", body: "Cheaters frequently create arguments before or after seeing the other person; it justifies distance, provides an alibi for emotional absence, and puts you in a defensive position. If conflict seems to appear out of nowhere and disappear just as fast, that rhythm is not accidental." },
               { label: "Emotional Debt", full: "The empathy inversion", body: "When he becomes the victim of your suspicion, you end up managing his feelings while yours go unaddressed. You end up comforting the person causing your pain. This inversion is not organic; it is leverage." },
-            ].map((item, i) => (
-              <div key={i} className="border border-slate-200 rounded-2xl overflow-hidden">
-                <button
-                  className="w-full text-left px-6 py-5 flex items-center justify-between hover:bg-slate-50 transition-colors"
-                  onClick={() => setOpen(open === i ? null : i)}
-                >
-                  <div>
-                    <span className="font-black text-slate-800 mr-2">{item.label}</span>
-                    <span className="text-slate-400 text-sm">{item.full}</span>
-                  </div>
-                  <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${open === i ? "rotate-180" : ""}`} />
-                </button>
-                {open === i && (
-                  <div className="px-6 pb-5 text-slate-600 text-sm leading-relaxed bg-slate-50">{item.body}</div>
-                )}
-              </div>
-            ))}
-          </div>
+            ]}
+          />
         </div>
 
         {/* CONFRONTATION SCRIPTS */}
@@ -589,32 +373,7 @@ export default function InfidelityPremiumReport({ data }: { data: ReportData }) 
         {/* ── SECTION 07 · ACTIONABLE NEXT STEPS ─────────────────────────── */}
         <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
           <SectionHeader no="07" kicker="Your roadmap" title="Your 5-Day Action Protocol" icon={Target} />
-          <div className="flex items-center gap-3 mb-6 -mt-1">
-            <div className="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
-              <div className="h-full rounded-full transition-all duration-500" style={{ width: `${(doneCount / 5) * 100}%`, background: cfg.accent }} />
-            </div>
-            <span className="text-xs font-black text-slate-500 whitespace-nowrap">{doneCount} of 5 done</span>
-          </div>
-          <div className="space-y-4">
-            {ACTION_PROTOCOL[data.riskLevel].map((step, i) => {
-              const done = !!checkedDays[i];
-              return (
-                <button
-                  key={i}
-                  onClick={() => setCheckedDays((c) => ({ ...c, [i]: !c[i] }))}
-                  className={`w-full text-left flex gap-4 items-start rounded-2xl transition-all ${done ? "opacity-60" : ""}`}
-                >
-                  <div className={`shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center font-black text-sm text-white shadow-sm transition-colors`} style={{ background: done ? "#10b981" : cfg.accent }}>
-                    {done ? <CheckCircle2 className="w-6 h-6" /> : step.day.replace("Day ", "D")}
-                  </div>
-                  <div className={`bg-slate-50 rounded-2xl p-5 flex-1 border transition-colors ${done ? "border-emerald-200 bg-emerald-50/50" : "border-slate-100"}`}>
-                    <p className={`font-extrabold mb-1 ${done ? "text-slate-500 line-through" : "text-slate-800"}`}>{step.action}</p>
-                    <p className="text-slate-500 text-sm leading-relaxed">{step.why}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          <DayChecklist accent={cfg.accent} steps={ACTION_PROTOCOL[data.riskLevel]} />
           <p className="text-slate-400 text-xs font-bold mt-5">Tap each step as you complete it. Progress isn&apos;t saved between visits, do it in the 5 days.</p>
         </div>
 
@@ -677,5 +436,6 @@ export default function InfidelityPremiumReport({ data }: { data: ReportData }) 
 
       </div>
     </div>
+    </AssemblingGate>
   );
 }

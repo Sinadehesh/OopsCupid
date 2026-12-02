@@ -1,3 +1,4 @@
+import "server-only";
 import type { ScriptCard, ActionStep } from "@/lib/report/dossier";
 
 /**

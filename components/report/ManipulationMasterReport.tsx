@@ -1,5 +1,6 @@
-"use client";
-import React, { useState, useEffect } from "react";
+import "server-only";
+import React from "react";
+import PrintButton from "@/components/report/paid/PrintButton";
 import { Download, ShieldAlert, EyeOff, Activity, AlertTriangle, CheckCircle2 } from "lucide-react";
 
 /**
@@ -49,12 +50,9 @@ const BAND_CHIP = {
 };
 
 export default function ManipulationMasterReport({ data }: any) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setMounted(true), 300);
-    return () => clearTimeout(timer);
-  }, []);
+  // Rendered on the server for buyers (app/actions/paidReport.tsx), so the
+  // gauge and bars are drawn at their final values.
+  const mounted = true;
 
   const rawScorePercent = data?.overall?.percent ?? 50;
   const riskLevel: string = data?.overall?.severity ?? "MODERATE";
@@ -79,9 +77,9 @@ export default function ManipulationMasterReport({ data }: any) {
           </h1>
           <p className="text-slate-500 font-medium ml-11">Full tactical breakdown of your screening results</p>
         </div>
-        <button onClick={() => window.print()} className="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-slate-800 shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2">
+        <PrintButton className="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-slate-800 shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2">
           <Download className="w-4 h-4" /> Download PDF
-        </button>
+        </PrintButton>
       </div>
 
       {/* HERO: COERCION GAUGE */}

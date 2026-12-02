@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * DETERMINISTIC FALLBACK FOR THE ATTACHMENT PREMIUM REPORT
  *

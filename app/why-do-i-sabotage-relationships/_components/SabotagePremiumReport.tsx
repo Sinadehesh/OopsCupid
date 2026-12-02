@@ -1,12 +1,7 @@
-"use client";
-
-import React, { useEffect, useState, useRef } from "react";
-import {
-  AlertTriangle, Flame, ShieldOff, Brain, HeartCrack,
-  ArrowRight, CheckCircle2, Zap, Sparkles, TrendingUp,
-  Lock, BookOpen, Star, Target, Clock, ChevronDown, Activity,
-  ShieldAlert, Lightbulb, MessageCircle, Loader2
-} from "lucide-react";
+import "server-only";
+import React from "react";
+import { SabotageAIProvider, AIStatusBanner, AIBlock, AnimatedNumber, AnimatedBar } from "./SabotageClient";
+import { AlertTriangle, Flame, ShieldOff, Brain, HeartCrack, ArrowRight, CheckCircle2, Zap, Sparkles, TrendingUp, Lock, BookOpen, Star, Target, Clock, ChevronDown, Activity, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import ProgramOffer from "@/components/program/ProgramOffer";
@@ -52,77 +47,9 @@ export interface SabotageResult {
   archetype: string; subscales: Subscale[]; composites: Composites;
   criticalFlags: number; topDrivers: Subscale[];
 }
-interface AIInsights {
-  archetypeInsight: string;
-  subscaleInsight: string;
-  anxiousAvoidantInsight: string;
-  topDriversInsight: string;
-  coreWoundInsight: string;
-  actionInsight: string;
-}
 
-// ── AI Insight Block ─────────────────────────────────────────────────────────
-function AIBlock({ text, label, loading }: { text?: string; label: string; loading: boolean }) {
-  if (loading) {
-    return (
-      <div className="rounded-2xl bg-[#e8f4f8] border border-[#06aed5]/20 p-6 flex items-start gap-4 animate-pulse">
-        <div className="w-9 h-9 rounded-xl bg-[#06aed5]/20 shrink-0" />
-        <div className="flex-1 space-y-2">
-          <div className="h-3 bg-[#086788]/15 rounded-full w-1/3" />
-          <div className="h-3 bg-[#086788]/10 rounded-full w-full" />
-          <div className="h-3 bg-[#086788]/10 rounded-full w-5/6" />
-          <div className="h-3 bg-[#086788]/10 rounded-full w-4/5" />
-        </div>
-      </div>
-    );
-  }
-  if (!text) return null;
-  return (
-    <div className="rounded-2xl bg-gradient-to-br from-[#e8f4f8] to-[#fff1d0]/60 border border-[#06aed5]/25 p-6 flex items-start gap-4 shadow-sm">
-      <div className="w-9 h-9 rounded-xl bg-[#086788] flex items-center justify-center shrink-0 shadow">
-        <Lightbulb className="w-5 h-5 text-[#f0c808]" />
-      </div>
-      <div>
-        <p className="text-xs font-black uppercase tracking-widest text-[#06aed5] mb-2 flex items-center gap-1.5">
-          <MessageCircle className="w-3.5 h-3.5" /> {label}
-        </p>
-        <p className="text-[#086788]/90 font-medium text-base leading-relaxed">{text}</p>
-      </div>
-    </div>
-  );
-}
 
-// ── Animated Counter ─────────────────────────────────────────────────────────
-function AnimatedNumber({ target, duration = 1200 }: { target: number; duration?: number }) {
-  const [val, setVal] = useState(0);
-  const iv = useRef<ReturnType<typeof setInterval> | null>(null);
-  useEffect(() => {
-    let cur = 0;
-    const step = Math.max(1, Math.ceil(target / (duration / 16)));
-    iv.current = setInterval(() => {
-      cur += step;
-      if (cur >= target) { setVal(target); clearInterval(iv.current!); }
-      else setVal(cur);
-    }, 16);
-    return () => clearInterval(iv.current!);
-  }, [target, duration]);
-  return <>{val}</>;
-}
 
-// ── Animated Bar ─────────────────────────────────────────────────────────────
-function AnimatedBar({ value, color, delay = 0 }: { value: number; color: string; delay?: number }) {
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => setW(value), delay + 200);
-    return () => clearTimeout(t);
-  }, [value, delay]);
-  return (
-    <div className="w-full h-3 bg-[#e8e0cc] rounded-full overflow-hidden">
-      <div className="h-full rounded-full transition-all duration-1000 ease-out"
-        style={{ width: `${w}%`, backgroundColor: color }} />
-    </div>
-  );
-}
 
 // ── Radar Chart ───────────────────────────────────────────────────────────────
 function RadarChart({ subscales }: { subscales: Subscale[] }) {
@@ -173,58 +100,19 @@ function RadarChart({ subscales }: { subscales: Subscale[] }) {
 
 // ── MAIN EXPORT ───────────────────────────────────────────────────────────────
 export default function SabotagePremiumReport({ result }: { result: SabotageResult }) {
-  const [aiInsights, setAiInsights] = useState<AIInsights | null>(null);
-  const [aiLoading, setAiLoading] = useState(true);
-  const [aiError, setAiError] = useState(false);
-
-  // Fetch AI insights on mount
-  useEffect(() => {
-    const fetchInsights = async () => {
-      try {
-        const res = await fetch("/api/sabotage-ai-report", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ result }),
-        });
-        const data = await res.json();
-        if (data.success && data.insights) {
-          setAiInsights(data.insights);
-        } else {
-          setAiError(true);
-        }
-      } catch {
-        setAiError(true);
-      } finally {
-        setAiLoading(false);
-      }
-    };
-    fetchInsights();
-  }, [result]);
-
   const overallPct = Math.round((result.totalScore / result.maxScore) * 100);
   const severityLabel =
     overallPct >= 75 ? { text: "Extreme Sabotage Pattern", color: "#dd1c1a" } :
     overallPct >= 50 ? { text: "Moderate Sabotage Pattern", color: "#f0c808" } :
     { text: "Mild Sabotage Tendencies", color: "#06aed5" };
 
-  // AI loading/error banner
-  const AIStatusBanner = aiLoading ? (
-    <div className="flex items-center gap-3 px-5 py-3 bg-[#086788]/10 rounded-2xl border border-[#086788]/20 text-[#086788] text-sm font-bold">
-      <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-      Your personalized AI analysis is being written…
-    </div>
-  ) : aiError ? (
-    <div className="px-5 py-3 bg-[#dd1c1a]/10 rounded-2xl border border-[#dd1c1a]/20 text-[#dd1c1a] text-sm font-bold">
-      AI analysis temporarily unavailable. All charts and data below are still fully accurate.
-    </div>
-  ) : null;
-
   return (
+    <SabotageAIProvider result={result}>
     <div className="min-h-screen bg-[#fff1d0] py-12 md:py-20">
       <div className="max-w-4xl mx-auto px-4 md:px-8 space-y-10">
 
         {/* AI STATUS */}
-        {AIStatusBanner && <div>{AIStatusBanner}</div>}
+        <AIStatusBanner />
 
         {/* ── HERO ── */}
         <div className="bg-[#086788] rounded-3xl p-8 md:p-14 text-center relative overflow-hidden shadow-2xl">
@@ -260,11 +148,7 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
         </div>
 
         {/* AI, archetype insight */}
-        <AIBlock
-          label="What your archetype really means for you"
-          text={aiInsights?.archetypeInsight}
-          loading={aiLoading}
-        />
+        <AIBlock field="archetypeInsight" label="What your archetype really means for you" />
 
         {/* ── SCORE DASHBOARD ── */}
         <div className="bg-white rounded-3xl border border-[#d6d2d2] p-8 md:p-12 shadow-sm">
@@ -299,11 +183,7 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
         </div>
 
         {/* AI, subscale insight */}
-        <AIBlock
-          label="What the shape of your radar reveals"
-          text={aiInsights?.subscaleInsight}
-          loading={aiLoading}
-        />
+        <AIBlock field="subscaleInsight" label="What the shape of your radar reveals" />
 
         {/* ── COMPOSITES ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -334,11 +214,7 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
         </div>
 
         {/* AI, anxious/avoidant insight */}
-        <AIBlock
-          label="Your anxious vs avoidant balance, what it means daily"
-          text={aiInsights?.anxiousAvoidantInsight}
-          loading={aiLoading}
-        />
+        <AIBlock field="anxiousAvoidantInsight" label="Your anxious vs avoidant balance, what it means daily" />
 
         {/* ── YOUR NUMBERS ── */}
         <div className="bg-white rounded-3xl border border-[#d6d2d2] p-8 md:p-12 shadow-sm">
@@ -386,11 +262,7 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
         </div>
 
         {/* AI, top drivers compound insight */}
-        <AIBlock
-          label="How your two drivers amplify each other"
-          text={aiInsights?.topDriversInsight}
-          loading={aiLoading}
-        />
+        <AIBlock field="topDriversInsight" label="How your two drivers amplify each other" />
 
         {/* ── CORE WOUND ── */}
         <div className="bg-[#0F172A] rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
@@ -416,11 +288,7 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
         </div>
 
         {/* AI, core wound personalized */}
-        <AIBlock
-          label="The likely root of your specific pattern"
-          text={aiInsights?.coreWoundInsight}
-          loading={aiLoading}
-        />
+        <AIBlock field="coreWoundInsight" label="The likely root of your specific pattern" />
 
         {/* ── ACTION PLAN ── */}
         <div className="bg-gradient-to-br from-[#086788] to-[#06aed5] rounded-3xl p-8 md:p-12 shadow-xl">
@@ -438,11 +306,7 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
         </div>
 
         {/* AI, action plan personalized */}
-        <AIBlock
-          label="Your exact action plan, written for you specifically"
-          text={aiInsights?.actionInsight}
-          loading={aiLoading}
-        />
+        <AIBlock field="actionInsight" label="Your exact action plan, written for you specifically" />
 
         {/* ── VALUE BRIDGE ── */}
         <div className="bg-[#086788] rounded-3xl p-8 md:p-12 text-center shadow-xl relative overflow-hidden">
@@ -488,5 +352,6 @@ export default function SabotagePremiumReport({ result }: { result: SabotageResu
 
       </div>
     </div>
+    </SabotageAIProvider>
   );
 }

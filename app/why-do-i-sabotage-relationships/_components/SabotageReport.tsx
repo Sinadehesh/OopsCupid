@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Bomb, ShieldAlert, Activity, HeartCrack, Lock, Zap, ArrowRight, Sparkles, Brain, Star } from "lucide-react";
 import Link from "next/link";
-import SabotagePremiumReport from "./SabotagePremiumReport";
+import PaidReportShell from "@/components/report/paid/PaidReportShell";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
@@ -133,7 +133,8 @@ export default function SabotageReport({ result }: { result: any }) {
 
       {/* ── PREMIUM SECTION ── */}
       {isPremiumUnlocked ? (
-        <SabotagePremiumReport result={result} />
+        // Built on the server for buyers (app/actions/paidReport.tsx).
+        <PaidReportShell kind="sabotage" saved={{ oc_sabotage_result: result }} />
       ) : (
         /* ── PAYWALL GATE ── */
         <div className="relative rounded-[32px] overflow-hidden shadow-2xl">

@@ -1,0 +1,162 @@
+import "server-only";
+/* eslint-disable @typescript-eslint/no-explicit-any -- saved quiz results are untyped, as they were on the old page */
+import React from "react";
+import { AlertTriangle, LineChart, Target, ArrowRight, Heart, Briefcase, Users, Sparkles } from "lucide-react";
+import Link from "next/link";
+import SharePrintButtons from "@/components/ui/SharePrintButtons";
+import YourAnswersSection from "@/components/report/premium/YourAnswersSection";
+import ProgramOffer from "@/components/program/ProgramOffer";
+import { buildEvidence } from "@/lib/report/evidence";
+import { attachmentQuestions } from "@/lib/psychometrics/attachment/questions";
+
+/**
+ * The ECR items run on a seven-point scale anchored only at its ends, so
+ * five of the seven choices are shown to the respondent as bare numbers.
+ * "You answered 6" tells her nothing, so the positions are named here, 
+ * which is how an endpoint-anchored agreement scale is normally read. Every
+ * other scale in this battery is already worded, and is quoted untouched.
+ */
+const ECR_SCALE = [
+  "Strongly disagree", "Disagree", "Slightly disagree", "Neutral",
+  "Slightly agree", "Agree", "Strongly agree",
+];
+
+/** Demographics are not statements about her; they are not quoted back. */
+function attachmentEvidenceItems() {
+  return (attachmentQuestions as any[])
+    .filter((q) => q.section !== "demographics" && q.subscale)
+    .map((q) => ({
+      id: q.id,
+      text: q.text,
+      category: q.subscale,
+      options: q.options?.length === 7 ? ECR_SCALE : q.options,
+      min: 1,
+    }));
+}
+
+/**
+ * The paid attachment report. Rendered on the server for buyers only
+ * (app/actions/paidReport.tsx), which also runs the AI pass, or the
+ * written fallback when the AI is unavailable, before this renders.
+ */
+export default function AttachmentPremiumBody({ premiumData, userData }: { premiumData: any; userData: any }) {
+  if (premiumData && userData) {
+    const isSingle = userData.demographics?.isSingle;
+    const nextTest = isSingle 
+      ? { id: "why-do-i-pick-bad-guys", name: "Why Do I Pick Bad Guys?", pitch: "Stop repeating the cycle. Discover exactly what traits you are subconsciously drawn to and why you keep attracting the wrong people." }
+      : { id: "is-he-manipulative", name: "Is He Manipulative?", pitch: "Are you overreacting, or is he playing mind games? Identify the exact manipulation tactics he might be using on you right now." };
+
+    const renderSubcategory = (title: string, icon: any, dataObj: any, rawScores: any, color: string) => {
+      if (!dataObj) return null;
+      return (
+        <div className="bg-white border border-[#d6d2d2] rounded-2xl shadow-sm overflow-hidden mb-8">
+          <div className={`p-6 border-b border-[#d6d2d2]`} style={{ backgroundColor: `${color}10` }}>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-white rounded-lg shadow-sm" style={{ color: color }}>{icon}</div>
+              <h3 className="text-2xl font-black text-[#086788]">{title}</h3>
+            </div>
+            <div className="flex gap-6">
+              <div className="flex-1">
+                <div className="flex justify-between text-xs font-black uppercase mb-1 text-[#086788]/60"><span>Anxiety</span><span>{rawScores?.anxietyScore || 0}%</span></div>
+                <div className="w-full h-2 bg-[#d6d2d2] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${rawScores?.anxietyScore || 0}%`, backgroundColor: color }}></div></div>
+              </div>
+              <div className="flex-1">
+                <div className="flex justify-between text-xs font-black uppercase mb-1 text-[#086788]/60"><span>Avoidance</span><span>{rawScores?.avoidanceScore || 0}%</span></div>
+                <div className="w-full h-2 bg-[#d6d2d2] rounded-full overflow-hidden"><div className="h-full rounded-full bg-[#086788]" style={{ width: `${rawScores?.avoidanceScore || 0}%` }}></div></div>
+              </div>
+            </div>
+          </div>
+          <div className="p-6 md:p-8">
+            <h4 className="text-sm font-black uppercase tracking-widest text-[#dd1c1a] mb-3 flex items-center gap-2"><AlertTriangle className="w-4 h-4"/> The Threat</h4>
+            <div className="text-lg font-medium text-[#086788]/90 mb-8 leading-relaxed" dangerouslySetInnerHTML={{ __html: dataObj.threat ?? "" }}></div>
+            
+            <h4 className="text-sm font-black uppercase tracking-widest text-[#06aed5] mb-4 flex items-center gap-2"><Target className="w-4 h-4"/> Your Playbook</h4>
+            <div className="space-y-4">
+              <div className="bg-[#fff1d0]/30 p-4 rounded-xl border border-[#d6d2d2]">
+                <p className="text-xs font-black text-[#086788]/50 uppercase tracking-widest mb-1">Immediate (Right Now)</p>
+                <p className="font-bold text-[#086788]">{dataObj.playbook?.immediate}</p>
+              </div>
+              <div className="bg-[#fff1d0]/30 p-4 rounded-xl border border-[#d6d2d2]">
+                <p className="text-xs font-black text-[#086788]/50 uppercase tracking-widest mb-1">In One Week</p>
+                <p className="font-bold text-[#086788]">{dataObj.playbook?.oneWeek}</p>
+              </div>
+              <div className="bg-[#fff1d0]/30 p-4 rounded-xl border border-[#d6d2d2]">
+                <p className="text-xs font-black text-[#086788]/50 uppercase tracking-widest mb-1">In One Month</p>
+                <p className="font-bold text-[#086788]">{dataObj.playbook?.oneMonth}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    return (
+      <>
+        <div className="min-h-screen bg-[#fff1d0] py-12 md:py-20 border-t border-[#d6d2d2]">
+          <div className="max-w-4xl mx-auto px-4 md:px-8 space-y-8 animate-in fade-in slide-in-from-bottom-10 duration-1000">
+          
+            <div className="bg-[#086788] text-white p-8 md:p-12 rounded-2xl shadow-lg text-center relative overflow-hidden">
+              <Sparkles className="absolute top-4 right-4 w-32 h-32 text-white/5 rotate-12 pointer-events-none" />
+              <h1 className="text-4xl md:text-5xl font-black mb-4 text-white">Your Master Audit</h1>
+              <p className="text-lg md:text-xl font-medium text-[#06aed5]">Your full report is unlocked. Here is everything your answers show.</p>
+            </div>
+
+            <div className="bg-white border border-[#d6d2d2] border-l-8 border-l-[#f0c808] p-8 md:p-12 rounded-2xl shadow-sm">
+              <h2 className="text-3xl font-black mb-6 text-[#086788]">The Deep Profile</h2>
+              <div className="text-lg md:text-xl font-medium leading-relaxed text-[#086788]/90 space-y-6" dangerouslySetInnerHTML={{ __html: premiumData.unifiedProfile ?? "" }}></div>
+            </div>
+
+            <div className={`p-8 md:p-12 rounded-2xl bg-white border border-[#d6d2d2] shadow-sm overflow-hidden`}>
+              <div className="flex items-center gap-4 mb-6">
+                <LineChart className="w-8 h-8 text-[#06aed5]" />
+                <h2 className={`text-3xl font-black text-[#086788]`}>How Common This Is</h2>
+              </div>
+              <p className={`text-lg font-medium text-[#086788]/80 leading-relaxed`}>
+                Studies of adult attachment typically find that roughly half of adults are mostly secure. The rest lean anxious, avoidant, or a mix of both, so an insecure pattern is common, not a sign that something is wrong with you. Attachment patterns can also shift over time, and the sections below show where yours shows up and what to work on first.
+              </p>
+            </div>
+
+            <div className="space-y-2 mt-8">
+              {renderSubcategory("Maternal Dynamic", <Users/>, premiumData.subcategories?.mother, userData.profile?.attachment?.mother, "#f686bd")}
+              {renderSubcategory("Paternal Dynamic", <Users/>, premiumData.subcategories?.father, userData.profile?.attachment?.father, "#fe5d9f")}
+              {renderSubcategory("Romantic Bleed", <Heart/>, premiumData.subcategories?.romantic, userData.profile?.attachment?.romantic, "#dd1c1a")}
+              {renderSubcategory("Workplace Bleed", <Briefcase/>, premiumData.subcategories?.work, userData.profile?.attachment?.work, "#06aed5")}
+            </div>
+
+            {/* Final Push Cross-Sell */}
+            <div className="bg-white border-2 border-[#dd1c1a] p-8 md:p-12 rounded-3xl shadow-md mt-12 text-center">
+              <span className="inline-block py-1.5 px-4 rounded bg-[#dd1c1a]/10 text-[#dd1c1a] font-black text-xs tracking-widest uppercase mb-6">Your Next Target</span>
+              <h3 className={`text-3xl md:text-4xl font-black mb-6 text-[#086788]`}>Take The &ldquo;{nextTest.name}&rdquo; Test</h3>
+              <p className={`text-xl font-medium mb-10 text-[#086788]/80`}>{nextTest.pitch}</p>
+              <Link href={`/${nextTest.id}`} className="inline-flex items-center justify-center gap-3 py-5 w-full md:w-auto px-10 min-h-[64px] bg-[#dd1c1a] hover:bg-[#b10f2e] text-white rounded-xl font-black text-xl transition-transform hover:-translate-y-1 shadow-md">
+                Start This Diagnostic Now <ArrowRight className="w-6 h-6" />
+              </Link>
+            </div>
+
+            {/* Offered only where it fits. Earned Security works on the
+                anxious alarm; an avoidant or secure result would be sold a
+                programme about a problem the quiz just said she does not
+                have. */}
+            {["Anxious-Preoccupied", "Fearful-Avoidant"].includes(
+              userData?.profile?.attachment?.general?.classification ??
+                userData?.profile?.attachment?.romantic?.classification ?? ""
+            ) && <ProgramOffer quizPath="/attachment-style-quiz" className="!px-0" />}
+
+            <YourAnswersSection
+              accent="#086788"
+              evidence={
+                userData?.rawAnswers
+                  ? buildEvidence(attachmentEvidenceItems(), userData.rawAnswers)
+                  : undefined
+              }
+            />
+
+            <div className="pt-8 pb-12"><SharePrintButtons /></div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  return null;
+}

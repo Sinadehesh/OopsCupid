@@ -1,8 +1,15 @@
 "use server";
 
 import OpenAI from "openai";
+import { cookies } from "next/headers";
+import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
 
 export async function generatePremiumReport(profile: any, demographics: any, rawAnswers: any = {}) {
+  // A server action is a public endpoint: without this check anyone could
+  // run the paid AI report, and every run is a paid AI request.
+  if (!readAccessToken((await cookies()).get(ACCESS_COOKIE)?.value)?.premiumReport) {
+    return { success: false, error: "locked" };
+  }
   try {
     const openai = new OpenAI();
     

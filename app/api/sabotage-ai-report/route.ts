@@ -1,8 +1,14 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import { tidy } from '@/lib/ai/tidy';
+import { ACCESS_COOKIE, readAccessToken } from '@/lib/stripe/access';
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  // The written analysis is part of the paid report, and every call costs an
+  // AI request: only someone who has bought the report may ask for one.
+  if (!readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value)?.premiumReport) {
+    return NextResponse.json({ success: false, error: 'locked' }, { status: 403 });
+  }
   try {
     // Instantiate lazily so builds/environments without the key don't crash at import time
     const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });

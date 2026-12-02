@@ -125,34 +125,35 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
    for every SKU on the live site. But nobody has yet paid, landed on
    `/unlocked` and seen the content open. Do one real purchase and a refund
    (see owner tasks).
-2. **Paid content moved to the server (Dec 2): mostly done.**
-   - **Programmes: done.** Session pages render per request
+2. **Paid content moved to the server (Dec 2): done.** No paid writing is
+   in any browser bundle any more (checked by searching `.next/static` for
+   sentences from every paid file).
+   - **Programmes.** Session pages render per request
      (`app/workbook/[program]/[week]/[day]/page.tsx`); weeks 2 to 4 are
-     only sent after `ownsProgramme` passes on the signed cookie. The
-     session text lives in `lib/programs/registry.ts` (`server-only`);
-     browser code uses the light list in `lib/programs/meta.ts`.
-     `ProgramOffer` used to import the registry from client components,
-     which shipped all 140 sessions to every quiz page.
-   - **9 of 15 reports: done.** The `PremiumRoute` reports (toxic friend,
-     friends bad, friends using you, gaslighting, bad guys, attraction,
-     attractor, attracted type, partner attachment) are built by
-     `/api/report/dossier` after the cookie check (`lib/report/builders.ts`,
-     `server-only`; `useDossier` and `ServerDossier` on the client). The
-     free results' "already paid" views use the same route.
-   - **Still client-side: 6 hand-built reports.** `attachment-style-quiz`,
-     `friend-group-role`, `is-he-cheating`, `is-he-manipulative`,
-     `why-do-i-attract-toxic-people` and `why-do-i-sabotage-relationships`
-     render their premium text from client components. Same fix needed.
-   - **Free summaries (Dec 2, owner's choice):** the attractor
-     (`/who-is-attracted-to-me`, `/what-kind-of-person-do-i-attract`),
-     partner attachment and friends-using-you results used to show the
-     full report free while `/premium` sold it. They now show a summary
-     (score, verdict, profile, dimension scores) and a numbered list of
-     what the full report adds, with real counts, from
-     `/api/report/dossier` in `teaser` mode (`ReportTeaser`). All report
-     builders are now server-only.
-   - To check after a build: no long sentence from a paid file should
-     appear under `.next/static`.
+     only sent after `ownsProgramme` passes on the signed cookie. Session
+     text lives in `lib/programs/registry.ts` (`server-only`); browser code
+     uses the light list in `lib/programs/meta.ts`.
+   - **Dossier reports** (toxic friend, friends bad, friends using you,
+     gaslighting, bad guys, attraction, attractor, attracted type, partner
+     attachment): built by `/api/report/dossier` after the cookie check
+     (`lib/report/builders.ts`, `server-only`; `useDossier`,
+     `ServerDossier`, `ReportTeaser` on the client).
+   - **Free summaries (owner's choice):** the attractor, attracted type,
+     partner attachment and friends-using-you results used to show the full
+     report free while `/premium` sold it. They now show a summary and a
+     numbered list of what the full report adds, with real counts
+     (`teaser` mode of the same route).
+   - **The six hand-built reports** (cheating, manipulative, sabotage,
+     toxic attraction, friend group role, attachment): rendered by the
+     server action `app/actions/paidReport.tsx` after the cookie check,
+     from `lib/report/paidBodies.tsx` (`server-only`). The pages are
+     `PaidReportShell` plus `components/report/paid/clientParts.ts`, which
+     registers the browser components those reports use: a server action
+     can only return browser components that the page has imported. Add
+     any new one there.
+   - **AI calls now need a paid report:** `/api/sabotage-ai-report` and
+     the `generatePremiumReport` action used to run for anyone, at the
+     owner's cost per call.
 3. **The GitHub Pages deploy has failed on every push since at least
    Nov 24.** It is the static export plus the Android app; Vercel is
    unaffected. The causes are:

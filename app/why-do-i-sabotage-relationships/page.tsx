@@ -1,5 +1,7 @@
 import React from "react";
 import SabotageQuizEngine from "./_components/SabotageQuizEngine";
+// A buyer sees the paid report inline; it is rendered on the server.
+import "@/components/report/paid/clientParts";
 import QuizSeoFooter from "@/components/seo/QuizSeoFooter";
 
 export const metadata = {
