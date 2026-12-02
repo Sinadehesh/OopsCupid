@@ -2,6 +2,26 @@ import type { Metadata } from 'next';
 import QuizWidget from '@/components/features/QuizWidget';
 import { ShieldCheck, Target, Heart, BrainCircuit } from 'lucide-react';
 import QuizSeoFooter from "@/components/seo/QuizSeoFooter";
+import Link from "next/link";
+
+const ATTACHMENT_STYLES = [
+  {
+    name: "Secure",
+    text: "Closeness feels comfortable and so does time apart. You can say what you need, and a quiet day reads as a quiet day, not a warning.",
+  },
+  {
+    name: "Anxious",
+    text: "Closeness matters a lot and distance sets off an alarm: a slow reply can feel like a sign something is wrong, so you look for reassurance or replay conversations.",
+  },
+  {
+    name: "Avoidant",
+    text: "Independence feels safest. When things get very close you may go quiet, get busy or pull back, often without meaning to hurt anyone.",
+  },
+  {
+    name: "Fearful-avoidant (disorganised)",
+    text: "You want closeness and fear it at the same time, so you move towards someone and then away. It often grows out of relationships that felt unpredictable.",
+  },
+];
 
 /**
  * This page carries 63% of the site's search impressions, every variant of
@@ -52,12 +72,40 @@ export default function MegaBatteryPage() {
             <span className="flex items-center gap-2">✓ 92 questions &middot; ~12 min</span>
             <span className="flex items-center gap-2">✓ Results on screen</span>
           </div>
+          <p className="mt-6 text-[15px] md:text-base font-semibold text-white/90">
+            Short on time?{" "}
+            <Link href="/quick-attachment-style-quiz" className="underline underline-offset-2 font-bold text-white">
+              Take the 10-question version →
+            </Link>
+          </p>
         </div>
       </section>
 
       {/* WIDE CONTAINER */}
       <section className="w-full max-w-7xl mx-auto px-4 md:px-8 -mt-32 relative z-10 mb-24">
         <QuizWidget quizName="attachment-style" />
+      </section>
+
+      {/* THE FOUR STYLES: what most people searching "what attachment style am i" want first */}
+      <section className="max-w-4xl mx-auto px-6 md:px-10 mb-24">
+        <h2 className="text-[32px] md:text-[42px] font-extrabold text-[#0D2C54] mb-4 text-center">The four attachment styles</h2>
+        <p className="text-[#0D2C54]/80 text-[17px] leading-relaxed font-medium mb-8 text-center">
+          Attachment style is the pattern you fall into when someone matters to you: how you handle closeness, distance and
+          the fear of losing them. Adult attachment research describes four.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {ATTACHMENT_STYLES.map((s) => (
+            <div key={s.name} className="bg-white rounded-2xl border border-[#00A6ED]/20 p-6 shadow-sm">
+              <h3 className="text-xl font-extrabold text-[#0D2C54] mb-2">{s.name}</h3>
+              <p className="text-[#0D2C54]/85 text-[15px] leading-relaxed font-medium">{s.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-[#0D2C54]/70 text-[14px] leading-relaxed font-medium mt-6 text-center">
+          The styles come from attachment theory (John Bowlby and Mary Ainsworth) and adult attachment research (Hazan and
+          Shaver; Bartholomew and Horowitz&rsquo;s four-category model). Most people sit somewhere on a spectrum, and a style
+          can change over time. This test is for self-reflection, not a diagnosis.
+        </p>
       </section>
 
       {/* THE 4 PILLARS EXPLAINED */}

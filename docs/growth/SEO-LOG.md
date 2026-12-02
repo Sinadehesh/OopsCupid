@@ -1,0 +1,52 @@
+# SEO log: what was changed, from which numbers, and when to check
+
+Each entry records the Search Console numbers a change was based on, so the
+next check compares like with like. Numbers are the 28 days to the date
+given, from the owner's export or Windsor (property `sc-domain:oopscupid.com`).
+
+## Dec 2, 2026: the attachment searches
+
+**Baseline.** The attachment queries are most of the site's impressions and
+none of its clicks:
+
+| Query | Page Google showed | Impressions | Position |
+|---|---|---|---|
+| attachment style test | /partners-attachment-style | 265 | 14.0 |
+| attachment style test | /attachment-style-quiz | 164 | 76.6 |
+| attachment style quiz | /attachment-style-quiz | 219 | 82.3 |
+| attachment style quiz | /partners-attachment-style | 146 | 11.2 |
+| attachment styles test | /partners-attachment-style | 45 | 10.8 |
+| attachment styles test | /quick-attachment-style-quiz | 31 | 8.0 |
+| attachment styles quiz | /attachment-style-quiz | 101 | 83.6 |
+
+Clicks from all of these: 0. The partner test ranks best for the generic
+searches since its Nov 25 retitle ("Attachment Style Test for Your
+Partner"), but people searching those words want their own style, so
+nobody clicks it.
+
+**Changes.**
+- `/partners-attachment-style`: title and H1 now say what it is ("What's
+  His Attachment Style?"), so it stops competing for the generic words.
+- `/attachment-style-quiz`: a server-rendered section explaining the four
+  styles (what "what attachment style am i" searchers want first), and a
+  link to the 10-question version for people in a hurry.
+
+**Check on or after Dec 23.** Which page Google shows for "attachment style
+test" and "attachment style quiz", at what position, and any clicks. If the
+partner page drops and nothing replaces it, consider pointing the generic
+words at `/quick-attachment-style-quiz` (it already ranks 8 for
+"attachment styles test" and matches "free, quick, no email").
+
+## Other things in the Dec 2 export, not acted on yet
+
+- **Brand searches.** "oopscupid.com" had 186 impressions and the homepage
+  averaged position 17.6 for it; Google spreads that query across forty
+  pages. Worth watching now that the TikTok slides print the address.
+- **Pick-me.** "pick me test", "pick me quiz" and "pick me girl test" land
+  on `/is-my-friend-a-pick-me` at positions 9 to 11 (the friend version),
+  after the Dec 1 title test ("Pick Me Girl Test: ..."). Leave that test
+  running; `/am-i-a-pick-me` is the self-test and is planned as a funnel
+  quiz (docs/HANDOFF.md).
+- **Small, already on page 1:** "three dating tendencies quiz" (3.6),
+  "am i mothering my boyfriend quiz" (2.2), "is my fwb catching feelings
+  quiz" (5.2), "post date survey" (1.3). Too few impressions to judge titles.

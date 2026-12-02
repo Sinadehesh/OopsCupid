@@ -6,11 +6,14 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.oopscupid.com/partners-attachment-style" },
-  // Google shows this page for "attachment style test" and "attachment
-  // styles quiz" (positions 8 to 21) more than the self quiz, so the title
-  // leads with those words and says plainly who it tests.
-  title: "Attachment Style Test for Your Partner: Free, No Email | OopsCupid",
-  description: "A free attachment style test for your partner: 60 questions, about 8 minutes, to see whether he leans anxious, avoidant, fearful or secure. Testing yourself? There's a free quiz for that too.",
+  // Nov 25 this page was retitled to lead with "attachment style test",
+  // because Google showed it for those words. By Dec 2 it ranked 11 to 14
+  // for them (about 520 impressions in 28 days) and got no clicks at all:
+  // people searching that want their own style, not his. The title now
+  // says plainly what this page is, so Google can rank the self tests for
+  // the generic searches. See docs/growth/SEO-LOG.md.
+  title: "What's His Attachment Style? Free Partner Attachment Test, No Email | OopsCupid",
+  description: "Find out your partner's attachment style: 60 questions about how he acts, about 8 minutes, to see whether he leans anxious, avoidant, fearful or secure. Free, no email. Testing yourself? Take the attachment style test instead.",
 };
 
 export default function PartnerAttachmentQuizPage() {
@@ -21,7 +24,7 @@ export default function PartnerAttachmentQuizPage() {
       <section className="relative bg-gradient-to-r from-[#570000] to-[#b10f2e] pt-24 pb-40 px-6 md:px-10 lg:px-14 rounded-b-[3rem] text-white text-center shadow-lg">
         <div className="w-full max-w-[1400px] mx-auto">
           <h1 className="text-[40px] md:text-[56px] font-bold mb-6 leading-tight tracking-tight drop-shadow-sm">
-            Partner Attachment Assessment
+            What&rsquo;s His Attachment Style?
           </h1>
           <p className="text-[20px] md:text-[24px] font-medium mb-10 text-white/95 w-full max-w-[1400px] mx-auto drop-shadow-sm">
             Stop guessing his intentions. Use our free test to uncover his relationship blueprint, decode his mixed signals, and understand how he truly views intimacy.
