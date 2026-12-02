@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl">
       <h1 className="text-4xl font-bold mb-4 text-foreground">Privacy Policy</h1>
-      <p className="text-sm text-muted-foreground mb-10">Last updated: November 24, 2026</p>
+      <p className="text-sm text-muted-foreground mb-10">Last updated: December 2, 2026</p>
 
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
 
@@ -99,9 +99,11 @@ export default function PrivacyPage() {
           </p>
           <p>
             Your <em>results</em> are also stored in your own browser so you can reopen a report you
-            have paid for. That copy never reaches our servers, it is not readable by us, and
-            clearing your browser data removes it. If you have purchased a report, an access token
-            is stored in a cookie for a year so what you bought stays available to you.
+            have paid for, and clearing your browser data removes them. When you open a full report,
+            and on some result pages, your browser sends that saved result to our server so the page
+            can be built there. It is used for that one page and not stored or kept in our logs. If
+            you have purchased a report, an access token is stored in a cookie for a year so what you
+            bought stays available to you.
           </p>
         </section>
 

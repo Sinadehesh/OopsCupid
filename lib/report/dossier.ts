@@ -101,6 +101,21 @@ export interface Dossier {
   evidence?: Evidence;
 }
 
+/** The free part of a report, shown on a result page (lib/report/builders.ts teaserOf). */
+export interface DossierTeaser {
+  quiz: string;
+  title: string;
+  scoreLabel: string;
+  score: number;
+  band: Pick<Band, "label" | "accent" | "verdict">;
+  archetype?: string;
+  archetypeLabel?: string;
+  archetypeBlurb?: string;
+  subscales: Pick<Subscale, "key" | "label" | "value">[];
+  /** Real counts of what the full report contains. */
+  contents: { evidence: boolean; dimensions: number; deepDive: number; scripts: number; planSteps: number; faq: number };
+}
+
 /** Which tier of writing a subscale score falls into. */
 export function tierOf(value: number): "high" | "mid" | "low" {
   if (value >= 67) return "high";

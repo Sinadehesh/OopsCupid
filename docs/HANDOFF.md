@@ -143,11 +143,14 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
      `friend-group-role`, `is-he-cheating`, `is-he-manipulative`,
      `why-do-i-attract-toxic-people` and `why-do-i-sabotage-relationships`
      render their premium text from client components. Same fix needed.
-   - **Owner decision:** the attractor (`/who-is-attracted-to-me`,
-     `/what-kind-of-person-do-i-attract`), partner attachment and friends
-     using you quizzes show their full report free on the result page
-     (`QuizWidget`), while `/premium` sells it. Either make those results
-     a teaser or stop selling those reports.
+   - **Free summaries (Dec 2, owner's choice):** the attractor
+     (`/who-is-attracted-to-me`, `/what-kind-of-person-do-i-attract`),
+     partner attachment and friends-using-you results used to show the
+     full report free while `/premium` sold it. They now show a summary
+     (score, verdict, profile, dimension scores) and a numbered list of
+     what the full report adds, with real counts, from
+     `/api/report/dossier` in `teaser` mode (`ReportTeaser`). All report
+     builders are now server-only.
    - To check after a build: no long sentence from a paid file should
      appear under `.next/static`.
 3. **The GitHub Pages deploy has failed on every push since at least

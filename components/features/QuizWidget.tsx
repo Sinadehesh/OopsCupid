@@ -16,11 +16,8 @@ import { friendUsedQuestions } from "@/lib/psychometrics/friend-used/questions";
 
 import AttractionFreeResult from "@/app/attraction-patterns/_components/AttractionFreeResult";
 import InfidelityFreeResult from "@/app/is-he-cheating/_components/InfidelityFreeResult";
-import PremiumDossier from "@/components/report/premium/PremiumDossier";
 import ServerDossier from "@/components/report/premium/ServerDossier";
-import { buildAttractorDossier } from "@/lib/report/quizzes/attractor";
-import { buildPartnerAttachmentDossier } from "@/lib/report/quizzes/partnerAttachment";
-import { buildFriendUsedDossier } from "@/lib/report/quizzes/friendUsed";
+import ReportTeaser from "@/components/report/premium/ReportTeaser";
 import FriendRoleMasterReport from "@/components/report/FriendRoleMasterReport";
 
 import { generateAttractionProfile } from "@/lib/psychometrics/attraction/scoring";
@@ -413,10 +410,14 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
       );
     }
 
-    if (resultData.type === "attractor") return <div ref={topRef} className="w-full animate-in fade-in"><PremiumDossier dossier={buildAttractorDossier(resultData.profile)} />{programOffer}{emailOffer}</div>;
-    if (resultData.type === "partner") return <div ref={topRef} className="w-full animate-in fade-in"><PremiumDossier dossier={buildPartnerAttachmentDossier(resultData.profile)} />{programOffer}{emailOffer}</div>;
+    // These three show a free summary; the full report is the paid unlock,
+    // built on the server (components/report/premium/ReportTeaser.tsx).
+    const saved = { profile: resultData.profile, rawAnswers: resultData.rawAnswers };
+    const quizPath = pathname ?? "";
+    if (resultData.type === "attractor") return <div ref={topRef} className="w-full animate-in fade-in"><ReportTeaser report={quizPath.includes("what-kind-of-person") ? "attractedType" : "attractor"} raw={saved} quizPath={quizPath} />{programOffer}{emailOffer}</div>;
+    if (resultData.type === "partner") return <div ref={topRef} className="w-full animate-in fade-in"><ReportTeaser report="partnerAttachment" raw={saved} quizPath={quizPath} />{programOffer}{emailOffer}</div>;
     if (resultData.type === "friendrole") return <div ref={topRef} className="w-full animate-in fade-in"><FriendRoleMasterReport profile={resultData.profile} />{programOffer}{emailOffer}</div>;
-    if (resultData.type === "friendused") return <div ref={topRef} className="w-full animate-in fade-in"><PremiumDossier dossier={buildFriendUsedDossier(resultData.profile)} />{programOffer}{emailOffer}</div>;
+    if (resultData.type === "friendused") return <div ref={topRef} className="w-full animate-in fade-in"><ReportTeaser report="friendUsed" raw={saved} quizPath={quizPath} />{programOffer}{emailOffer}</div>;
     return <><div ref={topRef} className="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-[#d6d2d2] p-8 md:p-12 text-center"><h3 className="text-3xl font-black text-[#086788] mb-8">{resultData.title || "Result"}</h3><SharePrintButtons /></div>{programOffer}</>;
   }
 

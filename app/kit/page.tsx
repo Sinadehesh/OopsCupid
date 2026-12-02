@@ -244,20 +244,16 @@ export default function KitPage() {
               <span className="ml-2 inline-block align-middle"><CopyButton text="Free relationship quizzes 💘 oopscupid.com" /></span>
             </li>
             <li>
-              Switch to a <b>Business account</b>: Profile, then <b>☰</b>, <b>Settings and privacy</b>, <b>Account</b>,{" "}
-              <b>Switch to Business Account</b>. Pick the category <b>Entertainment</b>.
+              Keep a normal (personal) account: it can use every song, which helps posts travel. In Italy and some other
+              countries a Business account needs a registered business, so personal is the way to go.
             </li>
             <li>
-              Back in <b>Edit profile</b>, tap <b>Website</b> and paste: <b>oopscupid.com/?utm_source=tiktok</b>
+              At <b>1,000 followers</b>, go to <b>Edit profile</b>, tap <b>Website</b> and paste:{" "}
+              <b>oopscupid.com/?utm_source=tiktok</b>
               <span className="ml-2 inline-block align-middle"><CopyButton text="https://www.oopscupid.com/?utm_source=tiktok" /></span>
             </li>
             <li>
-              Why business: a normal account only gets a clickable link after 1,000 followers. The trade-off is that business
-              accounts choose from TikTok&apos;s business music list instead of every song; pick from its trending sounds.
-            </li>
-            <li>
-              No <b>Website</b> field? In some countries TikTok asks you to verify the business first. Post anyway: every
-              slideshow ends on a short address like oopscupid.com/bf.
+              Until then, every slideshow ends on a short address people can type, like oopscupid.com/bf, so post from day one.
             </li>
           </ol>
         </details>

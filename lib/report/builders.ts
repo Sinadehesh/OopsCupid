@@ -1,5 +1,6 @@
 import "server-only";
-import type { Dossier } from "./dossier";
+import type { Dossier, DossierTeaser } from "./dossier";
+import { hasEvidence } from "./evidence";
 import type { ReportKey } from "./reportKeys";
 import { buildBadGuysDossier } from "@/app/why-do-i-pick-bad-guys/_lib/dossier";
 import { buildToxicFriendDossier } from "@/app/toxic-friend-test/_lib/dossier";
@@ -32,3 +33,30 @@ export const REPORT_BUILDERS: Record<ReportKey, (raw: any) => Dossier> = {
   partnerAttachment: buildPartnerAttachmentDossier,
   friendUsed: buildFriendUsedDossier,
 };
+
+/**
+ * The free summary of a report: what a result page may show without
+ * payment, and honest counts of what the full report adds (every number
+ * here is read from the report itself, so the paywall can't overpromise).
+ */
+export function teaserOf(d: Dossier): DossierTeaser {
+  return {
+    quiz: d.quiz,
+    title: d.title,
+    scoreLabel: d.scoreLabel,
+    score: d.score,
+    band: { label: d.band.label, accent: d.band.accent, verdict: d.band.verdict },
+    archetype: d.archetype,
+    archetypeLabel: d.archetypeLabel,
+    archetypeBlurb: d.archetypeBlurb,
+    subscales: d.subscales.map((s) => ({ key: s.key, label: s.label, value: s.value })),
+    contents: {
+      evidence: hasEvidence(d.evidence),
+      dimensions: d.subscales.filter((s) => d.insights[s.key]).length,
+      deepDive: d.deepDive.length,
+      scripts: d.scripts.length,
+      planSteps: d.plan.length,
+      faq: d.faq?.length ?? 0,
+    },
+  };
+}

@@ -2,9 +2,10 @@
 
 ## What you set up (once)
 
-1. **TikTok account** named `oopscupid`. In Settings > Account, switch to a
-   **Business account** (Personal accounts need 1,000 followers before a link
-   in the bio is allowed).
+1. **TikTok account** named `oopscupid`, kept **personal**. A Business
+   account would allow a bio link before 1,000 followers, but in Italy it
+   needs a registered business, and personal accounts can use every song.
+   Add the website link once the account reaches 1,000 followers.
 2. **Bio:** `Is it him, or is it you? Free relationship tests 👇`
 3. **Website link:** `https://oopscupid.com/things-he-says?utm_source=tiktok`
    (the `utm_source` lets the site count TikTok visitors).
