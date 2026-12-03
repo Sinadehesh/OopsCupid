@@ -45,7 +45,7 @@ const ASSEMBLY_STEPS = ["Decrypting your response data", "Scoring 5 behavioral v
 
 const RISK_CFG = {
   SEVERE: {
-    label: "High-Risk: Active Cheating Detected",
+    label: "High Risk: Many Warning Signs",
     accent: "#f43f5e",
     bg: "bg-[#1a0608]",
     border: "border-rose-500/30",
@@ -55,7 +55,7 @@ const RISK_CFG = {
     urgency: "Act within the next 7 days. Patterns this dense accelerate fast.",
   },
   ELEVATED: {
-    label: "Elevated Risk: Cheating Pattern Emerging",
+    label: "Elevated Risk: Several Warning Signs",
     accent: "#f59e0b",
     bg: "bg-[#110e02]",
     border: "border-amber-500/30",
@@ -383,7 +383,7 @@ export default function InfidelityPremiumReport({ data }: { data: ReportData }) 
             <TrendingUp className="w-6 h-6 text-rose-500" /> What Happens If You Stay Silent
           </h2>
           <p className="text-slate-500 text-sm mb-7">
-            Concealment patterns are self-reinforcing: every week they go unchallenged, they get easier for him to maintain and harder for you to raise. At your risk level, the clinical consensus points one direction:
+            Concealment patterns are self-reinforcing: every week they go unchallenged, they get easier for him to maintain and harder for you to raise. Left unaddressed, patterns like these usually move one way:
           </p>
           <div className="space-y-4">
             {[

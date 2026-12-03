@@ -85,21 +85,15 @@ export default function PremiumReport({ data }: { data: any }) {
   const mounted = true;
 
   const topTrait = data?.top1 || "The Hyper-Empathetic Rescuer";
-  let subs = data?.sortedSubcategories || [];
-  
-  // Pad to exactly 10 for the comprehensive matrix
-  const displaySubs = [...subs];
-  const fallbackNames = ["Boundary Collapse", "Trauma-Bond Susceptibility", "Gaslighting Receptivity", "Conflict Avoidance", "Validation Seeking", "Hyper-Forgiveness", "Sunk-Cost Fallacy", "Red-Flag Rationalization", "Fear of Abandonment", "Emotional Absorption"];
-  while (displaySubs.length < 10) {
-    displaySubs.push({
-      name: fallbackNames[displaySubs.length] || `Latent Trait ${displaySubs.length + 1}`,
-      // deterministic filler, identical data must always render identically
-      score: 12,
-    });
-  }
+  // Only the traits she was actually measured on. This used to pad the list
+  // to ten with made-up traits at a made-up score when a saved result had
+  // fewer; a paid report must not show a result nobody measured.
+  const subs: { name: string; score: number }[] = data?.sortedSubcategories || [];
 
-  const curveball = displaySubs[displaySubs.length - 1];
-  const matrixItems = displaySubs.slice(0, 9);
+  // Sorted highest first, so the last trait is her lowest score: her
+  // strongest defence, shown on its own.
+  const strongest = subs.length > 1 ? subs[subs.length - 1] : null;
+  const matrixItems = strongest ? subs.slice(0, Math.min(9, subs.length - 1)) : subs;
 
   const getRingColor = (score: number) => {
     if (score >= 20) return "text-rose-600";
@@ -122,7 +116,7 @@ export default function PremiumReport({ data }: { data: any }) {
           <h1 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
             <Fingerprint className="w-8 h-8 text-rose-600" /> Master-File Dossier
           </h1>
-          <p className="text-slate-500 font-medium ml-11">Encrypted Psychological Analysis</p>
+          <p className="text-slate-500 font-medium ml-11">Your full analysis</p>
         </div>
         <div className="flex gap-3">
           <ShareButton
@@ -169,9 +163,9 @@ export default function PremiumReport({ data }: { data: any }) {
         {/* VULNERABILITY MAP, ranked overview before the per-trait detail */}
         <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm mb-8">
           <h4 className="font-extrabold text-slate-800 mb-1">Your Vulnerability Map</h4>
-          <p className="text-slate-400 text-sm font-medium mb-5">All ten zones ranked by exposure. Hover any bar; the detailed breakdown of each zone follows below.</p>
+          <p className="text-slate-400 text-sm font-medium mb-5">Every zone you were measured on, ranked by exposure. Hover any bar; the detailed breakdown of each zone follows below.</p>
           <SignalFrequency
-            data={[...displaySubs]
+            data={[...subs]
               .sort((a: any, b: any) => b.score - a.score)
               .map((s: any) => ({
                 label: s.name,
@@ -227,7 +221,8 @@ export default function PremiumReport({ data }: { data: any }) {
             );
           })}
 
-          {/* THE CURVEBALL (Glitch Aesthetic) */}
+          {/* HER STRONGEST DEFENCE: the zone she scored lowest on */}
+          {strongest && (
           <div className="relative overflow-hidden bg-slate-900 text-white p-8 md:p-10 rounded-[2rem] border border-slate-700 shadow-2xl group mt-10">
             <div className="absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-50 group-hover:animate-[ping_2s_infinite]"></div>
             <div className="absolute -right-10 -top-10 text-amber-500/10">
@@ -236,15 +231,16 @@ export default function PremiumReport({ data }: { data: any }) {
             <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center">
               <div className="text-center md:text-left flex-1">
                 <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-400 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-4 border border-amber-500/30">
-                  <AlertOctagon className="w-4 h-4" /> Anomaly Detected
+                  <AlertOctagon className="w-4 h-4" /> Your strongest defence
                 </div>
-                <h4 className="text-3xl font-black mb-4">The Curveball: {curveball.name}</h4>
+                <h4 className="text-3xl font-black mb-4">{strongest?.name}</h4>
                 <p className="text-slate-300 font-medium text-lg leading-relaxed">
-                  This trait contradicts your main archetype. Because it is so unexpected, healthy partners get confused by it, but toxic partners use it as a secret hook. <strong>Score: {curveball.score}/25.</strong> Your AI breakdown indicates this is where you are most likely to self-sabotage a good relationship while excusing a bad one.
+                  This is where you scored lowest (<strong>{strongest?.score}/25</strong>): the angle a manipulative partner is least likely to get through. When the other patterns above pull at you, lean on this one.
                 </p>
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
 

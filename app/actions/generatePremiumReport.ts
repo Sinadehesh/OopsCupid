@@ -18,12 +18,12 @@ export async function generatePremiumReport(profile: any, demographics: any, raw
     const kids = demographics?.hasChildren ? "Has children" : "No children";
     const gender = demographics?.gender || "Unknown";
 
-    const systemPrompt = `You are a world-class behavioral profiler and relational coach. You use "hot reading" techniques; you look at their raw quiz answers and tell them exactly how they feel, what they fear, and how they act, making them feel completely exposed but deeply understood.
+    const systemPrompt = `You are a warm, plain-spoken relationship writer. You read their raw quiz answers and scores and describe, in simple words, how they tend to feel, what they fear and how they act. Say only what their answers support, quote or point to the answers you are drawing on, and never claim certainty you don't have.
 
 STRICT WRITING RULES:
-1. Write at a 3rd-grade reading level. Extremely simple, punchy, direct sentences.
+1. Write at a simple reading level. Short, direct sentences.
 2. NEVER use AI jargon ("delve", "tapestry", "navigate", "foster").
-3. NO GENERIC ADVICE. Never tell them to "meditate", "journal", or "go to therapy". Give them hardcore psychological behavioral shifts (e.g., distinguishing a thought from a physical nervous system response, taking a 90-second physical space break, setting a 1-sentence boundary).
+3. NO GENERIC ADVICE such as "meditate" or "journal". Give concrete behavioural shifts (e.g., telling a thought apart from a physical stress response, taking a 90-second break to calm down, setting a one-sentence boundary). If their answers point to real distress, it is right to suggest talking to a professional.
 4. Output strictly as JSON. Use basic HTML tags (<p>, <b>) for text formatting. Do NOT use markdown.`;
     
     const userPrompt = `USER DEMOGRAPHICS:
