@@ -18,7 +18,7 @@ function UnlockedInner() {
   const sessionId = params.get("session_id");
   const next = params.get("next") || "/";
 
-  const [state, setState] = useState<"verifying" | "ok" | "failed">("verifying");
+  const [state, setState] = useState<"verifying" | "ok" | "refunded" | "failed">("verifying");
 
   useEffect(() => {
     if (!sessionId) {
@@ -36,7 +36,13 @@ function UnlockedInner() {
         if (res.ok && data?.paid) {
           // The only event that represents money. Fired here rather than
           // on the button so it counts verified payments, not intents.
-          trackPurchase(data.sku ?? "unknown");
+          // Once per payment: reopening the receipt link is not a sale.
+          let seen = false;
+          try {
+            seen = localStorage.getItem(`oc_tracked_${sessionId}`) === "1";
+            localStorage.setItem(`oc_tracked_${sessionId}`, "1");
+          } catch {}
+          if (!seen) trackPurchase(data.sku ?? "unknown");
           setState("ok");
           // Local hint for instant UI; the httpOnly cookie is what the
           // server actually trusts.
@@ -46,7 +52,7 @@ function UnlockedInner() {
           // Give the confirmation a beat to register, then continue.
           setTimeout(() => router.replace(data.returnTo || next), 2200);
         } else {
-          setState("failed");
+          setState(data?.refunded ? "refunded" : "failed");
         }
       } catch {
         setState("failed");
@@ -86,6 +92,22 @@ function UnlockedInner() {
           </div>
         )}
 
+        {state === "refunded" && (
+          <>
+            <h1 className="text-3xl font-bold text-[#3A556C] mb-4">This payment was refunded</h1>
+            <p className="text-[#5E7183] font-medium mb-8">
+              Because the money went back to you, this link no longer unlocks the report. If that&apos;s a
+              mistake, reply to your Stripe receipt and we&apos;ll sort it out.
+            </p>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-bold px-8 py-4 rounded-2xl"
+            >
+              Back to OopsCupid
+            </Link>
+          </>
+        )}
+
         {state === "failed" && (
           <>
             <div className="w-20 h-20 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-8">
@@ -93,9 +115,8 @@ function UnlockedInner() {
             </div>
             <h1 className="text-3xl font-bold text-[#3A556C] mb-4">We couldn&apos;t confirm that payment</h1>
             <p className="text-[#5E7183] font-medium mb-8">
-              If you were charged, your access is safe; we have the record. Reply to your Stripe
-              receipt and we&apos;ll unlock it by hand, usually within the hour. You have not been
-              charged twice.
+              If you were charged, your payment is safe and we have the record. Reply to your Stripe
+              receipt and we&apos;ll unlock it for you by hand. You have not been charged twice.
             </p>
             <Link
               href="/"

@@ -121,10 +121,11 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
 
 ## What still needs work (in priority order)
 
-1. **No real payment has been tested end to end.** Checkout sessions open
-   for every SKU on the live site. But nobody has yet paid, landed on
-   `/unlocked` and seen the content open. Do one real purchase and a refund
-   (see owner tasks).
+1. **A real payment was tested end to end on Dec 3** (the €4.99
+   breakdown on `/is-he-avoidant`, then refunded). That test showed a
+   refunded payment's link still unlocked the content; `/api/checkout/verify`
+   now refuses a refunded or disputed charge. A cookie already set in the
+   buyer's browser stays valid until it expires (cookies can't be recalled).
 2. **Paid content moved to the server (Dec 2): done.** No paid writing is
    in any browser bundle any more (checked by searching `.next/static` for
    sentences from every paid file).
@@ -203,13 +204,12 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
 
 ## What only the owner can do
 
-1. **Test a real purchase:** buy the €4.99 breakdown on `/is-he-avoidant`
-   with a real card, check the content opens, then refund it in Stripe.
+1. **Test a real purchase:** done Dec 3.
 2. **Stripe dashboard:**
-   - **Statement descriptor:** it still reads "RESULT FEE". Set it to
-     OOPSCUPID (see `docs/STRIPE.md`).
-   - **Payouts:** set them to automatic.
-   - **Support email:** add one.
+   - **Statement descriptor:** done (OOPSCUPID).
+   - **Payouts:** still manual. Set them to automatic.
+   - **Public business name:** still empty. Set it to OopsCupid.
+   - **Support email:** done.
    - **Old products:** archive the €9.99 report price and the three coaching
      products. They are no longer used.
 3. **Meta:**

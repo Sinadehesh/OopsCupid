@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe/server";
 import { isSku } from "@/lib/stripe/products";
 import { ACCESS_COOKIE, ACCESS_COOKIE_OPTIONS, mintAccessToken, readAccessToken } from "@/lib/stripe/access";
@@ -21,10 +22,19 @@ export async function POST(req: NextRequest) {
     }
 
     const stripe = getStripe();
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ["payment_intent.latest_charge"] });
 
     if (session.payment_status !== "paid") {
       return NextResponse.json({ paid: false, error: "Payment not completed." }, { status: 402 });
+    }
+
+    // A refunded session still reads "paid", and its link lives on in the
+    // Stripe receipt and the browser history. Without this, a refund kept
+    // the report.
+    const pi = session.payment_intent;
+    const charge = pi && typeof pi === "object" ? (pi as Stripe.PaymentIntent).latest_charge : null;
+    if (charge && typeof charge === "object" && (charge.refunded || charge.disputed)) {
+      return NextResponse.json({ paid: false, refunded: true, error: "This payment was refunded." }, { status: 402 });
     }
 
     const sku = session.metadata?.sku;
