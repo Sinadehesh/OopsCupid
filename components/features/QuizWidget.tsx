@@ -54,8 +54,13 @@ const GAME_META: Record<string, { name: string; emoji: string }> = {
   "are-your-friends-using-you": { name: "Are they using you?", emoji: "🎣" },
 };
 
-/** Maps the infidelity scoring output into the shape InfidelityFreeResult expects */
-function toFreeResultData(profile: ReturnType<typeof generateInfidelityProfile>, email: string) {
+/**
+ * Maps the infidelity scoring output into the shape InfidelityFreeResult
+ * expects, and that /is-he-cheating/premium reads back from the device.
+ * Her answers travel with it: the paid report quotes them and scores all
+ * five areas again from them on the server.
+ */
+function toFreeResultData(profile: ReturnType<typeof generateInfidelityProfile>, rawAnswers: Record<string, string>) {
   const s = profile.normalizedScores;
   const score = profile.suspicionIndex;
   const riskLevel: "SEVERE" | "ELEVATED" | "MODERATE" =
@@ -63,13 +68,16 @@ function toFreeResultData(profile: ReturnType<typeof generateInfidelityProfile>,
   return {
     score,
     riskLevel,
-    email,
+    flaggedCount: profile.flaggedCount,
+    answeredCount: profile.answeredCount,
     vectors: {
       digital:       s.Digital       ?? score,
       chronological: s.Schedule      ?? score,
       intimacy:      s.Emotion       ?? score,
       micro:         s.Defensive     ?? score,
+      physical:      s.Physical      ?? score,
     },
+    rawAnswers,
   };
 }
 
@@ -214,9 +222,11 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
   /** Infidelity-specific unlock: save to localStorage then navigate to /premium page */
   const handleInfidelityUnlock = async () => {
     setIsGenerating(true);
-    const freeData = toFreeResultData(resultData.profile, email);
-    if (typeof window !== "undefined") {
+    const freeData = toFreeResultData(resultData.profile, resultData.rawAnswers ?? {});
+    try {
       localStorage.setItem("infidelity_result", JSON.stringify(freeData));
+    } catch {
+      // Storage full or blocked: the premium page will ask her to retake.
     }
     try {
       await fetch("/api/leads/unlock", {
@@ -273,6 +283,15 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
         tempResultData = { ...computeLegacyResult(answers, quizName), rawAnswers: answers, type: "legacy" };
       }
       if (storageKey && tempResultData) saveQuizResult(storageKey, tempResultData);
+      // Saved now, not only on the unlock click, so a buyer who pays from
+      // another tab or comes back later still has her report.
+      if (quizName === "is-he-cheating" && tempResultData?.profile) {
+        try {
+          localStorage.setItem("infidelity_result", JSON.stringify(toFreeResultData(tempResultData.profile, answers)));
+        } catch {
+          // Storage full or blocked: the unlock click tries again.
+        }
+      }
       setResultData(tempResultData);
     } catch (err) {
       console.error(err);
@@ -397,7 +416,7 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
 
     // INFIDELITY: show free teaser result with paywall, unlock redirects to /is-he-cheating/premium
     if (resultData.type === "infidelity") {
-      const freeData = toFreeResultData(resultData.profile, resultData.email ?? email);
+      const freeData = toFreeResultData(resultData.profile, resultData.rawAnswers ?? {});
       return (
         <div ref={topRef} className="w-full animate-in fade-in">
           <InfidelityFreeResult

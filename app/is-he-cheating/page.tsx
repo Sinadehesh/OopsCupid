@@ -55,7 +55,7 @@ export default function QuizPage() {
       />
       <MainHero
         topSubheading="INSTANT DIAGNOSTIC AUDIT"
-        headline="Stop Guessing. Find Out The Truth."
+        headline="Stop Guessing. See The Pattern."
         subheadline="Answer 100 questions, about 13 minutes. Examine whether your observations form a pattern, and get your result on screen."
         cards={[]} /* This explicitly tells the hero NOT to render the default cards */
       />

@@ -1,6 +1,8 @@
 import "server-only";
 import React from "react";
-import InfidelityPremiumReport from "@/app/is-he-cheating/_components/InfidelityPremiumReport";
+import InfidelityBreakdown from "@/app/is-he-cheating/_components/InfidelityBreakdown";
+import { AREA_LABEL, safetyFlag } from "@/lib/report/infidelity/breakdown";
+import { generateInfidelityProfile } from "@/lib/psychometrics/infidelity/scoring";
 import ManipulationMasterReport from "@/components/report/ManipulationMasterReport";
 import SabotagePremiumReport from "@/app/why-do-i-sabotage-relationships/_components/SabotagePremiumReport";
 import ToxicAttractionReport from "@/app/why-do-i-attract-toxic-people/_components/PremiumReport";
@@ -30,23 +32,6 @@ import type { PaidReportKind } from "./paidKinds";
 
 type Saved = Record<string, any>;
 
-function normalizeInfidelity(raw: any) {
-  const score = typeof raw?.score === "number" ? raw.score : 65;
-  const rl = raw?.riskLevel;
-  const riskLevel = rl === "SEVERE" || rl === "ELEVATED" || rl === "MODERATE" ? rl : "ELEVATED";
-  const v = raw?.vectors ?? {};
-  const num = (x: unknown) => (typeof x === "number" ? x : score);
-  return {
-    score,
-    riskLevel,
-    email: "",
-    archetype: typeof raw?.archetype === "string" ? raw.archetype : undefined,
-    flaggedCount: typeof raw?.flaggedCount === "number" ? raw.flaggedCount : undefined,
-    answeredCount: typeof raw?.answeredCount === "number" ? raw.answeredCount : undefined,
-    vectors: { digital: num(v.digital), chronological: num(v.chronological), intimacy: num(v.intimacy), micro: num(v.micro) },
-  } as const;
-}
-
 /** The quiz on /is-he-manipulative shows five buttons, 1 to 5. */
 const MANIPULATION_SCALE = ["Never", "Rarely", "Sometimes", "Often", "Always"];
 const SABOTAGE_SCALE = ["Never", "Rarely", "Sometimes", "Often", "Very Often"];
@@ -56,14 +41,24 @@ export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<Reac
     case "infidelity": {
       const raw = saved.infidelity_result;
       if (!raw) return null;
+      // Results saved since Dec 3 carry her answers, so everything is
+      // scored again here from them. Older ones only kept four scores.
+      const answers = raw.rawAnswers && typeof raw.rawAnswers === "object" ? raw.rawAnswers : undefined;
+      const profile = answers ? generateInfidelityProfile(answers) : null;
+      const v = raw.vectors ?? {};
+      const num = (x: unknown) => (typeof x === "number" ? x : undefined);
+      const scores = profile
+        ? profile.normalizedScores
+        : { Digital: num(v.digital), Schedule: num(v.chronological), Emotion: num(v.intimacy), Defensive: num(v.micro) };
+      const score = profile ? profile.suspicionIndex : num(raw.score);
+      if (score === undefined) return null;
       return (
-        <>
-          <InfidelityPremiumReport data={normalizeInfidelity(raw)} />
+        <InfidelityBreakdown data={{ score, scores, rawAnswers: answers, safetyFlag: safetyFlag(answers) }}>
           <YourAnswersSection
-            accent="#dd1c1a"
-            evidence={raw.rawAnswers ? buildEvidence(fromBattery(infidelityQuestions as any), raw.rawAnswers) : undefined}
+            accent="#e11d48"
+            evidence={answers ? buildEvidence(fromBattery(infidelityQuestions as any, (k) => AREA_LABEL[k as keyof typeof AREA_LABEL] ?? k), answers) : undefined}
           />
-        </>
+        </InfidelityBreakdown>
       );
     }
     case "manipulation": {

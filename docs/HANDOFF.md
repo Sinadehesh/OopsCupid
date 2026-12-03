@@ -160,6 +160,14 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
      style, and her self-esteem, emotion regulation and love style. The
      old AI pass (`generatePremiumReport`) and its fallback were removed;
      the fallback had read every result as secure.
+   - **The cheating report was rebuilt the same way (Dec 3)**
+     (`lib/report/infidelity/`, `InfidelityBreakdown`). The quiz now saves
+     her answers and all five area scores when the result appears (it used
+     to save four scores and no answers, so nothing could be quoted). The
+     report never says whether he is cheating: each area gives her
+     strongest answers, other reasons to rule out and what would make it
+     clearer. The free result no longer sells an "AI verdict" or "what he
+     is doing on his phone", which never existed.
    - **Paywall lists per report:** `PAID_REPORT_INSIDE` in
      `lib/report/paidKinds.ts`. The general list in `PremiumGate` promises
      a 14-day plan and FAQ; give a report its own list if that isn't true
