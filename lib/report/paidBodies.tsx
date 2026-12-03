@@ -18,8 +18,6 @@ import { calculateSabotageScore } from "@/lib/psychometrics/sabotage/scoring";
 import { BAD_GUYS_QUESTIONS } from "@/app/why-do-i-attract-toxic-people/_data/questions";
 import { buildBadGuysDossier } from "@/app/why-do-i-pick-bad-guys/_lib/dossier";
 import { scriptsFor, planFor } from "@/app/is-he-manipulative/_lib/scriptsPlan";
-import { generatePremiumReport } from "@/app/actions/generatePremiumReport";
-import { buildAttachmentFallback } from "@/lib/report/attachmentFallback";
 import type { PaidReportKind } from "./paidKinds";
 
 /**
@@ -166,16 +164,7 @@ export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<Reac
     case "attachment": {
       const userData = saved.oc_saved_profile;
       if (!userData) return null;
-      // The AI pass is an enhancement, not the product: if it fails, the
-      // buyer gets the written report rather than an error.
-      let report: any = null;
-      try {
-        const res: any = await generatePremiumReport(userData.profile?.attachment || {}, userData.demographics || {}, userData.rawAnswers || {});
-        if (res?.success && res.report) report = res.report;
-      } catch {
-        report = null;
-      }
-      return <AttachmentPremiumBody premiumData={report ?? buildAttachmentFallback(userData.profile?.attachment)} userData={userData} />;
+      return <AttachmentPremiumBody userData={userData} />;
     }
   }
   return null;

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import PremiumGate from "@/components/report/PremiumGate";
 import { renderPaidReport } from "@/app/actions/paidReport";
-import { PAID_REPORTS, type PaidReportKind } from "@/lib/report/paidKinds";
+import { PAID_REPORTS, PAID_REPORT_INSIDE, type PaidReportKind } from "@/lib/report/paidKinds";
 
 type State =
   | { status: "loading" }
@@ -72,7 +72,7 @@ export default function PaidReportShell({ kind, saved, slow = false }: { kind: P
 
   if (state.status === "locked") {
     return (
-      <PremiumGate returnTo={`${quiz}/premium`} access="denied">
+      <PremiumGate returnTo={`${quiz}/premium`} access="denied" inclusions={PAID_REPORT_INSIDE[kind]}>
         {null}
       </PremiumGate>
     );

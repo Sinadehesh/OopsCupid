@@ -14,6 +14,22 @@ export const PAID_REPORTS = {
 
 export type PaidReportKind = keyof typeof PAID_REPORTS;
 
+/**
+ * What the paywall lists for a report, when the general list would promise
+ * something that report doesn't have. Every line must be checkable against
+ * the report itself (docs/PAID-CONTENT.md).
+ */
+export const PAID_REPORT_INSIDE: Partial<Record<PaidReportKind, string[]>> = {
+  attachment: [
+    "Your style in each of five areas of your life, and what it looks like there",
+    "Where the pattern often starts, in your mother and father sections",
+    "What your five results say together",
+    "Three steps for each area, and a 7-day plan you tick off as you go",
+    "A decoder for six moments that set your pattern off, and five word-for-word scripts",
+    "Your strongest answers quoted back, including the ones that contradict each other",
+  ],
+};
+
 export function isPaidReportKind(value: unknown): value is PaidReportKind {
   return typeof value === "string" && value in PAID_REPORTS;
 }

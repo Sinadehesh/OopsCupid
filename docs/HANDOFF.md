@@ -1,4 +1,4 @@
-# Handoff: the Nov 30 – Dec 2, 2026 sales work
+# Handoff: the Nov 30 to Dec 3, 2026 sales work
 
 Written for the next person or AI picking up this repository. It covers
 what was changed, how the money path works now, what still needs work, and
@@ -151,9 +151,19 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
      registers the browser components those reports use: a server action
      can only return browser components that the page has imported. Add
      any new one there.
-   - **AI calls now need a paid report:** `/api/sabotage-ai-report` and
-     the `generatePremiumReport` action used to run for anyone, at the
-     owner's cost per call.
+   - **AI calls now need a paid report:** `/api/sabotage-ai-report` used
+     to run for anyone, at the owner's cost per call.
+   - **The attachment report has no AI any more (Dec 3).** It is written
+     in advance (`lib/report/attachment/`) and chosen from her scores:
+     each of the five areas by the style she has there, plus a summary
+     across all five, a 7-day plan, a decoder and scripts for her romantic
+     style, and her self-esteem, emotion regulation and love style. The
+     old AI pass (`generatePremiumReport`) and its fallback were removed;
+     the fallback had read every result as secure.
+   - **Paywall lists per report:** `PAID_REPORT_INSIDE` in
+     `lib/report/paidKinds.ts`. The general list in `PremiumGate` promises
+     a 14-day plan and FAQ; give a report its own list if that isn't true
+     for it.
 3. **The GitHub Pages deploy has failed on every push since at least
    Nov 24.** It is the static export plus the Android app; Vercel is
    unaffected. The causes are:

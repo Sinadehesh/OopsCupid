@@ -19,11 +19,6 @@ import { rmSync, writeFileSync } from "node:fs";
 rmSync(new URL("../app/api", import.meta.url), { recursive: true, force: true });
 
 const stubs = {
-  "generatePremiumReport.ts": `// Static-export stub (see scripts/prepare-pages-build.mjs)
-export async function generatePremiumReport(_profile: any, _demographics: any, _rawAnswers: any = {}) {
-  return { success: false as const };
-}
-`,
   "generateManipulationReport.ts": `// Static-export stub (see scripts/prepare-pages-build.mjs)
 export async function generateManipulationReport(_profile: any, _email: string) {
   return { success: false as const };

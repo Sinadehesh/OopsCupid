@@ -88,19 +88,21 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
         <div className={`rounded-2xl p-8 md:p-12 mb-12 bg-white border border-[#d6d2d2] shadow-sm max-w-4xl mx-auto text-center`}>
            <h3 className={`text-3xl md:text-4xl font-black mb-6 text-[#086788]`}>This is only the surface.</h3>
            <p className={`text-lg md:text-xl mb-8 font-medium text-[#086788]/80 leading-relaxed`}>
-             A label alone will not tell you why love feels hard, why you pull away, why you chase, or why you keep repeating the same painful cycle.<br/><br/>
-             Your full result shows the deeper story behind your pattern, <b>how manipulative the guys you attract actually are compared to average men</b>, the exact playbook your partner uses against you, and what you need to do next.
+             A label alone won&apos;t tell you why love feels hard, why you pull away or chase, or what to do about it.<br/><br/>
+             The full breakdown takes your answers area by area and turns them into a plan.
            </p>
            
            <div className="bg-[#fff1d0]/50 border border-[#d6d2d2] rounded-xl p-6 md:p-8 text-left max-w-2xl mx-auto relative overflow-hidden">
              <div className="absolute top-0 right-0 bg-[#d6d2d2]/50 text-[#086788] text-xs font-black px-3 py-1 uppercase tracking-widest rounded-bl-lg flex items-center gap-1"><Lock className="w-3 h-3" /> Locked</div>
              <h4 className="text-xl font-black text-[#086788] mb-4">Inside the full breakdown:</h4>
              <ul className="space-y-3 font-medium text-[#086788]/90 text-lg">
-               <li className="flex items-center gap-3"><span className="text-[#d6d2d2]">🔒</span> Profile of your boyfriend / typical partner.</li>
-               <li className="flex items-center gap-3"><span className="text-[#d6d2d2]">🔒</span> How dangerous it is to stay in the relationship.</li>
-               <li className="flex items-center gap-3"><span className="text-[#d6d2d2]">🔒</span> The possible threats he can cause.</li>
-               <li className="flex items-center gap-3"><span className="text-[#d6d2d2]">🔒</span> His specific playbook & what to be careful about.</li>
-               <li className="flex items-center gap-3"><span className="text-[#d6d2d2]">🔒</span> A personalized master action plan based on your answers.</li>
+               <li className="flex items-start gap-3"><span className="text-[#d6d2d2]">🔒</span> Your style in each of five areas (romantic, close relationships, mother, father, work) and what it looks like there.</li>
+               <li className="flex items-start gap-3"><span className="text-[#d6d2d2]">🔒</span> Where the pattern often starts, in your mother and father sections.</li>
+               <li className="flex items-start gap-3"><span className="text-[#d6d2d2]">🔒</span> What your five results say together.</li>
+               <li className="flex items-start gap-3"><span className="text-[#d6d2d2]">🔒</span> Three steps for each area: today, this week, this month.</li>
+               <li className="flex items-start gap-3"><span className="text-[#d6d2d2]">🔒</span> A 7-day plan, a decoder for six moments that set your pattern off, and five word-for-word scripts.</li>
+               <li className="flex items-start gap-3"><span className="text-[#d6d2d2]">🔒</span> Your self-esteem, how you handle strong feelings, and your love style.</li>
+               <li className="flex items-start gap-3"><span className="text-[#d6d2d2]">🔒</span> Your own answers, quoted back.</li>
              </ul>
            </div>
            
@@ -113,20 +115,20 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
           archetype={generalProfile.classification}
           relationshipStatus={relationshipStatus}
           headline="You've seen your style."
-          headlineAccent="Here is where it came from."
-          pitch="The free result names your attachment style. The full report scores it separately across five domains, general, romantic, mother, father and work, and gives each one its own threat analysis and a three-stage playbook."
+          headlineAccent="Here's what to do about it."
+          pitch="The free result names your style. The full breakdown reads it in five areas of your life, shows what they say together, and gives you a plan, a decoder and scripts for your romantic style."
           inclusions={[
             {
-              title: "Five domains, scored separately",
-              body: "Your attachment does not behave the same way everywhere. This scores general, romantic, work and both childhood axes on their own, so you can see which domain is actually carrying the pattern.",
+              title: "Five areas, each read on its own",
+              body: "Your attachment doesn't behave the same way everywhere. Romantic, close relationships, work, your mother and your father are each scored and written up for the style you have there.",
             },
             {
-              title: "Childhood roots: mother and father",
-              body: "Both parental axes scored and written up separately, the template each one set, and the specific adult behaviour it still produces. This is the section the free result does not touch at all.",
+              title: "Mother and father: where it often starts",
+              body: "What your answers about each parent show, and what research links that pattern with, so you can see how it might carry into your relationships now.",
             },
             {
-              title: "A three-stage playbook per domain",
-              body: "For each domain: what to do today, what to change this week, and what to work on over a month. Concrete actions, not adjectives.",
+              title: "A plan you can start today",
+              body: "Three steps for each area, a 7-day plan, a decoder for the moments that set your pattern off, and five word-for-word scripts, each with a firmer version.",
             },
           ]}
         />
