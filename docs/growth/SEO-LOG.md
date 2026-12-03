@@ -37,6 +37,28 @@ partner page drops and nothing replaces it, consider pointing the generic
 words at `/quick-attachment-style-quiz` (it already ranks 8 for
 "attachment styles test" and matches "free, quick, no email").
 
+## Dec 3, 2026: a page Google shows but nobody clicks
+
+**Baseline (28 days to Nov 30, Windsor).** `/signs/im-always-the-one-texting-first`:
+347 impressions, average position 7.5, 1 click (0.3%). At that position
+2 to 3% is normal. Almost all its queries are hidden by Google (too few
+each), but the page was only about friends, while most people typing
+"always the one texting first" are likely thinking about someone they
+date.
+
+**Change.** Title "Always the One Texting First? What It Means (Friend or
+Him)", a description covering both, and a new section "If it's someone
+you're dating". The friendship content is unchanged.
+
+**Check on or after Dec 24.** Clicks and click rate for this page. If the
+rate is still under 1%, try a separate page for the dating version.
+
+**Also noted Dec 3.** "oopscupid.com" searches show OkCupid first: Google
+reads the domain as a typo of okcupid.com. Only more people searching for
+and clicking OopsCupid fixes that (TikTok, the kit). Nothing to change on
+the site: canonical, robots, sitemap (132 URLs) and the www redirect are
+all correct.
+
 ## Other things in the Dec 2 export, not acted on yet
 
 - **Brand searches.** "oopscupid.com" had 186 impressions and the homepage

@@ -781,9 +781,9 @@ export const SYMPTOM_PAGES: SymptomPage[] = [
   {
     slug: "im-always-the-one-texting-first",
     phrase: "I'm always the one texting first",
-    seoTitle: "Why Am I Always the One Texting First? What It Means",
+    seoTitle: "Always the One Texting First? What It Means (Friend or Him)",
     description:
-      "Doing all the initiating is real information about a friendship, but not always the information people assume.",
+      "Whether it's a friend or someone you're dating, always texting first tells you something, just not always what you assume. Here's the one test that settles it.",
     answer:
       "Being the one who always initiates means the friendship is being maintained by one person, which is worth knowing but is not automatically a verdict on how much they value you. Some people genuinely never initiate with anyone and are delighted every time you do. The distinguishing question is not who texts first; it is what happens when you stop.",
     body: [
@@ -801,6 +801,11 @@ export const SYMPTOM_PAGES: SymptomPage[] = [
         heading: "What the test actually tells you",
         text:
           "Stop for a month and one of three things happens. They get in touch; you were wrong about the friendship. They do not, but they are thrilled when you eventually do; they are a non-initiator and the friendship is real. Nothing happens and nothing ever does; you have your answer, and it cost you a month rather than another five years.",
+      },
+      {
+        heading: "If it's someone you're dating",
+        text:
+          "Early on, who texts first matters less than how they reply: quick and warm, or slow and flat. If you always start the conversation, their replies stay short and plans only happen when you make them, the same test works on a shorter clock. Go quiet for a few days and see whether they reach out. Someone who is interested usually notices the silence. If they don't, that silence answers the question your texts have been asking.",
       },
     ],
     notAlways:
