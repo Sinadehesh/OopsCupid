@@ -20,6 +20,14 @@ export type PaidReportKind = keyof typeof PAID_REPORTS;
  * the report itself (docs/PAID-CONTENT.md).
  */
 export const PAID_REPORT_INSIDE: Partial<Record<PaidReportKind, string[]>> = {
+  manipulation: [
+    "Each of the four areas explained, with your own strongest answers quoted",
+    "What each pattern does to you, and what helps",
+    "A 7-day plan for your result, safety first if your answers call for it",
+    "A decoder for six things controlling partners often say",
+    "Five word-for-word scripts, each with a firmer version",
+    "Signs a partner is really changing, and signs he isn't",
+  ],
   infidelity: [
     "Each of the five areas explained, with your own strongest answers quoted",
     "Other reasons to rule out in each area, and what would make it clearer",

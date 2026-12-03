@@ -91,9 +91,10 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
 ## Checks to run before every push
 
 - `npm run test:funnel`: 5 test files. Must pass.
-- `npx tsc --noEmit -p .`: there are **13 pre-existing errors**, in
-  ManipulationQuizEngine, ManipulationQuizWidget, GuideCards and
-  WorkbookAutosave. Add none.
+- `npx tsc --noEmit -p .`: there are **5 pre-existing errors**, in
+  GuideCards and WorkbookAutosave (down from 13 on Dec 3: the unused
+  ManipulationQuizWidget was deleted and ManipulationQuizEngine fixed).
+  Add none.
 - `npx eslint <changed files>`: older files have pre-existing warnings.
   Don't add new ones.
 - `npx next build` must pass. Vercel runs the same build.
@@ -169,6 +170,16 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
      strongest answers, other reasons to rule out and what would make it
      clearer. The free result no longer sells an "AI verdict" or "what he
      is doing on his phone", which never existed.
+   - **The manipulation report was rebuilt the same way (Dec 3)**
+     (`lib/psychometrics/manipulation/areas.ts` scores it for both the
+     free result and the paid report; `lib/report/manipulation/`,
+     `ManipulationBreakdown`). The free result used to show every visitor
+     "Control Probability: Elevated" and "his actions are a close match
+     for coercive control", whatever they answered, and a "hot and cold"
+     score no question measured. It now shows her real scores. Whenever an
+     answer touches her safety, `components/report/SafetyNote.tsx` shows
+     the US and UK helplines, free, and the paid plan switches to
+     safety-first steps (no confronting him).
    - **Paywall lists per report:** `PAID_REPORT_INSIDE` in
      `lib/report/paidKinds.ts`. The general list in `PremiumGate` promises
      a 14-day plan and FAQ; give a report its own list if that isn't true

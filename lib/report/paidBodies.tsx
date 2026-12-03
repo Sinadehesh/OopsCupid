@@ -3,7 +3,8 @@ import React from "react";
 import InfidelityBreakdown from "@/app/is-he-cheating/_components/InfidelityBreakdown";
 import { AREA_LABEL, safetyFlag } from "@/lib/report/infidelity/breakdown";
 import { generateInfidelityProfile } from "@/lib/psychometrics/infidelity/scoring";
-import ManipulationMasterReport from "@/components/report/ManipulationMasterReport";
+import ManipulationBreakdown from "@/app/is-he-manipulative/_components/ManipulationBreakdown";
+import { scoreManipulation, AREA_LABEL as MANIP_AREA_LABEL, type Area as ManipArea } from "@/lib/psychometrics/manipulation/areas";
 import SabotagePremiumReport from "@/app/why-do-i-sabotage-relationships/_components/SabotagePremiumReport";
 import ToxicAttractionReport from "@/app/why-do-i-attract-toxic-people/_components/PremiumReport";
 import FriendRolePremiumBody from "@/app/friend-group-role/_components/FriendRolePremiumBody";
@@ -19,7 +20,6 @@ import { sabotageQuestions } from "@/lib/psychometrics/sabotage/questions";
 import { calculateSabotageScore } from "@/lib/psychometrics/sabotage/scoring";
 import { BAD_GUYS_QUESTIONS } from "@/app/why-do-i-attract-toxic-people/_data/questions";
 import { buildBadGuysDossier } from "@/app/why-do-i-pick-bad-guys/_lib/dossier";
-import { scriptsFor, planFor } from "@/app/is-he-manipulative/_lib/scriptsPlan";
 import type { PaidReportKind } from "./paidKinds";
 
 /**
@@ -34,6 +34,12 @@ type Saved = Record<string, any>;
 
 /** The quiz on /is-he-manipulative shows five buttons, 1 to 5. */
 const MANIPULATION_SCALE = ["Never", "Rarely", "Sometimes", "Often", "Always"];
+const MANIP_SUBSCALE_AREA: Record<string, ManipArea> = {
+  severe_psych_abuse: "threats",
+  coercive_emotional: "putdowns",
+  restrictive_isolating: "isolation",
+  financial_abuse: "money",
+};
 const SABOTAGE_SCALE = ["Never", "Rarely", "Sometimes", "Often", "Very Often"];
 
 export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<React.ReactNode | null> {
@@ -63,31 +69,21 @@ export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<Reac
     }
     case "manipulation": {
       const data = saved.manipulation_result;
-      if (!data) return null;
+      const answers = data?.rawAnswers && typeof data.rawAnswers === "object" ? data.rawAnswers : null;
+      const scores = scoreManipulation(answers);
+      if (!scores || !answers) return null;
       return (
-        <>
-          <ManipulationMasterReport data={data} />
+        <ManipulationBreakdown s={scores} rawAnswers={answers}>
           <YourAnswersSection
-            accent="#dd1c1a"
-            evidence={
-              data.rawAnswers
-                ? buildEvidence(
-                    MANIPULATION_QUESTIONS.map((q: any) => ({ id: q.id, text: q.stem, category: humanise(q.subscale), options: MANIPULATION_SCALE, min: 1 })),
-                    data.rawAnswers
-                  )
-                : undefined
-            }
-            no="03"
+            accent="#4F46E5"
+            evidence={buildEvidence(
+              (MANIPULATION_QUESTIONS as any[])
+                .filter((q) => !q.premiumOnly)
+                .map((q) => ({ id: q.id, text: q.stem, category: MANIP_AREA_LABEL[MANIP_SUBSCALE_AREA[q.subscale]] ?? humanise(q.subscale), options: MANIPULATION_SCALE, min: 1 })),
+              answers
+            )}
           />
-          <ProgramOffer quizPath="/is-he-manipulative" />
-          <ScriptsAndPlan accent="#4F46E5" scripts={scriptsFor(data.dominantPattern)} plan={planFor(data.dominantPattern)} scriptsNo="03" planNo="04" />
-          <OfferLadder
-            topic="manipulation"
-            score={typeof data.score === "number" ? data.score : 55}
-            heading="Your Next Move"
-            subheading="Pick the level of support that matches how serious your results are. One-time payment, no subscription."
-          />
-        </>
+        </ManipulationBreakdown>
       );
     }
     case "sabotage": {

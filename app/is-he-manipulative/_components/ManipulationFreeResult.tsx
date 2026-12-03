@@ -1,82 +1,97 @@
 "use client";
-import React from "react";
-import { ShieldAlert, Lock, Activity, EyeOff, FileText, ArrowRight } from "lucide-react";
+import React, { useEffect } from "react";
+import { AlertTriangle, Coins, MessageCircle, Users } from "lucide-react";
 import PremiumCheckout from "@/components/report/PremiumCheckout";
+import SafetyNote from "@/components/report/SafetyNote";
+import { AREAS, AREA_BLURB, AREA_LABEL, scoreManipulation, type Area, type Band } from "@/lib/psychometrics/manipulation/areas";
+import { trackPaywallView } from "@/lib/track";
 
-export default function ManipulationFreeResult({ data, onUnlock, isGenerating }: any) {
-  const riskLevel = data?.riskLevel || "Elevated";
+/**
+ * The free result: her real scores in the four areas the quiz measures,
+ * an honest reading of them, and the safety numbers whenever her answers
+ * touch her safety (free, never behind the paywall). The old version
+ * showed every visitor the same "Elevated" verdict and told them his
+ * behaviour matched coercive control, whatever they had answered.
+ */
+
+const BAND_TEXT: Record<Band, { label: string; colour: string; text: string }> = {
+  few: { label: "Few of these behaviours", colour: "#0d9488", text: "You described few of the controlling behaviours this quiz asks about. Something still made you take it, and that's worth listening to." },
+  some: { label: "Some of these behaviours", colour: "#6366f1", text: "You described some controlling behaviours, but not most, or not often. Each moment can be easy to explain away; what matters is whether they're becoming more frequent." },
+  many: { label: "Many of these behaviours", colour: "#d97706", text: "You described many controlling behaviours, more than occasionally. When several happen together and keep happening, researchers call it coercive control." },
+  most: { label: "Most of these behaviours", colour: "#e11d48", text: "You described most of the controlling behaviours this quiz asks about, often. That is a lot to live with, and none of it is your fault." },
+};
+
+const ICON: Record<Area, React.ReactNode> = {
+  threats: <AlertTriangle className="w-5 h-5" />,
+  putdowns: <MessageCircle className="w-5 h-5" />,
+  isolation: <Users className="w-5 h-5" />,
+  money: <Coins className="w-5 h-5" />,
+};
+
+export default function ManipulationFreeResult({ rawAnswers, onUnlock, isGenerating }: { rawAnswers: Record<string, number>; onUnlock: () => void; isGenerating: boolean }) {
+  const s = scoreManipulation(rawAnswers);
+  const band = s ? BAND_TEXT[s.band] : null;
+
+  useEffect(() => {
+    if (band) trackPaywallView("/is-he-manipulative", band.label);
+  }, [band]);
+
+  if (!s || !band) return null;
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#f8fafc] py-12 md:py-20 border-t border-slate-200">
-      <div className="max-w-4xl mx-auto px-6 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-        
-        <div className="text-center mb-12">
-          <h4 className="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">Initial Threat Scan</h4>
-          <h2 className="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight text-slate-900">
-            Control Probability: <span className="text-indigo-600">{riskLevel}</span>
-          </h2>
-          <p className="text-xl font-medium leading-relaxed text-slate-600 max-w-3xl mx-auto">
-            Based on the behavioral anomalies you reported, you are not crazy. His actions are a close match for well-documented signs of psychological manipulation and coercive control.
-          </p>
+      <div className="max-w-4xl mx-auto px-6 animate-in fade-in slide-in-from-bottom-8 duration-1000 space-y-10">
+        {s.safety.length > 0 && (
+          <SafetyNote intro="Some of your answers describe threats, fear for your safety, or being kept from basics like money, food, sleep or medical care. That is serious and it isn't your fault. You can talk it through with an advocate for free, without deciding anything." />
+        )}
+
+        <div className="text-center">
+          <h4 className="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">Your result</h4>
+          <p className="text-6xl font-black text-slate-900 mb-2">{s.overall}<span className="text-2xl text-slate-400">/100</span></p>
+          <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight" style={{ color: band.colour }}>{band.label}</h2>
+          <p className="text-lg md:text-xl font-medium leading-relaxed text-slate-600 max-w-3xl mx-auto">{band.text}</p>
         </div>
 
-        <div className="bg-[#0f172a] text-white rounded-[2rem] p-8 md:p-12 shadow-2xl mb-12 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 opacity-20 rounded-full blur-3xl"></div>
-          <div className="flex items-center gap-4 mb-6 relative z-10">
-            <ShieldAlert className="w-10 h-10 text-indigo-400" />
-            <h3 className="text-2xl md:text-3xl font-black">He is not just a "bad communicator."</h3>
-          </div>
-          <div className="space-y-6 text-slate-300 font-medium text-lg leading-relaxed relative z-10">
-            <p>You have been trying to solve this by talking to him. But you cannot communicate your way out of manipulation. His mixed signals, the sudden coldness, the guilt-tripping, the shifting of blame, are not an accident.</p>
-            <p className="text-white font-bold text-xl border-l-4 border-indigo-500 pl-4 py-2 bg-white/5 rounded-r-xl">It is a psychological weapon called Intermittent Reinforcement.</p>
-            <p>He is systematically hijacking your nervous system to keep you trapped in a cycle of anxiety and relief. To break the trauma bond, you must see the unedited blueprint of his abuse.</p>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {AREAS.map((a) => (
+            <div key={a} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+              <div className="flex items-center justify-between gap-3 mb-2">
+                <h3 className="font-extrabold text-lg text-slate-800 flex items-center gap-2"><span style={{ color: band.colour }}>{ICON[a]}</span> {AREA_LABEL[a]}</h3>
+                <span className="text-sm font-black text-slate-500 bg-slate-100 px-3 py-1 rounded-full whitespace-nowrap">{s.areas[a]}/100</span>
+              </div>
+              <p className="text-slate-400 text-xs font-medium mb-4 leading-snug">{AREA_BLURB[a]}</p>
+              <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div className="h-full rounded-full" style={{ width: `${s.areas[a]}%`, backgroundColor: band.colour }} />
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-xl border border-slate-200 mb-12">
-          <div className="text-center mb-10">
-            <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">Unlock the Subconscious Hijacking Dossier</h3>
-            <p className="text-lg text-slate-600 font-medium">Get the full breakdown of exactly how he is controlling your reality, and what he will do next.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            {/* Every card names something the paid page actually renders. The
-                previous four promised a 10-point matrix (the report has four
-                points), an AI timeline predicting his next move, and his
-                "hoovering" script, none of which existed. Somebody paid for
-                those and got a page without them. */}
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100"><FileText className="w-8 h-8 text-indigo-600 mb-4" /><h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Lock className="w-4 h-4"/> Your own answers, quoted</h4><p className="text-slate-600 text-sm font-medium">Every statement you marked strongest, word for word, and the places where your answers contradict each other.</p></div>
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100"><Activity className="w-8 h-8 text-indigo-600 mb-4" /><h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Lock className="w-4 h-4"/> The 4-point control matrix</h4><p className="text-slate-600 text-sm font-medium">Gaslighting, isolation, emotional pressure and hot-cold cycles, each scored separately from your answers.</p></div>
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100"><EyeOff className="w-8 h-8 text-indigo-600 mb-4" /><h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Lock className="w-4 h-4"/> What to actually say</h4><p className="text-slate-600 text-sm font-medium">Four situations you will face, with the exact sentence to use and why it works on the pattern your answers show.</p></div>
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100"><ShieldAlert className="w-8 h-8 text-indigo-600 mb-4" /><h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Lock className="w-4 h-4"/> A 14-day plan</h4><p className="text-slate-600 text-sm font-medium">Four dated steps that change what you do, not conversations to have. None of them need his cooperation.</p></div>
-          </div>
-
-          <div className="border-t border-slate-100 pt-10">
-            <PremiumCheckout
-              onUnlock={onUnlock}
-              isGenerating={isGenerating}
-              archetype="Manipulation Dossier"
-              relationshipStatus="In a relationship"
-              premiumPath="/is-he-manipulative/premium"
-              headline="You've seen the score."
-              headlineAccent="Here is what is behind it."
-              pitch="The free result gives you a number. The full report scores each tactic separately, explains how it works on you specifically, and gives you the words to use the next time it happens."
-              inclusions={[
-                {
-                  title: "Word-for-word scripts",
-                  body: "Four situations you will actually face, a denial, a redirect onto your reaction, a circular argument, a broken limit, with the exact sentence to use and why it works. Matched to the pattern your answers show, not a generic list.",
-                },
-                {
-                  title: "The 4-point control matrix",
-                  body: "Each tactic scored from your answers and explained at your level. A low score is reported as a low score: knowing what he is NOT doing narrows the problem as much as knowing what he is.",
-                },
-                {
-                  title: "A 14-day plan",
-                  body: "Four dated steps, each one a change to what you do rather than a conversation to have. Every step is designed to work without his cooperation.",
-                },
-              ]}
-            />
-          </div>
+        <div className="bg-white rounded-[2rem] p-6 md:p-12 shadow-xl border border-slate-200">
+          <PremiumCheckout
+            onUnlock={onUnlock}
+            isGenerating={isGenerating}
+            archetype={band.label}
+            relationshipStatus="In a relationship"
+            premiumPath="/is-he-manipulative/premium"
+            headline="You've seen your scores."
+            headlineAccent="Here's what to do with them."
+            pitch="The full breakdown quotes your own strongest answers in each area, says what each pattern does and what helps, and gives you a 7-day plan, safety first if your answers call for it."
+            inclusions={[
+              {
+                title: "Your answers, area by area",
+                body: "Each of the four areas explained at your level, with your own strongest answers quoted. A low score is reported as low.",
+              },
+              {
+                title: "A 7-day plan and five scripts",
+                body: "One step a day, matched to your result, plus word-for-word lines (each with a firmer version) for the moments you'll face.",
+              },
+              {
+                title: "A decoder, and whether he can change",
+                body: "What six common phrases do, and the signs that a partner is really changing versus only promising to.",
+              },
+            ]}
+          />
         </div>
       </div>
     </div>

@@ -6,20 +6,9 @@ import ManipulationFreeResult from "./ManipulationFreeResult";
 import EmailResultOffer from "@/components/features/EmailResultOffer";
 import { ShieldAlert, ArrowRight, Zap, Lock, AlertTriangle } from "lucide-react";
 
-// @ts-ignore - This forces Vercel to compile successfully regardless of strict TS export rules
-import * as QuestionModule from "@/lib/psychometrics/manipulation/questions";
+import { MANIPULATION_QUESTIONS } from "@/lib/psychometrics/manipulation/questions";
 
-// Dynamically extract the questions array no matter what it was named in your file
-const getQuestions = (): any[] => {
-  if (QuestionModule.manipulationQuestions) return QuestionModule.manipulationQuestions;
-  if (QuestionModule.MANIPULATION_QUESTIONS) return QuestionModule.MANIPULATION_QUESTIONS;
-  if (QuestionModule.questions) return QuestionModule.questions;
-  if (QuestionModule.default) return QuestionModule.default;
-  for (const key in QuestionModule) {
-    if (Array.isArray((QuestionModule as any)[key])) return (QuestionModule as any)[key];
-  }
-  return [];
-};
+const getQuestions = (): any[] => MANIPULATION_QUESTIONS as any[];
 
 // Free quiz = the 20 core (non-premium) items; the premium-only bank stays
 // reserved for a future deep-audit tier. Shorter quiz, far less drop-off.
@@ -96,6 +85,14 @@ export default function ManipulationQuizEngine() {
         };
 
         setResult(finalResult);
+        // Saved now, not only on the unlock click, so a buyer who pays from
+        // another tab or comes back later still has her report. Her answers
+        // are what the paid report is built from.
+        try {
+          localStorage.setItem("manipulation_result", JSON.stringify({ ...finalResult, rawAnswers, quizType: "manipulation" }));
+        } catch {
+          // Storage blocked: the unlock click tries again.
+        }
         // Straight to the result. This quiz had its own email wall, which the
         // site-wide removal missed because it does not use the shared widget:
         // a buyer who paid from the entry quiz answered twenty questions and
@@ -164,7 +161,11 @@ export default function ManipulationQuizEngine() {
   };
 
   const handleUnlock = async () => {
-    if (typeof window !== 'undefined') localStorage.setItem('manipulation_result', JSON.stringify({ ...result, rawAnswers: answers, email, quizType: "manipulation" }));
+    try {
+      localStorage.setItem("manipulation_result", JSON.stringify({ ...result, rawAnswers: answers, quizType: "manipulation" }));
+    } catch {
+      // Storage blocked: the premium page will ask her to retake.
+    }
     if (email) {
       try {
         await fetch('/api/leads/unlock', { 
@@ -206,7 +207,7 @@ export default function ManipulationQuizEngine() {
 
   if (step === "result" && result) return (
     <>
-      <ManipulationFreeResult data={result} onUnlock={handleUnlock} isGenerating={isGenerating} />
+      <ManipulationFreeResult rawAnswers={answers} onUnlock={handleUnlock} isGenerating={isGenerating} />
       <EmailResultOffer
         className="px-6 pb-16"
         onSubmit={handleOptionalEmail}
