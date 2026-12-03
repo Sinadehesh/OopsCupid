@@ -127,7 +127,8 @@ function typeEntry(x: (typeof TYPE_QUIZZES)[number]): KitEntry {
       { kind: "end", title: "Which one are you?", sub: "Take the free quiz and find out for sure:" },
     ],
     tiktok: `${x.title} ${x.emoji} Which one are you? Tell me in the comments 👇 The free quiz is on oopscupid.com ${TYPE_TAGS}`,
-    pinTitle: `${x.title} Free quiz`.slice(0, 100),
+    // "What's your toxic trait? Free quiz", "Quick attachment style quiz (free)".
+    pinTitle: (/[?!.]$/.test(x.title) ? `${x.title} Free quiz` : /quiz$/i.test(x.title) ? `${x.title} (free)` : `${x.title}: free quiz`).slice(0, 100),
     pinDescription: `${x.seo.description} Take it free at oopscupid.com.`.slice(0, 500),
   };
 }
