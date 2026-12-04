@@ -56,6 +56,7 @@ const nextConfig = {
             { source: "/coaching", destination: "/workbook", permanent: true },
             { source: "/bf", destination: "/how-well-does-your-boyfriend-know-you?utm_source=slides&utm_medium=social", permanent: false },
             { source: "/bestie", destination: "/how-well-do-you-know-me?utm_source=slides&utm_medium=social", permanent: false },
+            { source: "/gift", destination: "/gift-quiz?utm_source=slides&utm_medium=social", permanent: false },
             // Short addresses printed on the "test your man" reels (lib/share/testDecks.ts).
             { source: "/avoidant", destination: "/is-he-avoidant?utm_source=slides&utm_medium=social", permanent: false },
             { source: "/attachment", destination: "/attachment-style-quiz?utm_source=slides&utm_medium=social", permanent: false },

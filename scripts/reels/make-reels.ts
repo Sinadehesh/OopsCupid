@@ -49,7 +49,11 @@ function decksToMake(): Deck[] {
     // bingo cards only on Sundays (owner's call, Dec 4).
     const isBingo = (d: Deck) => d.slides.some((s) => s.kind === "bingo");
     const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-    const second = dow === 0 ? at(PLAYS.filter(isBingo), Math.floor(day / 7)) : day % 2 === 0 ? at(PLAYS.filter((p) => !isBingo(p)), Math.floor(day / 2)) : at(KIT, Math.floor(day / 2));
+    // Until Christmas, the gift quiz takes the quiz slot every other day.
+    const gift = m === 12 && d <= 24 && dow !== 0 && day % 2 === 1 ? PLAYS.find((p) => p.slug === "ask-gift") : undefined;
+    const second =
+      gift ??
+      (dow === 0 ? at(PLAYS.filter(isBingo), Math.floor(day / 7)) : day % 2 === 0 ? at(PLAYS.filter((p) => !isBingo(p)), Math.floor(day / 2)) : at(KIT, Math.floor(day / 2)));
     return [at(TEST_DECKS, day), second];
   }
   const all: Deck[] = [...PLAYS, ...TEST_DECKS, ...KIT];

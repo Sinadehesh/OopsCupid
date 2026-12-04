@@ -2,6 +2,7 @@ import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { funnelQuiz } from "@/lib/funnel/registry";
 import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
+import { blurb, caption, type SixPs } from "./sixPs";
 
 /**
  * THE SHARE KIT: everything needed to post a quiz on Pinterest and TikTok,
@@ -39,8 +40,15 @@ export interface Deck {
   emoji: string;
   bg: string;
   slides: Slide[];
-  /** The caption, for TikTok and Instagram alike. */
+  /** The six Ps this post states (lib/share/sixPs.ts); the caption is built from them. */
+  ps: SixPs;
+  /** The caption, for TikTok and Instagram alike: caption(ps, tags). */
   tiktok: string;
+}
+
+/** The ps and the caption made from them, for a deck literal. */
+export function post(ps: SixPs, tags: string): { ps: SixPs; tiktok: string } {
+  return { ps, tiktok: caption(ps, tags) };
 }
 
 export interface KitEntry extends Deck {
@@ -78,6 +86,31 @@ function chunks<T>(xs: T[], size: number): T[][] {
 const TICK_TAGS = "#relationshiptok #datingadvice #redflags #quiz";
 const TYPE_TAGS = "#relationshiptok #quiz #datingadvice #personalityquiz";
 
+function tickPs(t: (typeof TICK_TESTS)[number], process: string): SixPs {
+  return {
+    hook: `${t.question} ${t.emoji}`,
+    people: "If this has been on your mind",
+    cta: "count how many are true and comment your number 👇",
+    product: `Take the "${t.short || t.question}" quiz`,
+    place: `oopscupid.com/${t.slug}`,
+    process,
+    price: "Free, result on screen, no sign-up",
+  };
+}
+
+function typePs(x: (typeof TYPE_QUIZZES)[number]): SixPs {
+  const minutes = Math.max(1, Math.round((x.questions.length * 10) / 60));
+  return {
+    hook: `${x.title} ${x.emoji}`,
+    people: "If you're curious what you bring to a relationship",
+    cta: "comment which one you are, then tag a friend 👇",
+    product: `Take the "${x.title.replace(/[?!.]+$/, "")}" quiz`,
+    place: `oopscupid.com/${x.slug}`,
+    process: `${x.questions.length} questions, about ${minutes} minute${minutes === 1 ? "" : "s"}`,
+    price: "Free, no sign-up",
+  };
+}
+
 function tickEntry(t: (typeof TICK_TESTS)[number]): KitEntry {
   const seconds = t.items.length <= 12 ? 30 : 40;
   // These pages now run the 12-question quiz (lib/funnel): say so on the pin.
@@ -101,9 +134,9 @@ function tickEntry(t: (typeof TICK_TESTS)[number]): KitEntry {
       ...pages.map((lines, k) => ({ kind: "list" as const, heading: `${k + 1}/${pages.length}`, lines })),
       { kind: "end", title: "How many did you get?", sub: "Comment your number 👇 The full quiz is free:" },
     ],
-    tiktok: `${t.question} ${t.emoji} Count how many are true and comment your number 👇 The free quiz is on oopscupid.com ${TICK_TAGS}`,
+    ...post(tickPs(t, funnel ? "12 questions, about 2 minutes" : `${t.items.length} quick taps, about ${seconds} seconds`), TICK_TAGS),
     pinTitle: `${t.question} ${length}`.slice(0, 100),
-    pinDescription: `${funnel?.seo?.metaDescription ?? t.seo.description} Take it free at oopscupid.com.`.slice(0, 500),
+    pinDescription: `${funnel?.seo?.metaDescription ?? t.seo.description} ${blurb(tickPs(t, funnel ? "12 questions, about 2 minutes" : `${t.items.length} quick taps, about ${seconds} seconds`))}`.slice(0, 500),
   };
 }
 
@@ -126,10 +159,10 @@ function typeEntry(x: (typeof TYPE_QUIZZES)[number]): KitEntry {
       ...types.map((t) => ({ kind: "type" as const, emoji: t.emoji, title: t.title, line: t.line })),
       { kind: "end", title: "Which one are you?", sub: "Take the free quiz and find out for sure:" },
     ],
-    tiktok: `${x.title} ${x.emoji} Which one are you? Tell me in the comments 👇 The free quiz is on oopscupid.com ${TYPE_TAGS}`,
+    ...post(typePs(x), TYPE_TAGS),
     // "What's your toxic trait? Free quiz", "Quick attachment style quiz (free)".
     pinTitle: (/[?!.]$/.test(x.title) ? `${x.title} Free quiz` : /quiz$/i.test(x.title) ? `${x.title} (free)` : `${x.title}: free quiz`).slice(0, 100),
-    pinDescription: `${x.seo.description} Take it free at oopscupid.com.`.slice(0, 500),
+    pinDescription: `${x.seo.description} ${blurb(typePs(x))}`.slice(0, 500),
   };
 }
 

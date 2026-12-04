@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, X } from "lucide-react";
-import { knowQuizFor, decodeKnow, verdictFor, themPrompt, type KnowQuiz } from "@/lib/knowme/knowme";
+import { knowQuizFor, decodeKnow, decodeNote, giftForOf, verdictFor, themPrompt, type KnowQuiz } from "@/lib/knowme/knowme";
 import { clean } from "@/lib/survey/surveys";
 import { trackQuizStart, trackQuizComplete, trackResultView, trackShare } from "@/lib/track";
 import CopyButton from "@/components/share/CopyButton";
@@ -17,6 +17,10 @@ interface Data {
   answers: number[] | null;
   /** Present when this is a score being sent back to her. */
   scored: { from: string; score: number } | null;
+  /** Gift quiz only: who it's for (raw key) and her note, both from the link. */
+  giftFor: string | null;
+  noteCode: string | null;
+  note: string;
 }
 
 const MAKE_OWN = "flex items-center justify-center text-center px-4 w-full min-h-[58px] rounded-2xl bg-[#FFE68A] text-[#1A1033] font-black text-[17px]";
@@ -32,6 +36,7 @@ export default function KnowTake() {
   const [tapped, setTapped] = useState<number | null>(null);
   const [me, setMe] = useState("");
   const [back, setBack] = useState<string | null>(null);
+  const [unwrapped, setUnwrapped] = useState(false);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -41,13 +46,25 @@ export default function KnowTake() {
     const s = Number(q.get("s"));
     const from = clean(q.get("f"), 24);
     const scored = q.has("s") && Number.isInteger(s) && s >= 0 && s <= quiz.questions.length ? { from: from || "Someone", score: s } : null;
-    setData({ quiz, name: clean(q.get("n"), 24) || "your friend", code, answers, scored });
+    const noteCode = q.get("m");
+    setData({
+      quiz,
+      name: clean(q.get("n"), 24) || "your friend",
+      code,
+      answers,
+      scored,
+      giftFor: q.get("t"),
+      noteCode,
+      note: decodeNote(noteCode),
+    });
     if (scored && answers) trackResultView(`knowme-${quiz.mode}-score`, String(s));
   }, []);
 
   if (!data) return <div className="min-h-[70vh]" />;
-  const { quiz, name, code, answers, scored } = data;
+  const { quiz, name, code, answers, scored, giftFor, noteCode, note } = data;
   const total = quiz.questions.length;
+  const gift = quiz.mode === "gift";
+  const shareText = gift ? "I made you a quiz 🎁 Unwrap it and see how well you know me" : "How well do you know me? 👀 Prove it";
 
   const shell = (children: React.ReactNode) => (
     <div className="bg-[#FFF4FA] min-h-screen overflow-x-hidden">
@@ -64,7 +81,12 @@ export default function KnowTake() {
     );
   }
 
-  const quizLink = () => `${window.location.origin}/survey/know?${new URLSearchParams({ k: quiz.mode, n: name, a: code }).toString()}`;
+  const quizLink = () => {
+    const p = new URLSearchParams({ k: quiz.mode, n: name, a: code });
+    if (gift && giftFor) p.set("t", giftFor);
+    if (gift && noteCode && note) p.set("m", noteCode);
+    return `${window.location.origin}/survey/know?${p.toString()}`;
+  };
 
   // Her view of a score that was sent back to her.
   if (scored) {
@@ -73,7 +95,7 @@ export default function KnowTake() {
       const url = quizLink();
       try {
         if (navigator.share) {
-          await navigator.share({ title: quiz.title, text: "How well do you know me? 👀 Prove it", url });
+          await navigator.share({ title: quiz.title, text: shareText, url });
           trackShare(`knowme-${quiz.mode}-resend`, "native");
           return;
         }
@@ -93,7 +115,7 @@ export default function KnowTake() {
         <button type="button" onClick={resend} className={`w-full min-h-[58px] rounded-2xl bg-[#FF4FA3] text-white font-black text-lg mb-3 ${sticker}`}>
           📤 Send your quiz to more people
         </button>
-        <Link href={quiz.page} className={`${MAKE_OWN} ${sticker}`}>{quiz.emoji} Make a new quiz</Link>
+        <Link href={quiz.page} className={`${MAKE_OWN} ${sticker}`}>{quiz.emoji} {gift ? "Make a new gift quiz" : "Make a new quiz"}</Link>
         <MoreQuickTests title="While you wait, try a quiz" />
       </>
     );
@@ -136,6 +158,14 @@ export default function KnowTake() {
     const v = verdictFor(quiz, score);
     return shell(
       <>
+        {gift && note && (
+          <div className={`oc-pop rounded-[28px] bg-white p-6 mb-5 text-center ${stickerStatic}`}>
+            <p className="text-[13px] font-black uppercase tracking-[0.15em] opacity-60 mb-2">💌 {name}&apos;s note to you</p>
+            <p className="text-[22px] leading-snug" style={display}>
+              {note}
+            </p>
+          </div>
+        )}
         <div className={`oc-pop rounded-[28px] p-6 mb-5 text-center ${stickerStatic}`} style={{ backgroundColor: CANDY[2] }}>
           <p className="text-[15px] font-black opacity-70 mb-1">How well you know {name}</p>
           <p className="text-[64px] leading-none mb-2" style={display}>{score}/{total}</p>
@@ -161,7 +191,7 @@ export default function KnowTake() {
         )}
 
         <Link href={quiz.page} className={`${MAKE_OWN} mb-6 ${sticker}`}>
-          {quiz.emoji} Now make your own quiz
+          {quiz.emoji} {gift ? `Now make one for ${name}` : "Now make your own quiz"}
         </Link>
 
         <div className={`rounded-[24px] bg-white p-4 ${stickerStatic}`}>
@@ -184,6 +214,31 @@ export default function KnowTake() {
         </div>
         <MoreQuickTests title="Try a quiz about you" />
       </>
+    );
+  }
+
+  // The gift quiz opens wrapped.
+  if (gift && i === 0 && !unwrapped) {
+    const who = giftForOf(giftFor);
+    return shell(
+      <div className="text-center pt-4">
+        <div className={`oc-pop relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-8 mb-5 ${stickerStatic}`}>
+          <div className="text-[84px] leading-none mb-3" aria-hidden="true">🎁</div>
+          <p className="text-[13px] font-black uppercase tracking-[0.2em] text-white/85 mb-2">A gift for {who.them}</p>
+          <h1 className="text-[34px] leading-[1.05] mb-3" style={display}>{name} made you a quiz</h1>
+          <p className="text-[16px] font-bold text-white/95">
+            Ten guesses about {name}. {note ? `There's a note from ${name} at the end.` : "See how well you really know them."}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setUnwrapped(true)}
+          className={`w-full min-h-[60px] rounded-2xl bg-[#1A1033] text-white font-black text-lg ${sticker}`}
+        >
+          🎀 Unwrap it
+        </button>
+        <p className="mt-3 text-[12px] font-bold opacity-55">Free. Nothing to download, no sign-up.</p>
+      </div>
     );
   }
 

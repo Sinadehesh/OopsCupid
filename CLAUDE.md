@@ -23,6 +23,7 @@ The owner must never miss something only they can do. So:
 - Goal: money, more visitors, more sales. Main market: the USA.
 - Lead the way: act rather than ask. Pushing to `main` is pre-approved by
   the owner (Vercel deploys `main`).
+- **Content follows the 6 Ps** (owner's rule, Dec 4, 2026): every post, caption, pin and ad states People, Product, Price, Place (exact page), Promotion (hook + one call to action) and Process (how it works, how long). Decks build captions from a `ps` object (`lib/share/sixPs.ts`); `tests/funnel/six-ps.test.ts` checks them. Guide: `docs/growth/SIX-PS.md`.
 - **Standing authorisation (Dec 4, 2026):** "you have full authorization to
   run tests and changes and usage of databases, stop asking." Make the
   call (including prices and offers), do it, test it, and report what you

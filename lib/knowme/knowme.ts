@@ -9,7 +9,7 @@
  * packed so a quick look at the address doesn't give them away.
  */
 
-export type KnowMode = "bestie" | "boyfriend";
+export type KnowMode = "bestie" | "boyfriend" | "gift";
 
 export interface KnowQuestion {
   id: string;
@@ -102,10 +102,84 @@ export const KNOW_QUIZZES: Record<KnowMode, KnowQuiz> = {
         "You answer ten questions about yourself, like your love language, your comfort food and what you'd grab first in a fire. Send him the link. He guesses your answers, sees straight away whether he got each one right, and gets a score out of ten that he can send back to you. It works just as well for a girlfriend, a partner or a situationship you're testing.",
     },
   },
+  gift: {
+    mode: "gift",
+    page: "/gift-quiz",
+    title: "Make a quiz as a gift",
+    emoji: "🎁",
+    sendTo: "the people you love",
+    questions: [
+      { id: "g1", me: "My favourite part of Christmas", them: "{n}'s favourite part of Christmas", options: [o("🎁", "The presents"), o("🍽️", "The food"), o("🛋️", "A week of doing nothing"), o("🎶", "The music and the films")] },
+      { id: "g2", me: "The gift I'd secretly love", them: "The gift {n} would secretly love", options: [o("💄", "Something pretty"), o("📚", "A good book"), o("🍫", "Food, obviously"), o("✈️", "A trip somewhere")] },
+      { id: "g3", me: "On Christmas morning, I'm…", them: "On Christmas morning, {n} is…", options: [o("⏰", "Up at six and buzzing"), o("😴", "Asleep until noon"), o("☕", "Coffee first, people later"), o("🧦", "In pyjamas until dinner")] },
+      { id: "g4", me: "My festive drink", them: "{n}'s festive drink", options: [o("🍷", "Mulled wine"), o("🥂", "Something sparkling"), o("☕", "Hot chocolate"), o("🧃", "Anything soft")] },
+      { id: "g5", me: "How I wrap presents", them: "How {n} wraps presents", options: [o("🎀", "Perfectly, with ribbon"), o("🛍️", "Gift bags, always"), o("🌀", "Chaos and far too much tape"), o("⏰", "Ten minutes before I see you")] },
+      { id: "g6", me: "My festive film", them: "{n}'s festive film", options: [o("💕", "A cheesy romcom"), o("🏠", "A classic I've seen twenty times"), o("🧸", "Anything animated"), o("😴", "I fall asleep in all of them")] },
+      { id: "g7", me: "My role at a family get-together", them: "{n}'s role at a family get-together", options: [o("🍳", "Head chef"), o("🎲", "Games organiser"), o("📸", "Official photographer"), o("🛋️", "Napping on the sofa")] },
+      { id: "g8", me: "My New Year's resolution, honestly", them: "{n}'s New Year's resolution, honestly", options: [o("💪", "The gym (until the 3rd)"), o("💸", "Saving money"), o("💖", "Being kinder to myself"), o("🙅", "I don't do resolutions")] },
+      { id: "g9", me: "My love language", them: "{n}'s love language", options: [o("💬", "Sweet words"), o("⏳", "Quality time"), o("🫂", "Hugs"), o("🎁", "Little gifts")] },
+      { id: "g10", me: "The best gift you could give me", them: "The best gift you could give {n}", options: [o("⏳", "Your time"), o("🍕", "Feeding me"), o("📝", "Something handwritten"), o("🎟️", "A day out together")] },
+    ],
+    verdicts: [
+      [10, "Best gift ever 🎁", "Ten out of ten. You could wrap {n}'s brain and put a bow on it."],
+      [8, "Top of the nice list 🎄", "You know {n} better than Santa does."],
+      [6, "On the nice list, just 🌟", "You know the big stuff. Pay attention at dinner."],
+      [4, "Socks-and-a-card energy 🧦", "You know {n} a bit. A thoughtful present needs a little more."],
+      [0, "Coal in the stocking 🪨", "Did you two only just meet at the work party?"],
+    ],
+    seo: {
+      title: "Personalised Quiz Gift: How Well Do You Know Me? Christmas Edition (Free)",
+      description:
+        "Make a personal quiz about you in a minute, add a note, and send it wrapped to your bestie, partner or family. They unwrap it, guess your answers and read your note at the end. Free, no sign-up.",
+      about: "How does the quiz gift work?",
+      aboutText:
+        "You say who it's for, answer ten festive questions about yourself, from your Christmas-morning self to the present you'd secretly love, and write a short note. You get a link to send. They unwrap it, guess your answers one by one, get a score out of ten, and read your note at the end. They can send their score back to you, and make one for you in return.",
+    },
+  },
 };
 
 export function knowQuizFor(mode: string | null): KnowQuiz {
-  return mode === "boyfriend" ? KNOW_QUIZZES.boyfriend : KNOW_QUIZZES.bestie;
+  return mode === "boyfriend" ? KNOW_QUIZZES.boyfriend : mode === "gift" ? KNOW_QUIZZES.gift : KNOW_QUIZZES.bestie;
+}
+
+/**
+ * THE GIFT QUIZ (Dec 4, 2026): the same idea made into a present. She says
+ * who it's for, answers ten festive questions about herself, and writes a
+ * short note. They "unwrap" it, guess her answers, and read the note at
+ * the end. Like the rest, nothing is stored: who it's for and the note
+ * travel in the link (the note packed so it isn't readable at a glance).
+ */
+export const GIFT_FOR = [
+  { key: "bestie", emoji: "👯", label: "My bestie", them: "a bestie" },
+  { key: "partner", emoji: "💘", label: "My partner", them: "someone special" },
+  { key: "family", emoji: "🏡", label: "My family", them: "family" },
+  { key: "anyone", emoji: "💝", label: "Anyone I love", them: "someone they love" },
+] as const;
+export type GiftFor = (typeof GIFT_FOR)[number]["key"];
+
+export function giftForOf(v: string | null): (typeof GIFT_FOR)[number] {
+  return GIFT_FOR.find((g) => g.key === v) ?? GIFT_FOR[3];
+}
+
+export const NOTE_MAX = 160;
+
+/** Her note as URL-safe base64 of its UTF-8 bytes. */
+export function encodeNote(note: string): string {
+  const bytes = new TextEncoder().encode(note.slice(0, NOTE_MAX));
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+export function decodeNote(code: string | null): string {
+  if (!code || !/^[A-Za-z0-9_-]{1,400}$/.test(code)) return "";
+  try {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, NOTE_MAX);
+  } catch {
+    return "";
+  }
 }
 
 /**

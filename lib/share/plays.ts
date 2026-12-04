@@ -4,7 +4,8 @@ import { FLAG_CARDS, type FlagCard } from "@/lib/quizzes/flagGame";
 import { KNOW_QUIZZES, type KnowQuiz } from "@/lib/knowme/knowme";
 import { TICK_GAMES } from "@/lib/quizzes/tickGames";
 import { tickTestBySlug } from "@/lib/quizzes/tickTests";
-import { SITE, kitEntry, type Deck, type Slide } from "./kit";
+import { SITE, kitEntry, post, type Deck, type Slide } from "./kit";
+import type { SixPs } from "./sixPs";
 
 /**
  * PLAY-ALONG POSTS: slideshows she does something with, not just reads.
@@ -54,14 +55,25 @@ function flagDeck(ids: string[], part: number): Deck {
       ]),
       { kind: "end", title: `How many did you get right?`, sub: `Comment your score 👇 All ${FLAG_CARDS.length} are in the free game:`, cta: "oopscupid.com/flags" },
     ],
-    tiktok: `Red flag or green flag? 🚩💚 Part ${part}. Call each one before you swipe and comment your score 👇 All ${FLAG_CARDS.length} are on oopscupid.com/flags #redflags #greenflags #beigeflag #datingadvice`,
+    ...post(
+      {
+        hook: `Red flag or green flag? 🚩💚 Part ${part}`,
+        people: "If you're dating again and want to check your radar",
+        cta: "call each one before you swipe and comment your score 👇",
+        product: `Play all ${FLAG_CARDS.length} cards in the red flag or green flag game`,
+        place: "oopscupid.com/flags",
+        process: `${FLAG_CARDS.length} dating moments, one swipe each, about 3 minutes`,
+        price: "Free, no sign-up",
+      },
+      "#redflags #greenflags #beigeflag #datingadvice"
+    ),
   };
 }
 
 /** The question as she'd ask it: "My comfort food?", "When we argue, I…". */
 const asked = (me: string) => (/[…?]$/.test(me) ? me : `${me}?`);
 
-function askDeck(q: KnowQuiz, d: { slug: string; bg: string; title: string; sub: string; endTitle: string; endSub: string; cta: string; tiktok: string }): Deck {
+function askDeck(q: KnowQuiz, d: { slug: string; bg: string; title: string; sub: string; endTitle: string; endSub: string; cta: string; ps: SixPs; tags: string }): Deck {
   return {
     slug: d.slug,
     url: `${SITE}${q.page}`,
@@ -73,7 +85,7 @@ function askDeck(q: KnowQuiz, d: { slug: string; bg: string; title: string; sub:
       ...q.questions.map((x, i): Slide => ({ kind: "ask", n: `${i + 1}/${q.questions.length}`, q: asked(x.me), options: x.options })),
       { kind: "end", title: d.endTitle, sub: d.endSub, cta: d.cta },
     ],
-    tiktok: d.tiktok,
+    ...post(d.ps, d.tags),
   };
 }
 
@@ -85,7 +97,16 @@ const ASK_HIM = askDeck(KNOW_QUIZZES.boyfriend, {
   endTitle: "What did he get out of 10? 👀",
   endSub: "Comment his score 👇 Or send him the real quiz. It scores him for you:",
   cta: "oopscupid.com/bf",
-  tiktok: "Ask your boyfriend these about you 🫣 Comment his score out of 10 👇 Or send him the real quiz, it scores him for you: oopscupid.com/bf #howwelldoyouknowme #boyfriendtest #couplestiktok #relationshipquiz",
+  ps: {
+    hook: "Ask your boyfriend these about you 🫣",
+    people: "If he swears he always listens",
+    cta: "ask him all 10 and comment his score 👇",
+    product: "Or send him the real quiz, it scores him for you",
+    place: "oopscupid.com/bf",
+    process: "10 questions about you, about 2 minutes to make",
+    price: "Free, no sign-up",
+  },
+  tags: "#howwelldoyouknowme #boyfriendtest #couplestiktok #relationshipquiz",
 });
 
 const ASK_BESTIE = askDeck(KNOW_QUIZZES.bestie, {
@@ -96,7 +117,37 @@ const ASK_BESTIE = askDeck(KNOW_QUIZZES.bestie, {
   endTitle: "What did she get out of 10? 👀",
   endSub: "Comment her score 👇 Or make your own quiz for the group chat:",
   cta: "oopscupid.com/bestie",
-  tiktok: "Send this to your bestie 👯 How many does she get right about you? Comment her score 👇 Make your own quiz: oopscupid.com/bestie #howwelldoyouknowme #bestie #bestfriendquiz #friendshiptok",
+  ps: {
+    hook: "Send this to your bestie 👯",
+    people: "If you think your bestie knows everything about you",
+    cta: "ask her all 10 and comment her score 👇",
+    product: "Make your own quiz for the group chat",
+    place: "oopscupid.com/bestie",
+    process: "10 taps about you, about a minute to make",
+    price: "Free, no sign-up",
+  },
+  tags: "#howwelldoyouknowme #bestie #bestfriendquiz #friendshiptok",
+});
+
+/** The Christmas gift quiz (Dec 4): she asks these out loud, then makes the real one. */
+const ASK_GIFT = askDeck(KNOW_QUIZZES.gift, {
+  slug: "ask-gift",
+  bg: "#FFE68A",
+  title: "Make your people a quiz for Christmas",
+  sub: "Ask them these about you. Keep score 👇",
+  endTitle: "What did they get out of 10? 🎁",
+  endSub: "Make it a real gift: your quiz, your note at the end:",
+  cta: "oopscupid.com/gift",
+  ps: {
+    hook: "The most personal Christmas present costs nothing 🎁",
+    people: "If you want something personal for your bestie, your partner or your family",
+    cta: "ask them these and comment their score 👇",
+    product: "Make it a real quiz gift with your own note at the end",
+    place: "oopscupid.com/gift",
+    process: "10 festive questions about you, about 2 minutes to make",
+    price: "Free, no sign-up",
+  },
+  tags: "#christmasgift #giftideas #howwelldoyouknowme #bestie",
 });
 
 function bingoDeck(slug: string): Deck | null {
@@ -120,7 +171,18 @@ function bingoDeck(slug: string): Deck | null {
       { kind: "bingo", name: game.name, items: t.items.map((i) => i.text) },
       { kind: "end", title: "Got a BINGO? 👀", sub: funnel ? "Comment how many you marked 👇 Then take the free 2-minute quiz:" : "Comment how many you marked 👇 Play it free, with real stamps:" },
     ],
-    tiktok: `${game.name} ${t.emoji} Screenshot the card and mark yours. How many did you get? 👇 ${funnel ? "Take the free quiz" : "Play it free"} on oopscupid.com ${tags}`,
+    ...post(
+      {
+        hook: `${game.name} ${t.emoji}`,
+        people: friends ? "If you've got a friend who leaves you feeling worse" : "If you're dating someone and keep second-guessing it",
+        cta: "screenshot the card, mark yours and comment how many 👇",
+        product: funnel ? `Take the "${t.short || t.question}" quiz` : `Play "${game.name}" with real stamps`,
+        place: `oopscupid.com/${slug}`,
+        process: funnel ? "12 questions, about 2 minutes" : `${t.items.length} squares, about 30 seconds`,
+        price: "Free, no sign-up",
+      },
+      tags
+    ),
   };
 }
 
@@ -130,6 +192,7 @@ const bingo = (slug: string) => bingoDeck(slug);
 /** In posting order, mixed so two days in a row never look the same. */
 export const PLAYS: Deck[] = [
   RGF1,
+  ASK_GIFT,
   ASK_HIM,
   bingo("is-he-a-pick-me-boy"),
   RGF2,

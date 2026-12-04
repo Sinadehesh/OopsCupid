@@ -11,7 +11,8 @@ const baseUrl = "https://www.oopscupid.com";
 export function knowMetadata(mode: KnowMode): Metadata {
   const k = KNOW_QUIZZES[mode];
   const url = `${baseUrl}${k.page}`;
-  const card = `${baseUrl}/api/og?t=${encodeURIComponent(`${k.title} ${k.emoji}`)}&q=${encodeURIComponent("Make your quiz. Send it. See who really knows you")}`;
+  const line = mode === "gift" ? "Make your quiz. Add a note. Send it wrapped" : "Make your quiz. Send it. See who really knows you";
+  const card = `${baseUrl}/api/og?t=${encodeURIComponent(`${k.title} ${k.emoji}`)}&q=${encodeURIComponent(line)}`;
   return {
     metadataBase: new URL(baseUrl),
     title: k.seo.title,
@@ -43,13 +44,15 @@ export default function KnowLanding({ mode }: { mode: KnowMode }) {
       <div className="max-w-xl mx-auto px-4 py-8 md:py-12 text-[#1A1033]">
         <div className="text-center mb-6">
           <span className="inline-block -rotate-2 rounded-full bg-white px-3 py-1 text-[12px] font-black mb-3 border-2 border-[#1A1033] shadow-[2px_2px_0_#1A1033]">
-            {k.emoji} free · make it in a minute
+            {k.emoji} free · make it in a minute{mode === "gift" ? " · Christmas edition" : ""}
           </span>
           <h1 className="text-[40px] md:text-5xl leading-[1.02] mb-3" style={display}>{k.title} {k.emoji}</h1>
           <p className="text-[17px] font-bold text-[#1A1033]/70 leading-relaxed">
-            {mode === "bestie"
-              ? "Answer ten questions about yourself, send the link to your friends, and find out who actually knows you. Spoiler: it's never who you'd expect."
-              : "Answer ten questions about yourself, send him the link, and find out if he's really been listening. Works for girlfriends and partners too."}
+            {mode === "gift"
+              ? "Answer ten festive questions about yourself, add a note, and send it wrapped to your bestie, your partner or your family. They unwrap it, guess your answers and read your note at the end."
+              : mode === "bestie"
+                ? "Answer ten questions about yourself, send the link to your friends, and find out who actually knows you. Spoiler: it's never who you'd expect."
+                : "Answer ten questions about yourself, send him the link, and find out if he's really been listening. Works for girlfriends and partners too."}
           </p>
         </div>
 
@@ -75,7 +78,7 @@ export default function KnowLanding({ mode }: { mode: KnowMode }) {
           </div>
           <FaqJsonLd items={faq} />
           <p className="text-[15px] font-semibold text-[#1A1033]/75">
-            {mode === "bestie" ? "Testing your boyfriend instead? Try " : "Testing your friends instead? Try "}
+            {mode === "gift" ? "Just for fun instead? Try " : mode === "bestie" ? "Testing your boyfriend instead? Try " : "Testing your friends instead? Try "}
             <Link href={other.page} className="font-black underline">{other.title.toLowerCase()} {other.emoji}</Link>, or send a{" "}
             <Link href="/after-date-survey" className="font-black underline">post-date survey 💌</Link>.
           </p>

@@ -51,12 +51,17 @@ function clearAnalyticsCookies() {
  */
 export default function CookieBanner() {
   const [open, setOpen] = useState(false);
+  // Opened from "Cookie settings" rather than shown on arrival.
+  const [asked, setAsked] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     const choice = saved();
     if (choice !== "granted" && choice !== "denied" && window.ocAsk) setOpen(true);
-    const reopen = () => setOpen(true);
+    const reopen = () => {
+      setAsked(true);
+      setOpen(true);
+    };
     window.addEventListener("oc-cookie-settings", reopen);
     return () => window.removeEventListener("oc-cookie-settings", reopen);
   }, []);
@@ -85,7 +90,10 @@ export default function CookieBanner() {
     setOpen(false);
   };
 
-  if (!open) return null;
+  // Private /survey links (a gift quiz, a friend's quiz) never load Analytics,
+  // so there is nothing to ask about there, and the banner would sit over
+  // "Unwrap it". It shows on the next normal page instead.
+  if (!open || (pathname?.startsWith("/survey") && !asked)) return null;
 
   const button =
     "min-h-[44px] rounded-full border-[2.5px] border-[#1A1033] bg-white px-4 text-[14px] font-black text-[#1A1033] active:translate-y-[1px]";

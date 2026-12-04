@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/after-date-survey",
     "/after-hangout-survey",
     "/how-well-do-you-know-me",
+    "/gift-quiz",
     "/how-well-does-your-boyfriend-know-you",
     "/creators",
     // Guide pages are paid: before buying they show only a title and a

@@ -103,6 +103,14 @@ works too: `npm run reels -- red-or-green-1 ask-him`.
   comment setting and music confirmation chosen by the owner, so drafts
   are not possible that way. Instagram has no way for apps to save drafts.
 
+**Gift quiz (Dec 4):** `/gift-quiz` (short link `/gift`) is a Christmas
+"how well do you know me": she picks who it's for, answers ten festive
+questions, adds a note, and sends a wrapped link. The `ask-gift` reel takes
+video 2's slot every other day (not Sundays) until Dec 24.
+
+**Captions follow the 6 Ps** (`docs/growth/SIX-PS.md`): every deck has a
+`ps` object and its caption is built from it; the funnel tests check all.
+
 **Daily selection (Dec 4):** video 1 is a "test your man" reel for one of
 the four flagship tests (`lib/share/testDecks.ts`, two hooks each, short
 links /avoidant, /attachment, /cheating, /manipulative). Video 2 alternates
