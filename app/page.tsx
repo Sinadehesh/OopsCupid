@@ -1,4 +1,5 @@
-import HomeHero, { StickyTestBar } from "@/components/home/HomeHero";
+import HomeHero, { FunBand, StickyTestBar } from "@/components/home/HomeHero";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import Card from "@/components/ui/Card";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -141,95 +142,56 @@ export default function Home() {
       
 
       <HomeHero />
-      <div className="bg-[#FFF4FA] px-4 pb-8">
-        <div className="max-w-3xl mx-auto">
-          <MerchCard from="home" className="!mb-0" title="The OopsCupid shop is open." line="Our cupid, on tees and hoodies. Printed and posted for you." />
-        </div>
-      </div>
 
-      {/* NEW SECTION 2: THE PAIN (Running from Hell) */}
-      <section className="bg-white py-12 md:py-32">
-        <div className="container mx-auto px-6 md:px-10 lg:px-14 max-w-4xl">
-          <h2 className="text-[36px] md:text-[46px] font-extrabold text-[#FF4FA3] mb-8 text-center leading-tight">
-            Are You Tired Of Feeling Crazy?
-          </h2>
-          <p className="text-[20px] md:text-[24px] font-medium text-gray-700 mb-10 text-center">
-            You know something is wrong. But you keep making excuses for them.
-          </p>
-          
-          <div className="bg-gray-50 p-8 md:p-12 rounded-3xl mb-12">
-            <ul className="space-y-6 text-[18px] md:text-[22px] font-medium text-gray-800">
-              <li className="flex items-start gap-4">
-                <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4FA3]/15 text-[#FF4FA3] font-bold">✗</span> 
-                <span>He texts you all day, then goes totally cold.</span>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4FA3]/15 text-[#FF4FA3] font-bold">✗</span> 
-                <span>Your friends say "he is just busy," but your gut says he is lying.</span>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4FA3]/15 text-[#FF4FA3] font-bold">✗</span> 
-                <span>You type a text, delete it, type it again, and stress over hitting send.</span>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4FA3]/15 text-[#FF4FA3] font-bold">✗</span> 
-                <span>You give and give, but get nothing back.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="bg-white p-8 md:p-10 rounded-2xl border-l-8 border-[#FF4FA3] shadow-[0_6px_24px_rgba(58,85,108,0.08)]">
-            <p className="text-[20px] md:text-[22px] font-bold text-[#1A1033] leading-relaxed">
-              <span className="text-[#FF4FA3] font-extrabold uppercase tracking-wider block mb-2">The Worst Part?</span> 
-              You are wasting your best years waiting for people to treat you right. The longer you wait, the worse it hurts. You need to know the truth today.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* NEW SECTION 3: THE SOLUTION (Including Quizzes functionally) */}
-      <section className="bg-[#1A1033] py-12 md:py-32 text-white">
-        <div className="container mx-auto px-6 md:px-10 lg:px-14">
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <h2 className="text-[36px] md:text-[46px] font-extrabold mb-6 leading-tight">
-              Stop Overthinking. Let Us Do The Work.
+      {/* WHAT YOU CAN BUY. Replaced the "pain" and "we scan the data"
+          sections (Dec 4): they promised a "smart tool" and "cold, hard
+          facts" that a quiz cannot give. This says plainly what each paid
+          thing is and what it costs, with prices read from the checkout. */}
+      <section className="bg-white py-14 md:py-24">
+        <div className="container mx-auto px-6 md:px-10 lg:px-14 max-w-6xl">
+          <div className="max-w-3xl mb-10">
+            <h2 className="text-[32px] md:text-[42px] font-extrabold text-[#1A1033] mb-4 leading-tight">
+              Every result is free. Going deeper is optional.
             </h2>
-            <p className="text-[18px] md:text-[22px] font-medium leading-relaxed text-white/75">
-              You do not need to read a long book. You do not need to spend months guessing. We do the hard work for you. Get instant clarity in 3 simple steps:
+            <p className="text-[18px] md:text-[20px] font-medium text-gray-700 leading-relaxed">
+              Take any test and your score and type appear on screen, no email needed. If you want to know what it means for you and what to do next, here is what you can add.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-5xl mx-auto text-center border-b border-white/10 pb-16">
-            <div>
-              <div className="text-5xl mb-4">1️⃣</div>
-              <h3 className="text-2xl font-bold mb-2">Answer Questions</h3>
-              <p className="text-white/75 text-lg">Choose your test and answer at your own pace.</p>
-            </div>
-            <div>
-              <div className="text-5xl mb-4">2️⃣</div>
-              <h3 className="text-2xl font-bold mb-2">We Scan The Data</h3>
-              <p className="text-white/75 text-lg">Our smart tool finds the hidden mind games.</p>
-            </div>
-            <div>
-              <div className="text-5xl mb-4">3️⃣</div>
-              <h3 className="text-2xl font-bold mb-2">Get Instant Answers</h3>
-              <p className="text-white/75 text-lg">Cold, hard facts and exactly what to do next.</p>
-            </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: "The full breakdown",
+                price: `${STRIPE_PRODUCTS.breakdown.displayPrice} to ${STRIPE_PRODUCTS["premium-report"].displayPrice}`,
+                line: "For the test you just took: your own answers quoted back, what they add up to, a 7-day plan and word-for-word scripts.",
+                href: "/is-he-avoidant",
+                cta: "Start with a free test",
+              },
+              {
+                title: "A guided programme",
+                price: `Week 1 free, then ${STRIPE_PRODUCTS.programme.displayPrice}`,
+                line: "Four weeks, 10 to 15 minutes a day, to change the pattern your result found. Everything you write is saved.",
+                href: "/workbook",
+                cta: "See the programmes",
+              },
+              {
+                title: "The Pattern Pass",
+                price: STRIPE_PRODUCTS["report-workbook-bundle"].displayPrice,
+                line: "Every programme and every report on the site, paid once. No subscription.",
+                href: "/workbook",
+                cta: "What's included",
+              },
+            ].map((p) => (
+              <Link key={p.title} href={p.href} className="group flex flex-col rounded-3xl border-[2.5px] border-[#1A1033] shadow-[4px_4px_0_#1A1033] bg-[#FFF4FA] p-7 transition-transform hover:-translate-y-1">
+                <h3 className="text-2xl font-extrabold text-[#1A1033] mb-1">{p.title}</h3>
+                <p className="text-lg font-black text-[#FF4FA3] mb-3">{p.price}</p>
+                <p className="text-gray-700 font-medium leading-relaxed mb-6 flex-1">{p.line}</p>
+                <span className="inline-flex items-center gap-2 font-extrabold text-[#1A1033]">
+                  {p.cta} <span className="transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </Link>
+            ))}
           </div>
-          
-          <h3 className="text-center text-2xl font-bold mb-10 text-[#FFE68A]">Start Your Free Diagnostic Audit Below:</h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <Card variant="quiz" title="What Is My Attachment Style? Free Test" href="/attachment-style-quiz" accentColor="bg-[#FFE68A]/30" />
-            <Card variant="quiz" title="Is My Friend Toxic? Free Friendship Quiz" href="/toxic-friend-test" accentColor="bg-[#9B7BFF]/20" />
-            <Card variant="quiz" title="Why Do I Keep Attracting the Same Type?" href="/attraction-patterns" accentColor="bg-[#DD1C1A]/20" />
-          </div>
-          
-          <div className="text-center">
-            <Link href="/quizzes" className="inline-block bg-[#FF4FA3] text-white rounded-full px-10 py-5 text-[20px] font-extrabold hover:bg-[#FF4FA3] hover:shadow-[0_8px_22px_rgba(224,120,80,0.4)] hover:-translate-y-1 transition-all">
-              See All Free Tests →
-            </Link>
-          </div>
+          <p className="mt-6 text-gray-600 font-medium">One payment each, never a subscription. 7-day money-back guarantee on everything.</p>
         </div>
       </section>
 
@@ -357,6 +319,8 @@ export default function Home() {
         </div>
       </section>
 
+      <FunBand />
+
       {/* PRESERVED SECTION: CONTINUOUS PROOF-POINTS CAROUSEL */}
       <section className="bg-[#1A1033] py-24 overflow-hidden">
         <div className="container mx-auto px-6 md:px-10 lg:px-14 mb-12">
@@ -404,6 +368,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="bg-[#FFF4FA]/60 px-4 pb-12">
+        <div className="max-w-3xl mx-auto">
+          <MerchCard from="home" className="!mb-0" title="The OopsCupid shop" line="Our cupid, on tees and hoodies. Printed and posted for you." />
+        </div>
+      </div>
 
       {/* PRESERVED SECTION: NEWSLETTER */}
       <section className="bg-[#1A1033] py-24 text-white">

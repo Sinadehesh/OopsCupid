@@ -9,14 +9,15 @@ import { useSession, signOut } from "next-auth/react";
 import { shopUrl } from "@/lib/shop";
 import { trackShopClick } from "@/lib/track";
 
+// Tests and programmes first; games and the daily challenge last (Dec 4).
 const navLinks = [
-  { label: "Daily 🔥", href: "/daily", title: "Today's challenges" },
-  { label: "Games", href: "/games", title: "Relationship Games" },
-  { label: "All Quizzes", href: "/quizzes", title: "All Quizzes" },
-  { label: "All Resources", href: "/articles", title: "All Resources & Essays" },
-  { label: "Me", href: "/me", title: "Me Hub" },
+  { label: "All Tests", href: "/quizzes", title: "All Tests" },
   { label: "Him", href: "/him", title: "Him Hub" },
+  { label: "Me", href: "/me", title: "Me Hub" },
   { label: "Friends", href: "/friends", title: "Friends Hub" },
+  { label: "Programmes", href: "/workbook", title: "Guided Programmes" },
+  { label: "Guides", href: "/articles", title: "Guides & Articles" },
+  { label: "Games", href: "/games", title: "Relationship Games" },
 ];
 
 export default function Header() {

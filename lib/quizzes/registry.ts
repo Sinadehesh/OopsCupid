@@ -56,7 +56,7 @@ export const quizRegistry: QuizEntry[] = [
     topic: "manipulation",
     hub: "him",
     questionCount: 93,
-    minutes: 12,
+    minutes: 4, // 20 questions
     isQuiz: true,
   },
   {
