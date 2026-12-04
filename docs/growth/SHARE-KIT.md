@@ -77,3 +77,25 @@ the answers travel inside the link.
 1. Two posts a day from `/kit`, replying to comments in the first hour.
 2. Ten creator messages a week (copy in `/kit`).
 3. Ten Google inspection requests a day (checklist in `/kit`).
+
+## Reels: the slideshows as videos (Dec 4)
+
+`npm run reels -- --today` turns the day's two /kit posts into 9:16 MP4s
+in `out/reels/<date>/` (git-ignored), each with a caption file. Any deck
+works too: `npm run reels -- red-or-green-1 ask-him`.
+
+- **What's in them:** a punch-in on the first slide, swipe transitions, a
+  progress bar, a 3-2-1 countdown on "ask" and "red or green" slides, a
+  shake on a red-flag verdict, "PAUSE + SCREENSHOT" on bingo cards, and
+  sound effects (whoosh, pop, ticks, ding, buzzer, chime, shutter,
+  sparkle) synthesised by ffmpeg, so nothing needs a licence.
+- **No music on purpose:** the owner adds a trending sound in the app
+  when posting. That is what gets reach, and no API can pick one.
+- **Slides come from a local copy of the site** (`npm run build`, then
+  `PORT=3123 npm run start`). Don't render from www.oopscupid.com from a
+  cloud machine: repeated requests trip Vercel's bot checkpoint (seen
+  Dec 4).
+- **Delivery:** TikTok takes the video as a draft in the app's inbox
+  (via the owner's vidIQ connection, "inbox" delivery, never a direct
+  post). Instagram has no way for apps to save drafts, so those files go
+  to the owner's phone to post as a Reel.

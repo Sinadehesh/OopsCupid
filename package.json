@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "test:funnel": "node scripts/funnel-tests.mjs"
+    "test:funnel": "node scripts/funnel-tests.mjs",
+    "reels": "node scripts/reels/run.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",
