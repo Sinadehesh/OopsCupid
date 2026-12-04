@@ -57,15 +57,24 @@ export async function POST(req: NextRequest) {
       console.error("[checkout/verify] lead upsert failed", e);
     }
 
+    // Report + programme: the report is unlocked everywhere, and the programme
+    // the checkout matched to the quiz is recorded like a programme bought on
+    // its own page.
+    const bundled = session.metadata?.programme;
     const res = NextResponse.json({
       paid: true,
       sku,
       returnTo: session.metadata?.returnTo ?? "/",
+      amount: session.amount_total ?? undefined,
+      ...(sku === "report-programme" && bundled ? { programme: bundled } : {}),
     });
     // Keep what this buyer already owns, and for a quick read, record
     // which test it was bought on (the path it was bought from).
     const existing = readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value);
-    const readSlug = (session.metadata?.returnTo ?? "").split("?")[0].replace(/^\//, "") || undefined;
+    const readSlug =
+      sku === "report-programme" && bundled && /^[a-z0-9-]+$/.test(bundled)
+        ? `workbook/${bundled}`
+        : (session.metadata?.returnTo ?? "").split("?")[0].replace(/^\//, "") || undefined;
     res.cookies.set(ACCESS_COOKIE, mintAccessToken(sessionId, sku, existing, readSlug), ACCESS_COOKIE_OPTIONS);
     return res;
   } catch (err: any) {

@@ -1,7 +1,7 @@
 import type { ExtraSection, Playbook, ScriptPack } from "../types";
 
 // Products for "Is He Avoidant or Just Not Interested?"
-// €4.99 "The Avoidant-or-Not Scorecard" (ids kept as "avoidant-breakdown" so past purchases still unlock):
+// €9.99 "The Avoidant-or-Not Scorecard" (ids kept as "avoidant-breakdown" so past purchases still unlock):
 //   4 verdicts + quoted answers (computed by the engine) and one playbook per result below.
 // €8.99 order bump "The No-Chase Text Pack" (id "no-chase-scripts").
 // Rules behind every line here: it reads the pattern in what SHE has seen and never claims to know his

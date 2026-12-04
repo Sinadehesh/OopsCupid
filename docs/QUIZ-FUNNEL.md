@@ -38,8 +38,8 @@ tap test on one page, point its `app/<slug>/page.tsx` at `TickPage` again.
 
 | SKU | Price | Unlocks |
 |---|---|---|
-| `breakdown` | €4.99 | The breakdown for the quiz page it was bought on |
-| `breakdown-scripts` | €13.98 | Breakdown + that quiz's script pack (the add-on ticked at checkout) |
+| `breakdown` | €9.99 (€4.99 until Dec 4, 2026) | The breakdown for the quiz page it was bought on |
+| `breakdown-scripts` | €18.98 | Breakdown + that quiz's script pack (the add-on ticked at checkout) |
 | `scripts` | €8.99 | That quiz's script pack (the upsell after buying the breakdown) |
 
 Amounts are set server-side in `lib/stripe/products.ts` (inline

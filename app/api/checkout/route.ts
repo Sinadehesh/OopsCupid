@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe, siteUrl } from "@/lib/stripe/server";
-import { STRIPE_PRODUCTS, isSku } from "@/lib/stripe/products";
+import { STRIPE_PRODUCTS, isSku, passUpgradeAmount } from "@/lib/stripe/products";
 import { cleanVia } from "@/lib/creators";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { programBySlug } from "@/lib/programs/registry";
+import { programMetaForQuiz } from "@/lib/programs/meta";
 import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
 
 export const dynamic = "force-dynamic";
@@ -45,16 +46,37 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // The €30 upgrade is only for someone who owns a single programme and not the Pass.
+    // The €30 upgrade is for someone who already bought a programme or an
+    // in-depth report, and does not have the Pass yet.
+    // What they own sets the price (passUpgradeAmount), so no route to the
+    // Pass ever costs more than the Pass itself.
+    let unitAmount = product.amount;
     if (sku === "pass-upgrade") {
       const claims = readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value);
-      const ownsOne = Boolean(claims?.reads?.some((r) => r.startsWith("programmes/")));
-      if (!ownsOne || claims?.workbook) {
-        return NextResponse.json({ error: "The upgrade price is for people who already own a programme." }, { status: 400 });
+      const amount = passUpgradeAmount({
+        premiumReport: claims?.premiumReport,
+        programme: Boolean(claims?.reads?.some((r) => r.startsWith("programmes/"))),
+      });
+      if (amount === null || claims?.workbook) {
+        return NextResponse.json({ error: "The upgrade price is for people who already own a report or a programme." }, { status: 400 });
       }
+      unitAmount = amount;
     }
 
-    if (product.grants.programme) {
+    // Report + programme: the programme is the one matched to the quiz the
+    // report was bought on, decided here and carried in the metadata.
+    let bundledProgramme: string | undefined;
+    if (sku === "report-programme") {
+      // The page may name a better-matched programme (the attachment report
+      // offers the one for the reader's own style); any live one is allowed.
+      const asked = typeof body?.programme === "string" ? body.programme : "";
+      bundledProgramme = /^[a-z0-9-]{1,60}$/.test(asked)
+        ? asked
+        : programMetaForQuiz(safeReturn.split(/[?#]/)[0])?.slug;
+      if (!bundledProgramme || programBySlug(bundledProgramme)?.status !== "live") {
+        return NextResponse.json({ error: "There's no programme for this test yet." }, { status: 400 });
+      }
+    } else if (product.grants.programme) {
       const slug = safeReturn.match(/^\/workbook\/([a-z0-9-]+)/)?.[1];
       if (!slug || programBySlug(slug)?.status !== "live") {
         return NextResponse.json({ error: "Choose a programme first." }, { status: 400 });
@@ -65,13 +87,13 @@ export async function POST(req: NextRequest) {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: [
-        product.priceId
+        product.priceId && unitAmount === product.amount
           ? { price: product.priceId, quantity: 1 }
           : {
               quantity: 1,
               price_data: {
                 currency: "eur",
-                unit_amount: product.amount!,
+                unit_amount: unitAmount!,
                 product_data: { name: product.name },
               },
             },
@@ -82,7 +104,7 @@ export async function POST(req: NextRequest) {
       cancel_url: `${origin}${safeReturn}`,
       allow_promotion_codes: true,
       billing_address_collection: "auto",
-      metadata: { sku, returnTo: safeReturn, ...(via ? { via } : {}) },
+      metadata: { sku, returnTo: safeReturn, ...(bundledProgramme ? { programme: bundledProgramme } : {}), ...(via ? { via } : {}) },
       payment_intent_data: {
         metadata: { sku, ...(via ? { via } : {}) },
         description: product.name,

@@ -22,6 +22,7 @@ export default function CheckoutButton({
   onUnavailable,
   beforeCheckout,
   compact = false,
+  programme,
 }: {
   sku: Sku;
   children: React.ReactNode;
@@ -38,6 +39,8 @@ export default function CheckoutButton({
   beforeCheckout?: () => void | Promise<void>;
   /** Small price chips: spinner only while loading, and no arrow. */
   compact?: boolean;
+  /** Report + programme only: which live programme (the server checks it). */
+  programme?: string;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -62,7 +65,7 @@ export default function CheckoutButton({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // The creator who sent her, if any, so the sale can be credited.
-        body: JSON.stringify({ sku, email, returnTo: path, via: currentVia() }),
+        body: JSON.stringify({ sku, email, returnTo: path, via: currentVia(), ...(programme ? { programme } : {}) }),
       });
 
       // The static export (GitHub Pages / the Android app) has no API

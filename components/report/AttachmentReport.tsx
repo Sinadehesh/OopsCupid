@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import PaidTaste from "@/components/report/paid/PaidTaste";
-import { useRouter } from "next/navigation";
 import { PsychologicalProfile } from "@/lib/psychometrics/classification";
 import AttachmentQuadrant, { DomainPoint } from "./AttachmentQuadrant";
 import { ScoreBar } from "./ScoreBars";
 import { Activity, Lock } from "lucide-react";
 import PremiumCheckout from "./PremiumCheckout";
+import { attachmentProgramme } from "@/components/offers/BundleOption";
 
 interface AttachmentReportProps {
   profile: PsychologicalProfile;
@@ -17,7 +17,6 @@ interface AttachmentReportProps {
 }
 
 export default function AttachmentReport({ profile, demographics, rawAnswers, email }: AttachmentReportProps) {
-  const router = useRouter();
   const [isRouting, setIsRouting] = useState(false);
 
   const relationshipStatus = demographics?.isSingle ? "Single" : "In a relationship";
@@ -59,7 +58,8 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
       }
     }
 
-    router.push(`/attachment-style-quiz/premium?style=${encodeURIComponent(generalProfile.classification)}`);
+    // No navigation here: this runs just before Stripe, and Stripe brings
+    // her back to premiumPath. "Open my full report" navigates by itself.
   };
 
   return (
@@ -107,6 +107,9 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
 
         <PremiumCheckout
           onUnlock={handleRouteToPremium}
+          premiumPath="/attachment-style-quiz/premium"
+          email={email}
+          bundleProgramme={attachmentProgramme(generalProfile.classification)}
           isGenerating={isRouting}
           archetype={generalProfile.classification}
           relationshipStatus={relationshipStatus}

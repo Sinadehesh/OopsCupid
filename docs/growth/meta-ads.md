@@ -7,17 +7,26 @@ Written Dec 2026, after the funnel quizzes, the First Date Field Kit and the
 ## 1. What to advertise, and what each buyer can be worth
 
 Meta only pays off if the average buyer is worth more than a purchase costs.
-A €4.99 sale on its own will not cover it; the ladder behind it has to. These
-funnels have a ladder, in this order of priority:
+A single small sale will not cover it; the ladder behind it has to. (The
+breakdown was €4.99 until Dec 4, 2026 and is now €9.99 for exactly this
+reason.) These funnels have a ladder, in this order of priority:
 
-| # | Landing page | First purchase | Add-on at checkout | Next offer on the result | Step up |
+| # | Landing page | First purchase | Add-on / second option | Next offer on the result | Step up |
 |---|---|---|---|---|---|
-| 1 | `/is-he-avoidant` | Breakdown €4.99 | Script pack €8.99 (€13.98 together) | "Hold Steady, Don't Chase" €19 | Pattern Pass upgrade €30 |
-| 2 | `/attraction-patterns` | Full report €19.99 | First Date Field Kit €7 (€26.99 together) | "Not My Type Anymore" €19 | Pattern Pass upgrade €30 |
-| 3 | `/is-my-friend-a-pick-me` | Breakdown €4.99 | Script pack €8.99 | "Mutual" €19 | Pattern Pass upgrade €30 |
-| – | `/is-my-boyfriend-stupid` | Breakdown €4.99 | Script pack €8.99 | none yet | – |
+| 1 | `/is-he-avoidant` | Breakdown €9.99 | Script pack €8.99 (€18.98 together) | "Hold Steady, Don't Chase" €19 | Pattern Pass €49 |
+| 2 | `/is-he-cheating` | Full report €19.99 | Report + "Off Duty" programme €29.99 | the programme alone €19 | Pass upgrade €19 to €30 |
+| 3 | `/attachment-style-quiz` | Full report €19.99 | Report + the programme for her style €29.99 | the programme alone €19 | Pass upgrade €19 to €30 |
+| 4 | `/is-he-manipulative` | Full report €19.99 | Report + "Back to Your Own Mind" €29.99 | the programme alone €19 | Pass upgrade €19 to €30 |
+| 5 | `/attraction-patterns` | Full report €19.99 | First Date Field Kit €7 (€26.99 together) | "Not My Type Anymore" €19 | Pass upgrade €19 to €30 |
+| – | `/is-my-friend-a-pick-me`, `/is-my-boyfriend-stupid` | Breakdown €9.99 | Script pack €8.99 | "Mutual" €19 (pick-me only) | – |
 
-Start with 1 and 2. The boyfriend quiz is the most shareable but has no
+The Pass upgrade is priced by what the buyer already owns
+(`passUpgradeAmount`): €30 after a programme, €29 after a report, €19 after
+both, so no route to the Pass costs more than the €49 Pass.
+
+Start with 1 (cheapest test, strongest hook) and 2 (highest order value).
+
+The boyfriend quiz is the most shareable but has no
 programme behind it yet, so it is better as cheap reach and for building a
 retargeting audience than as a first sales test.
 

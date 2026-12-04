@@ -231,7 +231,7 @@ assert.doesNotMatch(JSON.stringify(quiz), /criticis|spiralling|behaviour|colour|
 assert.equal(Object.keys(quiz.playbooks ?? {}).length, quiz.results.length, "no orphan playbooks");
 assert.equal(quiz.unlock.id, "avoidant-breakdown", "unlock id kept so existing purchases unlock");
 assert.equal(quiz.unlock.name, "The Avoidant-or-Not Scorecard");
-assert.equal(quiz.unlock.price, 4.99);
+assert.equal(quiz.unlock.price, 9.99);
 assert.ok(quiz.unlock.bullets.some((b) => /8 lines/.test(b)) && quiz.unlock.bullets.some((b) => /10 yes-or-no/.test(b)));
 assert.ok(quiz.unlock.bullets.some((b) => /No games, no jealousy tricks/.test(b)));
 

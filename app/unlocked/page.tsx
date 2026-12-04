@@ -19,6 +19,9 @@ function UnlockedInner() {
   const next = params.get("next") || "/";
 
   const [state, setState] = useState<"verifying" | "ok" | "refunded" | "failed">("verifying");
+  // Report + programme: both links are shown and nothing auto-redirects, so
+  // the buyer can't lose the way to the programme they just paid for.
+  const [bundle, setBundle] = useState<{ report: string; programme: string } | null>(null);
 
   useEffect(() => {
     if (!sessionId) {
@@ -42,15 +45,19 @@ function UnlockedInner() {
             seen = localStorage.getItem(`oc_tracked_${sessionId}`) === "1";
             localStorage.setItem(`oc_tracked_${sessionId}`, "1");
           } catch {}
-          if (!seen) trackPurchase(data.sku ?? "unknown");
+          if (!seen) trackPurchase(data.sku ?? "unknown", typeof data.amount === "number" ? data.amount : undefined);
           setState("ok");
           // Local hint for instant UI; the httpOnly cookie is what the
           // server actually trusts.
           try {
             localStorage.setItem("oc_unlocked", "1");
           } catch {}
-          // Give the confirmation a beat to register, then continue.
-          setTimeout(() => router.replace(data.returnTo || next), 2200);
+          if (typeof data.programme === "string" && /^[a-z0-9-]+$/.test(data.programme)) {
+            setBundle({ report: data.returnTo || next, programme: `/workbook/${data.programme}` });
+          } else {
+            // Give the confirmation a beat to register, then continue.
+            setTimeout(() => router.replace(data.returnTo || next), 2200);
+          }
         } else {
           setState(data?.refunded ? "refunded" : "failed");
         }
@@ -78,17 +85,40 @@ function UnlockedInner() {
               <CheckCircle2 className="w-11 h-11 text-emerald-600" />
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-[#3A556C] mb-4">You&apos;re unlocked.</h1>
-            <p className="text-[#5E7183] font-medium text-lg mb-8">
-              Your receipt is on its way by email. Taking you to your report now…
-            </p>
-
-
-            <Link
-              href={next}
-              className="inline-flex items-center gap-2 font-bold text-[#E07850] hover:text-[#EC8A66]"
-            >
-              Continue now <ArrowRight className="w-4 h-4" />
-            </Link>
+            {bundle ? (
+              <>
+                <p className="text-[#5E7183] font-medium text-lg mb-8">
+                  Your receipt is on its way by email. Your full report and your 4-week programme are both
+                  open now. Start with the report, then come back for week 1.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Link
+                    href={bundle.report}
+                    className="inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-bold px-6 py-4 rounded-2xl"
+                  >
+                    Read my report <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href={bundle.programme}
+                    className="inline-flex items-center justify-center gap-2 bg-white border-2 border-[#3A556C] text-[#3A556C] font-bold px-6 py-4 rounded-2xl"
+                  >
+                    Start the programme <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-[#5E7183] font-medium text-lg mb-8">
+                  Your receipt is on its way by email. Taking you to your report now…
+                </p>
+                <Link
+                  href={next}
+                  className="inline-flex items-center gap-2 font-bold text-[#E07850] hover:text-[#EC8A66]"
+                >
+                  Continue now <ArrowRight className="w-4 h-4" />
+                </Link>
+              </>
+            )}
           </div>
         )}
 

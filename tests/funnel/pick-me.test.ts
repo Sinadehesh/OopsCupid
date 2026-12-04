@@ -142,7 +142,7 @@ for (const r of quiz.results) {
 assert.equal(Object.keys(quiz.playbooks ?? {}).length, quiz.results.length, "no orphan playbooks");
 assert.ok(quiz.unlock.bullets.some((b) => /8 classic lines/.test(b)));
 assert.equal(quiz.unlock.name, "The Frenemy Decoder");
-assert.equal(quiz.unlock.price, 4.99);
+assert.equal(quiz.unlock.price, 9.99);
 
 /* ---------------------------------------------------------------- script pack & bump */
 

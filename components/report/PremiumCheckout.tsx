@@ -7,6 +7,7 @@ import {
   ArrowRight, CheckCircle2, Lock, FlaskConical, Quote, Tag,
 } from "lucide-react";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import BundleOption from "@/components/offers/BundleOption";
 
 /**
  * The promotion code advertised above the offer, or null for no banner.
@@ -56,6 +57,12 @@ interface PremiumCheckoutProps {
    *   [{ quote: "This report finally explained why I attract toxic partners.", name: "Marta K." }]
    */
   testimonials?: Testimonial[];
+  /**
+   * The report + programme option under the main button. Leave unset to
+   * offer the programme matched to premiumPath's quiz, pass a slug for a
+   * better-matched one, or null to show no second option.
+   */
+  bundleProgramme?: string | null;
 }
 
 /**
@@ -101,6 +108,7 @@ export default function PremiumCheckout({
   headline = "You've seen the summary.",
   headlineAccent = "Here is the whole picture.",
   testimonials = [],
+  bundleProgramme,
 }: PremiumCheckoutProps) {
   /**
    * Has this visitor already paid?
@@ -230,6 +238,16 @@ export default function PremiumCheckout({
             >
               Unlock My Playbook
             </CheckoutButton>
+
+            {premiumPath && bundleProgramme !== null && (
+              <BundleOption
+                returnTo={premiumPath}
+                programme={bundleProgramme}
+                email={email}
+                beforeCheckout={onUnlock}
+                className="mt-5"
+              />
+            )}
 
             {/* AUTHORITY / TRUST BADGES, every claim defensible */}
             <div className="grid grid-cols-2 gap-2 mt-7 text-left">

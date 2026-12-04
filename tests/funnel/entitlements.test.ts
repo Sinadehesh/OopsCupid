@@ -21,7 +21,7 @@ assert.deepEqual(reads("breakdown", "is-he-a-player"), [], "breakdown on a tap-t
 assert.deepEqual(reads("breakdown", "guides/some-guide"), [], "breakdown on a guide records nothing");
 assert.deepEqual(reads("scripts", "is-he-a-player"), [], "scripts on a tap-test page records nothing");
 const claims = readAccessToken(mintAccessToken("cs_x", "breakdown", null, "is-he-avoidant"));
-assert.equal(canRead(claims, "is-he-avoidant"), false, "the €4.99 breakdown does not unlock the €8.99 Quick Read on the same slug");
+assert.equal(canRead(claims, "is-he-avoidant"), false, "the €9.99 breakdown does not unlock the €8.99 Quick Read on the same slug");
 assert.equal(claims?.premiumReport, false);
 
 // The existing products behave exactly as before.
@@ -47,6 +47,27 @@ const up = readAccessToken(mintAccessToken("cs_u", "pass-upgrade", prog, undefin
 assert.equal(up?.workbook, true);
 assert.equal(up?.premiumReport, true);
 assert.equal(ownsProgramme(up, "earned-security"), true, "after the upgrade every programme is open");
+
+// Report + programme (€29.99): every in-depth report, plus the one programme
+// the checkout recorded (verify passes "workbook/<slug>" as the read slug).
+const rp = readAccessToken(mintAccessToken("cs_rp", "report-programme", null, "workbook/after-the-doubt"));
+assert.equal(rp?.premiumReport, true);
+assert.equal(rp?.workbook, false, "the bundle is one programme, not the Pass");
+assert.equal(ownsProgramme(rp, "after-the-doubt"), true);
+assert.equal(ownsProgramme(rp, "earned-security"), false);
+assert.deepEqual(reads("report-programme", "is-he-cheating/premium"), [], "without a recorded programme it opens no programme");
+
+// No route to the Pass costs more than the €49 Pass.
+const { passUpgradeAmount, STRIPE_PRODUCTS } = await import("../../lib/stripe/products");
+const pass = STRIPE_PRODUCTS["report-workbook-bundle"].amount ?? 4900;
+const P = STRIPE_PRODUCTS;
+assert.equal(passUpgradeAmount({}), null, "nothing owned, no upgrade");
+assert.ok(P.programme.amount! + passUpgradeAmount({ programme: true })! <= pass);
+assert.ok(P["premium-report"].amount! + passUpgradeAmount({ premiumReport: true })! <= pass);
+assert.ok(P["report-programme"].amount! + passUpgradeAmount({ premiumReport: true, programme: true })! <= pass);
+assert.ok(P["report-programme"].amount! < P["premium-report"].amount! + P.programme.amount!, "the bundle is cheaper than the two apart");
+assert.equal(P.breakdown.amount, 999);
+assert.equal(P["breakdown-scripts"].amount, P.breakdown.amount! + P.scripts.amount!, "breakdown + scripts is the two prices added");
 
 // Purchases add up.
 assert.deepEqual(reads("scripts", "is-he-avoidant", ["is-he-avoidant:breakdown"]).sort(), ["is-he-avoidant:breakdown", "is-he-avoidant:scripts"]);

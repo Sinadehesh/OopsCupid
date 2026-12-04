@@ -22,7 +22,8 @@ export type Sku =
   | "programme"
   | "first-date-kit"
   | "report-first-date"
-  | "pass-upgrade";
+  | "pass-upgrade"
+  | "report-programme";
 
 export interface StripeProduct {
   sku: Sku;
@@ -90,8 +91,9 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     grants: { premiumReport: false, workbook: false, coaching: false, programme: true },
   },
   // The First Date Kit: €7 on its own, or as the add-on with the attraction report.
-  // The Pattern Pass for someone who already bought a single €19 programme:
-  // they pay the difference. /api/checkout only sells it to a programme owner.
+  // The Pattern Pass for someone who already bought a programme or a report.
+  // `amount` is the programme owner's price; /api/checkout charges what
+  // passUpgradeAmount says for what the buyer owns, and refuses everyone else.
   "pass-upgrade": {
     sku: "pass-upgrade",
     amount: 3000,
@@ -120,23 +122,35 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     name: "OopsCupid Guide",
     grants: { premiumReport: false, workbook: false, coaching: false, read: true },
   },
-  // The 12-question quizzes (components/funnel): a €4.99 breakdown, with an
+  // The 12-question quizzes (components/funnel): a €9.99 breakdown (€4.99
+  // until Dec 4, 2026: too little to ever pay for an ad click), with an
   // opt-in €8.99 script pack as an order bump or as an upsell afterwards.
   // Bought together they are one Checkout line, so the bump never needs a
   // second payment. Each unlocks only the quiz page it was bought on.
   breakdown: {
     sku: "breakdown",
-    amount: 499,
-    displayPrice: "€4.99",
+    amount: 999,
+    displayPrice: "€9.99",
     name: "OopsCupid Quiz Breakdown",
     grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true },
   },
   "breakdown-scripts": {
     sku: "breakdown-scripts",
-    amount: 1398,
-    displayPrice: "€13.98",
+    amount: 1898,
+    displayPrice: "€18.98",
     name: "OopsCupid Quiz Breakdown + Script Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true, scripts: true },
+  },
+  // The in-depth reports' second option at checkout (Dec 4): the report plus
+  // the 4-week programme matched to that quiz, €29.99 instead of €38.99
+  // bought separately. The programme comes from programMetaForQuiz and is
+  // recorded in the session metadata (app/api/checkout, /checkout/verify).
+  "report-programme": {
+    sku: "report-programme",
+    amount: 2999,
+    displayPrice: "€29.99",
+    name: "OopsCupid Full Report + Guided Programme",
+    grants: { premiumReport: true, workbook: false, coaching: false, programme: true },
   },
   scripts: {
     sku: "scripts",
@@ -146,6 +160,26 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     grants: { premiumReport: false, workbook: false, coaching: false, scripts: true },
   },
 };
+
+/**
+ * What the Pattern Pass upgrade costs this buyer, in cents, or null when
+ * they own nothing it builds on. Priced so that no route to the Pass costs
+ * more than the €49 Pass bought outright:
+ *   a programme (€19) + €30 = €49
+ *   a report (€19.99) + €29 = €48.99
+ *   report + programme (€29.99), or both bought apart, + €19 = €48.98 or less
+ * The checkout route charges this, PassButton shows it.
+ */
+export function passUpgradeAmount(owns: { premiumReport?: boolean; programme?: boolean }): number | null {
+  if (owns.premiumReport && owns.programme) return 1900;
+  if (owns.programme) return 3000;
+  if (owns.premiumReport) return 2900;
+  return null;
+}
+
+export function euroLabel(cents: number): string {
+  return cents % 100 === 0 ? `€${cents / 100}` : `€${(cents / 100).toFixed(2)}`;
+}
 
 export function isSku(value: unknown): value is Sku {
   return typeof value === "string" && value in STRIPE_PRODUCTS;

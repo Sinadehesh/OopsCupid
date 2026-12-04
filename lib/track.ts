@@ -81,9 +81,16 @@ export const trackCheckoutClick = (quiz: string, sku: string) =>
  * GTM can pass them to GA4 and the Meta Pixel (Purchase event), which is what
  * lets an ad campaign optimise for revenue rather than for clicks.
  */
-export const trackPurchase = (sku: string) => {
+export const trackPurchase = (sku: string, paidCents?: number) => {
   const product = isSku(sku) ? STRIPE_PRODUCTS[sku] : undefined;
-  const value = product?.amount != null ? product.amount / 100 : Number(product?.displayPrice.replace(/[^0-9.]/g, "") || 0);
+  // What Stripe actually charged (after a promo code, or the upgrade's
+  // owner-based price) beats the list price, so ad return is measured on real money.
+  const value =
+    typeof paidCents === "number" && paidCents >= 0
+      ? paidCents / 100
+      : product?.amount != null
+        ? product.amount / 100
+        : Number(product?.displayPrice.replace(/[^0-9.]/g, "") || 0);
   send("purchase", { sku, value, currency: "EUR" });
 };
 

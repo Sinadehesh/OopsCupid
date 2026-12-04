@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef, useEffect } from "react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import BundleOption from "@/components/offers/BundleOption";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import PaidTaste from "@/components/report/paid/PaidTaste";
 import { ShieldAlert, Eye, Clock, Heart, Lock, MessageCircle, Smartphone } from "lucide-react";
@@ -255,6 +256,8 @@ export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: P
             >
               Unlock the full breakdown · {STRIPE_PRODUCTS["premium-report"].displayPrice}
             </CheckoutButton>
+
+            <BundleOption returnTo="/is-he-cheating/premium" beforeCheckout={onUnlock} tone="plain" className="mb-6" />
 
 
             <p className="text-white/20 text-xs font-bold uppercase tracking-widest">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import PremiumGate from "@/components/report/PremiumGate";
 import PaidTaste from "./PaidTaste";
+import { attachmentProgramme } from "@/components/offers/BundleOption";
 import { renderPaidReport } from "@/app/actions/paidReport";
 import { PAID_REPORTS, PAID_REPORT_INSIDE, type PaidReportKind } from "@/lib/report/paidKinds";
 
@@ -24,6 +25,8 @@ type State =
 export default function PaidReportShell({ kind, saved, slow = false }: { kind: PaidReportKind; saved?: Record<string, unknown>; slow?: boolean }) {
   const { keys, quiz } = PAID_REPORTS[kind];
   const [state, setState] = useState<State>({ status: "loading" });
+  // The attachment paywall offers the programme for her own style.
+  const [bundle, setBundle] = useState<string | null | undefined>(undefined);
   const savedKey = saved ? JSON.stringify(saved) : "";
 
   useEffect(() => {
@@ -46,6 +49,10 @@ export default function PaidReportShell({ kind, saved, slow = false }: { kind: P
         await Promise.resolve();
         if (!cancelled) setState({ status: "missing" });
         return;
+      }
+      if (kind === "attachment") {
+        const saved = data.oc_saved_profile as { profile?: { attachment?: { general?: { classification?: unknown } } } } | undefined;
+        if (!cancelled) setBundle(attachmentProgramme(saved?.profile?.attachment?.general?.classification));
       }
       try {
         const res = await renderPaidReport(kind, data);
@@ -77,7 +84,7 @@ export default function PaidReportShell({ kind, saved, slow = false }: { kind: P
         <div className="bg-[#FAFAF7] px-4 pt-10">
           <PaidTaste kind={kind} saved={savedKey ? JSON.parse(savedKey) : undefined} />
         </div>
-        <PremiumGate returnTo={`${quiz}/premium`} access="denied" inclusions={PAID_REPORT_INSIDE[kind]}>
+        <PremiumGate returnTo={`${quiz}/premium`} access="denied" inclusions={PAID_REPORT_INSIDE[kind]} bundleProgramme={bundle}>
           {null}
         </PremiumGate>
       </>

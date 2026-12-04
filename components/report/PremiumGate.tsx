@@ -5,6 +5,7 @@ import { Lock, Loader2, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { trackPaywallView } from "@/lib/track";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import BundleOption from "@/components/offers/BundleOption";
 
 type Status = "checking" | "granted" | "denied";
 
@@ -42,6 +43,7 @@ export default function PremiumGate({
    */
   inclusions = DEFAULT_INCLUSIONS,
   access,
+  bundleProgramme,
 }: {
   children: React.ReactNode;
   returnTo: string;
@@ -50,6 +52,8 @@ export default function PremiumGate({
   inclusions?: string[];
   /** Already decided by the server: skip the browser check. */
   access?: "granted" | "denied";
+  /** The report + programme option: unset derives it from returnTo, null hides it. */
+  bundleProgramme?: string | null;
 }) {
   const [status, setStatus] = useState<Status>(access ?? "checking");
 
@@ -130,6 +134,10 @@ export default function PremiumGate({
           >
             Unlock for {STRIPE_PRODUCTS["premium-report"].displayPrice}
           </CheckoutButton>
+
+          {bundleProgramme !== null && (
+            <BundleOption returnTo={returnTo} programme={bundleProgramme} className="mt-5" />
+          )}
 
           <p className="text-xs font-bold text-[#8B93A1] mt-4">
             Secure checkout by Stripe · 7-day money-back guarantee
