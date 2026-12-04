@@ -95,10 +95,13 @@ works too: `npm run reels -- red-or-green-1 ask-him`.
   `PORT=3123 npm run start`). Don't render from www.oopscupid.com from a
   cloud machine: repeated requests trip Vercel's bot checkpoint (seen
   Dec 4).
-- **Delivery:** TikTok takes the video as a draft in the app's inbox
-  (via the owner's vidIQ connection, "inbox" delivery, never a direct
-  post). Instagram has no way for apps to save drafts, so those files go
-  to the owner's phone to post as a Reel.
+- **Delivery:** both videos go to the owner's phone each morning (the
+  "Daily OopsCupid reels" scheduled task sends the MP4s and captions into
+  the Claude app). The owner saves them, adds a sound in TikTok or
+  Instagram and posts. TikTok drafts were tried on Dec 4 through vidIQ:
+  TikTok refuses a video unless it is a real post with a privacy level,
+  comment setting and music confirmation chosen by the owner, so drafts
+  are not possible that way. Instagram has no way for apps to save drafts.
 
 **Daily selection (Dec 4):** video 1 is a "test your man" reel for one of
 the four flagship tests (`lib/share/testDecks.ts`, two hooks each, short
