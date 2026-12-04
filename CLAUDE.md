@@ -23,6 +23,11 @@ The owner must never miss something only they can do. So:
 - Goal: money, more visitors, more sales. Main market: the USA.
 - Lead the way: act rather than ask. Pushing to `main` is pre-approved by
   the owner (Vercel deploys `main`).
+- **Standing authorisation (Dec 4, 2026):** "you have full authorization to
+  run tests and changes and usage of databases, stop asking." Make the
+  call (including prices and offers), do it, test it, and report what you
+  did. Still never paste secrets, never spend money, and never post
+  publicly on the owner's social accounts without their OK.
 - Plain, simple language. British spelling. No em or en dashes in site copy.
 - Honesty: no invented reviews, statistics, urgency, discounts or claims
   (the full list is in `docs/HANDOFF.md`).

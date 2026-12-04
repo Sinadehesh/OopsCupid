@@ -17,6 +17,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { PLAYS } from "@/lib/share/plays";
+import { TEST_DECKS } from "@/lib/share/testDecks";
 import { KIT, type Deck, type Slide } from "@/lib/share/kit";
 
 const W = 1080;
@@ -42,10 +43,16 @@ function decksToMake(): Deck[] {
     const start = Date.UTC(2026, 10, 8);
     const [y, m, d] = DATE.split("-").map(Number);
     const day = Math.floor((Date.UTC(y, m - 1, d) - start) / 86400000);
-    const pick = <X,>(list: X[]) => list[((day % list.length) + list.length) % list.length];
-    return [pick(PLAYS), pick(KIT)];
+    const at = <X,>(list: X[], n: number) => list[((n % list.length) + list.length) % list.length];
+    // Video 1: a "test your man" reel for one of the four flagship tests
+    // (the ones that sell). Video 2: a play-along or a quiz, alternating;
+    // bingo cards only on Sundays (owner's call, Dec 4).
+    const isBingo = (d: Deck) => d.slides.some((s) => s.kind === "bingo");
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const second = dow === 0 ? at(PLAYS.filter(isBingo), Math.floor(day / 7)) : day % 2 === 0 ? at(PLAYS.filter((p) => !isBingo(p)), Math.floor(day / 2)) : at(KIT, Math.floor(day / 2));
+    return [at(TEST_DECKS, day), second];
   }
-  const all: Deck[] = [...PLAYS, ...KIT];
+  const all: Deck[] = [...PLAYS, ...TEST_DECKS, ...KIT];
   const slugs = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));
   return slugs.map((s) => {
     const d = all.find((x) => x.slug === s);

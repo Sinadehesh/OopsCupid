@@ -1,4 +1,5 @@
 import { isFunnelSlug } from "@/lib/funnel/slugs";
+import { TEST_DECKS } from "./testDecks";
 import { FLAG_CARDS, type FlagCard } from "@/lib/quizzes/flagGame";
 import { KNOW_QUIZZES, type KnowQuiz } from "@/lib/knowme/knowme";
 import { TICK_GAMES } from "@/lib/quizzes/tickGames";
@@ -149,5 +150,5 @@ export const PLAYS: Deck[] = [
 
 /** Any slideshow by its slug: a play-along post or a quiz's own. */
 export function deckFor(slug: string): Deck | undefined {
-  return PLAYS.find((d) => d.slug === slug) ?? kitEntry(slug);
+  return PLAYS.find((d) => d.slug === slug) ?? TEST_DECKS.find((d) => d.slug === slug) ?? kitEntry(slug);
 }

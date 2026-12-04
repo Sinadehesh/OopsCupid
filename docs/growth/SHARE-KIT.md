@@ -99,3 +99,9 @@ works too: `npm run reels -- red-or-green-1 ask-him`.
   (via the owner's vidIQ connection, "inbox" delivery, never a direct
   post). Instagram has no way for apps to save drafts, so those files go
   to the owner's phone to post as a Reel.
+
+**Daily selection (Dec 4):** video 1 is a "test your man" reel for one of
+the four flagship tests (`lib/share/testDecks.ts`, two hooks each, short
+links /avoidant, /attachment, /cheating, /manipulative). Video 2 alternates
+play-alongs and quizzes; bingo cards only on Sundays. The reels invite her
+to take the test; none pretends to be a customer.
