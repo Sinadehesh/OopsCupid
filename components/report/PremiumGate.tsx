@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { Lock, Loader2, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { trackPaywallView } from "@/lib/track";
@@ -132,7 +133,7 @@ export default function PremiumGate({
             returnTo={returnTo}
             className="w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl transition-all shadow-md hover:-translate-y-0.5 disabled:opacity-70"
           >
-            Unlock for {STRIPE_PRODUCTS["premium-report"].displayPrice}
+            Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
           </CheckoutButton>
 
           {bundleProgramme !== null && (
@@ -143,7 +144,8 @@ export default function PremiumGate({
             Secure checkout by Stripe · 7-day money-back guarantee
           </p>
           <p className="text-xs font-medium text-[#8B93A1] mt-3">
-            Already paid? Open the link in your Stripe receipt on this device to restore access.
+            Already paid on another phone or browser?{" "}
+            <Link href="/restore" className="underline underline-offset-2 hover:text-[#5E7183]">Restore your purchase</Link>
           </p>
         </div>
       </div>

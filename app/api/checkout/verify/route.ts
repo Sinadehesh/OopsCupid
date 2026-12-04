@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe/server";
 import { isSku } from "@/lib/stripe/products";
 import { ACCESS_COOKIE, ACCESS_COOKIE_OPTIONS, mintAccessToken, readAccessToken } from "@/lib/stripe/access";
 import { prisma } from "@/lib/prisma";
+import { ensureReceipt, readSlugFor, wasReversed } from "@/lib/stripe/readSlug";
 
 export const dynamic = "force-dynamic";
 
@@ -31,9 +31,7 @@ export async function POST(req: NextRequest) {
     // A refunded session still reads "paid", and its link lives on in the
     // Stripe receipt and the browser history. Without this, a refund kept
     // the report.
-    const pi = session.payment_intent;
-    const charge = pi && typeof pi === "object" ? (pi as Stripe.PaymentIntent).latest_charge : null;
-    if (charge && typeof charge === "object" && (charge.refunded || charge.disputed)) {
+    if (wasReversed(session)) {
       return NextResponse.json({ paid: false, refunded: true, error: "This payment was refunded." }, { status: 402 });
     }
 
@@ -41,6 +39,9 @@ export async function POST(req: NextRequest) {
     if (!isSku(sku)) {
       return NextResponse.json({ paid: false, error: "Unknown product." }, { status: 400 });
     }
+
+    // The receipt is how a buyer restores the purchase on another device.
+    await ensureReceipt(stripe, session);
 
     // Best-effort lead update. Never block the buyer's unlock on the
     // database being reachable, the webhook is the durable record.
@@ -71,10 +72,7 @@ export async function POST(req: NextRequest) {
     // Keep what this buyer already owns, and for a quick read, record
     // which test it was bought on (the path it was bought from).
     const existing = readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value);
-    const readSlug =
-      sku === "report-programme" && bundled && /^[a-z0-9-]+$/.test(bundled)
-        ? `workbook/${bundled}`
-        : (session.metadata?.returnTo ?? "").split("?")[0].replace(/^\//, "") || undefined;
+    const readSlug = readSlugFor(session);
     res.cookies.set(ACCESS_COOKIE, mintAccessToken(sessionId, sku, existing, readSlug), ACCESS_COOKIE_OPTIONS);
     return res;
   } catch (err: any) {

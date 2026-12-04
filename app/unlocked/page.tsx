@@ -109,7 +109,8 @@ function UnlockedInner() {
             ) : (
               <>
                 <p className="text-[#5E7183] font-medium text-lg mb-8">
-                  Your receipt is on its way by email. Taking you to your report now…
+                  Your receipt is on its way by email. Keep it: if you ever switch phone, oopscupid.com/restore
+                gets your purchase back with that email. Taking you to your report now…
                 </p>
                 <Link
                   href={next}
@@ -145,13 +146,18 @@ function UnlockedInner() {
             </div>
             <h1 className="text-3xl font-bold text-[#3A556C] mb-4">We couldn&apos;t confirm that payment</h1>
             <p className="text-[#5E7183] font-medium mb-8">
-              If you were charged, your payment is safe and we have the record. Reply to your Stripe
-              receipt and we&apos;ll unlock it for you by hand. You have not been charged twice.
+              If you were charged, your payment is safe and Stripe has the record. You can get it back
+              yourself with the email you paid with, or reply to your Stripe receipt and we&apos;ll unlock it
+              by hand. You have not been charged twice.
             </p>
             <Link
-              href="/"
-              className="inline-flex items-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-bold px-8 py-4 rounded-2xl"
+              href="/restore"
+              className="inline-flex items-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-bold px-8 py-4 rounded-2xl mb-4"
             >
+              Restore my purchase
+            </Link>
+            <br />
+            <Link href="/" className="inline-flex items-center gap-2 font-bold text-[#5E7183] hover:text-[#3A556C]">
               Back to OopsCupid
             </Link>
           </>

@@ -125,15 +125,45 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
   // The matching /premium route reads the same key.
   const storageKey = STORAGE_KEYS[quizName];
 
+  // Answers in progress, saved on this device after every tap, so a reload,
+  // a back swipe or a phone call halfway through a 100-question quiz doesn't
+  // lose everything. Cleared once the result is saved.
+  const progressKey = `oc_progress_${quizName}`;
+  const [resumeOffer, setResumeOffer] = useState<{ answers: Record<string, string>; index: number } | null>(null);
+
   useEffect(() => {
-    if (!storageKey) return;
-    const saved = loadQuizResult(storageKey);
-    if (saved) {
-      setResultData(saved);
-      setShowResult(true);
-      trackResultView(quizName, saved.type ?? "unknown");
+    if (storageKey) {
+      const saved = loadQuizResult(storageKey);
+      if (saved) {
+        setResultData(saved);
+        setShowResult(true);
+        trackResultView(quizName, saved.type ?? "unknown");
+        return;
+      }
     }
-  }, [storageKey, quizName]);
+    try {
+      const p = JSON.parse(localStorage.getItem(progressKey) ?? "null") as
+        | { answers?: Record<string, string>; index?: number; at?: number }
+        | null;
+      const fresh = p && typeof p.at === "number" && Date.now() - p.at < 14 * 24 * 60 * 60 * 1000;
+      if (fresh && p.answers && typeof p.index === "number" && Object.keys(p.answers).length >= 2) {
+        setResumeOffer({ answers: p.answers, index: p.index });
+      } else if (p) {
+        localStorage.removeItem(progressKey);
+      }
+    } catch {
+      // Unreadable or blocked storage: start fresh.
+    }
+  }, [storageKey, quizName, progressKey]);
+
+  useEffect(() => {
+    if (showResult || Object.keys(answers).length === 0) return;
+    try {
+      localStorage.setItem(progressKey, JSON.stringify({ answers, index: currentIndex, at: Date.now() }));
+    } catch {
+      // Storage full or blocked: the quiz still works, it just can't resume.
+    }
+  }, [answers, currentIndex, showResult, progressKey]);
   const pathname = usePathname();
   const isAttachment = quizName === "attachment-style";
   const isInfidelity = quizName === "is-he-cheating";
@@ -283,6 +313,9 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
         tempResultData = { ...computeLegacyResult(answers, quizName), rawAnswers: answers, type: "legacy" };
       }
       if (storageKey && tempResultData) saveQuizResult(storageKey, tempResultData);
+      try {
+        localStorage.removeItem(progressKey);
+      } catch {}
       // Saved now, not only on the unlock click, so a buyer who pays from
       // another tab or comes back later still has her report.
       if (quizName === "is-he-cheating" && tempResultData?.profile) {
@@ -438,6 +471,47 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
     if (resultData.type === "friendrole") return <div ref={topRef} className="w-full animate-in fade-in"><FriendRoleMasterReport profile={resultData.profile} />{programOffer}{emailOffer}</div>;
     if (resultData.type === "friendused") return <div ref={topRef} className="w-full animate-in fade-in"><ReportTeaser report="friendUsed" raw={saved} quizPath={quizPath} />{programOffer}{emailOffer}</div>;
     return <><div ref={topRef} className="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-[#d6d2d2] p-8 md:p-12 text-center"><h3 className="text-3xl font-black text-[#086788] mb-8">{resultData.title || "Result"}</h3><SharePrintButtons /></div>{programOffer}</>;
+  }
+
+  if (resumeOffer) {
+    const total = activeQuestions.length;
+    const done = Math.min(Object.keys(resumeOffer.answers).length, total);
+    const at = Math.min(Math.max(resumeOffer.index, 0), total);
+    return (
+      <div ref={topRef} className="w-full max-w-xl mx-auto px-1">
+        <div className={`rounded-[28px] bg-white p-8 text-center ${stickerStatic}`}>
+          <div className="text-5xl mb-3" aria-hidden="true">👋</div>
+          <h3 className="text-[30px] leading-tight mb-3 text-[#1A1033]" style={display}>Welcome back</h3>
+          <p className="text-[16px] font-bold text-[#1A1033]/75 mb-6">
+            You&apos;d answered {done} of {total} questions. Your answers are saved on this device, so you can carry on
+            where you stopped.
+          </p>
+          <button
+            onClick={() => {
+              setAnswers(resumeOffer.answers);
+              setCurrentIndex(at);
+              funnelRef.current.started = true;
+              if (done >= Math.ceil(total / 2)) funnelRef.current.halfway = true;
+              setResumeOffer(null);
+            }}
+            className={`w-full min-h-[60px] rounded-2xl bg-[#1A1033] text-white font-black text-lg flex items-center justify-center gap-2 ${sticker}`}
+          >
+            {at >= total ? "See my result" : `Carry on from question ${at + 1}`} <ArrowRight className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => {
+              try {
+                localStorage.removeItem(progressKey);
+              } catch {}
+              setResumeOffer(null);
+            }}
+            className="mt-4 min-h-[44px] text-sm font-black text-[#1A1033]/55 hover:text-[#1A1033]"
+          >
+            Start again
+          </button>
+        </div>
+      </div>
+    );
   }
 
   if (isFinished) {

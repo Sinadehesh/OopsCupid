@@ -1,10 +1,8 @@
 "use client";
 import React, { useRef, useEffect } from "react";
-import CheckoutButton from "@/components/offers/CheckoutButton";
-import BundleOption from "@/components/offers/BundleOption";
-import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import PremiumCheckout from "@/components/report/PremiumCheckout";
 import PaidTaste from "@/components/report/paid/PaidTaste";
-import { ShieldAlert, Eye, Clock, Heart, Lock, MessageCircle, Smartphone } from "lucide-react";
+import { ShieldAlert, Eye, Clock, Heart, MessageCircle, Smartphone } from "lucide-react";
 
 interface Props {
   data: {
@@ -168,7 +166,7 @@ export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: P
           <Eye className="w-8 h-8 text-rose-600" />
         </div>
         <h4 className="font-extrabold text-xl text-slate-800 mb-2">Your strongest answers</h4>
-        <p className="text-slate-400 text-sm mb-7">Each block is one question you answered. Coloured blocks are the ones you put at the top of the scale: often, very often, agree strongly or a big change. The full breakdown quotes them back to you.</p>
+        <p className="text-slate-400 text-sm mb-7">Each block is one question you answered. Coloured blocks are the ones you put at the top of the scale: often, very often, agree strongly or a big change. The full report quotes them back to you.</p>
         {(() => {
           const total = data.answeredCount ?? 20;
           const flagCount = Math.min(data.flaggedCount ?? 0, total);
@@ -194,77 +192,34 @@ export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: P
       <div ref={paywallRef} className="scroll-mt-8">
         <div className="bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 rounded-3xl p-6 mb-6 text-center shadow-lg">
           <p className="text-white font-black text-lg md:text-xl">
-            That&apos;s the summary. The full breakdown is below.
+            That&apos;s the summary. The full report is below.
           </p>
         </div>
 
-        <div className="bg-[#0d0a12] rounded-[32px] p-8 md:p-12 shadow-2xl border border-rose-500/20 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-rose-600/12 rounded-full blur-[80px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-pink-600/8 rounded-full blur-[60px] pointer-events-none" />
-
-          <div className="relative z-10 max-w-lg mx-auto text-center">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-rose-600 to-pink-700 shadow-2xl shadow-rose-500/30 mb-8">
-              <Lock className="w-9 h-9 text-white" />
-            </div>
-
-            <div className="inline-flex items-center gap-2 bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-black uppercase tracking-widest px-5 py-2 rounded-full mb-6">
-              The full breakdown
-            </div>
-
-            <h3 className="text-3xl md:text-5xl font-black text-white mb-5 leading-tight">
-              Stop Going In Circles.<br />
-              <span className="bg-gradient-to-r from-rose-400 to-pink-400 bg-clip-text text-transparent">
-                Know What To Do Next.
-              </span>
-            </h3>
-
-            <p className="text-white/55 font-medium text-base md:text-lg mb-10 leading-relaxed">
-              No quiz can tell you whether he is cheating. This one can show you exactly what you have seen, what else could explain it, and what to do this week.
-            </p>
-
-            <p className="text-white/30 text-xs font-black uppercase tracking-widest mb-4">Everything inside</p>
-            <div className="space-y-2 mb-8 text-left">
-              {[
-                "Each of the five areas explained, with your own strongest answers quoted",
-                "Other reasons to rule out in each area, and what would make it clearer",
-                "A 7-day plan for your result",
-                "A decoder for six things people say or do when asked",
-                "Six word-for-word scripts, each with a firmer version",
-                "Signs it can be worked through, and signs it may be time to go",
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-2 py-2 border-b border-white/5 last:border-0">
-                  <span className="text-rose-400 font-black">&#10003;</span>
-                  <span className="text-white/75 text-sm font-medium">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-3xl p-6 mb-8">
-              <div className="flex items-center justify-center gap-5">
-                <div className="text-6xl md:text-7xl font-black text-white leading-none">
-                  {STRIPE_PRODUCTS["premium-report"].displayPrice}
-                </div>
-                <p className="text-[#ffbc42] text-xs font-black uppercase tracking-wider text-left">One payment</p>
-              </div>
-            </div>
-
-            <CheckoutButton
-              sku="premium-report"
-              returnTo="/is-he-cheating/premium"
-              beforeCheckout={onUnlock}
-              className="group w-full py-6 rounded-2xl font-black text-xl md:text-2xl text-white bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 transition-all duration-200 shadow-xl shadow-rose-500/30 flex items-center justify-center gap-3 mb-6 disabled:opacity-70 active:scale-[0.98]"
-            >
-              Unlock the full breakdown · {STRIPE_PRODUCTS["premium-report"].displayPrice}
-            </CheckoutButton>
-
-            <BundleOption returnTo="/is-he-cheating/premium" beforeCheckout={onUnlock} tone="plain" className="mb-6" />
-
-
-            <p className="text-white/20 text-xs font-bold uppercase tracking-widest">
-              One payment &middot; 7-day money-back guarantee &middot; Secure checkout
-            </p>
-          </div>
-        </div>
+        <PremiumCheckout
+          onUnlock={onUnlock}
+          isGenerating={isGenerating}
+          archetype={cfg.label}
+          relationshipStatus="In a relationship"
+          premiumPath="/is-he-cheating/premium"
+          headline="No quiz can tell you if he is cheating."
+          headlineAccent="This shows what you've seen, and what to do."
+          pitch="The full report goes through each of the five areas with your own strongest answers quoted, what else could explain them, and a plan for this week."
+          inclusions={[
+            {
+              title: "Your answers, area by area",
+              body: "Each of the five areas explained at your level, with your own strongest answers quoted, and the other reasons worth ruling out first.",
+            },
+            {
+              title: "A 7-day plan and six scripts",
+              body: "One step a day for your result, plus word-for-word lines for the conversation, each with a firmer version.",
+            },
+            {
+              title: "A decoder, and stay or go",
+              body: "What six common reactions can mean when you ask, and the signs it can be worked through versus the signs it may be time to go.",
+            },
+          ]}
+        />
       </div>
     </div>
   );

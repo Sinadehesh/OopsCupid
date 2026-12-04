@@ -102,7 +102,7 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
              </ul>
            </div>
            
-           <p className={`text-lg mt-8 font-bold text-[#086788]`}>If you want real clarity, not just a label, unlock your full Love Pattern Breakdown below.</p>
+           <p className={`text-lg mt-8 font-bold text-[#086788]`}>If you want real clarity, not just a label, unlock your full report below.</p>
         </div>
 
         <PremiumCheckout

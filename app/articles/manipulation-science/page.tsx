@@ -85,7 +85,7 @@ export default function ManipulationEssay() {
         {/* CTA */}
         <div className="my-12 p-8 bg-[#650000]/10 rounded-3xl border border-[#650000]/20 text-center">
           <Link href="/is-he-manipulative" className="inline-block bg-[#650000] text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform hover:bg-[#490000]">
-            Unlock Your Psychological Blueprint: Take the Free Screening Now.
+            Take the free test now.
           </Link>
         </div>
 
@@ -128,7 +128,7 @@ export default function ManipulationEssay() {
             Get the full Premium Manipulation Report and find out exactly what your answers reveal about the dynamic you are living inside.
           </p>
           <Link href="/is-he-manipulative" className="inline-block bg-[#650000] text-white px-10 py-6 rounded-full text-xl font-bold hover:bg-[#490000] transition-all hover:scale-105 shadow-xl w-full sm:w-auto">
-            Unlock Your Psychological Blueprint
+            Take the free test
           </Link>
         </div>
       </div>

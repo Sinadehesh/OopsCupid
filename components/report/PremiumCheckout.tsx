@@ -6,6 +6,7 @@ import {
   ShieldCheck, BrainCircuit, HeartHandshake, Zap, Loader2,
   ArrowRight, CheckCircle2, Lock, FlaskConical, Quote, Tag,
 } from "lucide-react";
+import Link from "next/link";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import BundleOption from "@/components/offers/BundleOption";
 
@@ -66,16 +67,14 @@ interface PremiumCheckoutProps {
 }
 
 /**
- * COMMITMENT & CONSISTENCY: she answered 20+ questions and gave an email, 
- * the progress bar frames the purchase as finishing something 90% done,
- * not starting something new. Abandoning near-complete progress hurts
- * (Zeigarnik + loss aversion working together).
+ * Where she is: quiz and free result done, the full report next. Two of
+ * three steps, shown as two of three (it used to claim an invented "88%").
  */
 function JourneyProgress() {
   const steps = [
-    { label: "Diagnostic", done: true },
-    { label: "Free Results", done: true },
-    { label: "Your Full Blueprint", done: false },
+    { label: "Quiz", done: true },
+    { label: "Free result", done: true },
+    { label: "Full report", done: false },
   ];
   return (
     <div className="max-w-md mx-auto mb-10">
@@ -87,10 +86,10 @@ function JourneyProgress() {
         ))}
       </div>
       <div className="w-full h-2.5 bg-[#d6d2d2]/50 rounded-full overflow-hidden">
-        <div className="h-full w-[88%] bg-gradient-to-r from-[#5A7492] to-[#EC8A66] rounded-full" />
+        <div className="h-full w-2/3 bg-gradient-to-r from-[#5A7492] to-[#EC8A66] rounded-full" />
       </div>
       <p className="text-center text-xs font-bold text-[#3A556C]/60 mt-2">
-        You&apos;ve done 88% of the work. The blueprint is the last step.
+        Two steps done. The full report is the last one.
       </p>
     </div>
   );
@@ -168,7 +167,7 @@ export default function PremiumCheckout({
         <JourneyProgress />
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded bg-[#F7F4ED] text-[#3A556C] font-bold text-xs tracking-[0.18em] uppercase mb-6 border border-[#3A556C]/10">
-            The {archetype} Blueprint
+            Your result: {archetype}
           </span>
           <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight text-[#3A556C]">
             {headline} <span className="text-[#5A7492]">{headlineAccent}</span>
@@ -236,7 +235,7 @@ export default function PremiumCheckout({
               beforeCheckout={onUnlock}
               className="w-full min-h-[64px] bg-[#EC8A66] hover:bg-[#E07850] text-white rounded-xl font-extrabold text-xl transition-all shadow-md hover:-translate-y-1 flex items-center justify-center gap-3 disabled:opacity-80 disabled:hover:translate-y-0 cursor-pointer"
             >
-              Unlock My Playbook
+              Unlock the full report
             </CheckoutButton>
 
             {premiumPath && bundleProgramme !== null && (
@@ -263,6 +262,10 @@ export default function PremiumCheckout({
                 </div>
               ))}
             </div>
+            <p className="text-xs font-medium text-[#8B93A1] mt-5">
+              Already paid on another phone or browser?{" "}
+              <Link href="/restore" className="underline underline-offset-2 hover:text-[#5E7183]">Restore your purchase</Link>
+            </p>
           </div>
         </div>
       </div>

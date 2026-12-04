@@ -206,7 +206,7 @@ export default function GaslightingReport({ result }: { result: any }) {
                   flex items-center justify-center gap-3 mb-6
                   active:scale-[0.98] disabled:opacity-70"
               >
-                Unlock My Full Report
+                Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
               </CheckoutButton>
 
 

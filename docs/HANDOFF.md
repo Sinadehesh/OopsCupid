@@ -121,6 +121,33 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
   - every "why" names a real method or researcher
   - no diagnosis of anyone
 
+## Buyers who lose access, and failure moments (Dec 4)
+
+- **`/restore`**: a buyer on a new device, a new browser (Instagram/TikTok
+  in-app browser to Safari) or with cleared cookies enters the email they
+  paid with plus the receipt number or the card's last 4 digits.
+  `/api/checkout/restore` looks the payments up in Stripe (Stripe is the
+  record, so the webhook doesn't need to have seen them), skips refunded or
+  disputed ones, and sets the access cookie again. Every miss gets the same
+  message; attempts are limited to 5 an hour per email and 15 per IP
+  (`RestoreAttempt`, hashed keys only, `prisma/sql/004_restore_attempt.sql`).
+- **Receipts**: the Stripe account's "successful payment" emails were off,
+  so buyers got no receipt (the Dec 3 test had none). `ensureReceipt` in
+  `lib/stripe/readSlug.ts` sets `receipt_email` on the charge from both
+  `/api/checkout/verify` and the webhook, which makes Stripe send one.
+- **Webhook**: the Stripe endpoint pointed at `oopscupid.com`, which 308s
+  to `www`; Stripe doesn't follow redirects, so it failed until Stripe
+  disabled it, which is why `Purchase` was empty. On Dec 4 it was moved to
+  `https://www.oopscupid.com/api/stripe/webhook` and re-enabled.
+- **Cancelled checkout**: `cancel_url` adds `?checkout=cancelled`;
+  `CheckoutNotice` (in the root layout) says nothing was charged.
+- **Quiz progress**: `QuizWidget` (attachment, cheating and the other long
+  quizzes) saves answers after every tap (`oc_progress_<quiz>`, 14 days)
+  and offers "Carry on from question N" or "Start again" on return.
+- **One name**: the €19.99 product is "the full report" everywhere (it was
+  also Playbook, Blueprint and breakdown); the cheating result uses the
+  shared `PremiumCheckout` card.
+
 ## What still needs work (in priority order)
 
 1. **A real payment was tested end to end on Dec 3** (the €4.99

@@ -58,9 +58,9 @@ export default function FreeResult({ data }: { data: any }) {
         <div className="absolute top-0 right-0 w-64 h-64 bg-rose-500/20 rounded-full blur-3xl -z-0"></div>
         <div className="relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest mb-6 bg-rose-500/20 text-rose-300 uppercase">
-            <Target className="w-4 h-4" /> Premium Playbook
+            <Target className="w-4 h-4" /> The full report
           </div>
-          <h3 className="text-3xl md:text-4xl font-extrabold mb-4">Stop The Cycle. Get The Playbook.</h3>
+          <h3 className="text-3xl md:text-4xl font-extrabold mb-4">Stop The Cycle. Get The Full Report.</h3>
           <p className="text-slate-300 text-lg mb-8 font-medium max-w-lg mx-auto">
             Unlock your full 10-point psychological breakdown. We will expose exactly why you attract bad guys, and give you the copy-paste scripts to cut them off safely.
           </p>

@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe/server";
 import { STRIPE_PRODUCTS, isSku } from "@/lib/stripe/products";
 import { prisma } from "@/lib/prisma";
+import { ensureReceipt } from "@/lib/stripe/readSlug";
 
 export const dynamic = "force-dynamic";
 // Stripe signs the RAW body, any parsing or transformation breaks
@@ -44,6 +45,8 @@ export async function POST(req: NextRequest) {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
         if (session.payment_status !== "paid") break;
+        // A buyer who closes the tab before /unlocked still gets a receipt.
+        await ensureReceipt(getStripe(), session);
 
         const sku = session.metadata?.sku;
         const email = session.customer_details?.email ?? session.customer_email ?? null;

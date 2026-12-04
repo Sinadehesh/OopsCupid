@@ -4,6 +4,7 @@ import ServerDossier from "@/components/report/premium/ServerDossier";
 import { Lock, Download, Share2, ArrowRight, ShieldCheck } from "lucide-react";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import ResultShare from "@/components/share/ResultShare";
 import ProgramOffer from "@/components/program/ProgramOffer";
 
@@ -81,12 +82,12 @@ export default function FreeResult({ data }: { data: any }) {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest mb-6 bg-[#10b981]/20 text-[#10b981] uppercase border border-[#10b981]/30">
             <Lock className="w-4 h-4" /> Premium Action Plan
           </div>
-          <h3 className="text-3xl md:text-4xl font-extrabold mb-4 text-white">Stop Being Used. Get The Playbook.</h3>
+          <h3 className="text-3xl md:text-4xl font-extrabold mb-4 text-white">Stop Being Used. Get The Full Report.</h3>
           <p className="text-slate-300 text-lg mb-8 font-medium max-w-lg mx-auto">
             Unlock your full 10-point toxic friendship breakdown. We will give you the exact copy-paste text scripts to set boundaries and take your power back today.
           </p>
           
-          <CheckoutButton sku="premium-report" returnTo="/are-my-friends-bad-for-me/premium" className="w-full bg-[#10b981] text-white font-extrabold text-xl py-5 rounded-2xl shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:bg-[#059669] hover:scale-105 transition-all inline-flex items-center justify-center gap-2 disabled:opacity-70">Unlock My Playbook & Scripts</CheckoutButton>
+          <CheckoutButton sku="premium-report" returnTo="/are-my-friends-bad-for-me/premium" className="w-full bg-[#10b981] text-white font-extrabold text-xl py-5 rounded-2xl shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:bg-[#059669] hover:scale-105 transition-all inline-flex items-center justify-center gap-2 disabled:opacity-70">Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}</CheckoutButton>
         </div>
       </div>
 

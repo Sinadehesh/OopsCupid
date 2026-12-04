@@ -111,7 +111,12 @@ export default function PaidReportShell({ kind, saved, slow = false }: { kind: P
             {missing ? "Take the quiz" : "Retake the quiz"}
           </Link>
         ) : null}
-        {missing ? <p className="text-xs font-medium text-slate-400 mt-4">Already paid? Your access is saved; finish the quiz and the report opens.</p> : null}
+        {missing ? (
+          <p className="text-xs font-medium text-slate-400 mt-4 leading-relaxed">
+            Already paid on this device? Finish the quiz and the report opens. Paid on another phone or browser?{" "}
+            <Link href="/restore" className="underline underline-offset-2 hover:text-slate-600">Restore your purchase</Link> first.
+          </p>
+        ) : null}
       </div>
     </div>
   );

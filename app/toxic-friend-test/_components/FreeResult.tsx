@@ -4,6 +4,7 @@ import ServerDossier from "@/components/report/premium/ServerDossier";
 import { MessageSquare, ShieldCheck } from "lucide-react";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import ResultShare from "@/components/share/ResultShare";
 import ProgramOffer from "@/components/program/ProgramOffer";
 
@@ -129,11 +130,11 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
         
         <div className="flex-1 z-10">
           <div className="inline-flex items-center gap-2 bg-rose-500/20 text-rose-400 font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-            <MessageSquare className="w-4 h-4" /> The Playbook & Scripts
+            <MessageSquare className="w-4 h-4" /> The full report
           </div>
           <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-3">Don't Know What To Say?</h3>
           <p className="text-slate-300 text-lg mb-6 font-medium">
-            Stop stressing over how to set a boundary. Unlock your customized <strong>Tactical Playbook</strong> and get exact, copy-paste text scripts to handle this friendship without the drama.
+            Stop stressing over how to set a boundary. The full report gives you a plan for your result and exact, copy-paste text scripts to handle this friendship without the drama.
           </p>
           <div className="flex items-center gap-2 text-sm text-green-400 font-bold mb-6 justify-center md:justify-start">
             <ShieldCheck className="w-5 h-5" /> Backed by our 7-Day Money-Back Guarantee
@@ -146,7 +147,7 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
             returnTo="/toxic-friend-test/premium"
             className="w-full bg-[#ffbc42] hover:bg-[#e5a93c] hover:scale-105 text-black font-extrabold text-lg py-5 px-8 rounded-2xl transition-all shadow-[0_0_20px_rgba(255,188,66,0.3)] inline-flex items-center justify-center gap-2 disabled:opacity-70"
           >
-            Unlock Playbook
+            Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
           </CheckoutButton>
         </div>
       </div>

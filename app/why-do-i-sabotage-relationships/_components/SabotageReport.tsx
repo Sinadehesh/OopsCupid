@@ -187,7 +187,7 @@ export default function SabotageReport({ result }: { result: any }) {
                 <h3 className="text-3xl md:text-4xl font-black text-white mb-3 leading-tight">
                   Unlock Your Complete<br />
                   <span className="bg-gradient-to-r from-[#06aed5] to-[#f0c808] bg-clip-text text-transparent">
-                    Behavioral Blueprint
+                    The full report
                   </span>
                 </h3>
                 <p className="text-white/55 font-medium text-sm md:text-base mb-7 leading-relaxed max-w-sm mx-auto">
@@ -226,7 +226,7 @@ export default function SabotageReport({ result }: { result: any }) {
                     hover:from-[#06aed5] hover:to-[#086788]
                     transition-all duration-300 shadow-lg shadow-[#06aed5]/20
                     flex items-center justify-center gap-3 disabled:opacity-70">
-                  Unlock My Full Report
+                  Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
                 </CheckoutButton>
 
 

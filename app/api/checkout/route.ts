@@ -101,7 +101,8 @@ export async function POST(req: NextRequest) {
       // Buyer identity: prefill when the quiz already collected an email.
       ...(typeof email === "string" && email.includes("@") ? { customer_email: email } : {}),
       success_url: `${origin}/unlocked?session_id={CHECKOUT_SESSION_ID}&next=${encodeURIComponent(safeReturn)}`,
-      cancel_url: `${origin}${safeReturn}`,
+      // Back where they started, with a note that nothing was charged (CheckoutNotice).
+      cancel_url: `${origin}${safeReturn}${safeReturn.includes("?") ? "&" : "?"}checkout=cancelled`,
       allow_promotion_codes: true,
       billing_address_collection: "auto",
       metadata: { sku, returnTo: safeReturn, ...(bundledProgramme ? { programme: bundledProgramme } : {}), ...(via ? { via } : {}) },
