@@ -117,3 +117,15 @@ model VerificationToken {
 
   @@id([identifier, token])
 }
+
+/// Funnel step counts (prisma/sql/003_funnel_count.sql). Aggregates only:
+/// no visitor ids, no personal data.
+model FunnelCount {
+  day    DateTime @db.Date
+  event  String
+  quiz   String   @default("")
+  source String   @default("")
+  n      Int      @default(0)
+
+  @@id([day, event, quiz, source])
+}

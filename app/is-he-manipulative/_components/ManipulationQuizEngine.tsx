@@ -7,6 +7,7 @@ import EmailResultOffer from "@/components/features/EmailResultOffer";
 import { ShieldAlert, ArrowRight, Zap, Lock, AlertTriangle } from "lucide-react";
 
 import { MANIPULATION_QUESTIONS } from "@/lib/psychometrics/manipulation/questions";
+import { trackQuizStart, trackQuizComplete } from "@/lib/track";
 
 const getQuestions = (): any[] => MANIPULATION_QUESTIONS as any[];
 
@@ -106,7 +107,10 @@ export default function ManipulationQuizEngine() {
     }, 1500);
   };
 
-  const handleStart = () => setStarted(true);
+  const handleStart = () => {
+    trackQuizStart("is-he-manipulative");
+    setStarted(true);
+  };
 
   const handleGodMode = () => {
     if (qList.length === 0) return;
@@ -124,6 +128,7 @@ export default function ManipulationQuizEngine() {
     if (currentQ < qList.length - 1) {
       setCurrentQ(prev => prev + 1);
     } else {
+      trackQuizComplete("is-he-manipulative", qList.length);
       executeLocalScoring(nextAnswers);
     }
   };

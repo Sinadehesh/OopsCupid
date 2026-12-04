@@ -8,6 +8,7 @@ import SessionProvider from "@/components/SessionProvider";
 import { Analytics } from "@vercel/analytics/next";
 import CookieBanner from "@/components/layout/CookieBanner";
 import ViaCapture from "@/components/layout/ViaCapture";
+import VisitCounter from "@/components/analytics/VisitCounter";
 
 /**
  * Google Tag Manager (GTM-56PTMMXV, with Google Analytics G-H19G7Z2YTZ set
@@ -124,6 +125,9 @@ export default function RootLayout({
         <Analytics />
         <CookieBanner />
         <ViaCapture />
+        {/* Our own step counter (lib/funnelCount.ts): Vercel Web Analytics is
+            not switched on for this project, so its events were never kept. */}
+        <VisitCounter />
       </body>
     </html>
   );

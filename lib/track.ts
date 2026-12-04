@@ -3,6 +3,7 @@
 import { track as vercelTrack } from "@vercel/analytics";
 import { markDone } from "./progress";
 import { STRIPE_PRODUCTS, isSku } from "./stripe/products";
+import { countStep } from "./funnelCount";
 
 /**
  * FUNNEL EVENTS
@@ -30,6 +31,9 @@ declare global {
 }
 
 function send(event: string, props?: Props) {
+  // Our own counter (lib/funnelCount.ts): the one that is actually stored.
+  const quiz = props?.quiz ?? props?.sku ?? props?.target ?? "";
+  countStep(event, typeof quiz === "string" ? quiz : String(quiz));
   try {
     vercelTrack(event, props);
   } catch {
