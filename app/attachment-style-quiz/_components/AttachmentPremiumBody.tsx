@@ -118,7 +118,7 @@ function Section({ icon, kicker, title, children }: { icon: React.ReactNode; kic
   );
 }
 
-function DomainCard({ s }: { s: DomainScore }) {
+export function DomainCard({ s }: { s: DomainScore }) {
   const w = DOMAIN_WRITING[s.style][s.domain];
   const colour = STYLE_COLOUR[s.style];
   return (

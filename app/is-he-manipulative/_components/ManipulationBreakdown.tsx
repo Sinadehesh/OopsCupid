@@ -33,6 +33,55 @@ function Section({ icon, kicker, title, children }: { icon: React.ReactNode; kic
   );
 }
 
+export function ManipulationAreaCard({ a, score, rawAnswers }: { a: Area; score: number; rawAnswers: Record<string, unknown> }) {
+  const tier = tierOf(score);
+  const t = AREA_TEXT[a];
+  const colour = TIER_COLOUR[tier];
+  const quotes = strongAnswers(rawAnswers, a);
+  return (
+    <div className="rounded-2xl border border-slate-200 overflow-hidden">
+      <div className="p-5 md:p-6" style={{ backgroundColor: `${colour}0d` }}>
+        <div className="flex items-center gap-3 mb-3">
+          <span className="p-2 bg-white rounded-lg shadow-sm" style={{ color: colour }}>{AREA_ICON[a]}</span>
+          <h3 className="font-black text-slate-900 text-lg md:text-xl mr-auto">{AREA_LABEL[a]}</h3>
+          <span className="font-black text-sm" style={{ color: colour }}>{score}/100</span>
+        </div>
+        <div className="w-full h-2.5 bg-white rounded-full overflow-hidden">
+          <div className="h-full rounded-full" style={{ width: `${score}%`, backgroundColor: colour }} />
+        </div>
+      </div>
+      <div className="p-5 md:p-6 space-y-5">
+        <p className="text-slate-800 font-medium leading-relaxed text-[17px]">{t.means[tier]}</p>
+        {quotes.length > 0 && (
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Your strongest answers here</p>
+            <ul className="space-y-2">
+              {quotes.map((q) => (
+                <li key={q.text} className="bg-slate-50 rounded-xl px-4 py-3 text-sm">
+                  <span className="text-slate-700 font-medium">&ldquo;{q.text}&rdquo;</span>{" "}
+                  <span className="font-black whitespace-nowrap" style={{ color: colour }}>You said: {q.answer}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {tier !== "low" && (
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1">What it does</p>
+              <p className="text-sm text-slate-700 font-medium">{t.effect}</p>
+            </div>
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-widest text-emerald-600 mb-1">What helps</p>
+              <p className="text-sm text-slate-800 font-bold">{t.helps}</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function ManipulationBreakdown({ s, rawAnswers, children }: { s: ManipulationScores; rawAnswers: Record<string, unknown>; children?: React.ReactNode }) {
   const b = BAND[s.band];
   const safety = s.safety.length > 0;
@@ -74,55 +123,7 @@ export default function ManipulationBreakdown({ s, rawAnswers, children }: { s: 
 
         <Section icon={<Search className="w-4 h-4" />} kicker="Area by area" title="What you described">
           <div className="space-y-6">
-            {areas.map((a) => {
-              const score = s.areas[a];
-              const tier = tierOf(score);
-              const t = AREA_TEXT[a];
-              const colour = TIER_COLOUR[tier];
-              const quotes = strongAnswers(rawAnswers, a);
-              return (
-                <div key={a} className="rounded-2xl border border-slate-200 overflow-hidden">
-                  <div className="p-5 md:p-6" style={{ backgroundColor: `${colour}0d` }}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="p-2 bg-white rounded-lg shadow-sm" style={{ color: colour }}>{AREA_ICON[a]}</span>
-                      <h3 className="font-black text-slate-900 text-lg md:text-xl mr-auto">{AREA_LABEL[a]}</h3>
-                      <span className="font-black text-sm" style={{ color: colour }}>{score}/100</span>
-                    </div>
-                    <div className="w-full h-2.5 bg-white rounded-full overflow-hidden">
-                      <div className="h-full rounded-full" style={{ width: `${score}%`, backgroundColor: colour }} />
-                    </div>
-                  </div>
-                  <div className="p-5 md:p-6 space-y-5">
-                    <p className="text-slate-800 font-medium leading-relaxed text-[17px]">{t.means[tier]}</p>
-                    {quotes.length > 0 && (
-                      <div>
-                        <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Your strongest answers here</p>
-                        <ul className="space-y-2">
-                          {quotes.map((q) => (
-                            <li key={q.text} className="bg-slate-50 rounded-xl px-4 py-3 text-sm">
-                              <span className="text-slate-700 font-medium">&ldquo;{q.text}&rdquo;</span>{" "}
-                              <span className="font-black whitespace-nowrap" style={{ color: colour }}>You said: {q.answer}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {tier !== "low" && (
-                      <div className="grid gap-4 md:grid-cols-2">
-                        <div>
-                          <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1">What it does</p>
-                          <p className="text-sm text-slate-700 font-medium">{t.effect}</p>
-                        </div>
-                        <div>
-                          <p className="text-[11px] font-black uppercase tracking-widest text-emerald-600 mb-1">What helps</p>
-                          <p className="text-sm text-slate-800 font-bold">{t.helps}</p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+            {areas.map((a) => <ManipulationAreaCard key={a} a={a} score={s.areas[a]} rawAnswers={rawAnswers} />)}
           </div>
         </Section>
 

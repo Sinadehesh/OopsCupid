@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
-import { paidBody } from "@/lib/report/paidBodies";
+import { paidBody, paidTaste } from "@/lib/report/paidBodies";
 import { isPaidReportKind } from "@/lib/report/paidKinds";
 
 /**
@@ -21,5 +21,18 @@ export async function renderPaidReport(kind: unknown, saved: unknown) {
     return node ? { status: "ready" as const, node } : { status: "missing" as const };
   } catch {
     return { status: "unreadable" as const };
+  }
+}
+
+/**
+ * The free taste of a paid report: one real section of her own report,
+ * built from what her quiz saved. Free, so no cookie check.
+ */
+export async function renderTaste(kind: unknown, saved: unknown) {
+  if (!isPaidReportKind(kind) || !saved || typeof saved !== "object") return null;
+  try {
+    return await paidTaste(kind, saved as Record<string, unknown>);
+  } catch {
+    return null;
   }
 }

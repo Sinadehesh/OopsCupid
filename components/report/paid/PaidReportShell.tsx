@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import PremiumGate from "@/components/report/PremiumGate";
+import PaidTaste from "./PaidTaste";
 import { renderPaidReport } from "@/app/actions/paidReport";
 import { PAID_REPORTS, PAID_REPORT_INSIDE, type PaidReportKind } from "@/lib/report/paidKinds";
 
@@ -72,9 +73,14 @@ export default function PaidReportShell({ kind, saved, slow = false }: { kind: P
 
   if (state.status === "locked") {
     return (
-      <PremiumGate returnTo={`${quiz}/premium`} access="denied" inclusions={PAID_REPORT_INSIDE[kind]}>
-        {null}
-      </PremiumGate>
+      <>
+        <div className="bg-[#FAFAF7] px-4 pt-10">
+          <PaidTaste kind={kind} saved={savedKey ? JSON.parse(savedKey) : undefined} />
+        </div>
+        <PremiumGate returnTo={`${quiz}/premium`} access="denied" inclusions={PAID_REPORT_INSIDE[kind]}>
+          {null}
+        </PremiumGate>
+      </>
     );
   }
 

@@ -2,6 +2,7 @@
 import React, { useRef, useEffect } from "react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import PaidTaste from "@/components/report/paid/PaidTaste";
 import { ShieldAlert, Eye, Clock, Heart, Lock, MessageCircle, Smartphone } from "lucide-react";
 
 interface Props {
@@ -184,6 +185,9 @@ export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: P
           );
         })()}
       </div>
+
+      {/* A real section of her report, free, before the price. */}
+      <PaidTaste kind="infidelity" className="mb-10" />
 
       {/* PAYWALL */}
       <div ref={paywallRef} className="scroll-mt-8">

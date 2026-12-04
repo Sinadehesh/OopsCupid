@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import { AlertTriangle, Coins, MessageCircle, Users } from "lucide-react";
 import PremiumCheckout from "@/components/report/PremiumCheckout";
 import SafetyNote from "@/components/report/SafetyNote";
+import PaidTaste from "@/components/report/paid/PaidTaste";
 import { AREAS, AREA_BLURB, AREA_LABEL, scoreManipulation, type Area, type Band } from "@/lib/psychometrics/manipulation/areas";
 import { trackPaywallView } from "@/lib/track";
 
@@ -66,6 +67,8 @@ export default function ManipulationFreeResult({ rawAnswers, onUnlock, isGenerat
             </div>
           ))}
         </div>
+
+        <PaidTaste kind="manipulation" saved={{ manipulation_result: { rawAnswers } }} />
 
         <div className="bg-white rounded-[2rem] p-6 md:p-12 shadow-xl border border-slate-200">
           <PremiumCheckout

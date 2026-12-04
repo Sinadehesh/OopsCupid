@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import PaidTaste from "@/components/report/paid/PaidTaste";
 import { useRouter } from "next/navigation";
 import { PsychologicalProfile } from "@/lib/psychometrics/classification";
 import AttachmentQuadrant, { DomainPoint } from "./AttachmentQuadrant";
@@ -26,10 +27,23 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
     return { name: nameMap[key] || "Other", anxiety: data?.anxietyScore || 0, avoidance: data?.avoidanceScore || 0 };
   });
 
+  // Saved as soon as the result shows (not only on the unlock click), so a
+  // buyer who pays later or from another tab still has her report. Her
+  // email is not kept on the device.
+  useEffect(() => {
+    try {
+      localStorage.setItem("oc_saved_profile", JSON.stringify({ profile, demographics, rawAnswers }));
+    } catch {
+      // Storage blocked: the unlock click tries again.
+    }
+  }, [profile, demographics, rawAnswers]);
+
   const handleRouteToPremium = async () => {
     setIsRouting(true);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('oc_saved_profile', JSON.stringify({ profile, demographics, rawAnswers, email }));
+    try {
+      localStorage.setItem("oc_saved_profile", JSON.stringify({ profile, demographics, rawAnswers }));
+    } catch {
+      // Storage blocked: the premium page will ask her to retake.
     }
 
     // NEW: Tell the database they clicked Unlock!
@@ -64,26 +78,8 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
           </div>
         </div>
 
-        {/* Earned Security is written for the anxious alarm, which drives
-            both the anxious and the fearful styles. */}
-        {/anxious|fearful/i.test(generalProfile.classification) && (
-          <div className="rounded-2xl p-8 md:p-10 mb-12 bg-white border border-[#d6d2d2] shadow-sm max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
-            <div className="flex-1">
-              <h4 className="text-sm font-black uppercase tracking-widest text-[#086788]/50 mb-3">Recommended For You</h4>
-              <h3 className="text-2xl md:text-3xl font-black text-[#086788] mb-3">Steady, Not Starving</h3>
-              <p className="text-lg font-medium text-[#086788]/80 mb-6">A four-week programme for quieting the anxious alarm: short daily sessions, everything you write saved, and a written review of each week. Week 1 is free.</p>
-              <a
-                href="/workbook/earned-security/week-1/day-1"
-                className="inline-block bg-[#086788] hover:bg-[#06aed5] text-white font-black text-lg px-8 py-4 rounded-xl transition-all shadow-md hover:-translate-y-1"
-              >
-                Start week 1, free →
-              </a>
-            </div>
-            <div className="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 bg-[#fff1d0] rounded-2xl flex items-center justify-center border border-[#f0c808]/40">
-              <span className="text-6xl">📓</span>
-            </div>
-          </div>
-        )}
+        {/* One section of the paid breakdown, free, before the offer. */}
+        <PaidTaste kind="attachment" saved={{ oc_saved_profile: { profile, demographics, rawAnswers } }} className="mb-12" />
 
         <div className={`rounded-2xl p-8 md:p-12 mb-12 bg-white border border-[#d6d2d2] shadow-sm max-w-4xl mx-auto text-center`}>
            <h3 className={`text-3xl md:text-4xl font-black mb-6 text-[#086788]`}>This is only the surface.</h3>
@@ -132,6 +128,29 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
             },
           ]}
         />
+
+        {/* After the report offer, not before it: two offers side by side split the decision. */}
+        {/* Earned Security is written for the anxious alarm, which drives
+            both the anxious and the fearful styles. */}
+        {/anxious|fearful/i.test(generalProfile.classification) && (
+          <div className="rounded-2xl p-8 md:p-10 mt-12 bg-white border border-[#d6d2d2] shadow-sm max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
+            <div className="flex-1">
+              <h4 className="text-sm font-black uppercase tracking-widest text-[#086788]/50 mb-3">Recommended For You</h4>
+              <h3 className="text-2xl md:text-3xl font-black text-[#086788] mb-3">Steady, Not Starving</h3>
+              <p className="text-lg font-medium text-[#086788]/80 mb-6">A four-week programme for quieting the anxious alarm: short daily sessions, everything you write saved, and a written review of each week. Week 1 is free.</p>
+              <a
+                href="/workbook/earned-security/week-1/day-1"
+                className="inline-block bg-[#086788] hover:bg-[#06aed5] text-white font-black text-lg px-8 py-4 rounded-xl transition-all shadow-md hover:-translate-y-1"
+              >
+                Start week 1, free →
+              </a>
+            </div>
+            <div className="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 bg-[#fff1d0] rounded-2xl flex items-center justify-center border border-[#f0c808]/40">
+              <span className="text-6xl">📓</span>
+            </div>
+          </div>
+        )}
+
       </div>
     </div>
   );

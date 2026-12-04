@@ -1,14 +1,15 @@
 import "server-only";
 import React from "react";
-import InfidelityBreakdown from "@/app/is-he-cheating/_components/InfidelityBreakdown";
-import { AREA_LABEL, safetyFlag } from "@/lib/report/infidelity/breakdown";
+import InfidelityBreakdown, { InfidelityAreaCard } from "@/app/is-he-cheating/_components/InfidelityBreakdown";
+import { AREA_LABEL, AREAS as INFIDELITY_AREAS, safetyFlag } from "@/lib/report/infidelity/breakdown";
 import { generateInfidelityProfile } from "@/lib/psychometrics/infidelity/scoring";
-import ManipulationBreakdown from "@/app/is-he-manipulative/_components/ManipulationBreakdown";
+import ManipulationBreakdown, { ManipulationAreaCard } from "@/app/is-he-manipulative/_components/ManipulationBreakdown";
 import { scoreManipulation, AREA_LABEL as MANIP_AREA_LABEL, type Area as ManipArea } from "@/lib/psychometrics/manipulation/areas";
 import SabotagePremiumReport from "@/app/why-do-i-sabotage-relationships/_components/SabotagePremiumReport";
 import ToxicAttractionReport from "@/app/why-do-i-attract-toxic-people/_components/PremiumReport";
 import FriendRolePremiumBody from "@/app/friend-group-role/_components/FriendRolePremiumBody";
-import AttachmentPremiumBody from "@/app/attachment-style-quiz/_components/AttachmentPremiumBody";
+import AttachmentPremiumBody, { DomainCard } from "@/app/attachment-style-quiz/_components/AttachmentPremiumBody";
+import { domainScores } from "@/lib/report/attachment/breakdown";
 import YourAnswersSection from "@/components/report/premium/YourAnswersSection";
 import ScriptsAndPlan from "@/components/report/premium/ScriptsAndPlan";
 import ProgramOffer from "@/components/program/ProgramOffer";
@@ -42,6 +43,50 @@ const MANIP_SUBSCALE_AREA: Record<string, ManipArea> = {
 };
 const SABOTAGE_SCALE = ["Never", "Rarely", "Sometimes", "Often", "Very Often"];
 
+/** Her cheating-quiz scores: re-scored from her answers when saved, else the four saved scores. */
+function infidelityInput(raw: any) {
+  const answers = raw?.rawAnswers && typeof raw.rawAnswers === "object" ? raw.rawAnswers : undefined;
+  const profile = answers ? generateInfidelityProfile(answers) : null;
+  const v = raw?.vectors ?? {};
+  const num = (x: unknown) => (typeof x === "number" ? x : undefined);
+  const scores = profile
+    ? profile.normalizedScores
+    : { Digital: num(v.digital), Schedule: num(v.chronological), Emotion: num(v.intimacy), Defensive: num(v.micro) };
+  const score = profile ? profile.suspicionIndex : num(raw?.score);
+  return { answers, scores: scores as Record<string, number | undefined>, score };
+}
+
+/**
+ * A free taste: one real section of her own paid report, shown before she
+ * pays, so she buys what she has seen rather than a list. Same writing as
+ * the report; the rest stays locked.
+ */
+export async function paidTaste(kind: PaidReportKind, saved: Saved): Promise<{ node: React.ReactNode; label: string } | null> {
+  switch (kind) {
+    case "attachment": {
+      const scores = domainScores(saved.oc_saved_profile?.profile?.attachment);
+      const pick = scores.find((d) => d.domain === "romantic") ?? scores[0];
+      if (!pick) return null;
+      return { node: <DomainCard s={pick} />, label: `This is 1 of the ${scores.length} areas in your full breakdown.` };
+    }
+    case "infidelity": {
+      const { answers, scores } = infidelityInput(saved.infidelity_result);
+      const present = INFIDELITY_AREAS.filter((a) => typeof scores[a] === "number");
+      const top = [...present].sort((x, y) => (scores[y] ?? 0) - (scores[x] ?? 0))[0];
+      if (!top) return null;
+      return { node: <InfidelityAreaCard a={top} score={scores[top] ?? 0} rawAnswers={answers} />, label: `Your strongest area, 1 of the ${present.length} in your full breakdown.` };
+    }
+    case "manipulation": {
+      const answers = saved.manipulation_result?.rawAnswers;
+      const sc = scoreManipulation(answers && typeof answers === "object" ? answers : null);
+      if (!sc) return null;
+      const top = (Object.keys(sc.areas) as ManipArea[]).sort((x, y) => sc.areas[y] - sc.areas[x])[0];
+      return { node: <ManipulationAreaCard a={top} score={sc.areas[top]} rawAnswers={answers} />, label: "Your strongest area, 1 of the 4 in your full breakdown." };
+    }
+  }
+  return null;
+}
+
 export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<React.ReactNode | null> {
   switch (kind) {
     case "infidelity": {
@@ -49,14 +94,7 @@ export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<Reac
       if (!raw) return null;
       // Results saved since Dec 3 carry her answers, so everything is
       // scored again here from them. Older ones only kept four scores.
-      const answers = raw.rawAnswers && typeof raw.rawAnswers === "object" ? raw.rawAnswers : undefined;
-      const profile = answers ? generateInfidelityProfile(answers) : null;
-      const v = raw.vectors ?? {};
-      const num = (x: unknown) => (typeof x === "number" ? x : undefined);
-      const scores = profile
-        ? profile.normalizedScores
-        : { Digital: num(v.digital), Schedule: num(v.chronological), Emotion: num(v.intimacy), Defensive: num(v.micro) };
-      const score = profile ? profile.suspicionIndex : num(raw.score);
+      const { answers, scores, score } = infidelityInput(raw);
       if (score === undefined) return null;
       return (
         <InfidelityBreakdown data={{ score, scores, rawAnswers: answers, safetyFlag: safetyFlag(answers) }}>
