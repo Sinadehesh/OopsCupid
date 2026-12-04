@@ -1,4 +1,5 @@
 import { KIT, SITE } from "@/lib/share/kit";
+import { XMAS_KIT } from "@/lib/share/christmasKit";
 
 export const dynamic = "force-dynamic";
 
@@ -12,15 +13,18 @@ const SLOTS = [9, 14, 20];
 
 const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;
 
-export function GET() {
+/** ?only=christmas: just the Christmas pins (Dec 4), for an account that already has the quiz pins. */
+export function GET(req: Request) {
+  const only = new URL(req.url).searchParams.get("only");
+  const entries = only === "christmas" ? XMAS_KIT : KIT;
   const start = new Date();
   start.setUTCDate(start.getUTCDate() + 1);
-  const rows = KIT.map((k, i) => {
+  const rows = entries.map((k, i) => {
     const day = new Date(start);
     day.setUTCDate(start.getUTCDate() + Math.floor(i / SLOTS.length));
     day.setUTCHours(SLOTS[i % SLOTS.length], 0, 0, 0);
     const link = `${k.url}?utm_source=pinterest&utm_medium=social&utm_campaign=pins`;
-    return [k.pinTitle, `${SITE}/pins/${k.slug}.png`, BOARD, "", k.pinDescription, link, day.toISOString().slice(0, 19), "relationship quiz, dating quiz, free quiz"]
+    return [k.pinTitle, `${SITE}/pins/${k.slug}.png`, BOARD, "", k.pinDescription, link, day.toISOString().slice(0, 19), k.pinKeywords ?? "relationship quiz, dating quiz, free quiz"]
       .map(cell)
       .join(",");
   });
@@ -28,7 +32,7 @@ export function GET() {
   return new Response(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="oopscupid-pins.csv"',
+      "Content-Disposition": `attachment; filename="oopscupid-${only === "christmas" ? "christmas-" : ""}pins.csv"`,
     },
   });
 }

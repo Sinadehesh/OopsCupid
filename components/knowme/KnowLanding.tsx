@@ -77,6 +77,15 @@ export default function KnowLanding({ mode }: { mode: KnowMode }) {
             ))}
           </div>
           <FaqJsonLd items={faq} />
+          {mode === "gift" && (
+            <p className="text-[15px] font-semibold text-[#1A1033]/75 mb-4">
+              More free Christmas ideas:{" "}
+              <Link href="/christmas-letter-to-boyfriend" className="font-black underline">a Christmas letter to your boyfriend</Link> or{" "}
+              <Link href="/christmas-letter-to-girlfriend" className="font-black underline">girlfriend</Link> (a free builder writes it),{" "}
+              <Link href="/christmas-messages-for-boyfriend" className="font-black underline">Christmas messages to copy</Link> and{" "}
+              <Link href="/free-personalized-christmas-gift" className="font-black underline">more free personalised gifts</Link>.
+            </p>
+          )}
           <p className="text-[15px] font-semibold text-[#1A1033]/75">
             {mode === "gift" ? "Just for fun instead? Try " : mode === "bestie" ? "Testing your boyfriend instead? Try " : "Testing your friends instead? Try "}
             <Link href={other.page} className="font-black underline">{other.title.toLowerCase()} {other.emoji}</Link>, or send a{" "}

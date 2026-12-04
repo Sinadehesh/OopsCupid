@@ -72,3 +72,30 @@ all correct.
 - **Small, already on page 1:** "three dating tendencies quiz" (3.6),
   "am i mothering my boyfriend quiz" (2.2), "is my fwb catching feelings
   quiz" (5.2), "post date survey" (1.3). Too few impressions to judge titles.
+
+## Dec 4, 2026: Christmas pages
+
+Seven pages, written for what people search in December (US spelling in
+addresses and titles, British in the text), all static, each with FAQ and
+breadcrumb structured data, linked from the footer, the homepage, the gift
+quiz and each other:
+
+| Page | Written for |
+|---|---|
+| `/christmas-messages-for-boyfriend` (58 messages) | message to boyfriend for christmas, christmas text for my boyfriend |
+| `/christmas-messages-for-girlfriend` | the same, for a girlfriend |
+| `/christmas-letter-to-boyfriend` (free letter builder + 5 templates) | christmas letter to my boyfriend |
+| `/christmas-letter-to-girlfriend` | christmas letter to my girlfriend |
+| `/free-christmas-gifts-for-boyfriend` (20 ideas) | free christmas gifts for my boyfriend |
+| `/free-christmas-gifts-for-girlfriend` | the same, for a girlfriend |
+| `/free-personalized-christmas-gift` | free christmas gift, free personalized christmas gift |
+
+Pins for all seven: `/kit/pinterest.csv?only=christmas`. Short links for
+videos: /xmas, /bf-xmas, /gf-xmas, /bf-letter, /gf-letter, /bf-gifts,
+/gf-gifts. Content checks: `tests/funnel/christmas.test.ts`.
+
+Check on or after Dec 14 in Search Console (Performance, filter pages
+containing "christmas"): impressions show Google has them, clicks show
+they rank. Update the pages next October rather than making new ones, so
+they keep what they earned.
+

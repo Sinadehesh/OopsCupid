@@ -53,7 +53,7 @@ export function sixPsProblems(p: SixPs): string[] {
   if (!/\bfree\b/i.test(p.price)) out.push("Price: say it's free (or the price)");
   if (!/^oopscupid\.com\/[a-z0-9-]+$/.test(p.place.trim())) out.push("Place: give the exact page, e.g. oopscupid.com/avoidant");
   if (p.hook.trim().length < 8) out.push("Promotion: a hook for the first line");
-  if (!/\b(comment|take|send|count|tap|make|share|tag|screenshot|ask|call|tell)\b/i.test(p.cta)) out.push("Promotion: one clear call to action");
+  if (!/\b(comment|take|send|count|tap|make|share|tag|screenshot|ask|call|tell|save)\b/i.test(p.cta)) out.push("Promotion: one clear call to action");
   if (!/\d+\s*(?:\S+\s+){0,2}(questions?|moments|seconds?|minutes?|taps|guesses|cards|squares|swipes)\b|\bminute\b/i.test(p.process)) out.push("Process: how it works and how long");
   return out;
 }

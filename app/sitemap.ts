@@ -44,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/after-hangout-survey",
     "/how-well-do-you-know-me",
     "/gift-quiz",
+    "/free-personalized-christmas-gift",
+    "/christmas-messages-for-boyfriend",
+    "/christmas-messages-for-girlfriend",
+    "/christmas-letter-to-boyfriend",
+    "/christmas-letter-to-girlfriend",
+    "/free-christmas-gifts-for-boyfriend",
+    "/free-christmas-gifts-for-girlfriend",
     "/how-well-does-your-boyfriend-know-you",
     "/creators",
     // Guide pages are paid: before buying they show only a title and a

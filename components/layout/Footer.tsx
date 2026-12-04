@@ -13,7 +13,21 @@ export default function Footer() {
         <MoreQuickTests title="Got 40 seconds? Try one of these" className="!mt-6" />
       </div>
       <div className="container mx-auto px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+          <div>
+            <h3 className="font-semibold text-[15px] text-[#1A1033] font-black mb-6">Christmas 🎄</h3>
+            <ul className="space-y-4">
+              <li><Link href="/gift-quiz" className={linkClass}>Make a Quiz as a Gift</Link></li>
+              <li><Link href="/free-personalized-christmas-gift" className={linkClass}>Free Personalised Gifts</Link></li>
+              <li><Link href="/christmas-messages-for-boyfriend" className={linkClass}>Messages for Your Boyfriend</Link></li>
+              <li><Link href="/christmas-messages-for-girlfriend" className={linkClass}>Messages for Your Girlfriend</Link></li>
+              <li><Link href="/christmas-letter-to-boyfriend" className={linkClass}>Letter to Your Boyfriend</Link></li>
+              <li><Link href="/christmas-letter-to-girlfriend" className={linkClass}>Letter to Your Girlfriend</Link></li>
+              <li><Link href="/free-christmas-gifts-for-boyfriend" className={linkClass}>Free Gifts for Him</Link></li>
+              <li><Link href="/free-christmas-gifts-for-girlfriend" className={linkClass}>Free Gifts for Her</Link></li>
+            </ul>
+          </div>
+
           <div>
             <h3 className="font-semibold text-[15px] text-[#1A1033] font-black mb-6">His Behavior</h3>
             <ul className="space-y-4">

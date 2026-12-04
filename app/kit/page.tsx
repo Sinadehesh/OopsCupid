@@ -45,7 +45,7 @@ const DM_NUDGE =
   "Hi again! In case this got buried: I'm happy to send you a quiz idea that fits your page, or set up your link straight away. oopscupid.com/creators";
 
 const NOT_ON_GOOGLE = [
-  "/gift-quiz", "/how-well-do-you-know-me", "/how-well-does-your-boyfriend-know-you",
+  "/gift-quiz", "/free-personalized-christmas-gift", "/christmas-messages-for-boyfriend", "/christmas-messages-for-girlfriend", "/christmas-letter-to-boyfriend", "/christmas-letter-to-girlfriend", "/free-christmas-gifts-for-boyfriend", "/free-christmas-gifts-for-girlfriend", "/how-well-do-you-know-me", "/how-well-does-your-boyfriend-know-you",
   "/is-he-gaslighting-me", "/am-i-being-love-bombed", "/is-he-manipulative", "/is-he-cheating", "/toxic-friend-test",
   "/am-i-avoidant", "/do-i-have-attachment-issues", "/quick-attachment-style-quiz", "/why-do-i-sabotage-relationships", "/is-my-girlfriend-dumb",
   "/am-i-delulu", "/is-he-a-player", "/is-he-breadcrumbing-me", "/am-i-too-clingy", "/anxious-avoidant-trap",

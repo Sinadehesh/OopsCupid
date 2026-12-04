@@ -3,6 +3,7 @@ import { funnelQuiz } from "@/lib/funnel/registry";
 import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { blurb, caption, type SixPs } from "./sixPs";
+import { XMAS_KIT } from "./christmasKit";
 
 /**
  * THE SHARE KIT: everything needed to post a quiz on Pinterest and TikTok,
@@ -63,6 +64,10 @@ export interface KitEntry extends Deck {
   pinMore: string;
   pinTitle: string;
   pinDescription: string;
+  /** The pin's button; "Take the quiz →" when not set. */
+  pinCta?: string;
+  /** Pinterest keywords for the bulk upload; the quiz defaults when not set. */
+  pinKeywords?: string;
 }
 
 function spread<T>(xs: T[], n: number): T[] {
@@ -166,8 +171,8 @@ function typeEntry(x: (typeof TYPE_QUIZZES)[number]): KitEntry {
   };
 }
 
-/** Type quizzes first: they're the most shareable thing on the site. */
-export const KIT: KitEntry[] = [...TYPE_QUIZZES.map(typeEntry), ...TICK_TESTS.map(tickEntry)];
+/** Christmas first until it's over (Dec 4), then type quizzes: they're the most shareable thing on the site. */
+export const KIT: KitEntry[] = [...XMAS_KIT, ...TYPE_QUIZZES.map(typeEntry), ...TICK_TESTS.map(tickEntry)];
 
 export function kitEntry(slug: string) {
   return KIT.find((k) => k.slug === slug);

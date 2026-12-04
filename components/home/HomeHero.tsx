@@ -203,6 +203,7 @@ export function FunBand() {
         <div className="grid grid-cols-2 gap-3 mb-5">
           {[
             { href: "/gift-quiz", key: "knowme-gift", bg: "#FFE68A", tag: "🎁 send as a gift", label: "🎄 Make a quiz as a Christmas gift" },
+            { href: "/free-personalized-christmas-gift", key: "xmas-hub", bg: "#B8F2D8", tag: "🎄 free", label: "✍️ Christmas letters, messages and free gifts" },
             { href: "/how-well-do-you-know-me", key: "knowme-bestie", bg: "#C9B6FF", tag: "📤 send to friends", label: "👯 How well do your friends know you?" },
             { href: "/how-well-does-your-boyfriend-know-you", key: "knowme-boyfriend", bg: "#FFB3C7", tag: "📤 send to him", label: "💘 How well does he know you?" },
           ].map((x) => (
@@ -210,7 +211,7 @@ export function FunBand() {
               key={x.href}
               href={x.href}
               onClick={() => trackHomeClick(x.key)}
-              className={`rounded-[22px] p-3.5 min-h-[112px] flex flex-col justify-between ${x.key === "knowme-gift" ? "col-span-2" : ""} ${sticker}`}
+              className={`rounded-[22px] p-3.5 min-h-[112px] flex flex-col justify-between ${x.key === "knowme-gift" || x.key === "xmas-hub" ? "col-span-2" : ""} ${sticker}`}
               style={{ backgroundColor: x.bg, color: INK }}
             >
               <span className="self-start rounded-full bg-[#1A1033] text-white px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">{x.tag}</span>

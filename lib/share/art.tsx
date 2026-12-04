@@ -79,7 +79,7 @@ function Pin({ k }: { k: KitEntry }) {
 
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: "auto", gap: 18 }}>
         <div style={{ display: "flex", background: PINK, color: "#fff", border: `5px solid ${INK}`, borderRadius: 28, padding: "22px 54px", fontSize: 50, fontWeight: 900, boxShadow: `8px 8px 0 ${INK}` }}>
-          Take the quiz →
+          {k.pinCta ?? "Take the quiz →"}
         </div>
         <div style={{ display: "flex", fontSize: 36, fontWeight: 900, opacity: 0.8 }}>oopscupid.com</div>
       </div>
