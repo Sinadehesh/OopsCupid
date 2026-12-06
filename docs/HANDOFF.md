@@ -322,3 +322,12 @@ never clicks; the homepage itself sits at position 1.5 to 2. Not a problem.
 - Gap found: only the attachment test names its research basis (ECR-RS,
   DERS-16, Rosenberg). A "how our tests are built" page, Gottman's About >
   Research, needs each test's basis written down first.
+
+## "What brought you here today?" (Dec 6)
+
+`components/features/WhyPoll.tsx`: one anonymous tap after the free result
+on the 4 funnel quizzes and every 40-second checklist. Counts only, in
+FunnelCount as why_fun / why_bugging / why_decide / why_send per quiz and
+source. Read with the query in the component's header. Use it to decide what
+each quiz should sell: "for fun" quizzes need a cheaper, playful paid thing
+(or none); "bugging" and "decide" quizzes are where reports sell.

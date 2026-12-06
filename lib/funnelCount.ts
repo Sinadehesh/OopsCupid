@@ -17,6 +17,11 @@ export const FUNNEL_EVENTS = [
   "purchase",
   "share",
   "home_click",
+  // "What brought you here today?" (components/features/WhyPoll.tsx)
+  "why_fun",
+  "why_bugging",
+  "why_decide",
+  "why_send",
 ] as const;
 
 export const FUNNEL_SOURCES = ["google", "bing", "tiktok", "instagram", "pinterest", "facebook", "x", "reddit", "youtube", "creator", "email", "direct", "other", "slides", "kit", "chatgpt", "perplexity", "gemini", "copilot", "claude"] as const;

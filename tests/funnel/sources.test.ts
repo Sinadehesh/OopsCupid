@@ -21,3 +21,8 @@ for (const [input, want] of cases) assert.equal(chatbotSource(input), want, inpu
 for (const [, want] of cases) if (want) assert.ok((FUNNEL_SOURCES as readonly string[]).includes(want), want);
 
 console.log("sources.test: ok");
+
+// The "What brought you here?" answers must be on the counter's list, or the API drops them.
+const { FUNNEL_EVENTS } = await import("../../lib/funnelCount");
+for (const e of ["why_fun", "why_bugging", "why_decide", "why_send", "checkout_open"]) assert.ok((FUNNEL_EVENTS as readonly string[]).includes(e), e);
+console.log("why-poll events: ok");

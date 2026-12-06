@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import QuizEngine from "@/components/funnel/QuizEngine";
 import ProgramOffer from "@/components/program/ProgramOffer";
+import WhyPoll from "@/components/features/WhyPoll";
 import { funnelQuiz, skuFor } from "@/lib/funnel/registry";
 import type { Playbook, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { currentVia } from "@/lib/creators";
@@ -128,7 +129,12 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       shareUrl={`${SITE}/${slug}`}
       guarantee="Not useful? Email us within 7 days for a full refund, no questions asked."
       showFaq={false}
-      afterResult={<ProgramOffer quizPath={`/${slug}`} className="!px-0" />}
+      afterResult={
+        <>
+          <WhyPoll quiz={slug} />
+          <ProgramOffer quizPath={`/${slug}`} className="!px-0" />
+        </>
+      }
     />
   );
 }

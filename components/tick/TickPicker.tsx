@@ -9,6 +9,7 @@ import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import { trackQuizStart, trackQuizComplete, trackResultView } from "@/lib/track";
 import ResultShare from "@/components/share/ResultShare";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import WhyPoll from "@/components/features/WhyPoll";
 import ProgramOffer from "@/components/program/ProgramOffer";
 import MoreQuickTests from "./MoreQuickTests";
 import NextUp from "./NextUp";
@@ -193,6 +194,8 @@ export default function TickPicker({ slug }: { slug: string }) {
               ))}
             </div>
           )}
+
+          <WhyPoll quiz={slug} />
 
           {result.band !== "none" && (granted ? <Unlocked test={test} /> : <ReportOffer test={test} />)}
 
