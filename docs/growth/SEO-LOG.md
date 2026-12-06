@@ -99,3 +99,14 @@ containing "christmas"): impressions show Google has them, clicks show
 they rank. Update the pages next October rather than making new ones, so
 they keep what they earned.
 
+
+## Dec 6: chatbots
+
+- `/llms.txt` now generated from the quiz data (see HANDOFF "Chatbots").
+- IndexNow (200 OK, 11 URLs): /llms.txt, /is-he-manipulative,
+  /is-he-gaslighting-me, /gift-quiz and the 7 Christmas pages.
+- Counter now separates chatbot visits. Check around Dec 20 with the query in
+  HANDOFF; zero is the expected starting point.
+- Competitor comparison page for attachment tests: not built. Most rival
+  quizzes don't state question counts, email walls or prices, and one
+  couldn't be reached, so a fair comparison would rest on guesses.
