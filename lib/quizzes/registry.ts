@@ -55,8 +55,8 @@ export const quizRegistry: QuizEntry[] = [
       "Identify the exact manipulation tactics being used on you, guilt trips, DARVO, love bombing, and get scripts to shut them down.",
     topic: "manipulation",
     hub: "him",
-    questionCount: 93,
-    minutes: 4, // 20 questions
+    questionCount: 20, // the free test; 73 more questions are in the paid report
+    minutes: 4,
     isQuiz: true,
   },
   {

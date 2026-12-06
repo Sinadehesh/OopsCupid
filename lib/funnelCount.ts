@@ -19,7 +19,27 @@ export const FUNNEL_EVENTS = [
   "home_click",
 ] as const;
 
-export const FUNNEL_SOURCES = ["google", "bing", "tiktok", "instagram", "pinterest", "facebook", "x", "reddit", "youtube", "creator", "email", "direct", "other", "slides", "kit"] as const;
+export const FUNNEL_SOURCES = ["google", "bing", "tiktok", "instagram", "pinterest", "facebook", "x", "reddit", "youtube", "creator", "email", "direct", "other", "slides", "kit", "chatgpt", "perplexity", "gemini", "copilot", "claude"] as const;
+
+/**
+ * Chatbots that link to us. ChatGPT tags its links with utm_source=chatgpt.com;
+ * the others show up as the referrer. Checked before the search engines because
+ * gemini.google.com would otherwise count as Google and copilot as Bing.
+ */
+const CHATBOTS: [RegExp, string][] = [
+  [/(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/, "chatgpt"],
+  [/(^|\.)perplexity\.ai$/, "perplexity"],
+  [/^gemini\.google\.com$|(^|\.)bard\.google\.com$/, "gemini"],
+  [/(^|\.)copilot\.microsoft\.com$|(^|\.)copilot\.cloud\.microsoft$/, "copilot"],
+  [/(^|\.)claude\.ai$/, "claude"],
+];
+
+/** "chatgpt" for chatgpt.com, a bare host or a utm value; "" when it isn't a chatbot. */
+export function chatbotSource(hostOrUtm: string): string {
+  const h = hostOrUtm.toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
+  for (const [re, name] of CHATBOTS) if (re.test(h)) return name;
+  return CHATBOTS.some(([, n]) => n === h) ? h : "";
+}
 
 const KEY = "oc_src";
 
@@ -32,10 +52,11 @@ export function sessionSource(): string {
     const utm = (url.searchParams.get("utm_source") ?? "").toLowerCase();
     let src = "";
     if (url.searchParams.get("via")) src = "creator";
-    else if (utm) src = (FUNNEL_SOURCES as readonly string[]).includes(utm) ? utm : "other";
+    else if (utm) src = chatbotSource(utm) || ((FUNNEL_SOURCES as readonly string[]).includes(utm) ? utm : "other");
     else {
       const ref = document.referrer ? new URL(document.referrer).hostname : "";
       if (!ref) src = "direct";
+      else if (chatbotSource(ref)) src = chatbotSource(ref);
       else if (ref.endsWith(window.location.hostname.replace(/^www\./, ""))) src = "direct";
       else if (/(^|\.)google\./.test(ref)) src = "google";
       else if (/bing\.com$/.test(ref)) src = "bing";
