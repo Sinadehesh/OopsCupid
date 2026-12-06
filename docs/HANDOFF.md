@@ -268,3 +268,23 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
      Type Anymore, Let Them In, Mutual, Off Duty, Hold Steady Don't Chase
    - The Pattern Pass
    - The First Date Field Kit
+
+## Where the numbers live (Dec 6)
+
+Four sources, read them in this order:
+
+1. **Step counter** (`FunnelCount` table in Neon). Counts every visitor, with or
+   without cookie consent, including `/survey`. Use it for totals and the funnel.
+2. **Google Search Console** for oopscupid.com, read through the Windsor.ai
+   connector (`searchconsole`, account `sc-domain:oopscupid.com`). Queries,
+   pages, positions.
+3. **Google Analytics 4**, property `565533530` ("OopsCupid", tag G-H19G7Z2YTZ via
+   GTM-56PTMMXV), read through Windsor.ai (`googleanalytics4`). Connected Dec 6.
+   It only sees visitors who accept cookies and never loads on `/survey`, so it
+   undercounts (Dec 5: GA4 6 visits, counter about 26). Use it for country,
+   source and time on page, not totals. Data starts Nov 23.
+4. **Vercel Web Analytics** (page views) through the Vercel connector.
+
+The search "oopscupid.com" shows a low average position in Search Console. That
+is an automated check every other day that lists 20 to 40 of our pages and
+never clicks; the homepage itself sits at position 1.5 to 2. Not a problem.
