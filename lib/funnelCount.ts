@@ -12,6 +12,7 @@ export const FUNNEL_EVENTS = [
   "email_submit",
   "result_view",
   "paywall_view",
+  "checkout_open",
   "checkout_click",
   "purchase",
   "share",

@@ -72,6 +72,10 @@ export const trackResultView = (quiz: string, band: string) =>
 export const trackPaywallView = (quiz: string, band: string) =>
   send("paywall_view", { quiz, band });
 
+/** They opened the last step before payment (the funnel quizzes' checkout sheet). */
+export const trackCheckoutOpen = (quiz: string, sku: string) =>
+  send("checkout_open", { quiz, sku });
+
 /** They pressed the button. Everything after this is Stripe's problem. */
 export const trackCheckoutClick = (quiz: string, sku: string) =>
   send("checkout_click", { quiz, sku });

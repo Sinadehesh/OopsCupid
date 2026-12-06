@@ -8,6 +8,7 @@ import type { Playbook, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types
 import { currentVia } from "@/lib/creators";
 import {
   trackCheckoutClick,
+  trackCheckoutOpen,
   trackPaywallView,
   trackQuizComplete,
   trackQuizHalfway,
@@ -107,6 +108,7 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       else if (event === "quiz_complete") trackQuizComplete(slug, quiz.questions.length);
       else if (event === "result_view") trackResultView(slug, result);
       else if (event === "paywall_view") trackPaywallView(slug, result);
+      else if (event === "checkout_open") trackCheckoutOpen(slug, String(p.item_id ?? ""));
       else if (event === "share_success" || (event === "share_click" && p.method === "text")) trackShare(slug, String(p.method ?? "image"));
     },
     [slug, quiz.questions.length]

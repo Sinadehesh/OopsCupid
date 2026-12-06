@@ -960,7 +960,7 @@ function Paywall({
         </p>
       )}
       <button type="button" onClick={buy} className={`mt-5 w-full rounded-xl bg-[#FFE68A] px-5 py-3.5 font-black ${pressable}`}>
-        Get it · {money(quiz.unlock.price)} — show me my breakdown
+        Show me my breakdown · {money(quiz.unlock.price)}
       </button>
       <p className="mt-2 text-center text-xs opacity-70">
         One-time {money(quiz.unlock.price)}. No subscription, no account. Opens right here and saves as a PDF.
@@ -1292,6 +1292,13 @@ function CheckoutModal({
       : [{ item_id: quiz.unlock.id, item_name: quiz.unlock.name, price: quiz.unlock.price }, ...(bump ? [scriptsItem] : [])];
   const total = Math.round(items.reduce((s, i) => s + i.price, 0) * 100) / 100;
 
+  // Opening this step is counted on its own, so "tapped Get it, then left" can be
+  // told apart from "never tapped". The final tap is counted as checkout_click.
+  useEffect(() => {
+    track("checkout_open", { quiz_id: quiz.id, item_id: mode === "scripts" ? quiz.orderBump.id : quiz.unlock.id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     dialogRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -1338,8 +1345,11 @@ function CheckoutModal({
         aria-labelledby="checkout-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl border-[2.5px] border-[#1A1033] bg-white p-6 text-[#1A1033] shadow-[4px_4px_0_#1A1033] outline-none sm:rounded-2xl"
+        className="flex max-h-[92vh] max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border-[2.5px] border-[#1A1033] bg-white text-[#1A1033] shadow-[4px_4px_0_#1A1033] outline-none sm:rounded-2xl"
       >
+        {/* The details scroll; the total and the pay button stay on screen, so the
+            button is never hidden below a long add-on on a phone. */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6 pb-4">
         <div className="flex items-start justify-between gap-4">
           <h3 id="checkout-title" className="text-xl font-black leading-tight">
             {mode === "scripts" ? "Know exactly what to say 👀" : "Your breakdown is one tap away 👀"}
@@ -1401,13 +1411,16 @@ function CheckoutModal({
         </label>
         )}
 
-        <div className="mt-5 flex items-center justify-between border-t-2 border-[#1A1033] pt-4">
+        </div>
+
+        <div className="shrink-0 border-t-2 border-[#1A1033] bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        <div className="flex items-center justify-between">
           <span className="font-black">Total</span>
           <span className="text-xl font-black tabular-nums">{money(total)}</span>
         </div>
 
         {needsConsent && (
-          <label className="mt-3 flex items-start gap-2 text-sm">
+          <label className="mt-2 flex items-start gap-2 text-sm">
             <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#1A1033]" />
             <span>I want instant access and understand I lose my 14-day right to cancel once it opens.</span>
           </label>
@@ -1418,14 +1431,15 @@ function CheckoutModal({
           onClick={pay}
           disabled={busy}
           aria-busy={busy}
-          className={`mt-4 w-full rounded-xl bg-[#FFE68A] px-5 py-3.5 text-lg font-black disabled:opacity-70 ${pressable}`}
+          className={`mt-3 w-full rounded-xl bg-[#FFE68A] px-5 py-3.5 text-lg font-black disabled:opacity-70 ${pressable}`}
         >
           <span className="block text-[10px] uppercase tracking-wider">Get it</span>
           <span className="block">{busy ? "Opening checkout…" : money(total)}</span>
         </button>
         {note && <p className="mt-3 rounded-lg bg-[#FFF8EC] px-3 py-2 text-sm font-semibold">{note}</p>}
-        <p className="mt-3 text-center text-xs opacity-60">Secure one-time payment · Instant access · No subscription</p>
+        <p className="mt-2 text-center text-xs opacity-60">Secure one-time payment · Instant access · No subscription</p>
         {quiz.checkoutNote && <p className="mt-1 text-center text-xs opacity-60">{quiz.checkoutNote}</p>}
+        </div>
       </div>
     </div>
   );
