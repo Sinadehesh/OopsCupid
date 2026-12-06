@@ -1,4 +1,5 @@
 import HomeHero, { FunBand, StickyTestBar } from "@/components/home/HomeHero";
+import { ProblemSection, PlanSection, BeforeAfterSection, ChristmasBand } from "@/components/home/StorySections";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import Card from "@/components/ui/Card";
 import { Metadata } from "next";
@@ -142,6 +143,14 @@ export default function Home() {
       
 
       <HomeHero />
+
+      {/* The sales story (Dec 6): her problem, the plan, before and after.
+          See components/home/StorySections.tsx for the reasoning. The
+          Christmas band shows 15 Nov to 25 Dec only. */}
+      <ChristmasBand />
+      <ProblemSection />
+      <PlanSection />
+      <BeforeAfterSection />
 
       {/* WHAT YOU CAN BUY. Replaced the "pain" and "we scan the data"
           sections (Dec 4): they promised a "smart tool" and "cold, hard

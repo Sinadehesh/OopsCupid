@@ -111,8 +111,8 @@ export default function HomeHero() {
           <span className="inline-block oc-wiggle">👀</span>
         </h1>
         <p className="text-center text-[16px] md:text-[19px] font-bold text-[#1A1033]/75 mb-8 max-w-2xl mx-auto">
-          Pick the question you can&apos;t stop thinking about. Your result is free and on screen. If you want the
-          full picture and a plan, the breakdown is there.
+          Stop replaying it in your head. Pick the question you can&apos;t stop thinking about and get a clear read,
+          free and on screen. Want the full picture and a plan? The breakdown is there.
         </p>
 
         <div id="home-tests" className="grid gap-4 md:grid-cols-2">
