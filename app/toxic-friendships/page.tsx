@@ -1,4 +1,5 @@
 import MainHero from "@/components/ui/MainHero";
+import NextStep from "@/components/seo/NextStep";
 import Card from "@/components/ui/Card";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -41,6 +42,7 @@ export default function ToxicFriendshipsHub() {
           <Card href="/toxic-friendships#boundary" title="Setting Boundaries with Friends" description="How to say 'no' without ending the friendship (if you don't want to)." category="Guide" />
         </div>
       </div>
+    <NextStep slug="/toxic-friend-test" why="This test scores one friendship across control, competition and energy drain, so you can tell a rough patch from a pattern." />
     <QuizSeoFooter slug="/toxic-friendships" />
     </>
   );

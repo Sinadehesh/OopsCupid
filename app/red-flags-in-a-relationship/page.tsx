@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import NextStep from "@/components/seo/NextStep";
 import Link from "next/link";
 import TickPicker from "@/components/tick/TickPicker";
 import QuizSeoFooter from "@/components/seo/QuizSeoFooter";
@@ -198,6 +199,7 @@ export default function RedFlagsChecklist() {
           <FaqJsonLd items={FAQ} />
         </div>
       </main>
+      <NextStep slug="/is-he-manipulative" why="If several of these sound familiar, the next question is whether they add up to a pattern. This test checks the tactics behind them, one by one." />
       <QuizSeoFooter slug="/red-flags-in-a-relationship" />
     </>
   );

@@ -1,4 +1,5 @@
 import React from "react";
+import NextStep from "@/components/seo/NextStep";
 import Link from "next/link";
 import { ArrowLeft, HeartCrack, Flame, ShieldAlert, BookOpen, Clock, Activity, MessageCircle } from "lucide-react";
 import QuizSeoFooter from "@/components/seo/QuizSeoFooter";
@@ -327,6 +328,7 @@ export default function LoveBombingArticle() {
 
         </div>
       </section>
+    <NextStep slug="/is-he-manipulative" why="Love bombing rarely comes on its own. This test checks for it alongside the tactics that often follow, such as guilt trips and DARVO." />
     <QuizSeoFooter slug="/love-bombing-signs" />
     </main>
   );

@@ -1,4 +1,5 @@
 import React from "react";
+import NextStep from "@/components/seo/NextStep";
 import Link from "next/link";
 import QuizSeoFooter from "@/components/seo/QuizSeoFooter";
 import type { Metadata } from "next";
@@ -151,6 +152,7 @@ export default function AttachmentStyleEssay() {
           </div>
         </section>
       </div>
+    <NextStep slug="/attachment-style-quiz" why="Reading about the four styles is one thing. This test finds yours and scores it across five areas of life, so you can see where it shows up most." />
     <QuizSeoFooter slug="/understanding-attachment-styles" />
     </article>
   );

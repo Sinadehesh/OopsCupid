@@ -305,3 +305,20 @@ never clicks; the homepage itself sits at position 1.5 to 2. Not a problem.
   nothing was ever emailed, so the result now shows straight away.
 - The manipulation test's free part is 20 questions (73 more are in the paid
   report); its description and the registry said 93.
+
+## Lessons from gottman.com (Dec 6)
+
+- Two 40-second checklists on Gottman's best-known ideas, credited by name
+  (we're not affiliated): `/four-horsemen-quiz` (criticism, contempt,
+  defensiveness, stonewalling, each with its antidote, free) and
+  `/bids-for-connection-quiz` (turning towards, away, against). Data in
+  `lib/quizzes/tickTestsNew.ts`; they flow into the sitemap, llms.txt and
+  the tiles automatically.
+- `components/seo/NextStep.tsx`: Gottman ends every article with one
+  recommended next step. The 8 guides now end with one test, its length,
+  "free, no email", and the optional report's price and refund.
+- Not copied: crossed-out "was" prices (house rule), press strip and big
+  user numbers (we have none), email-gated content (nothing is emailed yet).
+- Gap found: only the attachment test names its research basis (ECR-RS,
+  DERS-16, Rosenberg). A "how our tests are built" page, Gottman's About >
+  Research, needs each test's basis written down first.

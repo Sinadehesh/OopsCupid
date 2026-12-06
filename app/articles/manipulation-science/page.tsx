@@ -1,4 +1,5 @@
 import React from "react";
+import NextStep from "@/components/seo/NextStep";
 import Link from "next/link";
 import { Metadata } from "next";
 
@@ -132,6 +133,7 @@ export default function ManipulationEssay() {
           </Link>
         </div>
       </div>
+    <NextStep slug="/is-he-manipulative" why="Now you know how it works, check whether it's happening to you. The test goes through each tactic, using only what you've actually seen." />
     </article>
   );
 }

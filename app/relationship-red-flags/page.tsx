@@ -1,4 +1,5 @@
 import MainHero from "@/components/ui/MainHero";
+import NextStep from "@/components/seo/NextStep";
 import Card from "@/components/ui/Card";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -51,6 +52,7 @@ export default function RedFlagsHub() {
           <Card href="/articles/manipulation-science" title="How Manipulation Works" description="Why the pattern is hard to name, and why willpower alone is not the answer." category="Article" />
         </div>
       </div>
+    <NextStep slug="/is-he-manipulative" why="Red flags are easier to spot in a list than in your own relationship. This test checks the tactics behind most of them, using only what you've actually seen." />
     <QuizSeoFooter slug="/relationship-red-flags" />
     </>
   );

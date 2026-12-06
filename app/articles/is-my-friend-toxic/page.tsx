@@ -1,4 +1,5 @@
 import MainHero from "@/components/ui/MainHero";
+import NextStep from "@/components/seo/NextStep";
 import Link from "next/link";
 import { Metadata } from "next";
 
@@ -133,6 +134,7 @@ export default function IsMyFriendToxicArticle() {
           </Link>
         </div>
 
+      <NextStep slug="/toxic-friend-test" why="This test scores your friendship across control, competition and energy drain, so you can tell a rough patch from a pattern." />
       </article>
     </main>
   );

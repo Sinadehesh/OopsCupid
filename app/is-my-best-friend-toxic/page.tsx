@@ -1,4 +1,5 @@
 import MainHero from "@/components/ui/MainHero";
+import NextStep from "@/components/seo/NextStep";
 import ToxicQuizEngine from "@/app/toxic-friend-test/_components/ToxicQuizEngine";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -25,6 +26,7 @@ export default function QuizPage() {
         </div>
         <ToxicQuizEngine />
       </div>
+    <NextStep slug="/toxic-friend-test" why="Your best friend is the hardest person to see clearly. This test scores the friendship across control, competition and energy drain." />
     <QuizSeoFooter slug="/is-my-best-friend-toxic" />
     </>
   );
