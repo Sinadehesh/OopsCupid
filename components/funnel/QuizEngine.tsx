@@ -802,15 +802,34 @@ function EmailCapture({
   const track = useTrack();
   const [email, setEmail] = useState("");
   const [newsletter, setNewsletter] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<false | "result" | "both">(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return;
-    await onEmailCapture(email, { newsletter, resultId: result.id, quizId: quiz.id });
-    track("email_optin", { quiz_id: quiz.id, newsletter });
-    setSent(true);
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setError("Please check your email address.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      await onEmailCapture(email, { newsletter, resultId: result.id, quizId: quiz.id });
+      track("email_optin", { quiz_id: quiz.id, newsletter });
+      setSent(newsletter ? "both" : "result");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "We couldn't send it just now. Please try again in a minute.");
+    } finally {
+      setBusy(false);
+    }
   };
-  if (sent) return <p className={`${card} bg-[#BFE8C6] p-4 font-black print:hidden`}>Sent ✓ Check your inbox for your result link.</p>;
+  if (sent)
+    return (
+      <p role="status" className={`${card} bg-[#BFE8C6] p-4 font-black print:hidden`}>
+        Sent ✓ Your result is on its way. Check your inbox, and spam just in case.
+        {sent === "both" && " Tap the confirm button in it to join the list."}
+      </p>
+    );
   return (
     <form onSubmit={submit} className={`${card} p-5 print:hidden`}>
       <label htmlFor="result-email" className="block font-black">
@@ -828,14 +847,18 @@ function EmailCapture({
           placeholder="you@email.com"
           className="min-w-0 flex-1 rounded-lg border-2 border-[#1A1033] px-3 py-2"
         />
-        <button type="submit" className={`rounded-lg bg-[#FFE68A] px-3 py-2 font-black ${pressable}`}>
-          Send
+        <button type="submit" disabled={busy} aria-busy={busy} className={`rounded-lg bg-[#FFE68A] px-3 py-2 font-black disabled:opacity-70 ${pressable}`}>
+          {busy ? "Sending…" : "Send"}
         </button>
       </div>
       <label className="mt-3 flex items-start gap-2 text-sm">
         <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1A1033]" />
-        <span>Also send me new quizzes (max 1 a week, unsubscribe anytime)</span>
+        <span>Also send me new quizzes and the occasional offer (max 1 a week, unsubscribe anytime)</span>
       </label>
+      {error && <p role="alert" className="mt-3 rounded-lg bg-[#FFF8EC] px-3 py-2 text-sm font-semibold">{error}</p>}
+      <p className="mt-3 text-xs opacity-60">
+        We only use your email for this, and for the list if you confirm. <a href="/privacy" className="underline">Privacy</a>
+      </p>
     </form>
   );
 }

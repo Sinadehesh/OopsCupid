@@ -16,6 +16,10 @@ model Lead {
   coachingClaimed Boolean  @default(false)
   createdAt       DateTime @default(now())
   premiumClicked  Boolean  @default(false)
+  /// Set only by the confirm link in the result email (double opt-in).
+  marketingConsent Boolean  @default(false)
+  confirmedAt      DateTime?
+  unsubscribedAt   DateTime?
 }
 
 model WorkbookEntry {

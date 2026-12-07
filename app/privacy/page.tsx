@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl">
       <h1 className="text-4xl font-bold mb-4 text-foreground">Privacy Policy</h1>
-      <p className="text-sm text-muted-foreground mb-10">Last updated: December 2, 2026</p>
+      <p className="text-sm text-muted-foreground mb-10">Last updated: December 7, 2026</p>
 
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
 
@@ -32,6 +32,14 @@ export default function PrivacyPage() {
             <li><strong>Account information:</strong> When you sign in with Google, we receive your name, email address, and profile photo from Google.</li>
             <li><strong>Quiz and assessment responses:</strong> Answers you submit through our tools and quizzes.</li>
             <li><strong>Content you upload:</strong> For features like chat analysis, any text you paste or upload voluntarily.</li>
+            <li>
+              <strong>Your email address, if you ask us to email you your result:</strong> we send that one email with your
+              result, and store your address with the name of the quiz. We don&apos;t store your answers with it. If you also
+              tick &quot;send me new quizzes and the occasional offer&quot;, the email contains a confirm button, and you only
+              join the list if you tap it. List emails come at most once a week, and every one has an unsubscribe link that
+              works with one tap. Emails are sent through Resend (Resend, Inc., USA), which processes your address only to
+              deliver them.
+            </li>
           </ul>
           <h3>2.2 Information Collected Automatically</h3>
           <ul>

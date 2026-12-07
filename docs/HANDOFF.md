@@ -346,3 +346,23 @@ Files: lib/funnel/quizzes/mamas-boy*.ts, tests/funnel/mamas-boy.test.ts.
 Next candidates in the same format, by Search Console demand at page-1/2
 positions: "Am I a pick-me?" (self version of the top page), "Am I the
 therapist friend?", "Is my FWB catching feelings?".
+
+## Email (Dec 7)
+
+- Resend, domain oopscupid.com verified (DNS in Cloudflare, auto-configured by
+  Resend). From: "OopsCupid <hello@oopscupid.com>". Key: RESEND_API_KEY in
+  Vercel only (the owner adds it; never in chat or code). Replies to hello@
+  don't reach anyone yet: set up Cloudflare Email Routing to forward them.
+- "Email me my result" on the 5 funnel quizzes (the engine's existing
+  EmailCapture, switched on by /api/email/status when the key exists).
+  /api/email/result looks up the quiz and result itself (can't send arbitrary
+  text), 3/hour per address and 10/hour per IP (RestoreAttempt hashes).
+- Double opt-in: ticking "new quizzes and the occasional offer" only adds a
+  confirm button to the result email. /api/email/confirm sets
+  Lead.marketingConsent; /api/email/unsubscribe (GET and one-click POST)
+  clears it. Signed links: lib/email/token.ts (HMAC with ACCESS_TOKEN_SECRET).
+- Not built yet: marketing emails themselves (welcome series, offers). They
+  need the owner's postal address in the footer (US CAN-SPAM) and must carry
+  the unsubscribe link and a List-Unsubscribe header.
+- Read the list: SELECT count(*) FILTER (WHERE "marketingConsent" AND
+  "unsubscribedAt" IS NULL) AS subscribed, count(*) AS all_emails FROM "Lead";

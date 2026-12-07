@@ -1,0 +1,83 @@
+import crypto from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { funnelQuiz } from "@/lib/funnel/registry";
+import { isFunnelSlug } from "@/lib/funnel/slugs";
+import { emailEnabled, sendEmail } from "@/lib/email/send";
+import { resultEmail } from "@/lib/email/resultEmail";
+import { signEmailToken } from "@/lib/email/token";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * "Email me my result" on the 12-question quizzes (Dec 7).
+ *
+ * Only ever sends our own text: the quiz and result are looked up on the
+ * server from their ids, so this can't be used to send anything else. Limited
+ * to 3 emails an hour per address and 10 per IP (stored as hashes in the
+ * RestoreAttempt table), so nobody can flood someone else's inbox.
+ *
+ * Ticking "also send me new quizzes" does not add anyone to a list: it puts a
+ * confirm button in the email, and only that button sets marketingConsent.
+ */
+const PER_EMAIL = 3;
+const PER_IP = 10;
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const hash = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
+
+async function overLimit(emailKey: string, ipKey: string): Promise<boolean> {
+  try {
+    const rows = await prisma.$queryRaw<{ key: string; n: bigint }[]>`
+      SELECT "key", count(*) AS n FROM "RestoreAttempt"
+      WHERE "at" > now() - interval '1 hour' AND "key" IN (${emailKey}, ${ipKey})
+      GROUP BY "key"`;
+    const n = (k: string) => Number(rows.find((r) => r.key === k)?.n ?? 0);
+    if (n(emailKey) >= PER_EMAIL || n(ipKey) >= PER_IP) return true;
+    await prisma.$executeRaw`INSERT INTO "RestoreAttempt" ("key") VALUES (${emailKey}), (${ipKey})`;
+    return false;
+  } catch (e) {
+    console.error("[email/result] rate limit unavailable", e instanceof Error ? e.message : e);
+    return true; // no database, no sending
+  }
+}
+
+export async function POST(req: NextRequest) {
+  if (!emailEnabled()) return NextResponse.json({ error: "Email isn't available right now." }, { status: 503 });
+  const body = (await req.json().catch(() => null)) as { email?: unknown; quiz?: unknown; result?: unknown; newsletter?: unknown } | null;
+  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
+  const slug = typeof body?.quiz === "string" ? body.quiz : "";
+  const resultId = typeof body?.result === "string" ? body.result : "";
+  const newsletter = body?.newsletter === true;
+
+  if (!EMAIL.test(email)) return NextResponse.json({ error: "Please check your email address." }, { status: 400 });
+  if (!isFunnelSlug(slug)) return NextResponse.json({ error: "Unknown quiz." }, { status: 400 });
+  const quiz = funnelQuiz(slug)!;
+  const result = quiz.results.find((r) => r.id === resultId);
+  if (!result) return NextResponse.json({ error: "Unknown result." }, { status: 400 });
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (await overLimit(`email-result:${hash(email)}`, `email-ip:${hash(ip)}`)) {
+    return NextResponse.json({ error: "That's a few emails in a row. Please try again in an hour." }, { status: 429 });
+  }
+
+  let alreadySubscribed = false;
+  try {
+    const lead = await prisma.lead.upsert({
+      where: { email },
+      update: { quizType: slug },
+      create: { email, quizType: slug },
+      select: { marketingConsent: true, unsubscribedAt: true },
+    });
+    alreadySubscribed = lead.marketingConsent && !lead.unsubscribedAt;
+  } catch (e) {
+    console.error("[email/result] could not save", e instanceof Error ? e.message : e);
+    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+  }
+
+  const confirmUrl =
+    newsletter && !alreadySubscribed ? `https://www.oopscupid.com/api/email/confirm?t=${encodeURIComponent(signEmailToken("confirm", email))}` : undefined;
+  const mail = resultEmail({ quiz, result, slug, confirmUrl });
+  const ok = await sendEmail({ to: email, ...mail });
+  if (!ok) return NextResponse.json({ error: "We couldn't send it just now. Please try again in a minute." }, { status: 502 });
+  return NextResponse.json({ ok: true });
+}

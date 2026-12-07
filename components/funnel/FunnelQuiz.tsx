@@ -10,6 +10,7 @@ import { currentVia } from "@/lib/creators";
 import {
   trackCheckoutClick,
   trackCheckoutOpen,
+  trackEmailSubmit,
   trackPaywallView,
   trackQuizComplete,
   trackQuizHalfway,
@@ -35,6 +36,36 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
   const [owned, setOwned] = useState<string[]>([]);
   const [content, setContent] = useState<{ playbooks?: Record<string, Playbook> | null; scriptPack?: ScriptPack | null }>();
   const [pending, setPending] = useState(false);
+  // "Email me my result" shows only once the site can send (RESEND_API_KEY set in Vercel).
+  const [emailOn, setEmailOn] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/email/status", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d?.enabled) setEmailOn(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const onEmailCapture = useCallback(
+    async (email: string, opts: { newsletter: boolean; resultId: string }) => {
+      const res = await fetch("/api/email/result", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, quiz: slug, result: opts.resultId, newsletter: opts.newsletter }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => null);
+        throw new Error(d?.error ?? "We couldn't send it just now. Please try again in a minute.");
+      }
+    },
+    [slug]
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -110,6 +141,7 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       else if (event === "result_view") trackResultView(slug, result);
       else if (event === "paywall_view") trackPaywallView(slug, result);
       else if (event === "checkout_open") trackCheckoutOpen(slug, String(p.item_id ?? ""));
+      else if (event === "email_optin") trackEmailSubmit(slug);
       else if (event === "share_success" || (event === "share_click" && p.method === "text")) trackShare(slug, String(p.method ?? "image"));
     },
     [slug, quiz.questions.length]
@@ -125,6 +157,7 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       notice={owned.includes(quiz.unlock.id) ? "✅ You already have access here. Take the quiz and your full breakdown opens at the end." : undefined}
       onCheckout={onCheckout}
       onEvent={onEvent}
+      onEmailCapture={emailOn ? onEmailCapture : undefined}
       currency={{ symbol: "€", code: "EUR" }}
       shareUrl={`${SITE}/${slug}`}
       guarantee="Not useful? Email us within 7 days for a full refund, no questions asked."
