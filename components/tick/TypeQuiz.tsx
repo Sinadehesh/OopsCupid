@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { typeQuiz, scoreType } from "@/lib/quizzes/typeQuizzes";
+import { ResultEmail } from "@/components/email/EmailPopup";
 import { nextQuickTest } from "@/lib/quizzes/tickTests";
 import { guidesFor } from "@/lib/guides/meta";
 import { trackQuizStart, trackQuizComplete, trackResultView } from "@/lib/track";
@@ -71,6 +72,8 @@ export default function TypeQuiz({ slug }: { slug: string }) {
             <h1 className="text-[34px] md:text-5xl leading-[1.02] mb-3" style={display}>{type.title}</h1>
             <p className="text-[18px] font-bold text-white/95 leading-snug">{type.line}</p>
           </div>
+
+          <ResultEmail subject={{ kind: "type", quiz: slug, result: s.top }} className="-mt-1 mb-6 text-[#1A1033]" />
 
           {/* The breakdown: everyone is a bit of everything. */}
           <div className={`rounded-[24px] bg-white p-5 mb-6 ${stickerStatic}`}>

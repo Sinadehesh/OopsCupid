@@ -7,7 +7,7 @@ import crypto from "node:crypto";
  * ACCESS_TOKEN_SECRET. No database lookup, no expiry: an unsubscribe link has
  * to keep working forever.
  */
-export type EmailAction = "confirm" | "unsubscribe";
+export type EmailAction = "confirm" | "unsubscribe" | "buy";
 
 const b64 = (s: string) => Buffer.from(s, "utf8").toString("base64url");
 const unb64 = (s: string) => Buffer.from(s, "base64url").toString("utf8");

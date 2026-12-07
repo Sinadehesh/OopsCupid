@@ -7,6 +7,7 @@ import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import ResultShare from "@/components/share/ResultShare";
 import ProgramOffer from "@/components/program/ProgramOffer";
+import { ResultEmail } from "@/components/email/EmailPopup";
 
 export default function FreeResult({ data }: { data: any }) {
   const { granted } = usePremiumAccess();
@@ -55,6 +56,7 @@ export default function FreeResult({ data }: { data: any }) {
         <div className="relative z-10">
           <p className="text-sm font-extrabold uppercase tracking-widest text-slate-400 mb-2">Your Diagnostic Tier</p>
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-8">{data.tier}</h2>
+          <ResultEmail subject={{ kind: "test", quiz: "are-my-friends-bad-for-me", title: data.tier }} className="-mt-4 mb-8 text-slate-900" />
           
           <div className="bg-slate-50 border border-slate-100 rounded-2xl p-6 mb-8 text-left">
             <p className="text-sm font-extrabold text-[#10b981] uppercase mb-2 flex items-center gap-2">

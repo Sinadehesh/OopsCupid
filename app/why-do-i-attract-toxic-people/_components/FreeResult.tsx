@@ -4,6 +4,7 @@ import { Lock, Database, EyeOff, UserX, FlaskConical, ShieldCheck, ArrowRight, A
 import PremiumCheckout from "@/components/report/PremiumCheckout";
 import ResultShare from "@/components/share/ResultShare";
 import ProgramOffer from "@/components/program/ProgramOffer";
+import { ResultEmail } from "@/components/email/EmailPopup";
 
 export default function FreeResult({ data, onUnlock, isGenerating }: { data: any, onUnlock: any, isGenerating: boolean }) {
   const topTrait = data?.top1 || "The Hyper-Empathetic Rescuer";
@@ -32,6 +33,7 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
           <p className="text-xl font-medium leading-relaxed text-slate-600 max-w-3xl mx-auto">
             Based on your 24 data points, we have mapped your primary attraction archetype. You possess a rare, high-tier level of empathy. You naturally see the potential in people, you give without keeping score, and you have an incredible capacity to love through difficult times.
           </p>
+          <ResultEmail subject={{ kind: "test", quiz: "why-do-i-attract-toxic-people", title: topTrait }} className="mt-6 text-slate-900" />
         </div>
 
         <div className="bg-[#0f172a] text-white rounded-[2rem] p-8 md:p-12 shadow-2xl mb-12 relative overflow-hidden">

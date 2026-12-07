@@ -6,6 +6,7 @@ import SafetyNote from "@/components/report/SafetyNote";
 import PaidTaste from "@/components/report/paid/PaidTaste";
 import { AREAS, AREA_BLURB, AREA_LABEL, scoreManipulation, type Area, type Band } from "@/lib/psychometrics/manipulation/areas";
 import { trackPaywallView } from "@/lib/track";
+import { ResultEmail } from "@/components/email/EmailPopup";
 
 /**
  * The free result: her real scores in the four areas the quiz measures,
@@ -51,6 +52,7 @@ export default function ManipulationFreeResult({ rawAnswers, onUnlock, isGenerat
           <p className="text-6xl font-black text-slate-900 mb-2">{s.overall}<span className="text-2xl text-slate-400">/100</span></p>
           <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight" style={{ color: band.colour }}>{band.label}</h2>
           <p className="text-lg md:text-xl font-medium leading-relaxed text-slate-600 max-w-3xl mx-auto">{band.text}</p>
+          <ResultEmail subject={{ kind: "test", quiz: "is-he-manipulative", title: band.label }} className="mt-6 text-slate-900" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

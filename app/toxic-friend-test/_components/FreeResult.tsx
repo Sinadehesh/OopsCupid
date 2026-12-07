@@ -7,6 +7,7 @@ import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import ResultShare from "@/components/share/ResultShare";
 import ProgramOffer from "@/components/program/ProgramOffer";
+import { ResultEmail } from "@/components/email/EmailPopup";
 
 // Reusable Bar Component for the Dimensions
 function DimensionBar({ label, score, color }: { label: string, score: number, color: string }) {
@@ -95,6 +96,7 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
           <span className="text-xs font-extrabold uppercase tracking-widest text-slate-400 block mb-2">Dominant Pattern</span>
           <h2 className="text-2xl md:text-3xl font-extrabold text-[#0D2C54] mb-3">{data.archetype}</h2>
           <p className="text-slate-600 font-medium leading-relaxed mb-4">{data.description}</p>
+          <ResultEmail subject={{ kind: "test", quiz: "toxic-friend-test", title: data.archetype }} className="mb-4 text-[#0D2C54]" />
           
           <button onClick={handleShare} className="inline-flex items-center gap-2 text-sm font-bold text-[#00A6ED] hover:text-[#008fcc] transition-colors focus:outline-none bg-[#00A6ED]/5 px-4 py-2 rounded-lg">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>

@@ -31,13 +31,13 @@ import { Lock, Mail, ArrowRight, CheckCircle2 } from "lucide-react";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import { saveQuizResult, loadQuizResult } from "@/lib/quizResults";
 import {
-  trackEmailSubmit,
   trackQuizComplete,
   trackQuizHalfway,
   trackQuizStart,
   trackResultView,
 } from "@/lib/track";
-import EmailResultOffer from "@/components/features/EmailResultOffer";
+import { ResultEmail } from "@/components/email/EmailPopup";
+import { quizRegistry } from "@/lib/quizzes/registry";
 import ProgramOffer from "@/components/program/ProgramOffer";
 import { GameQuestion, GameLoading } from "@/components/quiz/GameQuiz";
 import { sticker, stickerStatic, display } from "@/lib/ui/sticker";
@@ -94,6 +94,14 @@ const STORAGE_KEYS: Record<string, string> = {
   "are-your-friends-using-you": "oc_friend_used_result",
 };
 
+/** The result's name for the email: each scorer calls it something else. */
+function resultTitle(d: { profile?: Record<string, unknown>; primaryStyle?: unknown } | null): string | undefined {
+  const p = d?.profile;
+  const romantic = (p?.attachment as { romantic?: { classification?: unknown } } | undefined)?.romantic;
+  const t = p?.archetype ?? p?.styleLabel ?? p?.primaryArchetype ?? romantic?.classification ?? d?.primaryStyle;
+  return typeof t === "string" ? t : undefined;
+}
+
 export default function QuizWidget({ quizName }: { quizName: string }) {
   const router = useRouter();
 
@@ -107,12 +115,10 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
   const [isGenerating, setIsGenerating]     = useState(false);
   const [resultData, setResultData]         = useState<any>(null);
   
-  const [email, setEmail]                   = useState("");
-  const [agreed, setAgreed]                 = useState(false);
+  // The email is asked for in the pop-up after the result (components/email/EmailPopup.tsx),
+  // which sends it to the server itself; nothing here holds an address any more.
+  const email = "";
   const [isSubmitting, setIsSubmitting]     = useState(false);
-  const [savingEmail, setSavingEmail]       = useState(false);
-  const [emailSaved, setEmailSaved]         = useState(false);
-  const [emailError, setEmailError]         = useState<string | null>(null);
   
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnimating, setIsAnimating]       = useState(false);
@@ -356,34 +362,6 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
     if (topRef.current) topRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  /** The optional email form under the result. */
-  const handleEmailSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !agreed) return;
-    setSavingEmail(true);
-    setEmailError(null);
-    try {
-      const response = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email,
-          quizType: quizName,
-          rawAnswers: answers,
-          profile: resultData?.profile || null
-        })
-      });
-      if (!response.ok) throw new Error("Lead save failed");
-      trackEmailSubmit(quizName);
-      setEmailSaved(true);
-    } catch (err) {
-      console.error("Failed to save to database:", err);
-      setEmailError("We couldn't add you to the list. Please try again.");
-    } finally {
-      setSavingEmail(false);
-    }
-  };
-
   if (isScoring) {
     return (
       <div ref={topRef} className="w-full">
@@ -395,20 +373,11 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
   // The old blocking email gate lived here. It is gone: the result is
   // shown first and the address is asked for underneath it.
 
-  /** The optional email capture, rendered beneath whatever result shows. */
-  const emailOffer = (
-    <EmailResultOffer
-      className="px-6 pb-16"
-      onSubmit={handleEmailSubmit}
-      email={email}
-      setEmail={setEmail}
-      agreed={agreed}
-      setAgreed={setAgreed}
-      saving={savingEmail}
-      saved={emailSaved}
-      error={emailError}
-    />
-  );
+  /** The email pop-up and its "Email me my result" link, under whatever result shows. */
+  const isLongTest = quizRegistry.some((q) => q.isQuiz && q.slug === pathname);
+  const emailOffer = isLongTest ? (
+    <ResultEmail subject={{ kind: "test", quiz: pathname ?? "", title: resultTitle(resultData) }} className="my-10 text-[#1A1033]" />
+  ) : null;
 
   /**
    * The free week 1 of whichever programme works on this quiz's problem.
@@ -458,6 +427,7 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
             isGenerating={isGenerating}
           />
           {programOffer}
+          {emailOffer}
         </div>
       );
     }

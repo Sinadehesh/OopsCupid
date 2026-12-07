@@ -6,6 +6,7 @@ import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import ResultShare from "@/components/share/ResultShare";
 import ProgramOffer from "@/components/program/ProgramOffer";
+import { ResultEmail } from "@/components/email/EmailPopup";
 
 export default function FreeResult({ data }: { data: any }) {
   const { granted } = usePremiumAccess();
@@ -35,6 +36,7 @@ export default function FreeResult({ data }: { data: any }) {
         <div className="relative z-10">
           <p className="text-sm font-extrabold uppercase tracking-widest text-slate-400 mb-2">Your Diagnostic Tier</p>
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-8">{data.tier}</h2>
+          <ResultEmail subject={{ kind: "test", quiz: "why-do-i-pick-bad-guys", title: data.tier }} className="-mt-4 mb-8 text-slate-900" />
           
           <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6 mb-8 text-left">
             <p className="text-sm font-extrabold text-rose-600 uppercase mb-1">Your #1 Subconscious Vulnerability:</p>

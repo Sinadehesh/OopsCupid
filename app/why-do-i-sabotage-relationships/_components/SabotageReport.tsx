@@ -7,6 +7,7 @@ import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import ProgramOffer from "@/components/program/ProgramOffer";
+import { ResultEmail } from "@/components/email/EmailPopup";
 
 export default function SabotageReport({ result }: { result: any }) {
   const { granted: isPremiumUnlocked } = usePremiumAccess();
@@ -29,6 +30,7 @@ export default function SabotageReport({ result }: { result: any }) {
           <p className="text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed bg-white/5 p-6 rounded-2xl border border-white/10">
             {result.levelData.advice}
           </p>
+          <ResultEmail subject={{ kind: "test", quiz: "why-do-i-sabotage-relationships", title: result.archetype }} className="mt-6 text-white" />
         </div>
       </div>
 

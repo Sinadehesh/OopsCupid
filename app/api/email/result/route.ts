@@ -1,19 +1,21 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { funnelQuiz } from "@/lib/funnel/registry";
-import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { emailEnabled, sendEmail } from "@/lib/email/send";
+import { buildResultMail } from "@/lib/email/content";
 import { resultEmail } from "@/lib/email/resultEmail";
 import { signEmailToken } from "@/lib/email/token";
 
 export const dynamic = "force-dynamic";
 
 /**
- * "Email me my result" on the 12-question quizzes (Dec 7).
+ * The email pop-up after every quiz on the site (Dec 7): 12-question quizzes
+ * (kind "funnel"), 40-second checklists ("tick"), which-type quizzes ("type")
+ * and the long tests ("test").
  *
- * Only ever sends our own text: the quiz and result are looked up on the
- * server from their ids, so this can't be used to send anything else. Limited
+ * Only ever sends our own text: lib/email/content.ts looks the quiz and result
+ * up from their ids (a long test's result name is checked to be a short plain
+ * name), so this can't be used to send anything else. Limited
  * to 3 emails an hour per address and 10 per IP (stored as hashes in the
  * RestoreAttempt table), so nobody can flood someone else's inbox.
  *
@@ -45,17 +47,16 @@ async function overLimit(emailKey: string, ipKey: string): Promise<boolean> {
 
 export async function POST(req: NextRequest) {
   if (!emailEnabled()) return NextResponse.json({ error: "Email isn't available right now." }, { status: 503 });
-  const body = (await req.json().catch(() => null)) as { email?: unknown; quiz?: unknown; result?: unknown; newsletter?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as
+    | { email?: unknown; kind?: unknown; quiz?: unknown; result?: unknown; count?: unknown; title?: unknown; newsletter?: unknown }
+    | null;
   const email = typeof body?.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
-  const slug = typeof body?.quiz === "string" ? body.quiz : "";
-  const resultId = typeof body?.result === "string" ? body.result : "";
   const newsletter = body?.newsletter === true;
 
   if (!EMAIL.test(email)) return NextResponse.json({ error: "Please check your email address." }, { status: 400 });
-  if (!isFunnelSlug(slug)) return NextResponse.json({ error: "Unknown quiz." }, { status: 400 });
-  const quiz = funnelQuiz(slug)!;
-  const result = quiz.results.find((r) => r.id === resultId);
-  if (!result) return NextResponse.json({ error: "Unknown result." }, { status: 400 });
+  const content = buildResultMail(body ?? {});
+  if (!content) return NextResponse.json({ error: "Unknown quiz or result." }, { status: 400 });
+  const slug = content.slug;
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (await overLimit(`email-result:${hash(email)}`, `email-ip:${hash(ip)}`)) {
@@ -81,7 +82,7 @@ export async function POST(req: NextRequest) {
   const unsubscribeUrl = onList
     ? `https://www.oopscupid.com/api/email/unsubscribe?t=${encodeURIComponent(signEmailToken("unsubscribe", email))}`
     : undefined;
-  const mail = resultEmail({ quiz, result, slug, unsubscribeUrl });
+  const mail = resultEmail(content, { unsubscribeUrl, buyToken: content.offer ? signEmailToken("buy", email) : undefined });
   // RFC 8058 one-click unsubscribe: Gmail and Apple Mail show their own button for it.
   const headers = unsubscribeUrl ? { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined;
   const ok = await sendEmail({ to: email, ...mail, headers });

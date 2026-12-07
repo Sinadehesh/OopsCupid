@@ -3,6 +3,8 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { CheckoutItem, ExtraSection, FaqItem, Playbook, QuizDefinition, QuizOption, QuizResult, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { breakdownOf, fill, freeSampleOf, receiptOf, scoreOf, type Answers, type Breakdown, type Score } from "@/lib/funnel/scoring";
+import { EmailModal, emailGiven, emailSkipped, markEmailSkipped } from "@/components/email/EmailPopup";
+import { inUkOrEu } from "@/lib/ukEu";
 
 /** Fill {A} {B} {C} {total} from the per-dimension counts (summed). */
 function fillCounts(template: string, breakdown: Breakdown, total: number) {
@@ -128,19 +130,6 @@ async function copyText(text: string) {
     t.select();
     document.execCommand("copy");
     t.remove();
-  }
-}
-
-/** UK/EU buyers must expressly agree to instant access (and losing the 14-day cancellation right). */
-const EU_TZ =
-  /^(Europe|Arctic)\/|^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)$|^Asia\/(Nicosia|Famagusta)$|^Indian\/(Reunion|Mayotte)$|^America\/(Guadeloupe|Martinique|Cayenne|Marigot|St_Barthelemy)$|^(UTC|GMT|Etc\/.+|WET|CET|MET|EET|GB|GB-Eire|Eire|Iceland|Portugal|Poland)$/;
-function inUkOrEu() {
-  // Unknown or privacy-masked time zones count as EU, like the site's consent banner.
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-    return !tz || EU_TZ.test(tz);
-  } catch {
-    return true;
   }
 }
 
@@ -274,7 +263,8 @@ function Engine({
   const closeEmail = (sent: boolean) => {
     setEmailOpen(false);
     setJustFinished(false);
-    if (!sent) {
+    if (sent) setEmailSent(true);
+    else {
       markEmailSkipped();
       track("email_skip", { quiz_id: quiz.id });
     }
@@ -366,11 +356,13 @@ function Engine({
       {showFaq && quiz.faq && quiz.faq.length > 0 && stage !== "questions" && stage !== "analysing" && <Faq items={quiz.faq} />}
       {emailOpen && onEmailCapture && stage === "result" && (
         <EmailModal
-          quiz={quiz}
-          result={scoreOf(quiz, answers).result}
-          onEmailCapture={onEmailCapture}
+          heading={`${quiz.shareMode === "about-friend" ? "Her" : "Your"} result is ready 🎉`}
           askConsent={inUkOrEu()}
-          onSent={() => setEmailSent(true)}
+          onPrompt={() => track("email_prompt", { quiz_id: quiz.id })}
+          onSubmit={async (email, newsletter) => {
+            await onEmailCapture(email, { newsletter, resultId: scoreOf(quiz, answers).result.id, quizId: quiz.id });
+            track("email_optin", { quiz_id: quiz.id, newsletter });
+          }}
           onClose={closeEmail}
         />
       )}
@@ -838,197 +830,6 @@ function ShareButtons({ quiz, result, score, url, text }: { quiz: QuizDefinition
       <button type="button" onClick={shareTextOnly} className={`w-full rounded-xl bg-white px-4 py-3 font-black ${pressable}`}>
         {state === "copied" ? "Copied! Paste it in the group chat 💅" : "📋 Copy for the group chat"}
       </button>
-    </div>
-  );
-}
-
-/* --------------------------------------------------------- email pop-up */
-
-const EMAIL_GIVEN = "oc:email-given";
-const EMAIL_SKIPPED = "oc:email-skipped";
-/** She already gave her email on this device: don't pop up again. */
-function emailGiven() {
-  try {
-    return localStorage.getItem(EMAIL_GIVEN) === "1";
-  } catch {
-    return false;
-  }
-}
-/** She said no thanks during this visit: don't ask again until she comes back. */
-function emailSkipped() {
-  try {
-    return sessionStorage.getItem(EMAIL_SKIPPED) === "1";
-  } catch {
-    return false;
-  }
-}
-function markEmailSkipped() {
-  try {
-    sessionStorage.setItem(EMAIL_SKIPPED, "1");
-  } catch {
-    /* private mode: it just asks again next time */
-  }
-}
-
-/**
- * One field, one button. Outside the UK/EU, sending it also joins the list (said
- * plainly under the button, one-tap unsubscribe in every email). In the UK/EU the
- * list is a separate unticked box, because consent there has to be its own choice.
- * "No thanks" is always on screen: the result is free either way.
- */
-function EmailModal({
-  quiz,
-  result,
-  onEmailCapture,
-  askConsent,
-  onSent,
-  onClose,
-}: {
-  quiz: QuizDefinition;
-  result: QuizResult;
-  onEmailCapture: NonNullable<QuizEngineProps["onEmailCapture"]>;
-  askConsent: boolean;
-  onSent: () => void;
-  onClose: (sent: boolean) => void;
-}) {
-  const track = useTrack();
-  const [email, setEmail] = useState("");
-  const [list, setList] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const sentRef = useRef(false);
-  const aboutFriend = quiz.shareMode === "about-friend";
-
-  useEffect(() => {
-    track("email_prompt", { quiz_id: quiz.id });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Set up once: the host re-renders (e.g. when her purchases load) must not
-  // move the cursor or flicker the scroll lock while she types.
-  const closeRef = useRef(onClose);
-  useEffect(() => {
-    closeRef.current = onClose;
-  });
-  useEffect(() => {
-    inputRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current(sentRef.current);
-    window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, []);
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setError("Please check your email address.");
-      return;
-    }
-    const newsletter = askConsent ? list : true;
-    setBusy(true);
-    setError("");
-    try {
-      await onEmailCapture(email.trim(), { newsletter, resultId: result.id, quizId: quiz.id });
-      track("email_optin", { quiz_id: quiz.id, newsletter });
-      try {
-        localStorage.setItem(EMAIL_GIVEN, "1");
-      } catch {
-        /* fine */
-      }
-      sentRef.current = true;
-      setSent(true);
-      onSent();
-      setTimeout(() => closeRef.current(true), 1800);
-    } catch (err) {
-      setError(err instanceof Error && err.message ? err.message : "We couldn't send it just now. Please try again in a minute.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1A1033]/60 p-0 sm:items-center sm:p-4 print:hidden" onClick={() => onClose(sentRef.current)}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="email-title"
-        onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border-[2.5px] border-[#1A1033] bg-white p-6 text-[#1A1033] shadow-[4px_4px_0_#1A1033] sm:rounded-2xl"
-      >
-        <div className="flex items-start justify-between gap-4">
-          <h3 id="email-title" className="text-2xl font-black leading-tight">
-            {sent ? "Sent ✓" : `${aboutFriend ? "Her" : "Your"} result is ready 🎉`}
-          </h3>
-          <button
-            type="button"
-            onClick={() => onClose(sentRef.current)}
-            aria-label="Close"
-            className="h-9 w-9 shrink-0 rounded-lg border-2 border-[#1A1033] text-lg font-black"
-          >
-            ×
-          </button>
-        </div>
-        {sent ? (
-          <p role="status" className="mt-3 font-semibold">
-            It&apos;s on its way to your inbox (check spam just in case). Here&apos;s your result 👇
-          </p>
-        ) : (
-          <form onSubmit={submit} noValidate>
-            <p className="mt-2 font-semibold">
-              {askConsent ? "Want a copy in your inbox? It takes 5 seconds." : "Want a copy in your inbox? Plus a new quiz like this about once a week."}
-            </p>
-            <label htmlFor="popup-email" className="sr-only">
-              Your email
-            </label>
-            <input
-              ref={inputRef}
-              id="popup-email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              enterKeyHint="send"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@email.com"
-              className="mt-4 w-full rounded-xl border-[2.5px] border-[#1A1033] px-4 py-3 text-lg"
-            />
-            {askConsent && (
-              <label className="mt-3 flex items-start gap-2 text-sm">
-                <input type="checkbox" checked={list} onChange={(e) => setList(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#1A1033]" />
-                <span>Also send me new quizzes and the occasional offer (max 1 a week)</span>
-              </label>
-            )}
-            <button
-              type="submit"
-              disabled={busy}
-              aria-busy={busy}
-              className={`mt-4 w-full rounded-xl bg-[#FF4FA3] px-4 py-3 text-lg font-black text-white disabled:opacity-70 ${pressable}`}
-            >
-              {busy ? "Sending…" : "Send me my result 💌"}
-            </button>
-            {error && (
-              <p role="alert" className="mt-3 rounded-lg bg-[#FFF8EC] px-3 py-2 text-sm font-semibold">
-                {error}
-              </p>
-            )}
-            <p className="mt-3 text-xs opacity-70">
-              {askConsent ? "We only use your email for what you choose here." : "You'll also get new quizzes and the odd offer, max 1 a week. Unsubscribe in one tap."}{" "}
-              <a href="/privacy" className="underline">
-                Privacy
-              </a>
-            </p>
-            <button type="button" onClick={() => onClose(false)} className="mt-4 block w-full text-center text-sm font-bold underline underline-offset-4">
-              No thanks, just show my result
-            </button>
-          </form>
-        )}
-      </div>
     </div>
   );
 }

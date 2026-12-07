@@ -353,8 +353,25 @@ therapist friend?", "Is my FWB catching feelings?".
   Resend). From: "OopsCupid <hello@oopscupid.com>". Key: RESEND_API_KEY in
   Vercel only (the owner adds it; never in chat or code). Replies to hello@
   don't reach anyone yet: set up Cloudflare Email Routing to forward them.
-- The email pop-up on the 5 funnel quizzes (QuizEngine EmailModal, switched on
-  by /api/email/status when the key exists). It opens 0.7 s after a result she
+- The email pop-up is on EVERY test (Dec 7): the 5 funnel quizzes, the 39
+  40-second checklists, the 6 which-type quizzes and the 15 long tests.
+  Shared code: components/email/EmailPopup.tsx (EmailModal + ResultEmail
+  drop-in). Funnel: QuizEngine opens it. Checklists: TickPicker. Type quizzes:
+  TypeQuiz. Long tests: QuizWidget (8 tests) and each other engine's free
+  result component (manipulation, gaslighting, attract-toxic, sabotage,
+  bad-guys, toxic-friend, friends-bad). The old under-the-result form
+  (EmailResultOffer, which only saved to /api/leads) is gone. Auto-opens at
+  most once per quiz a day per device.
+- What the email says: lib/email/content.ts builds it from our own data
+  (funnel result, checklist verdict by count, type profile). Long tests send
+  only a short plain result name, checked by cleanTitle() (no links, no @).
+  Design: lib/email/resultEmail.ts (table layout, inline styles).
+- The buy button in every email: /api/email/buy?k=funnel|report&q=<slug>&t=
+  <signed buy token> makes a Stripe Checkout Session when tapped (breakdown
+  €9.99 on funnel quizzes, the €19.99 report elsewhere) with her email filled
+  in, and 303s to Stripe. Same metadata as /api/checkout plus source=email.
+  Anything wrong goes back to the quiz page.
+- Original funnel note: switched on by /api/email/status when the key exists. It opens 0.7 s after a result she
   has just finished appears, over the result, with one field and one button and
   an always-visible "No thanks, just show my result". Not again on this device
   once she gave an email (localStorage oc:email-given), not again this visit

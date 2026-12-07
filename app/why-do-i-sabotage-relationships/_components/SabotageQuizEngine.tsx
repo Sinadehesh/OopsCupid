@@ -5,7 +5,6 @@ import { sabotageQuestions } from "@/lib/psychometrics/sabotage/questions";
 import { calculateSabotageScore } from "@/lib/psychometrics/sabotage/scoring";
 import SabotageReport from "./SabotageReport";
 import { Bomb, Mail, ArrowRight, Loader2, ShieldCheck } from "lucide-react";
-import EmailResultOffer from "@/components/features/EmailResultOffer";
 
 type Stage = "quiz" | "result";
 
@@ -13,11 +12,6 @@ export default function SabotageQuizEngine() {
   const [stage, setStage] = useState<Stage>("quiz");
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
-  const [email, setEmail] = useState("");
-  const [agreed, setAgreed] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
-  const [emailSaved, setEmailSaved] = useState(false);
-  const [emailError, setEmailError] = useState<string | null>(null);
   const [result, setResult] = useState<any>(null);
 
   // ── answer a question ────────────────────────────────────────────────────
@@ -45,43 +39,11 @@ export default function SabotageQuizEngine() {
     setStage("result");
   };
 
-  // ── optional email, asked under the result ───────────────────────────────
-  const handleOptionalEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = email.trim().toLowerCase();
-    if (!trimmed || !agreed) return;
-    setIsSaving(true);
-    setEmailError(null);
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: trimmed, quizType: "sabotage", rawAnswers: answers }),
-      });
-      if (!response.ok) throw new Error("Lead save failed");
-      setEmailSaved(true);
-    } catch (_) {
-      setEmailError("We couldn't add you to the list. Please try again.");
-    }
-    setIsSaving(false);
-  };
-
   // ── RESULT ───────────────────────────────────────────────────────────────
   if (stage === "result" && result) {
     return (
       <>
         <SabotageReport result={result} />
-        <EmailResultOffer
-          className="px-6 pb-16"
-          onSubmit={handleOptionalEmail}
-          email={email}
-          setEmail={setEmail}
-          agreed={agreed}
-          setAgreed={setAgreed}
-          saving={isSaving}
-          saved={emailSaved}
-          error={emailError}
-        />
       </>
     );
   }

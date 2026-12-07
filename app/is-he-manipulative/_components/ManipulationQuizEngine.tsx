@@ -3,7 +3,6 @@ import { GameQuestion, GameLoading, GameStart } from "@/components/quiz/GameQuiz
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import ManipulationFreeResult from "./ManipulationFreeResult";
-import EmailResultOffer from "@/components/features/EmailResultOffer";
 import { ShieldAlert, ArrowRight, Zap, Lock, AlertTriangle } from "lucide-react";
 
 import { MANIPULATION_QUESTIONS } from "@/lib/psychometrics/manipulation/questions";
@@ -58,10 +57,6 @@ export default function ManipulationQuizEngine() {
   
   const [step, setStep] = useState<"quiz" | "email" | "result">("quiz");
   const [email, setEmail] = useState("");
-  const [agreed, setAgreed] = useState(false);
-  const [savingEmail, setSavingEmail] = useState(false);
-  const [emailSaved, setEmailSaved] = useState(false);
-  const [emailError, setEmailError] = useState<string | null>(null);
 
   // INDESTRUCTIBLE LOCAL SCORING ENGINE
   const executeLocalScoring = (rawAnswers: Record<string, number>) => {
@@ -133,25 +128,6 @@ export default function ManipulationQuizEngine() {
     }
   };
 
-  const handleOptionalEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !agreed) return;
-    setSavingEmail(true);
-    setEmailError(null);
-    try {
-      const response = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, quizType: "manipulation", rawAnswers: answers, profile: result })
-      });
-      if (!response.ok) throw new Error("Lead save failed");
-      setEmailSaved(true);
-    } catch (err) {
-      setEmailError("We couldn't add you to the list. Please try again.");
-    }
-    setSavingEmail(false);
-  };
-
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
@@ -213,17 +189,6 @@ export default function ManipulationQuizEngine() {
   if (step === "result" && result) return (
     <>
       <ManipulationFreeResult rawAnswers={answers} onUnlock={handleUnlock} isGenerating={isGenerating} />
-      <EmailResultOffer
-        className="px-6 pb-16"
-        onSubmit={handleOptionalEmail}
-        email={email}
-        setEmail={setEmail}
-        agreed={agreed}
-        setAgreed={setAgreed}
-        saving={savingEmail}
-        saved={emailSaved}
-        error={emailError}
-      />
     </>
   );
 

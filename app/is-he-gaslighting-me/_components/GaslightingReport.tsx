@@ -5,6 +5,7 @@ import ServerDossier from "@/components/report/premium/ServerDossier";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import { ResultEmail } from "@/components/email/EmailPopup";
 
 export default function GaslightingReport({ result }: { result: any }) {
   const { granted: isPremiumUnlocked } = usePremiumAccess();
@@ -32,6 +33,7 @@ export default function GaslightingReport({ result }: { result: any }) {
           </div>
           <h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Stop Doubting Yourself.</h2>
           <h3 className="text-2xl md:text-3xl font-bold text-indigo-300 mb-6">{result.levelData.title}</h3>
+          <ResultEmail subject={{ kind: "test", quiz: "is-he-gaslighting-me", title: result.levelData.title }} className="-mt-2 mb-6 text-white" />
           <p className="text-xl md:text-2xl italic text-indigo-200 font-medium mb-8 leading-snug">
             &quot;{result.levelData.subtitle.split("|")[1]?.trim() || result.levelData.subtitle}&quot;
           </p>

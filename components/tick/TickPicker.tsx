@@ -14,6 +14,7 @@ import ProgramOffer from "@/components/program/ProgramOffer";
 import MoreQuickTests from "./MoreQuickTests";
 import NextUp from "./NextUp";
 import QuickRead, { loadPending, savePending } from "./QuickRead";
+import { ResultEmail } from "@/components/email/EmailPopup";
 import { tickGame, type Tier } from "@/lib/quizzes/tickGames";
 import { BingoBoard, completedLines } from "./games/Bingo";
 import { ReceiptShelf, Receipt } from "./games/Receipt";
@@ -156,6 +157,8 @@ export default function TickPicker({ slug }: { slug: string }) {
             </div>
             <p className="text-[17px] font-bold leading-relaxed text-white/95">{result.verdict}</p>
           </div>
+
+          <ResultEmail subject={{ kind: "tick", quiz: slug, count: result.count }} className="-mt-3 mb-8 text-[#1A1033]" />
 
           {result.support && (
             <div className={`rounded-2xl bg-[#FFE68A] p-5 mb-8 flex gap-3.5 ${stickerStatic}`}>

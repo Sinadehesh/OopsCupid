@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { BAD_GUYS_QUESTIONS } from "../_data/questions";
 import { calculateBadGuysScore } from "../_lib/scoring";
 import FreeResult from "./FreeResult";
-import EmailResultOffer from "@/components/features/EmailResultOffer";
 import { ShieldAlert, ArrowRight, Zap, Lock } from "lucide-react";
 
 export default function QuizEngine() {
@@ -21,9 +20,6 @@ export default function QuizEngine() {
   const [step, setStep] = useState<"quiz" | "email" | "result">("quiz");
   const [email, setEmail] = useState("");
   const [isSubmittingEmail, setIsSubmittingEmail] = useState(false);
-  const [agreed, setAgreed] = useState(false);
-  const [emailSaved, setEmailSaved] = useState(false);
-  const [emailError, setEmailError] = useState<string | null>(null);
 
   const handleStart = () => setStarted(true);
 
@@ -56,26 +52,6 @@ export default function QuizEngine() {
         setStep("result"); // No email wall: see ManipulationQuizEngine for why.
       }, 1500);
     }
-  };
-
-  const handleOptionalEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !agreed) return;
-    setIsSubmittingEmail(true);
-    setEmailError(null);
-    try {
-      const response = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, quizType: "toxic-attraction", rawAnswers: answers, profile: result })
-      });
-      if (!response.ok) throw new Error("Lead save failed");
-      setEmailSaved(true);
-    } catch (error) {
-      console.error("Failed to save lead", error);
-      setEmailError("We couldn't add you to the list. Please try again.");
-    }
-    setIsSubmittingEmail(false);
   };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
@@ -160,17 +136,6 @@ export default function QuizEngine() {
     return (
       <>
         <FreeResult data={result} onUnlock={handleUnlock} isGenerating={isGenerating} />
-        <EmailResultOffer
-          className="px-6 pb-16"
-          onSubmit={handleOptionalEmail}
-          email={email}
-          setEmail={setEmail}
-          agreed={agreed}
-          setAgreed={setAgreed}
-          saving={isSubmittingEmail}
-          saved={emailSaved}
-          error={emailError}
-        />
       </>
     );
   }
