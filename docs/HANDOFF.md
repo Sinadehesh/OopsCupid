@@ -331,3 +331,18 @@ FunnelCount as why_fun / why_bugging / why_decide / why_send per quiz and
 source. Read with the query in the component's header. Use it to decide what
 each quiz should sell: "for fun" quizzes need a cheaper, playful paid thing
 (or none); "bugging" and "decide" quizzes are where reports sell.
+
+## Is he a mama's boy? (Dec 7)
+
+`/is-he-a-mamas-boy` is now the 12-question funnel format (the format of all
+four pages that get the site's Google clicks), replacing the 40-second tap
+test at the same URL, which ranked around position 8. Two patterns scored
+separately: mom comes first (A) and still looked after (B); closeness itself
+never counts. Results: mom-first, looked-after, both, close. US spelling like
+the other funnel quizzes. €9.99 "The Mom-or-Me Scorecard" (one 7-day plan per
+result, an 8-line decoder, a 10-question Day-7 check, one tool per result) and
+the €8.99 "That's Just How She Is" script pack (12 scripts + 3 lines for him).
+Files: lib/funnel/quizzes/mamas-boy*.ts, tests/funnel/mamas-boy.test.ts.
+Next candidates in the same format, by Search Console demand at page-1/2
+positions: "Am I a pick-me?" (self version of the top page), "Am I the
+therapist friend?", "Is my FWB catching feelings?".

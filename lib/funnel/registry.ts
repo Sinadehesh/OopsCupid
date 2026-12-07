@@ -3,6 +3,7 @@ import { boyfriendDumbQuiz } from "./quizzes/boyfriend-dumb";
 import { girlfriendDumbQuiz } from "./quizzes/girlfriend-dumb";
 import { pickMeQuiz } from "./quizzes/pick-me";
 import { avoidantQuiz } from "./quizzes/avoidant";
+import { mamasBoyQuiz } from "./quizzes/mamas-boy";
 
 /**
  * The 12-question funnel quizzes, keyed by the live URL slug they replaced.
@@ -18,6 +19,7 @@ export const FUNNEL_QUIZZES: Record<string, QuizDefinition> = {
   "is-my-girlfriend-dumb": girlfriendDumbQuiz,
   "is-my-friend-a-pick-me": pickMeQuiz,
   "is-he-avoidant": avoidantQuiz,
+  "is-he-a-mamas-boy": mamasBoyQuiz,
 };
 
 export function funnelQuiz(slug: string): QuizDefinition | undefined {

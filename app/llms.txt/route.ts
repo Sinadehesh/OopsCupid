@@ -50,6 +50,7 @@ const ANSWERS: [string, string][] = [
   ["Is my friend toxic?", "toxic-friend-test"],
   ["Are my friends using me?", "are-your-friends-using-you"],
   ["Is my friend a pick-me?", "is-my-friend-a-pick-me"],
+  ["Is he a mama's boy, or just close to his mom?", "is-he-a-mamas-boy"],
   ["Is my boyfriend stupid, or playing dumb to get out of chores? (playful)", "is-my-boyfriend-stupid"],
   ["Is my girlfriend dumb, or just chaotic? (playful)", "is-my-girlfriend-dumb"],
   ["What are the red flags in a relationship?", "relationship-red-flags"],

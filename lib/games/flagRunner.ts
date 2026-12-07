@@ -155,7 +155,7 @@ export const LEVELS: RunnerLevel[] = [
       P("Mum's opinion is just an opinion", "He hears her, then decides himself.", "\"Mum thinks you're wrong for me\"", "Outsourcing his feelings to his mum."),
     ],
     guides: ["clueless-or-careless", "red-flag-field-guide"],
-    test: { href: "/is-he-a-mamas-boy", label: "The Mummy Receipt" },
+    test: { href: "/is-he-a-mamas-boy", label: "Is he a mama's boy?" },
   },
   {
     id: "his-phone",
@@ -310,7 +310,7 @@ export const LEVELS: RunnerLevel[] = [
       P("Defends your job at dinner", "Backing you in public is love.", "Laughs when they mock you", "Laughing along is picking a side."),
     ],
     guides: ["clueless-or-careless", "red-flag-field-guide"],
-    test: { href: "/is-he-a-mamas-boy", label: "The Mummy Receipt" },
+    test: { href: "/is-he-a-mamas-boy", label: "Is he a mama's boy?" },
   },
   {
     id: "the-proposal",

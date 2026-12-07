@@ -3,6 +3,7 @@ import type { FunnelSlug } from "./slugs";
 import { makeCanOrWontProducts } from "./quizzes/can-or-wont-products";
 import { pickMePlaybooks, clapbackScriptPack } from "./quizzes/pick-me-products";
 import { avoidantPlaybooks, noChaseScriptPack } from "./quizzes/avoidant-products";
+import { mamasBoyPlaybooks, mumScriptPack } from "./quizzes/mamas-boy-products";
 import { funnelQuiz } from "./registry";
 
 /**
@@ -22,6 +23,7 @@ export const PAID: Record<FunnelSlug, { playbooks: Record<string, Playbook>; scr
   "is-my-girlfriend-dumb": girlfriend,
   "is-my-friend-a-pick-me": { playbooks: pickMePlaybooks, scriptPack: clapbackScriptPack },
   "is-he-avoidant": { playbooks: avoidantPlaybooks, scriptPack: noChaseScriptPack },
+  "is-he-a-mamas-boy": { playbooks: mamasBoyPlaybooks, scriptPack: mumScriptPack },
 };
 
 /**
