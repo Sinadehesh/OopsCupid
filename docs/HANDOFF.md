@@ -366,3 +366,9 @@ therapist friend?", "Is my FWB catching feelings?".
   the unsubscribe link and a List-Unsubscribe header.
 - Read the list: SELECT count(*) FILTER (WHERE "marketingConsent" AND
   "unsubscribedAt" IS NULL) AS subscribed, count(*) AS all_emails FROM "Lead";
+  Leave out the test row 'delivered@resend.dev' (Resend's test inbox) when
+  counting real people.
+- Live since Dec 7: RESEND_API_KEY (send-only key, Production, Sensitive) is
+  a plain Vercel environment variable. A Vercel "connector" does NOT work: the
+  code reads process.env only. /api/email/status returned enabled:true and a
+  real send to delivered@resend.dev returned ok and saved the Lead row.
