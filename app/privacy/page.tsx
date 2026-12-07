@@ -33,12 +33,12 @@ export default function PrivacyPage() {
             <li><strong>Quiz and assessment responses:</strong> Answers you submit through our tools and quizzes.</li>
             <li><strong>Content you upload:</strong> For features like chat analysis, any text you paste or upload voluntarily.</li>
             <li>
-              <strong>Your email address, if you ask us to email you your result:</strong> we send that one email with your
-              result, and store your address with the name of the quiz. We don&apos;t store your answers with it. If you also
-              tick &quot;send me new quizzes and the occasional offer&quot;, the email contains a confirm button, and you only
-              join the list if you tap it. List emails come at most once a week, and every one has an unsubscribe link that
-              works with one tap. Emails are sent through Resend (Resend, Inc., USA), which processes your address only to
-              deliver them.
+              <strong>Your email address, if you give it after a quiz:</strong> we email you your result and store your
+              address with the name of the quiz. We don&apos;t store your answers with it. Giving it also adds you to our list
+              for new quizzes and the occasional offer, as the form says under the button; in the UK and EU you join the list
+              only if you tick its box. List emails come at most once a week, and every one has an unsubscribe link that works
+              with one tap. Emails are sent through Resend (Resend, Inc., USA), which processes your address only to deliver
+              them.
             </li>
           </ul>
           <h3>2.2 Information Collected Automatically</h3>

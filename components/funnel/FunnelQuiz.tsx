@@ -10,6 +10,8 @@ import { currentVia } from "@/lib/creators";
 import {
   trackCheckoutClick,
   trackCheckoutOpen,
+  trackEmailPrompt,
+  trackEmailSkip,
   trackEmailSubmit,
   trackPaywallView,
   trackQuizComplete,
@@ -36,7 +38,7 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
   const [owned, setOwned] = useState<string[]>([]);
   const [content, setContent] = useState<{ playbooks?: Record<string, Playbook> | null; scriptPack?: ScriptPack | null }>();
   const [pending, setPending] = useState(false);
-  // "Email me my result" shows only once the site can send (RESEND_API_KEY set in Vercel).
+  // The email pop-up shows only once the site can send (RESEND_API_KEY set in Vercel).
   const [emailOn, setEmailOn] = useState(false);
 
   useEffect(() => {
@@ -142,6 +144,8 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       else if (event === "paywall_view") trackPaywallView(slug, result);
       else if (event === "checkout_open") trackCheckoutOpen(slug, String(p.item_id ?? ""));
       else if (event === "email_optin") trackEmailSubmit(slug);
+      else if (event === "email_prompt") trackEmailPrompt(slug);
+      else if (event === "email_skip") trackEmailSkip(slug);
       else if (event === "share_success" || (event === "share_click" && p.method === "text")) trackShare(slug, String(p.method ?? "image"));
     },
     [slug, quiz.questions.length]

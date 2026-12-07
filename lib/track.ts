@@ -64,6 +64,10 @@ export const trackQuizComplete = (quiz: string, questions: number) => {
 /** Email captured. The gap between complete and this is the gate's cost. */
 export const trackEmailSubmit = (quiz: string) => send("email_submit", { quiz });
 
+/** The email pop-up appeared, and was closed without sending. Submit rate = email_submit / email_prompt. */
+export const trackEmailPrompt = (quiz: string) => send("email_prompt", { quiz });
+export const trackEmailSkip = (quiz: string) => send("email_skip", { quiz });
+
 /** The free result rendered. */
 export const trackResultView = (quiz: string, band: string) =>
   send("result_view", { quiz, band });

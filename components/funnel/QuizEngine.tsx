@@ -156,7 +156,12 @@ export interface QuizEngineProps {
   shareUrl?: string;
   /** Refund promise shown under the buy button. Only pass it if you will honour it. */
   guarantee?: string;
-  /** Show "Email me my result" (never gates the result). Store only the email + result id, not answers. */
+  /**
+   * Turns on the email pop-up: it opens over a freshly finished result (skippable, never
+   * gates it), and a small "Email me my result" link stays in the result card.
+   * newsletter = she joins the list (outside the UK/EU that is what the pop-up offers;
+   * inside, it is her own unticked box). Store only the email + result id, not answers.
+   */
   onEmailCapture?: (email: string, opts: { newsletter: boolean; resultId: string; quizId: string }) => void | Promise<void>;
   /** Instant-access consent checkbox at checkout: "auto" = UK/EU time zones only (default). */
   consent?: "auto" | "always" | "never";
@@ -251,6 +256,29 @@ function Engine({
   const [seed, setSeed] = useState(1);
   const [index, setIndex] = useState(0);
   const [checkoutOpen, setCheckoutOpen] = useState<false | "unlock" | "scripts">(false);
+  // The email pop-up opens once, when a result she has just finished appears (not when
+  // an old result is restored, e.g. coming back from Stripe).
+  const [justFinished, setJustFinished] = useState(false);
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
+
+  useEffect(() => {
+    if (stage !== "result" || !justFinished || !onEmailCapture) return;
+    if (emailGiven() || emailSkipped()) return;
+    // A short beat so the result appears first and shows behind the pop-up.
+    const t = setTimeout(() => setEmailOpen(true), 700);
+    return () => clearTimeout(t);
+  }, [stage, justFinished, onEmailCapture]);
+
+  const openEmail = () => setEmailOpen(true);
+  const closeEmail = (sent: boolean) => {
+    setEmailOpen(false);
+    setJustFinished(false);
+    if (!sent) {
+      markEmailSkipped();
+      track("email_skip", { quiz_id: quiz.id });
+    }
+  };
 
   // Restore a finished or half-finished quiz (e.g. coming back from checkout).
   useEffect(() => {
@@ -288,6 +316,7 @@ function Engine({
       if (index + 1 === Math.ceil(quiz.questions.length / 2)) track("quiz_progress", { quiz_id: quiz.id, step: index + 1 });
     } else {
       setStage("analysing");
+      setJustFinished(true);
       track("quiz_complete", { quiz_id: quiz.id, questions: quiz.questions.length });
     }
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
@@ -300,6 +329,7 @@ function Engine({
 
   const retake = () => {
     save(storageKey, null);
+    setJustFinished(false);
     setAnswers({});
     setIndex(0);
     setStage("intro");
@@ -325,7 +355,8 @@ function Engine({
           contentPending={contentPending}
           shareUrl={shareUrl}
           guarantee={guarantee}
-          onEmailCapture={onEmailCapture}
+          onEmail={onEmailCapture && !emailSent ? openEmail : undefined}
+          emailSent={emailSent}
           onBuy={() => setCheckoutOpen("unlock")}
           onBuyScripts={() => setCheckoutOpen("scripts")}
           onRetake={retake}
@@ -333,6 +364,16 @@ function Engine({
       )}
       {stage === "result" && afterResult && <div className="mt-7 print:hidden">{afterResult}</div>}
       {showFaq && quiz.faq && quiz.faq.length > 0 && stage !== "questions" && stage !== "analysing" && <Faq items={quiz.faq} />}
+      {emailOpen && onEmailCapture && stage === "result" && (
+        <EmailModal
+          quiz={quiz}
+          result={scoreOf(quiz, answers).result}
+          onEmailCapture={onEmailCapture}
+          askConsent={inUkOrEu()}
+          onSent={() => setEmailSent(true)}
+          onClose={closeEmail}
+        />
+      )}
       {checkoutOpen && (
         <CheckoutModal
           quiz={quiz}
@@ -485,7 +526,8 @@ function Result({
   contentPending,
   shareUrl,
   guarantee,
-  onEmailCapture,
+  onEmail,
+  emailSent,
   onBuy,
   onBuyScripts,
   onRetake,
@@ -500,7 +542,9 @@ function Result({
   contentPending: boolean;
   shareUrl?: string;
   guarantee?: string;
-  onEmailCapture?: QuizEngineProps["onEmailCapture"];
+  /** Opens the email pop-up again (for anyone who skipped it). */
+  onEmail?: () => void;
+  emailSent: boolean;
   onBuy: () => void;
   onBuyScripts: () => void;
   onRetake: () => void;
@@ -545,6 +589,17 @@ function Result({
             </p>
           )}
           <ShareButtons quiz={quiz} result={result} score={score} url={url} text={shareText} />
+          {emailSent ? (
+            <p role="status" className="mt-4 text-center text-sm font-black print:hidden">
+              📩 Sent to your inbox ✓
+            </p>
+          ) : (
+            onEmail && (
+              <button type="button" onClick={onEmail} className="mt-4 block w-full text-center text-sm font-black underline underline-offset-4 print:hidden">
+                📩 Email me my result
+              </button>
+            )
+          )}
         </div>
       </section>
 
@@ -583,7 +638,6 @@ function Result({
       )}
 
       <div id="after-result" className="space-y-4 print:hidden">
-        {onEmailCapture && <EmailCapture quiz={quiz} result={result} onEmailCapture={onEmailCapture} />}
         {quiz.related && (
           <a
             href={quiz.related.href}
@@ -788,78 +842,194 @@ function ShareButtons({ quiz, result, score, url, text }: { quiz: QuizDefinition
   );
 }
 
-/* --------------------------------------------------------- email capture */
+/* --------------------------------------------------------- email pop-up */
 
-function EmailCapture({
+const EMAIL_GIVEN = "oc:email-given";
+const EMAIL_SKIPPED = "oc:email-skipped";
+/** She already gave her email on this device: don't pop up again. */
+function emailGiven() {
+  try {
+    return localStorage.getItem(EMAIL_GIVEN) === "1";
+  } catch {
+    return false;
+  }
+}
+/** She said no thanks during this visit: don't ask again until she comes back. */
+function emailSkipped() {
+  try {
+    return sessionStorage.getItem(EMAIL_SKIPPED) === "1";
+  } catch {
+    return false;
+  }
+}
+function markEmailSkipped() {
+  try {
+    sessionStorage.setItem(EMAIL_SKIPPED, "1");
+  } catch {
+    /* private mode: it just asks again next time */
+  }
+}
+
+/**
+ * One field, one button. Outside the UK/EU, sending it also joins the list (said
+ * plainly under the button, one-tap unsubscribe in every email). In the UK/EU the
+ * list is a separate unticked box, because consent there has to be its own choice.
+ * "No thanks" is always on screen: the result is free either way.
+ */
+function EmailModal({
   quiz,
   result,
   onEmailCapture,
+  askConsent,
+  onSent,
+  onClose,
 }: {
   quiz: QuizDefinition;
   result: QuizResult;
   onEmailCapture: NonNullable<QuizEngineProps["onEmailCapture"]>;
+  askConsent: boolean;
+  onSent: () => void;
+  onClose: (sent: boolean) => void;
 }) {
   const track = useTrack();
   const [email, setEmail] = useState("");
-  const [newsletter, setNewsletter] = useState(false);
-  const [sent, setSent] = useState<false | "result" | "both">(false);
+  const [list, setList] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const sentRef = useRef(false);
+  const aboutFriend = quiz.shareMode === "about-friend";
+
+  useEffect(() => {
+    track("email_prompt", { quiz_id: quiz.id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Set up once: the host re-renders (e.g. when her purchases load) must not
+  // move the cursor or flicker the scroll lock while she types.
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
+  useEffect(() => {
+    inputRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current(sentRef.current);
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
       setError("Please check your email address.");
       return;
     }
+    const newsletter = askConsent ? list : true;
     setBusy(true);
     setError("");
     try {
-      await onEmailCapture(email, { newsletter, resultId: result.id, quizId: quiz.id });
+      await onEmailCapture(email.trim(), { newsletter, resultId: result.id, quizId: quiz.id });
       track("email_optin", { quiz_id: quiz.id, newsletter });
-      setSent(newsletter ? "both" : "result");
+      try {
+        localStorage.setItem(EMAIL_GIVEN, "1");
+      } catch {
+        /* fine */
+      }
+      sentRef.current = true;
+      setSent(true);
+      onSent();
+      setTimeout(() => closeRef.current(true), 1800);
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "We couldn't send it just now. Please try again in a minute.");
     } finally {
       setBusy(false);
     }
   };
-  if (sent)
-    return (
-      <p role="status" className={`${card} bg-[#BFE8C6] p-4 font-black print:hidden`}>
-        Sent ✓ Your result is on its way. Check your inbox, and spam just in case.
-        {sent === "both" && " Tap the confirm button in it to join the list."}
-      </p>
-    );
+
   return (
-    <form onSubmit={submit} className={`${card} p-5 print:hidden`}>
-      <label htmlFor="result-email" className="block font-black">
-        Email me my result
-      </label>
-      <div className="mt-2 flex gap-2">
-        <input
-          id="result-email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@email.com"
-          className="min-w-0 flex-1 rounded-lg border-2 border-[#1A1033] px-3 py-2"
-        />
-        <button type="submit" disabled={busy} aria-busy={busy} className={`rounded-lg bg-[#FFE68A] px-3 py-2 font-black disabled:opacity-70 ${pressable}`}>
-          {busy ? "Sending…" : "Send"}
-        </button>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1A1033]/60 p-0 sm:items-center sm:p-4 print:hidden" onClick={() => onClose(sentRef.current)}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="email-title"
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-[92vh] max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border-[2.5px] border-[#1A1033] bg-white p-6 text-[#1A1033] shadow-[4px_4px_0_#1A1033] sm:rounded-2xl"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h3 id="email-title" className="text-2xl font-black leading-tight">
+            {sent ? "Sent ✓" : `${aboutFriend ? "Her" : "Your"} result is ready 🎉`}
+          </h3>
+          <button
+            type="button"
+            onClick={() => onClose(sentRef.current)}
+            aria-label="Close"
+            className="h-9 w-9 shrink-0 rounded-lg border-2 border-[#1A1033] text-lg font-black"
+          >
+            ×
+          </button>
+        </div>
+        {sent ? (
+          <p role="status" className="mt-3 font-semibold">
+            It&apos;s on its way to your inbox (check spam just in case). Here&apos;s your result 👇
+          </p>
+        ) : (
+          <form onSubmit={submit} noValidate>
+            <p className="mt-2 font-semibold">
+              {askConsent ? "Want a copy in your inbox? It takes 5 seconds." : "Want a copy in your inbox? Plus a new quiz like this about once a week."}
+            </p>
+            <label htmlFor="popup-email" className="sr-only">
+              Your email
+            </label>
+            <input
+              ref={inputRef}
+              id="popup-email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              enterKeyHint="send"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@email.com"
+              className="mt-4 w-full rounded-xl border-[2.5px] border-[#1A1033] px-4 py-3 text-lg"
+            />
+            {askConsent && (
+              <label className="mt-3 flex items-start gap-2 text-sm">
+                <input type="checkbox" checked={list} onChange={(e) => setList(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#1A1033]" />
+                <span>Also send me new quizzes and the occasional offer (max 1 a week)</span>
+              </label>
+            )}
+            <button
+              type="submit"
+              disabled={busy}
+              aria-busy={busy}
+              className={`mt-4 w-full rounded-xl bg-[#FF4FA3] px-4 py-3 text-lg font-black text-white disabled:opacity-70 ${pressable}`}
+            >
+              {busy ? "Sending…" : "Send me my result 💌"}
+            </button>
+            {error && (
+              <p role="alert" className="mt-3 rounded-lg bg-[#FFF8EC] px-3 py-2 text-sm font-semibold">
+                {error}
+              </p>
+            )}
+            <p className="mt-3 text-xs opacity-70">
+              {askConsent ? "We only use your email for what you choose here." : "You'll also get new quizzes and the odd offer, max 1 a week. Unsubscribe in one tap."}{" "}
+              <a href="/privacy" className="underline">
+                Privacy
+              </a>
+            </p>
+            <button type="button" onClick={() => onClose(false)} className="mt-4 block w-full text-center text-sm font-bold underline underline-offset-4">
+              No thanks, just show my result
+            </button>
+          </form>
+        )}
       </div>
-      <label className="mt-3 flex items-start gap-2 text-sm">
-        <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1A1033]" />
-        <span>Also send me new quizzes and the occasional offer (max 1 a week, unsubscribe anytime)</span>
-      </label>
-      {error && <p role="alert" className="mt-3 rounded-lg bg-[#FFF8EC] px-3 py-2 text-sm font-semibold">{error}</p>}
-      <p className="mt-3 text-xs opacity-60">
-        We only use your email for this, and for the list if you confirm. <a href="/privacy" className="underline">Privacy</a>
-      </p>
-    </form>
+    </div>
   );
 }
 

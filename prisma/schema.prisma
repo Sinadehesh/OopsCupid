@@ -16,7 +16,8 @@ model Lead {
   coachingClaimed Boolean  @default(false)
   createdAt       DateTime @default(now())
   premiumClicked  Boolean  @default(false)
-  /// Set only by the confirm link in the result email (double opt-in).
+  /// On the list. Single opt-in since Dec 7: set when she sends her email from the
+  /// quiz pop-up (outside the UK/EU) or ticks its box (UK/EU). confirmedAt = when she joined.
   marketingConsent Boolean  @default(false)
   confirmedAt      DateTime?
   unsubscribedAt   DateTime?

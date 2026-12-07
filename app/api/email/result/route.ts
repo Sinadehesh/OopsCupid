@@ -17,8 +17,10 @@ export const dynamic = "force-dynamic";
  * to 3 emails an hour per address and 10 per IP (stored as hashes in the
  * RestoreAttempt table), so nobody can flood someone else's inbox.
  *
- * Ticking "also send me new quizzes" does not add anyone to a list: it puts a
- * confirm button in the email, and only that button sets marketingConsent.
+ * Joining the list is single opt-in (owner's call, Dec 7): newsletter=true sets
+ * marketingConsent at once, no confirm step. Outside the UK/EU the pop-up says so
+ * under the button; in the UK/EU it is her own unticked box. Every email to
+ * someone on the list carries a one-tap unsubscribe link and header.
  */
 const PER_EMAIL = 3;
 const PER_IP = 10;
@@ -60,24 +62,29 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "That's a few emails in a row. Please try again in an hour." }, { status: 429 });
   }
 
-  let alreadySubscribed = false;
+  let onList = false;
   try {
+    // confirmedAt = when she joined the list (the column predates single opt-in).
+    const join = newsletter ? { marketingConsent: true, confirmedAt: new Date(), unsubscribedAt: null } : {};
     const lead = await prisma.lead.upsert({
       where: { email },
-      update: { quizType: slug },
-      create: { email, quizType: slug },
+      update: { quizType: slug, ...join },
+      create: { email, quizType: slug, ...join },
       select: { marketingConsent: true, unsubscribedAt: true },
     });
-    alreadySubscribed = lead.marketingConsent && !lead.unsubscribedAt;
+    onList = lead.marketingConsent && !lead.unsubscribedAt;
   } catch (e) {
     console.error("[email/result] could not save", e instanceof Error ? e.message : e);
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
 
-  const confirmUrl =
-    newsletter && !alreadySubscribed ? `https://www.oopscupid.com/api/email/confirm?t=${encodeURIComponent(signEmailToken("confirm", email))}` : undefined;
-  const mail = resultEmail({ quiz, result, slug, confirmUrl });
-  const ok = await sendEmail({ to: email, ...mail });
+  const unsubscribeUrl = onList
+    ? `https://www.oopscupid.com/api/email/unsubscribe?t=${encodeURIComponent(signEmailToken("unsubscribe", email))}`
+    : undefined;
+  const mail = resultEmail({ quiz, result, slug, unsubscribeUrl });
+  // RFC 8058 one-click unsubscribe: Gmail and Apple Mail show their own button for it.
+  const headers = unsubscribeUrl ? { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined;
+  const ok = await sendEmail({ to: email, ...mail, headers });
   if (!ok) return NextResponse.json({ error: "We couldn't send it just now. Please try again in a minute." }, { status: 502 });
   return NextResponse.json({ ok: true });
 }

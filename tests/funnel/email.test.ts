@@ -24,12 +24,16 @@ for (const [slug, quiz] of Object.entries(FUNNEL_QUIZZES)) {
     assert.ok(plain.subject.includes(result.title), `${slug}/${result.id}: subject names the result`);
     assert.ok(plain.text.includes(result.summary), `${slug}/${result.id}: text has the summary`);
     assert.ok(plain.html.includes(`${slug}?utm_source=email`), `${slug}: links back to the quiz, tagged as email`);
-    assert.doesNotMatch(plain.html, /Yes, sign me up/, "no confirm button unless she ticked the box");
+    assert.doesNotMatch(plain.html, /Yes, sign me up/, "single opt-in: never a confirm step");
+    assert.doesNotMatch(plain.html + plain.text, /Unsubscribe|on the list/i, "not on the list: no list wording");
     assert.match(plain.html, /asked for your result/, "says why she's getting it");
     assert.match(plain.html, /7-day refund/);
-    const withList = resultEmail({ quiz, result, slug, confirmUrl: "https://www.oopscupid.com/api/email/confirm?t=abc" });
-    assert.match(withList.html, /Yes, sign me up/);
-    assert.match(withList.text, /ignore this and you won't hear from us again/);
+    const unsub = "https://www.oopscupid.com/api/email/unsubscribe?t=abc";
+    const withList = resultEmail({ quiz, result, slug, unsubscribeUrl: unsub });
+    assert.doesNotMatch(withList.html, /Yes, sign me up/, "joining needs no second tap");
+    assert.match(withList.html, /on the list too/, "tells her she's on the list");
+    assert.ok(withList.html.includes(`href="${unsub}"`) && withList.text.includes(unsub), "one-tap unsubscribe in both versions");
+    assert.match(withList.text, /joined our list/);
   }
 }
 // The email's own words: no en or em dashes (the house rule).
@@ -37,7 +41,7 @@ const sample = resultEmail({
   quiz: Object.values(FUNNEL_QUIZZES)[0],
   result: { id: "x", title: "T", label: "L", blurb: "B", summary: "S", teaser: "" },
   slug: "is-he-avoidant",
-  confirmUrl: "https://example.com",
+  unsubscribeUrl: "https://example.com/u",
 });
 assert.doesNotMatch(sample.html + sample.text, /[–—]/);
 // Our own data is escaped in the HTML.
@@ -47,5 +51,9 @@ const tricky = resultEmail({
   slug: "is-he-avoidant",
 });
 assert.ok(!tricky.html.includes("<b>bold</b>") && tricky.html.includes("&lt;b&gt;bold&lt;/b&gt;"));
+
+// The pop-up's events are counted (lib/funnelCount.ts), so the submit rate can be read.
+const { FUNNEL_EVENTS } = await import("../../lib/funnelCount");
+for (const e of ["email_prompt", "email_skip", "email_submit"]) assert.ok((FUNNEL_EVENTS as readonly string[]).includes(e), e);
 
 console.log("email.test: ok");

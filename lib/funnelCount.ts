@@ -10,6 +10,9 @@ export const FUNNEL_EVENTS = [
   "quiz_halfway",
   "quiz_complete",
   "email_submit",
+  // The email pop-up over a fresh result: shown, and "No thanks" / closed without sending.
+  "email_prompt",
+  "email_skip",
   "result_view",
   "paywall_view",
   "checkout_open",

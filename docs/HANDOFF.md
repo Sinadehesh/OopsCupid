@@ -353,14 +353,24 @@ therapist friend?", "Is my FWB catching feelings?".
   Resend). From: "OopsCupid <hello@oopscupid.com>". Key: RESEND_API_KEY in
   Vercel only (the owner adds it; never in chat or code). Replies to hello@
   don't reach anyone yet: set up Cloudflare Email Routing to forward them.
-- "Email me my result" on the 5 funnel quizzes (the engine's existing
-  EmailCapture, switched on by /api/email/status when the key exists).
+- The email pop-up on the 5 funnel quizzes (QuizEngine EmailModal, switched on
+  by /api/email/status when the key exists). It opens 0.7 s after a result she
+  has just finished appears, over the result, with one field and one button and
+  an always-visible "No thanks, just show my result". Not again on this device
+  once she gave an email (localStorage oc:email-given), not again this visit
+  once she skipped (sessionStorage oc:email-skipped). A small "📩 Email me my
+  result" link in the result card reopens it. Counter events: email_prompt,
+  email_skip, email_submit (submit rate = email_submit / email_prompt).
   /api/email/result looks up the quiz and result itself (can't send arbitrary
   text), 3/hour per address and 10/hour per IP (RestoreAttempt hashes).
-- Double opt-in: ticking "new quizzes and the occasional offer" only adds a
-  confirm button to the result email. /api/email/confirm sets
-  Lead.marketingConsent; /api/email/unsubscribe (GET and one-click POST)
-  clears it. Signed links: lib/email/token.ts (HMAC with ACCESS_TOKEN_SECRET).
+- Single opt-in (owner's call, Dec 7: no confirm step). Outside the UK/EU,
+  sending the pop-up joins the list, said plainly under the button. In UK/EU
+  time zones the list is its own unticked box (GDPR needs consent as a separate
+  choice). marketingConsent + confirmedAt (= joined at) are set at once. Every
+  email to someone on the list has a one-tap unsubscribe link plus
+  List-Unsubscribe / List-Unsubscribe-Post headers; /api/email/unsubscribe
+  (GET and one-click POST) clears it. /api/email/confirm is kept only for
+  old links. Signed links: lib/email/token.ts (HMAC with ACCESS_TOKEN_SECRET).
 - Not built yet: marketing emails themselves (welcome series, offers). They
   need the owner's postal address in the footer (US CAN-SPAM) and must carry
   the unsubscribe link and a List-Unsubscribe header.
