@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
  * Joining the list is single opt-in (owner's call, Dec 7): newsletter=true sets
  * marketingConsent at once, no confirm step. Outside the UK/EU the pop-up says so
  * under the button; in the UK/EU it is her own unticked box. Every email to
- * someone on the list carries a one-tap unsubscribe link and header.
+ * someone on the list carries a one-tap unsubscribe link.
  */
 const PER_EMAIL = 3;
 const PER_IP = 10;
@@ -83,9 +83,10 @@ export async function POST(req: NextRequest) {
     ? `https://www.oopscupid.com/api/email/unsubscribe?t=${encodeURIComponent(signEmailToken("unsubscribe", email))}`
     : undefined;
   const mail = resultEmail(content, { unsubscribeUrl, buyToken: content.offer ? signEmailToken("buy", email) : undefined });
-  // RFC 8058 one-click unsubscribe: Gmail and Apple Mail show their own button for it.
-  const headers = unsubscribeUrl ? { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined;
-  const ok = await sendEmail({ to: email, ...mail, headers });
+  // No List-Unsubscribe header here: this is the one email she asked for, and that
+  // header is what marks a message as a newsletter for Gmail's Promotions tab. Her
+  // unsubscribe link is in the footer. The list's own emails must carry the header.
+  const ok = await sendEmail({ to: email, ...mail });
   if (!ok) return NextResponse.json({ error: "We couldn't send it just now. Please try again in a minute." }, { status: 502 });
   return NextResponse.json({ ok: true });
 }

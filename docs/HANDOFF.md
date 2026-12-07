@@ -365,7 +365,14 @@ therapist friend?", "Is my FWB catching feelings?".
 - What the email says: lib/email/content.ts builds it from our own data
   (funnel result, checklist verdict by count, type profile). Long tests send
   only a short plain result name, checked by cleanTitle() (no links, no @).
-  Design: lib/email/resultEmail.ts (table layout, inline styles).
+  Design: lib/email/resultEmail.ts. Since Dec 7 it reads like a personal note
+  (white page, plain paragraphs, one pink buy button, "just reply" sign-off,
+  4 links, Reply-To hello@) because the designed version with a coloured
+  offer card and a List-Unsubscribe header landed in Gmail's Promotions tab.
+  Keep it that way: no coloured cards, no extra tracked links, no
+  List-Unsubscribe on this transactional email. Marketing emails to the list
+  (not built yet) DO need List-Unsubscribe + List-Unsubscribe-Post and the
+  postal address, and will live in Promotions; that's normal.
 - The buy button in every email: /api/email/buy?k=funnel|report&q=<slug>&t=
   <signed buy token> makes a Stripe Checkout Session when tapped (breakdown
   €9.99 on funnel quizzes, the €19.99 report elsewhere) with her email filled

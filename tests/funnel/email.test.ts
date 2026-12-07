@@ -36,10 +36,12 @@ function render(input: Parameters<typeof buildResultMail>[0], where: string) {
   all.push({ ...plain, where }, { ...listed, where });
   built++;
   assert.ok(plain.html.includes(`${mail.path}?utm_source=email`), `${where}: links back to the result, tagged as email`);
-  assert.match(plain.html, /Back to my result/);
+  assert.match(plain.html, /See your full result/);
+  assert.match(plain.html, /just reply/, `${where}: invites a reply (a Primary-tab signal)`);
+  assert.doesNotMatch(plain.html, /utm_medium=(logo|footer)/, `${where}: no extra tracked links`);
   assert.match(plain.html, /asked for your result/, `${where}: says why she's getting it`);
   assert.doesNotMatch(plain.html + plain.text, /Unsubscribe|on the list/i, `${where}: not on the list, no list wording`);
-  assert.match(listed.html, /on the list too/, `${where}: tells her she's on the list`);
+  assert.match(listed.html, /new quiz like this about once a week/, `${where}: tells her she's on the list`);
   assert.ok(listed.html.includes("api/email/unsubscribe?t=abc") && listed.text.includes("api/email/unsubscribe?t=abc"), `${where}: one-tap unsubscribe`);
   if (mail.offer) {
     assert.ok(mail.offer.bullets.length >= 1 && mail.offer.bullets.length <= 4, `${where}: 1 to 4 bullets`);

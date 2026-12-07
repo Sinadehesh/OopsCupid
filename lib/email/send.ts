@@ -6,6 +6,8 @@
  * From address: hello@oopscupid.com, on the domain verified in Resend.
  */
 export const FROM = "OopsCupid <hello@oopscupid.com>";
+/** Replies reach a person: hello@ forwards to the owner (Cloudflare Email Routing). Replies also teach Gmail this is mail people want. */
+export const REPLY_TO = "hello@oopscupid.com";
 
 export function emailEnabled(): boolean {
   return Boolean(process.env.RESEND_API_KEY);
@@ -27,7 +29,7 @@ export async function sendEmail(mail: OutgoingEmail): Promise<boolean> {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [mail.to], subject: mail.subject, html: mail.html, text: mail.text, headers: mail.headers }),
+      body: JSON.stringify({ from: FROM, to: [mail.to], reply_to: REPLY_TO, subject: mail.subject, html: mail.html, text: mail.text, headers: mail.headers }),
     });
     if (!res.ok) console.error("[email] Resend refused", res.status, (await res.text().catch(() => "")).slice(0, 200));
     return res.ok;
