@@ -415,7 +415,8 @@ therapist friend?", "Is my FWB catching feelings?".
   before any UI or copy change. Checklists, jurisdiction and the audit log:
   `docs/growth/PANEL.md`. `CLAUDE.md` carries the short version.
 - First audit (funnel quizzes): 21 paywall views, 1 checkout opened, 0 paid
-  in 30 days. The checkout step now says what happens next ("pay on
+  between Dec 4 and 8 (the counter started Dec 4; first logged wrongly as
+  30 days). The checkout step now says what happens next ("pay on
   Stripe's secure page ... About a minute"), the pay button repeats the
   paywall's words ("Show me my breakdown · €9.99") and the 7-day refund
   line sits under it.
@@ -424,3 +425,7 @@ therapist friend?", "Is my FWB catching feelings?".
   Counts only, FunnelCount events nobuy_price, nobuy_unsure, nobuy_fun,
   nobuy_euros; never sent to GA4. The query and the decision each answer
   leads to are in PANEL.md. Dollars vs euros waits on this data.
+- Second audit (Dec 8, planned, not built): the paywall screen and
+  homepage routing. Plan and evidence in PANEL.md. The homepage gets 0
+  Google clicks; the funnel pages already get 65 of about 115. Dollars for
+  US visitors wait on the owner's OK on Stripe's conversion fee.

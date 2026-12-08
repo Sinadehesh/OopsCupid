@@ -93,9 +93,11 @@ post and every quiz intro promise "free result, no sign-up".
 
 ### Dec 8, 2026: result, paywall and checkout on the 5 funnel quizzes
 
-**Evidence:** step counter, last 30 days, the 5 funnel pages together: 31
-visits, 26 starts, 22 finishes, 21 paywall views, 1 checkout opened, 0
-paid. The quiz holds people (85% finish). The leak is paywall to checkout.
+**Evidence:** step counter, the 5 funnel pages together: 31 visits, 26
+starts, 22 finishes, 21 paywall views, 1 checkout opened, 0 paid. The quiz
+holds people (85% finish). The leak is paywall to checkout. **Correction
+(same day):** this was first logged as "last 30 days". The counter only
+started on Dec 4, so these are Dec 4 to 8, five days.
 
 **Round 1 (live version): five VETOs**
 - Levesque: VETO. The buckets and per-result offers are right, but there
@@ -150,3 +152,58 @@ WHERE event LIKE 'nobuy_%' GROUP BY 1, 2, 3 ORDER BY 4 DESC;
   pollers say.
 - Mostly `nobuy_price`: test the price only once there's enough traffic
   to read a result (Laja).
+
+### Dec 8, 2026 (second): the paywall screen and homepage routing
+
+Status: audited and planned; nothing built yet. Waiting for the owner's go
+(and, for dollars, OK on Stripe's conversion fee).
+
+**Evidence**
+- Step counter (Dec 4 to 8 only): 21 paywall views, 1 checkout opened.
+  `paywall_view` fires when the first pixel of the paywall shows. On a
+  390 x 664 phone the paywall starts about 130 px below the fold and is
+  about 1,700 px tall; its main button is about 1,500 px further down.
+  So "saw the paywall" means "scrolled a little", not "reached the button".
+- Search Console, 30 days: about 115 clicks to oopscupid.com. The 5 funnel
+  pages got 65 (boyfriend 22, pick-me 21, girlfriend 12, avoidant 9,
+  mama's boy 1). The homepage got 0. Average positions 7.9 to 12.8.
+  Mama's boy: 94 impressions, 1 click.
+- GA4, 30 days (consent only): landing sessions girlfriend 14, boyfriend
+  12, homepage 11, pick-me 9, mama's boy 5, avoidant 4.
+- Countries, Search Console clicks: US 46, UK 12, Italy 11, Canada 8,
+  India 8, Germany 6, Australia 5, rest of the eurozone about 8. GA4: US
+  39 sessions, the largest known country.
+- The paywall already has a partial preview (one area free, three locked
+  with her real bars); the locked rows' blurred text is the same
+  placeholder sentence in every row. Nothing of the 7-day plan, the
+  product's centrepiece, is shown.
+- Stripe: Italian account, EUR default, EUR bank account. Charging USD
+  means Stripe converts before payout and charges a conversion fee.
+- The 40-second tests' "Next up" suggests the next test in list order,
+  not the funnel quiz that fits the result.
+
+**Round 1 verdicts (current pages):** all five VETO on the paywall; on
+routing, Levesque, Wiebe and Fogg VETO, Wolf and Laja PASS the homepage
+copy but VETO the premise that the homepage is the traffic leak. Full text
+in the Dec 8 conversation; summary of the plan below.
+
+**Plan (round 2: all five PASS)**
+- Phase 0, measure: `paywall_cta_seen` when the main button is half in
+  view. Log the correction above.
+- Phase 1, paywall: one CTA per screen; the decision (headline, 4 rows,
+  button, price, refund) fits in one phone screen; a real preview of her
+  7-day plan (Day 1 in full, Days 2 to 7 by title, from her result's
+  playbook, built on the server like the script preview); locked rows say
+  how many of her answers land there instead of a blurred placeholder; no
+  numeric anchors ("worth", "was", per-day maths) because house rules and
+  Laja's anti-hype rule forbid them.
+- Phase 2, currency (needs the owner's OK on the fee): US dollars shown and
+  charged outside Europe, euros inside, same numbers; the browser sends the
+  currency it showed, the server accepts only eur or usd and sets the
+  amount, so what she sees is what she pays. Site-wide through one
+  formatter so no page mixes currencies.
+- Phase 3, routing: homepage first screen leads with the women's funnel
+  quizzes (boyfriend, pick-me friend, avoidant, mama's boy), the long tests
+  as a second row; "Games" leaves the top nav for the fun band and footer;
+  every 40-second test's next step becomes the funnel quiz that matches it.
+  The real volume lever is Google position and the mama's boy title.
