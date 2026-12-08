@@ -5,7 +5,7 @@ import { Lock, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
-/** The €1.99 paywall: what's inside the guide, and the button. */
+/** The $1.99 paywall: what's inside the guide, and the button. */
 export default function GuideUnlock({ slug, rest, minutes }: { slug: string; rest: string[]; minutes: number }) {
   return (
     <div className="relative rounded-[26px] bg-[#1A1033] text-white p-6 md:p-8 my-8 overflow-hidden border-[2.5px] border-[#1A1033] shadow-[5px_5px_0_#FF4FA3]">
@@ -26,7 +26,7 @@ export default function GuideUnlock({ slug, rest, minutes }: { slug: string; res
         returnTo={`/guides/${slug}`}
         className="relative w-full min-h-[62px] bg-[#FF4FA3] text-white font-black text-xl rounded-2xl flex items-center justify-center gap-2 border-[2.5px] border-white shadow-[4px_4px_0_#ffffff] active:shadow-[1px_1px_0_#ffffff] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-100 disabled:opacity-70"
       >
-        Unlock the full guide · €1.99
+        Unlock the full guide · $1.99
       </CheckoutButton>
       <p className="relative text-center text-xs font-bold text-white/55 mt-3">
         About {minutes} minutes · Apple Pay, Google Pay or card · yours to reread any time

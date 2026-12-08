@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
-import { STRIPE_PRODUCTS, euroLabel, passUpgradeAmount } from "@/lib/stripe/products";
+import { STRIPE_PRODUCTS, priceLabel, passUpgradeAmount } from "@/lib/stripe/products";
 
 /**
- * The Pattern Pass button. Someone who already bought a single €19
- * programme or an in-depth report sees the upgrade (€19 to €30, see
- * passUpgradeAmount) instead of the full €49; someone who already has the Pass sees nothing. The server
+ * The Pattern Pass button. Someone who already bought a single $19
+ * programme or an in-depth report sees the upgrade ($19 to $30, see
+ * passUpgradeAmount) instead of the full $49; someone who already has the Pass sees nothing. The server
  * enforces the same rule (/api/checkout only sells the upgrade to them).
  */
 export default function PassButton({
@@ -52,7 +52,7 @@ export default function PassButton({
   return (
     <CheckoutButton sku={sku} returnTo={returnTo} className={className} compact={compact}>
       {upgrade
-        ? upgradeLabel.replace("{price}", euroLabel(upgradeCents ?? STRIPE_PRODUCTS["pass-upgrade"].amount!))
+        ? upgradeLabel.replace("{price}", priceLabel(upgradeCents ?? STRIPE_PRODUCTS["pass-upgrade"].amount!))
         : label.replace("{price}", STRIPE_PRODUCTS[sku].displayPrice)}
     </CheckoutButton>
   );

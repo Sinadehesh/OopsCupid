@@ -238,7 +238,7 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-8 text-gray-600 font-medium">
-            Want all four weeks? €49 opens every programme, once.{" "}
+            Want all four weeks? $49 opens every programme, once.{" "}
             <Link href="/workbook" className="font-extrabold text-[#FF4FA3] hover:underline">See all programmes</Link>
           </p>
         </div>

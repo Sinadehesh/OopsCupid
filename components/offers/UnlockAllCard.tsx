@@ -25,7 +25,7 @@ export default function UnlockAllCard({ returnTo = "/guides", from, extra }: { r
       </span>
       <h2 className="text-[26px] md:text-3xl leading-tight mb-3" style={display}>Unlock everything · {STRIPE_PRODUCTS["premium-report"].displayPrice}</h2>
       <ul className="space-y-2 mb-5 font-bold text-white/90">
-        <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#FF4FA3] shrink-0 mt-0.5" strokeWidth={3} />All {GUIDES.length} guides (€{separately} if bought one by one)</li>
+        <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#FF4FA3] shrink-0 mt-0.5" strokeWidth={3} />All {GUIDES.length} guides (${separately} if bought one by one)</li>
         <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#FF4FA3] shrink-0 mt-0.5" strokeWidth={3} />A personal read on every quick test and game that has one</li>
         <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#FF4FA3] shrink-0 mt-0.5" strokeWidth={3} />Every full report on the site, built from your own answers</li>
         {extra && <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#FF4FA3] shrink-0 mt-0.5" strokeWidth={3} />{extra}</li>}

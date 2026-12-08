@@ -96,10 +96,8 @@ export const trackPurchase = (sku: string, paidCents?: number) => {
   const value =
     typeof paidCents === "number" && paidCents >= 0
       ? paidCents / 100
-      : product?.amount != null
-        ? product.amount / 100
-        : Number(product?.displayPrice.replace(/[^0-9.]/g, "") || 0);
-  send("purchase", { sku, value, currency: "EUR" });
+      : (product?.amount ?? 0) / 100;
+  send("purchase", { sku, value, currency: "USD" });
 };
 
 /** A share sheet was opened or a result link copied, the viral loop. */

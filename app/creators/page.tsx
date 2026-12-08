@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   description: `Share OopsCupid's free relationship quizzes with your own link and earn ${PCT} of every purchase your followers make within ${VIA_DAYS} days. Paid monthly, no minimum follower count.`,
 };
 
-const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
+const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 /** Prices come from the checkout's own table, so this list can't drift from what buyers pay. */
 const priceCents = (sku: Sku) => {
   const p = STRIPE_PRODUCTS[sku];
-  return p.amount ?? Math.round(Number(p.displayPrice.replace(/[^0-9.]/g, "")) * 100);
+  return p.amount;
 };
 const PRICES: [string, number][] = (
   [
@@ -103,9 +103,9 @@ export default function CreatorsPage() {
             {PRICES.map(([name, cents]) => (
               <li key={name} className="flex items-baseline justify-between gap-3 border-b-2 border-[#1A1033]/10 pb-2">
                 <span>
-                  {name} <span className="opacity-60">({euro(cents)})</span>
+                  {name} <span className="opacity-60">({usd(cents)})</span>
                 </span>
-                <b className="shrink-0">you get {euro(Math.round(cents * COMMISSION))}</b>
+                <b className="shrink-0">you get {usd(Math.round(cents * COMMISSION))}</b>
               </li>
             ))}
           </ul>

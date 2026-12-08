@@ -38,9 +38,9 @@ tap test on one page, point its `app/<slug>/page.tsx` at `TickPage` again.
 
 | SKU | Price | Unlocks |
 |---|---|---|
-| `breakdown` | €9.99 (€4.99 until Dec 4, 2026) | The breakdown for the quiz page it was bought on |
-| `breakdown-scripts` | €18.98 | Breakdown + that quiz's script pack (the add-on ticked at checkout) |
-| `scripts` | €8.99 | That quiz's script pack (the upsell after buying the breakdown) |
+| `breakdown` | $9.99 ($4.99 until Dec 4, 2026) | The breakdown for the quiz page it was bought on |
+| `breakdown-scripts` | $18.98 | Breakdown + that quiz's script pack (the add-on ticked at checkout) |
+| `scripts` | $8.99 | That quiz's script pack (the upsell after buying the breakdown) |
 
 Amounts are set server-side in `lib/stripe/products.ts` (inline
 `price_data`, like `quick-read` and `guide`), so no Stripe dashboard work is
@@ -49,7 +49,7 @@ quiz (`lib/funnel/slugs.ts`). After payment `/unlocked` verifies the session
 and the cookie records `<slug>:breakdown` and/or `<slug>:scripts` in
 `reads`, for that funnel page only, so a breakdown can never open a Quick
 Read, a guide or another quiz (`tests/funnel/entitlements.test.ts`). The
-€19.99 `premium-report` still unlocks everything, these included, and a
+$19.99 `premium-report` still unlocks everything, these included, and a
 Quick Read bought on one of these pages before the switch opens its
 breakdown.
 

@@ -53,13 +53,13 @@ function render(input: Parameters<typeof buildResultMail>[0], where: string) {
   return mail;
 }
 
-// 12-question quizzes: €9.99 scorecard, straight to its checkout.
+// 12-question quizzes: $9.99 scorecard, straight to its checkout.
 for (const [slug, quiz] of Object.entries(FUNNEL_QUIZZES)) {
   for (const result of quiz.results) {
     const m = render({ quiz: slug, result: result.id }, `${slug}/${result.id}`);
     assert.equal(m.title, result.title);
     assert.equal(m.offer?.buyPath, `/api/email/buy?k=funnel&q=${slug}`);
-    assert.equal(m.offer?.price, "€9.99");
+    assert.equal(m.offer?.price, "$9.99");
     assert.ok(m.offer?.button.startsWith("Get "), m.offer?.button);
   }
   assert.equal(buildResultMail({ quiz: slug, result: "nope" }), null, `${slug}: unknown result refused`);

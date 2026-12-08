@@ -51,7 +51,7 @@ function sign(payload: string): string {
 
 /**
  * Purchases add up. This used to mint from the new product alone, so a
- * buyer who owned the €49 bundle and then booked a call lost the bundle:
+ * buyer who owned the $49 bundle and then booked a call lost the bundle:
  * the new cookie replaced the old one. Everything already held is kept,
  * and a read bought on a quick test is added to the list of reads.
  */
@@ -63,7 +63,7 @@ export function mintAccessToken(
 ): string {
   const grants = STRIPE_PRODUCTS[sku].grants;
   const reads = new Set(existing?.reads ?? []);
-  // A €1.99 guide may only unlock a guide, and an €8.99 read only a test's
+  // A $1.99 guide may only unlock a guide, and an $8.99 read only a test's
   // read: the product decides what the path it was bought from can open.
   if (grants.read && readSlug) {
     const isGuide = readSlug.startsWith("guides/");
@@ -141,6 +141,6 @@ export function ownsProgramme(claims: Entitlements | null, slug: string): boolea
 /** Can this visitor see the written read for a quick test? */
 export function canRead(claims: Entitlements | null, slug: string): boolean {
   if (!claims) return false;
-  // The €19.99 report unlocks every report on the site, reads included.
+  // The $19.99 report unlocks every report on the site, reads included.
   return claims.premiumReport || Boolean(claims.reads?.includes(slug));
 }

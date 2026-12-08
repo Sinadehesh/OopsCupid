@@ -54,7 +54,7 @@ export interface TickTest {
   support?: { min: number; text: string };
   /** The full test this leads into, where the paid report lives. */
   full: { href: string; label: string };
-  /** What the €19.99 report adds, in plain words. */
+  /** What the $19.99 report adds, in plain words. */
   report: { pitch: string; bullets: string[] };
   /** about: the heading for the readable section under the game, phrased the way people search. */
   seo: { title: string; description: string; about?: string };

@@ -38,9 +38,9 @@ const pressable =
 
 /** Site settings every part of the funnel needs: currency and where analytics events go. */
 interface FunnelSettings {
-  /** Shown before prices, e.g. "€". */
+  /** Shown before prices, e.g. "$". */
   symbol: string;
-  /** ISO code sent with begin_checkout, e.g. "EUR". */
+  /** ISO code sent with begin_checkout, e.g. "USD". */
   code: string;
   onEvent?: (event: string, params: Record<string, unknown>) => void;
 }

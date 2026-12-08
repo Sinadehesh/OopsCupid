@@ -11,12 +11,12 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /**
- * THE QUICK READ, the €8.99 add-on to a forty-second test.
+ * THE QUICK READ, the $8.99 add-on to a forty-second test.
  *
  * A written read of exactly what she ticked: what the ticks say together,
  * the one to watch, a message she could send, one thing to do this week.
  * Only for someone who has bought it for this test, or who holds the
- * €19.99 report (which unlocks every report on the site, reads included).
+ * $19.99 report (which unlocks every report on the site, reads included).
  *
  * Versus games send "Person A" and "Person B", never the names she typed:
  * the names are put back in the browser.

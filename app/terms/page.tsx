@@ -8,7 +8,7 @@ export default function TermsPage() {
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl">
       <h1 className="text-4xl font-bold mb-4 text-foreground">Terms of Service</h1>
-      <p className="text-sm text-muted-foreground mb-10">Last updated: November 19, 2026</p>
+      <p className="text-sm text-muted-foreground mb-10">Last updated: December 8, 2026</p>
 
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
 
@@ -82,7 +82,7 @@ export default function TermsPage() {
 
           <h3>7.1 Payments</h3>
           <p>
-            Payments are processed securely by Stripe. Prices are shown in euros (EUR). Every purchase is a
+            Payments are processed securely by Stripe. Prices are shown and charged in US dollars (USD); your bank may convert them to your own currency. Every purchase is a
             single payment: there are no subscriptions and nothing renews.
           </p>
 

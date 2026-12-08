@@ -10,7 +10,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Creator sales | OopsCupid", robots: { index: false, follow: false } };
 
 const SITE = "https://www.oopscupid.com";
-const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
+/** Sales before Dec 8, 2026 were in euros, later ones in dollars: each keeps its own sign. */
+const money = (cents: number, currency: string) =>
+  `${currency === "eur" ? "€" : currency === "usd" ? "$" : `${currency.toUpperCase()} `}${(cents / 100).toFixed(2)}`;
 
 /** A creator's private link: their code, signed with CREATOR_STATS_KEY. */
 function sign(secret: string, code: string) {
@@ -25,6 +27,7 @@ function same(a: string, b: string) {
 interface Sale {
   via: string;
   month: string;
+  currency: string;
   net: number;
 }
 
@@ -41,16 +44,16 @@ async function sales(): Promise<Sale[]> {
     const pi = s.payment_intent as Stripe.PaymentIntent | null;
     const charge = pi && typeof pi.latest_charge === "object" ? (pi.latest_charge as Stripe.Charge | null) : null;
     const net = Math.max(0, (s.amount_total ?? 0) - (charge?.amount_refunded ?? 0));
-    out.push({ via, month: new Date(s.created * 1000).toISOString().slice(0, 7), net });
+    out.push({ via, month: new Date(s.created * 1000).toISOString().slice(0, 7), currency: s.currency ?? "usd", net });
   }
   return out;
 }
 
 function Table({ rows }: { rows: Sale[] }) {
-  const grouped = new Map<string, { via: string; month: string; count: number; net: number }>();
+  const grouped = new Map<string, { via: string; month: string; currency: string; count: number; net: number }>();
   for (const r of rows) {
-    const k = `${r.via}|${r.month}`;
-    const g = grouped.get(k) ?? { via: r.via, month: r.month, count: 0, net: 0 };
+    const k = `${r.via}|${r.month}|${r.currency}`;
+    const g = grouped.get(k) ?? { via: r.via, month: r.month, currency: r.currency, count: 0, net: 0 };
     g.count += 1;
     g.net += r.net;
     grouped.set(k, g);
@@ -70,12 +73,12 @@ function Table({ rows }: { rows: Sale[] }) {
       </thead>
       <tbody>
         {list.map((g) => (
-          <tr key={`${g.via}${g.month}`} className="border-b border-[#1A1033]/15">
+          <tr key={`${g.via}${g.month}${g.currency}`} className="border-b border-[#1A1033]/15">
             <td className="py-2">{g.month}</td>
             <td>{g.via}</td>
             <td>{g.count}</td>
-            <td>{euro(g.net)}</td>
-            <td className="font-black">{euro(Math.round(g.net * COMMISSION))}</td>
+            <td>{money(g.net, g.currency)}</td>
+            <td className="font-black">{money(Math.round(g.net * COMMISSION), g.currency)}</td>
           </tr>
         ))}
       </tbody>

@@ -11,7 +11,7 @@ import { deviceSessionId } from "@/lib/workbook/session";
  * The workbook is 48 pages of exercises, each with its own hand-built
  * layout and its own useState. Four of them ever called the save action;
  * the other forty-four threw every word away on refresh, in a thing sold
- * for €49. And the weekly review reads across days, so a workbook that
+ * for $49. And the weekly review reads across days, so a workbook that
  * forgets is a review that has nothing to read.
  *
  * Rewriting forty-four bespoke pages to share one input component would

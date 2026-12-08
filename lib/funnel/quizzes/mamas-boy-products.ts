@@ -1,9 +1,9 @@
 import type { ExtraSection, Playbook, ScriptPack } from "../types";
 
 // Products for "Is He a Mama's Boy… or Just Close to His Mom?" (Dec 7)
-// €9.99 "The Mom-or-Me Scorecard" (id "mamas-boy-scorecard"): 4 verdicts + quoted answers (computed by
+// $9.99 "The Mom-or-Me Scorecard" (id "mamas-boy-scorecard"): 4 verdicts + quoted answers (computed by
 //   the engine) and one playbook per result below.
-// €8.99 order bump "The “That's Just How She Is” Script Pack" (id "mom-scripts").
+// $8.99 order bump "The “That's Just How She Is” Script Pack" (id "mom-scripts").
 // Rules behind every line: being close to his mom is never the problem. Nothing here asks her to change
 // or asks him to choose. It asks him to put the couple first in specific moments, and lets her see what
 // he does. It promises what she will see and do, never what he or his mom will do.

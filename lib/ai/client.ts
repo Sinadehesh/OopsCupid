@@ -10,7 +10,7 @@ import OpenAI from "openai";
  * Why this matters here: the workbook review reads what somebody wrote
  * about their own relationships, then writes several hundred words back.
  * On OpenAI that is real money per review; on DeepSeek it is a fraction
- * of a cent. At a €49 price point with an unknown number of buyers, being
+ * of a cent. At a $49 price point with an unknown number of buyers, being
  * able to move providers without a deploy is worth the small abstraction.
  *
  *   AI_PROVIDER = deepseek | moonshot | openai      (default: deepseek)

@@ -47,11 +47,11 @@ renders. Then open the report in a private window and confirm it is
 
 | SKU | Price | Deliverable | Fulfilment |
 |---|---|---|---|
-| `premium-report` | €19.99 | Every in-app report, read and guide | Automatic (entitlement cookie) |
-| `report-workbook-bundle` | €49 | The Pattern Pass: every report + all 7 programmes | Automatic |
-| `programme` | €19 | One guided programme (the page it was bought on) | Automatic |
-| `first-date-kit` | €7 | The First Date Field Kit (/kits/first-date-kit) | Automatic |
-| `report-first-date` | €26.99 | All-reports unlock + the kit (attraction add-on) | Automatic |
+| `premium-report` | $19.99 | Every in-app report, read and guide | Automatic (entitlement cookie) |
+| `report-workbook-bundle` | $49 | The Pattern Pass: every report + all 7 programmes | Automatic |
+| `programme` | $19 | One guided programme (the page it was bought on) | Automatic |
+| `first-date-kit` | $7 | The First Date Field Kit (/kits/first-date-kit) | Automatic |
+| `report-first-date` | $26.99 | All-reports unlock + the kit (attraction add-on) | Automatic |
 
 ### Coaching (retired Dec 2026)
 
@@ -170,7 +170,20 @@ alternative.
 
 card, Link, Klarna, Bancontact, EPS, MB WAY, Amazon Pay, Satispay,
 Revolut Pay, BLIK, PIX, Samsung/Kakao/Naver Pay. Adaptive Pricing is on,
-so non-euro buyers see their own currency.
+so buyers outside the US can see their own currency at checkout.
+
+### Currency: US dollars since Dec 8, 2026
+
+Every price on the site and every Checkout Session is in US dollars
+(`CURRENCY` in `lib/stripe/products.ts`; the main market is the USA).
+The numbers stayed the same: what was 9.99 euros is now $9.99. All
+line items are inline `price_data`; the last dashboard Price (the EUR
+Pattern Pass, `price_1UI5soLxuKpAU8j45s8h90pd`) is no longer used and
+can be archived. The account still pays out in euros, so Stripe converts
+each dollar sale (a small conversion fee). Sales before Dec 8 stay in
+euros in Stripe and in `/creators/stats`, which shows each in its own
+currency. Payment methods that only take euros (Bancontact, EPS, MB WAY)
+show only where Adaptive Pricing offers euros.
 
 ---
 

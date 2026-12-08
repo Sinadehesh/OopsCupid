@@ -9,7 +9,7 @@ import { stickerStatic, display } from "@/lib/ui/sticker";
 
 /**
  * Under the attraction report: a link to the First Date Field Kit for
- * someone who bought it (often as the checkout add-on), or the €7 offer.
+ * someone who bought it (often as the checkout add-on), or the $7 offer.
  */
 export default function KitCard() {
   const [owned, setOwned] = useState<boolean | null>(null);

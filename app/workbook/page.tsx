@@ -75,7 +75,7 @@ export default function WorkbookCatalogue() {
               </ul>
             </div>
             <div className="md:text-right">
-              <p className="text-5xl font-black mb-1">€49</p>
+              <p className="text-5xl font-black mb-1">$49</p>
               <p className="text-white/50 font-bold text-sm mb-6">One payment · no subscription · 7-day refund</p>
               <PassButton returnTo="/workbook" label="Get the Pattern Pass" upgradeLabel="Upgrade for {price} (what you've bought counts)"
                 className="inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg px-8 py-4 rounded-2xl w-full md:w-auto disabled:opacity-70" />

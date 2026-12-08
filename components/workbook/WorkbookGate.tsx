@@ -11,7 +11,7 @@ import { FREE_WEEKS } from "@/lib/programs/free";
 /**
  * WORKBOOK GATE
  *
- * The €49 "Premium Report + 6-Week Workbook" bundle advertised the
+ * The $49 "Premium Report + 6-Week Workbook" bundle advertised the
  * workbook as the thing you were paying for, while all 42 days of it sat
  * publicly readable. Someone buying that tier was paying for free content,
  * which is the most expensive kind of promise to break.

@@ -6,7 +6,7 @@ import CheckoutButton from "@/components/offers/CheckoutButton";
 import { programMetaForQuiz, PROGRAM_META } from "@/lib/programs/meta";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
-const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
+const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 /**
  * The programme that fits an attachment result: the anxious alarm drives both
@@ -86,7 +86,7 @@ export default function BundleOption({
         Report + programme · {bundle.displayPrice}
       </CheckoutButton>
       <p className="text-xs font-bold text-[#8B93A1] mt-2 text-center">
-        {euro(separately)} bought separately, so you save {euro(saving)}. Same 7-day refund.
+        {usd(separately)} bought separately, so you save {usd(saving)}. Same 7-day refund.
       </p>
     </div>
   );

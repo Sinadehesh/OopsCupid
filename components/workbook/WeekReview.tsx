@@ -10,7 +10,7 @@ import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 /**
  * END-OF-WEEK REVIEW
  *
- * The reason the bundle costs €49. Everything else in the workbook is
+ * The reason the bundle costs $49. Everything else in the workbook is
  * writing that could, in principle, be read anywhere. This reads what the
  * buyer actually wrote across the week and responds to it, quoting them,
  * naming what moved between days, and setting one task.

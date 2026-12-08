@@ -21,7 +21,7 @@ assert.deepEqual(reads("breakdown", "is-he-a-player"), [], "breakdown on a tap-t
 assert.deepEqual(reads("breakdown", "guides/some-guide"), [], "breakdown on a guide records nothing");
 assert.deepEqual(reads("scripts", "is-he-a-player"), [], "scripts on a tap-test page records nothing");
 const claims = readAccessToken(mintAccessToken("cs_x", "breakdown", null, "is-he-avoidant"));
-assert.equal(canRead(claims, "is-he-avoidant"), false, "the €9.99 breakdown does not unlock the €8.99 Quick Read on the same slug");
+assert.equal(canRead(claims, "is-he-avoidant"), false, "the $9.99 breakdown does not unlock the $8.99 Quick Read on the same slug");
 assert.equal(claims?.premiumReport, false);
 
 // The existing products behave exactly as before.
@@ -42,13 +42,13 @@ const bundle = readAccessToken(mintAccessToken("cs_k", "report-first-date", null
 assert.equal(bundle?.premiumReport, true);
 assert.ok(bundle?.reads?.includes("kits/first-date-kit"));
 
-// The €30 upgrade grants what the Pattern Pass grants.
+// The $30 upgrade grants what the Pattern Pass grants.
 const up = readAccessToken(mintAccessToken("cs_u", "pass-upgrade", prog, undefined));
 assert.equal(up?.workbook, true);
 assert.equal(up?.premiumReport, true);
 assert.equal(ownsProgramme(up, "earned-security"), true, "after the upgrade every programme is open");
 
-// Report + programme (€29.99): every in-depth report, plus the one programme
+// Report + programme ($29.99): every in-depth report, plus the one programme
 // the checkout recorded (verify passes "workbook/<slug>" as the read slug).
 const rp = readAccessToken(mintAccessToken("cs_rp", "report-programme", null, "workbook/after-the-doubt"));
 assert.equal(rp?.premiumReport, true);
@@ -57,7 +57,7 @@ assert.equal(ownsProgramme(rp, "after-the-doubt"), true);
 assert.equal(ownsProgramme(rp, "earned-security"), false);
 assert.deepEqual(reads("report-programme", "is-he-cheating/premium"), [], "without a recorded programme it opens no programme");
 
-// No route to the Pass costs more than the €49 Pass.
+// No route to the Pass costs more than the $49 Pass.
 const { passUpgradeAmount, STRIPE_PRODUCTS } = await import("../../lib/stripe/products");
 const pass = STRIPE_PRODUCTS["report-workbook-bundle"].amount ?? 4900;
 const P = STRIPE_PRODUCTS;
@@ -68,6 +68,16 @@ assert.ok(P["report-programme"].amount! + passUpgradeAmount({ premiumReport: tru
 assert.ok(P["report-programme"].amount! < P["premium-report"].amount! + P.programme.amount!, "the bundle is cheaper than the two apart");
 assert.equal(P.breakdown.amount, 999);
 assert.equal(P["breakdown-scripts"].amount, P.breakdown.amount! + P.scripts.amount!, "breakdown + scripts is the two prices added");
+
+// Dollars everywhere since Dec 8, 2026: every product is charged inline in
+// CURRENCY, and the price the page shows is the amount Stripe charges.
+const { CURRENCY, priceLabel } = await import("../../lib/stripe/products");
+assert.equal(CURRENCY, "usd");
+for (const p of Object.values(P)) {
+  assert.ok(Number.isInteger(p.amount) && p.amount > 0, `${p.sku} has an inline amount`);
+  assert.equal(p.displayPrice, priceLabel(p.amount), `${p.sku} shows what it charges`);
+  assert.equal("priceId" in p, false, `${p.sku} uses no dashboard Price (those are in euros)`);
+}
 
 // Purchases add up.
 assert.deepEqual(reads("scripts", "is-he-avoidant", ["is-he-avoidant:breakdown"]).sort(), ["is-he-avoidant:breakdown", "is-he-avoidant:scripts"]);

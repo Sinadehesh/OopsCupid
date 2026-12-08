@@ -56,18 +56,18 @@ changes. The browser only ever sends a SKU.
 
 | SKU | Price | Unlocks |
 |---|---|---|
-| `breakdown` | €9.99 | The funnel quiz breakdown, for the page it was bought on (€4.99 until Dec 4) |
-| `scripts` | €8.99 | That funnel quiz's script pack |
-| `breakdown-scripts` | €18.98 | Both, when the add-on is ticked at checkout |
-| `report-programme` | €29.99 | Every report + one programme (the one matched to the quiz, or to her attachment style); the second option on the in-depth report paywalls |
-| `quick-read` | €8.99 | The written read on a tap test |
-| `guide` | €1.99 | One guide |
-| `premium-report` | €19.99 | Every report, read and guide on the site |
-| `first-date-kit` | €7 | `/kits/first-date-kit` |
-| `report-first-date` | €26.99 | Premium report + the kit (attraction quiz add-on) |
-| `programme` | €19 | One guided programme (the page it was bought on) |
-| `report-workbook-bundle` | €49 | The Pattern Pass: every programme + every report |
-| `pass-upgrade` | €19 to €30 | The Pattern Pass for someone who owns a report or a programme; the price comes from `passUpgradeAmount` (€30 after a programme, €29 after a report, €19 after both) |
+| `breakdown` | $9.99 | The funnel quiz breakdown, for the page it was bought on ($4.99 until Dec 4) |
+| `scripts` | $8.99 | That funnel quiz's script pack |
+| `breakdown-scripts` | $18.98 | Both, when the add-on is ticked at checkout |
+| `report-programme` | $29.99 | Every report + one programme (the one matched to the quiz, or to her attachment style); the second option on the in-depth report paywalls |
+| `quick-read` | $8.99 | The written read on a tap test |
+| `guide` | $1.99 | One guide |
+| `premium-report` | $19.99 | Every report, read and guide on the site |
+| `first-date-kit` | $7 | `/kits/first-date-kit` |
+| `report-first-date` | $26.99 | Premium report + the kit (attraction quiz add-on) |
+| `programme` | $19 | One guided programme (the page it was bought on) |
+| `report-workbook-bundle` | $49 | The Pattern Pass: every programme + every report |
+| `pass-upgrade` | $19 to $30 | The Pattern Pass for someone who owns a report or a programme; the price comes from `passUpgradeAmount` ($30 after a programme, $29 after a report, $19 after both) |
 
 After payment, `/unlocked` verifies the session with Stripe and sets a
 signed httpOnly cookie (`lib/stripe/access.ts`). Single-page purchases are
@@ -418,7 +418,7 @@ therapist friend?", "Is my FWB catching feelings?".
   between Dec 4 and 8 (the counter started Dec 4; first logged wrongly as
   30 days). The checkout step now says what happens next ("pay on
   Stripe's secure page ... About a minute"), the pay button repeats the
-  paywall's words ("Show me my breakdown · €9.99") and the 7-day refund
+  paywall's words ("Show me my breakdown · $9.99") and the 7-day refund
   line sits under it.
 - "No thanks, just my free result" asks once per session: "What stopped
   you?" (price / not sure what I'd get / just for fun / paying in euros).

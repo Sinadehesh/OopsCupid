@@ -10,11 +10,11 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /**
- * WEEKLY REVIEW, the thing the €49 tier is actually selling.
+ * WEEKLY REVIEW, the thing the $49 tier is actually selling.
  *
  * Until now the workbook was 42 pages of static text with input boxes that
  * discarded everything typed into them. Reading advice you could have got
- * from a blog post is not worth €49; having someone read what YOU wrote
+ * from a blog post is not worth $49; having someone read what YOU wrote
  * and respond to it is.
  *
  * This reads a week of the buyer's own entries and returns specific
@@ -162,8 +162,8 @@ export async function POST(req: NextRequest) {
   }
 
   // The week 1 review is free, like week 1 itself. It is the thing the
-  // €49 is actually for, and nobody could see one before paying: asking
-  // for €49 on the strength of a description of a feature is a hard sell,
+  // $49 is actually for, and nobody could see one before paying: asking
+  // for $49 on the strength of a description of a feature is a hard sell,
   // while a written review of her own week, quoting her own words, sells
   // weeks 2 to 4 by itself. At a fraction of a cent per review it is the
   // cheapest conversion lever on the site. It still needs at least two

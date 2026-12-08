@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe, siteUrl } from "@/lib/stripe/server";
-import { STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
+import { CURRENCY, STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { longTest } from "@/lib/email/content";
 import { readEmailToken } from "@/lib/email/token";
@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 /**
  * The buy button in a result email: one tap from the inbox to Stripe Checkout.
  *
- *   /api/email/buy?k=funnel&q=is-he-a-mamas-boy  → that quiz's €9.99 breakdown
- *   /api/email/buy?k=report&q=is-he-cheating     → the €19.99 full report
+ *   /api/email/buy?k=funnel&q=is-he-a-mamas-boy  → that quiz's $9.99 breakdown
+ *   /api/email/buy?k=report&q=is-he-cheating     → the $19.99 full report
  *
  * Only these two products, only on pages that sell them (the same pairing
  * rules as /api/checkout), and the price comes from STRIPE_PRODUCTS. A Stripe
@@ -43,9 +43,7 @@ export async function GET(req: NextRequest) {
     const session = await getStripe().checkout.sessions.create({
       mode: "payment",
       line_items: [
-        product.priceId
-          ? { price: product.priceId, quantity: 1 }
-          : { quantity: 1, price_data: { currency: "eur", unit_amount: product.amount!, product_data: { name: product.name } } },
+        { quantity: 1, price_data: { currency: CURRENCY, unit_amount: product.amount, product_data: { name: product.name } } },
       ],
       ...(email ? { customer_email: email } : {}),
       success_url: `${origin}/unlocked?session_id={CHECKOUT_SESSION_ID}&next=${encodeURIComponent(returnTo)}`,

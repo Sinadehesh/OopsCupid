@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe, siteUrl } from "@/lib/stripe/server";
-import { STRIPE_PRODUCTS, isSku, passUpgradeAmount } from "@/lib/stripe/products";
+import { CURRENCY, STRIPE_PRODUCTS, isSku, passUpgradeAmount } from "@/lib/stripe/products";
 import { cleanVia } from "@/lib/creators";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { programBySlug } from "@/lib/programs/registry";
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // The €30 upgrade is for someone who already bought a programme or an
+    // The $30 upgrade is for someone who already bought a programme or an
     // in-depth report, and does not have the Pass yet.
     // What they own sets the price (passUpgradeAmount), so no route to the
     // Pass ever costs more than the Pass itself.
@@ -86,17 +86,17 @@ export async function POST(req: NextRequest) {
     const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      // Always inline, in CURRENCY (US dollars since Dec 8, 2026): what the
+      // page shows is what she is charged.
       line_items: [
-        product.priceId && unitAmount === product.amount
-          ? { price: product.priceId, quantity: 1 }
-          : {
-              quantity: 1,
-              price_data: {
-                currency: "eur",
-                unit_amount: unitAmount!,
-                product_data: { name: product.name },
-              },
-            },
+        {
+          quantity: 1,
+          price_data: {
+            currency: CURRENCY,
+            unit_amount: unitAmount!,
+            product_data: { name: product.name },
+          },
+        },
       ],
       // Buyer identity: prefill when the quiz already collected an email.
       ...(typeof email === "string" && email.includes("@") ? { customer_email: email } : {}),

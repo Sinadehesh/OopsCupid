@@ -54,7 +54,7 @@ const REPORT_FINE_TAKEN =
   "Opens on the phone you took the test on (anywhere else, retake it and it opens at the end). It also unlocks every report, read and guide on the site. One payment, no subscription, 7-day refund.";
 
 const strip = (s: string) => s.replace(/^\/+/, "").split(/[?#]/)[0];
-const money = (n: number) => `€${n.toFixed(2)}`;
+const money = (n: number) => `$${n.toFixed(2)}`;
 /** "Your receipts: every flagged answer quoted back…" → "Your receipts". Long bullets read badly in an email. */
 const head = (b: string) => {
   const i = b.indexOf(":");

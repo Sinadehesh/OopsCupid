@@ -17,7 +17,7 @@ const SITE = "https://www.oopscupid.com";
 const url = (slug: string) => `${SITE}/${slug.replace(/^\/+/, "")}`;
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
-/** Long tests that have the optional €19.99 full report (folders with a /premium page). */
+/** Long tests that have the optional $19.99 full report (folders with a /premium page). */
 const HAS_REPORT = new Set([
   "is-he-cheating",
   "is-he-manipulative",
@@ -85,7 +85,7 @@ function build(): string {
   out.push("Key facts:");
   out.push("- Free result on every quiz and checklist. No account and no email are needed to see it.");
   out.push(
-    "- Paid extras are optional one-time payments with no subscription: a €9.99 scorecard on the four short quizzes, a €19.99 full report on the long tests, €1.99 guides, and four-week programmes where week 1 is free."
+    "- Paid extras are optional one-time payments with no subscription: a $9.99 scorecard on the four short quizzes, a $19.99 full report on the long tests, $1.99 guides, and four-week programmes where week 1 is free."
   );
   out.push("- These are self-reflection tools, not diagnoses. A result describes the pattern in the answers given; it cannot diagnose anyone.");
   out.push(`- This file is generated from the site's own quiz data. Last built ${new Date().toISOString().slice(0, 10)}.`);
@@ -95,16 +95,16 @@ function build(): string {
   for (const [q, slug] of ANSWERS) out.push(`- ${q} [${titleOf.get(slug) ?? slug}](${url(slug)})`);
   out.push("");
 
-  out.push("## Long tests (in-depth, free result, optional €19.99 full report)", "");
+  out.push("## Long tests (in-depth, free result, optional $19.99 full report)", "");
   for (const q of tests) {
     const slug = q.slug.replace(/^\//, "");
     const size = q.questionCount ? `${q.questionCount} questions${q.minutes ? `, about ${q.minutes} minutes` : ""}. ` : "";
-    const paid = HAS_REPORT.has(slug) ? " Optional €19.99 full report." : "";
+    const paid = HAS_REPORT.has(slug) ? " Optional $19.99 full report." : "";
     out.push(`- [${q.title}](${url(slug)}): ${size}${oneLine(q.description)}${paid}`);
   }
   out.push("");
 
-  out.push("## Short quizzes (12 questions, 2 to 3 minutes, free result, optional €9.99 scorecard)", "");
+  out.push("## Short quizzes (12 questions, 2 to 3 minutes, free result, optional $9.99 scorecard)", "");
   for (const [slug, q] of funnels) {
     out.push(`- [${q.title}](${url(slug)}): ${oneLine(q.introBadge ?? "")}. ${oneLine(q.seo?.metaDescription ?? q.subtitle ?? "")} Based on: ${oneLine(q.basis ?? "")}`);
   }
@@ -132,7 +132,7 @@ function build(): string {
 
   out.push("## Guides and games", "");
   for (const q of reads) out.push(`- [${q.title}](${url(q.slug)}): ${oneLine(q.description)}`);
-  out.push(`- [Short guides](${url("guides")}): research-based guides to things like hot-and-cold men, red flags and frenemies, €1.99 each.`);
+  out.push(`- [Short guides](${url("guides")}): research-based guides to things like hot-and-cold men, red flags and frenemies, $1.99 each.`);
   out.push(`- [Four-week programmes](${url("workbook")}): guided programmes built on CBT, DBT and attachment research, short daily sessions, week 1 free.`);
   out.push(`- [Relationship games](${url("games")}): swipe red flags, decode texts, guess attachment styles, spot gaslighting.`);
   out.push(`- [Red flag or green flag?](${url("red-flag-or-green-flag")}): swipe 16 dating moments and get the reason after every card.`);

@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
           sku: sku ?? "unknown",
           email,
           amountTotal: session.amount_total ?? 0,
-          currency: session.currency ?? "eur",
+          currency: session.currency ?? "usd",
           needsScheduling: Boolean(product?.grants.coaching),
         });
 

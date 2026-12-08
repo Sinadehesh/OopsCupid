@@ -76,7 +76,7 @@ function TickAbout({ t }: { t: TickTest }) {
     },
     {
       q: "Can I get more than the free result?",
-      a: "If you want it: a personal read of exactly what you picked is €8.99, and the full report, which also unlocks every guide on the site, is €19.99. The result itself is always free.",
+      a: "If you want it: a personal read of exactly what you picked is $8.99, and the full report, which also unlocks every guide on the site, is $19.99. The result itself is always free.",
     },
   ];
   return (
@@ -210,7 +210,7 @@ function TypeAbout({ x }: { x: TypeQuizData }) {
     },
     {
       q: "Can I get more than the free result?",
-      a: "If you want it: the €19.99 report unlocks the full written report for every test on the site, plus every guide. Your type is always free.",
+      a: "If you want it: the $19.99 report unlocks the full written report for every test on the site, plus every guide. Your type is always free.",
     },
   ];
   return (

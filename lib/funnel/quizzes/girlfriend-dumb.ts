@@ -314,8 +314,8 @@ export const girlfriendDumbQuiz: QuizDefinition = {
       a: "Usually the real question is respect, not IQ. Some checks: Does she take you seriously when you explain something? Is she curious, and does she learn from mistakes? Can you talk about the things that matter to you? Do you feel like her partner, or her manager? A gap in trivia or book smarts is common and rarely the problem. Feeling like you have to think for both of you is. If that's the one, your result shows where it's happening.",
     },
     {
-      q: "What's in the €9.99 scorecard?",
-      a: "Your verdict on each of the 4 fronts with the answers behind it quoted back, a decoder for what her reaction means, and the 7-Day Can't-or-Won't Week: hand back 3 whole jobs, one line to say on Day 3, and what to watch each day. It's a one-time €9.99 with no subscription, and the basic result is always free.",
+      q: "What's in the $9.99 scorecard?",
+      a: "Your verdict on each of the 4 fronts with the answers behind it quoted back, a decoder for what her reaction means, and the 7-Day Can't-or-Won't Week: hand back 3 whole jobs, one line to say on Day 3, and what to watch each day. It's a one-time $9.99 with no subscription, and the basic result is always free.",
     },
   ],
   related: {

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  * none of the kit reaches a visitor who hasn't bought it (unlike a client
  * component, whose content ships in the page bundle). Bought on its own
  * (first-date-kit) or as the add-on with the attraction report
- * (report-first-date); the €19.99 all-reports unlock does not include it.
+ * (report-first-date); the $19.99 all-reports unlock does not include it.
  */
 export default async function KitPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string }> }) {
   const { slug } = await params;

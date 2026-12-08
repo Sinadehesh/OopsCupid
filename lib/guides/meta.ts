@@ -1,5 +1,5 @@
 /**
- * MINI GUIDES, €1.99 each: what the cards need (title, hook, price,
+ * MINI GUIDES, $1.99 each: what the cards need (title, hook, price,
  * which tests they belong to). No guide text lives here, because this
  * file ships to the browser; the paid text stays in guides.ts, which only
  * the server reads.
@@ -13,7 +13,7 @@
  * (the real psychology, named honestly), how to tell a pattern from
  * overthinking, what's normal and what's a red flag, and what to do. The
  * first section is free, so she knows what she's buying and search engines
- * can find it. The rest unlocks for €1.99, or with the €9.99 report, which
+ * can find it. The rest unlocks for $1.99, or with the $9.99 report, which
  * unlocks every guide and every read.
  *
  * Tone: a clever friend who has read the research. Fun, never flippant
@@ -163,4 +163,4 @@ export function guidesFor(testSlug: string, groups: string[] = [], max = 3): Gui
   return scored.slice(0, max).map((x) => x.g);
 }
 
-export const GUIDE_PRICE = "€1.99";
+export const GUIDE_PRICE = "$1.99";

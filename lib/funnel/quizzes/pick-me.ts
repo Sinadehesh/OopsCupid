@@ -319,7 +319,7 @@ export const pickMeQuiz: QuizDefinition = {
       a: "No. There's no name field, nothing is sent to her, and your answers stay on your phone. If you share your result, the share card and text show only the verdict and a no-names caption, never your answers or a score about her.",
     },
     {
-      q: "What's in the €9.99 Frenemy Decoder?",
+      q: "What's in the $9.99 Frenemy Decoder?",
       a: "The free result gives you her verdict and one of the 4 areas. The Frenemy Decoder adds all 4 area verdicts with every flagged answer quoted back, a 7-day drama-free plan with word-for-word lines, the Inner Circle / Fun-at-Parties / Slow Fade checklist, and a decoder for 8 classic lines. It's a one-time payment: no subscription, no account.",
     },
     {

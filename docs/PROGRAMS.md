@@ -102,12 +102,12 @@ appear on every report whose quiz is in its `forQuizzes`.
 
 ## Pricing
 
-€49 (the `report-workbook-bundle` SKU) opens every programme, including
+$49 (the `report-workbook-bundle` SKU) opens every programme, including
 each new one as it opens. That makes the bundle grow in value with every
 phase at no cost to existing buyers, and needs no new Stripe products.
 
 **Worth testing once there is traffic:** a single-programme price around
-€19 to €29 for paid-social buyers, who are further from a €49 decision
+$19 to $29 for paid-social buyers, who are further from a $49 decision
 than someone who arrived from search. That needs a new Stripe price and a
 per-programme entitlement, so it waits until there is data to justify it.
 

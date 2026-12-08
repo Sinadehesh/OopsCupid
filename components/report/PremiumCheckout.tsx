@@ -114,7 +114,7 @@ export default function PremiumCheckout({
    *
    * A premium-report purchase unlocks every report on the site, and until
    * now no paywall asked. Someone who bought once and then took a second
-   * quiz was shown "Unlock for €9.99" for a report she already owned, and
+   * quiz was shown "Unlock for $9.99" for a report she already owned, and
    * the only thing stopping a second charge was her noticing. Buying
    * straight from the short entry quiz makes this the normal path rather
    * than an edge case: pay first, then take the assessment.
@@ -216,12 +216,9 @@ export default function PremiumCheckout({
 
         <div className="lg:col-span-2 flex flex-col justify-center">
           <div className="p-8 md:p-10 rounded-2xl bg-white border border-[#d6d2d2] text-center shadow-md relative">
-            {/* ANCHORING, a real, defensible comparison, not a fabricated strike-price */}
             <div className="mb-8 mt-2">
               <p className="text-[13px] font-semibold text-[#5E7183] leading-snug">
-                For context, private therapy runs{" "}
-                <span className="whitespace-nowrap font-bold text-[#5E7183]/80">€60-120 an hour</span>.
-                This is a report, not therapy; it is a starting point, not a substitute.
+                This is a report, not therapy: a starting point, not a substitute.
               </p>
               <p className="mt-6 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#E07850]">One-time payment</p>
               <p className="text-[56px] leading-none font-extrabold text-[#3A556C] tabular-nums mt-1">{STRIPE_PRODUCTS["premium-report"].displayPrice}</p>

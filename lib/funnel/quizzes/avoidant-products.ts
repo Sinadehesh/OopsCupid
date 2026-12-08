@@ -1,9 +1,9 @@
 import type { ExtraSection, Playbook, ScriptPack } from "../types";
 
 // Products for "Is He Avoidant or Just Not Interested?"
-// €9.99 "The Avoidant-or-Not Scorecard" (ids kept as "avoidant-breakdown" so past purchases still unlock):
+// $9.99 "The Avoidant-or-Not Scorecard" (ids kept as "avoidant-breakdown" so past purchases still unlock):
 //   4 verdicts + quoted answers (computed by the engine) and one playbook per result below.
-// €8.99 order bump "The No-Chase Text Pack" (id "no-chase-scripts").
+// $8.99 order bump "The No-Chase Text Pack" (id "no-chase-scripts").
 // Rules behind every line here: it reads the pattern in what SHE has seen and never claims to know his
 // intent. It promises what she will see and do, never what he will do. No games: no jealousy bait, no fake
 // unavailability, no tests designed to provoke him. She stops over-functioning, asks once, and watches.

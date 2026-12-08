@@ -1,28 +1,28 @@
 # Meta ads: funnels, tracking, copy and a first test
 
 Written Dec 2026, after the funnel quizzes, the First Date Field Kit and the
-€19 single programmes went live. Prices are the ones in
+$19 single programmes went live. Prices are the ones in
 `lib/stripe/products.ts`; check there before quoting any.
 
 ## 1. What to advertise, and what each buyer can be worth
 
 Meta only pays off if the average buyer is worth more than a purchase costs.
 A single small sale will not cover it; the ladder behind it has to. (The
-breakdown was €4.99 until Dec 4, 2026 and is now €9.99 for exactly this
+breakdown was 4.99 euros until Dec 4, 2026 and is now $9.99 for exactly this
 reason.) These funnels have a ladder, in this order of priority:
 
 | # | Landing page | First purchase | Add-on / second option | Next offer on the result | Step up |
 |---|---|---|---|---|---|
-| 1 | `/is-he-avoidant` | Breakdown €9.99 | Script pack €8.99 (€18.98 together) | "Hold Steady, Don't Chase" €19 | Pattern Pass €49 |
-| 2 | `/is-he-cheating` | Full report €19.99 | Report + "Off Duty" programme €29.99 | the programme alone €19 | Pass upgrade €19 to €30 |
-| 3 | `/attachment-style-quiz` | Full report €19.99 | Report + the programme for her style €29.99 | the programme alone €19 | Pass upgrade €19 to €30 |
-| 4 | `/is-he-manipulative` | Full report €19.99 | Report + "Back to Your Own Mind" €29.99 | the programme alone €19 | Pass upgrade €19 to €30 |
-| 5 | `/attraction-patterns` | Full report €19.99 | First Date Field Kit €7 (€26.99 together) | "Not My Type Anymore" €19 | Pass upgrade €19 to €30 |
-| – | `/is-my-friend-a-pick-me`, `/is-my-boyfriend-stupid` | Breakdown €9.99 | Script pack €8.99 | "Mutual" €19 (pick-me only) | – |
+| 1 | `/is-he-avoidant` | Breakdown $9.99 | Script pack $8.99 ($18.98 together) | "Hold Steady, Don't Chase" $19 | Pattern Pass $49 |
+| 2 | `/is-he-cheating` | Full report $19.99 | Report + "Off Duty" programme $29.99 | the programme alone $19 | Pass upgrade $19 to $30 |
+| 3 | `/attachment-style-quiz` | Full report $19.99 | Report + the programme for her style $29.99 | the programme alone $19 | Pass upgrade $19 to $30 |
+| 4 | `/is-he-manipulative` | Full report $19.99 | Report + "Back to Your Own Mind" $29.99 | the programme alone $19 | Pass upgrade $19 to $30 |
+| 5 | `/attraction-patterns` | Full report $19.99 | First Date Field Kit $7 ($26.99 together) | "Not My Type Anymore" $19 | Pass upgrade $19 to $30 |
+| – | `/is-my-friend-a-pick-me`, `/is-my-boyfriend-stupid` | Breakdown $9.99 | Script pack $8.99 | "Mutual" $19 (pick-me only) | – |
 
 The Pass upgrade is priced by what the buyer already owns
-(`passUpgradeAmount`): €30 after a programme, €29 after a report, €19 after
-both, so no route to the Pass costs more than the €49 Pass.
+(`passUpgradeAmount`): $30 after a programme, $29 after a report, $19 after
+both, so no route to the Pass costs more than the $49 Pass.
 
 Start with 1 (cheapest test, strongest hook) and 2 (highest order value).
 
@@ -73,7 +73,7 @@ Keep it that way: firing a Pixel before consent in the EU is not allowed.
   The quizzes are for fun and self-reflection; the programmes "draw on" CBT
   and attachment research.
 - **No fake urgency, discounts or reviews** in the ads either: no
-  countdowns, "was €49", "10,000 women", or testimonials you don't have.
+  countdowns, "was $49", "10,000 women", or testimonials you don't have.
 - **The landing page must match the ad.** The Nov 25 "his receipt" video ad
   shows the old tap game for "Is my boyfriend dumb?"; that page is now the
   12-question quiz. Re-cut it, or don't run it to that URL.

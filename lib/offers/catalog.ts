@@ -5,8 +5,8 @@ import { STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
  * CENTRAL OFFER CATALOG, the value ladder behind every funnel.
  *
  * Ladder logic (ascending commitment):
- *   1. The premium report for the quiz (or every report, €19.99)
- *   2. The Pattern Pass: every report plus all seven programmes (€49)
+ *   1. The premium report for the quiz (or every report, $19.99)
+ *   2. The Pattern Pass: every report plus all seven programmes ($49)
  *
  * Coaching was retired in Dec 2026. The topic playbook and course rungs
  * below still carry legacy links and are not sold. Every offer lives here,
@@ -47,7 +47,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "Caught or Paranoid?",
       tagline: "The evidence protocol: verify before you confront.",
-      price: "€14",
+      price: "$14",
       url: "https://oopscupid.gumroad.com/l/caught-or-paranoid",
       bullets: [
         "The 7-day documentation protocol",
@@ -61,7 +61,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Cheating Truth Bundle",
       tagline: "Everything: verify, confront, decide, recover.",
-      price: "€24",
+      price: "$24",
       url: "https://oopscupid.gumroad.com/l/cheating-truth-bundle",
       bullets: [
         "Both playbooks: evidence protocol + clean break or comeback",
@@ -77,7 +77,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "The Manipulation Defense Playbook",
       tagline: "Name the tactic, break the script, take back the frame.",
-      price: "€14",
+      price: "$14",
       url: "https://oopscupid.gumroad.com/l/manipulation-defense",
       bullets: [
         "The 12 tactics decoded: DARVO, guilt loops, silent treatment",
@@ -91,7 +91,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Frame Control Course",
       tagline: "From target to untouchable in 21 days.",
-      price: "€29",
+      price: "$29",
       url: "https://oopscupid.gumroad.com/l/frame-control",
       bullets: [
         "21 daily lessons with one script to use that day",
@@ -107,7 +107,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "The Gaslighting Defense Playbook",
       tagline: "Trust your memory again. Document, deflect, decide.",
-      price: "€14",
+      price: "$14",
       url: "https://sinadehesh.gumroad.com/l/gaslighting-defense-playbook",
       bullets: [
         "The reality-log method that ends 'that never happened'",
@@ -121,7 +121,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Gaslighting Recovery Bundle",
       tagline: "Defense playbook + the healthy-man comparison guide.",
-      price: "€24",
+      price: "$24",
       url: "https://sinadehesh.gumroad.com/l/gaslighting-bundle",
       bullets: [
         "Everything in the Defense Playbook",
@@ -137,7 +137,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "The Attachment Workbook",
       tagline: "Rewire your style with 4 weeks of daily exercises.",
-      price: "€19",
+      price: "$19",
       url: "https://sinadehesh.gumroad.com/l/attachment-workbook",
       bullets: [
         "Daily 10-minute exercises matched to your style",
@@ -151,7 +151,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Attachment Truth Bundle",
       tagline: "Decode his style + reach him with the right scripts.",
-      price: "€29",
+      price: "$29",
       url: "https://oopscupid.gumroad.com/l/attachment-truth-bundle",
       bullets: [
         "Decode His Attachment: why he pulls away and when he won't",
@@ -167,7 +167,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "The Pattern Breaker Playbook",
       tagline: "Why 'your type' keeps hurting you, and the 30-day fix.",
-      price: "€14",
+      price: "$14",
       url: "https://oopscupid.gumroad.com/l/pattern-breaker",
       bullets: [
         "Your attraction template mapped to its origin",
@@ -181,7 +181,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Deep Pattern Course",
       tagline: "Trauma-informed rewiring for repeat relationship cycles.",
-      price: "€29",
+      price: "$29",
       url: "https://sinadehesh.gumroad.com/l/trauma-playbook",
       bullets: [
         "The childhood-loop deconstruction module",
@@ -197,7 +197,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "The Self-Sabotage Stop Kit",
       tagline: "Catch the pattern mid-act and interrupt it.",
-      price: "€14",
+      price: "$14",
       url: "https://sinadehesh.gumroad.com/l/sabotage-bundle",
       bullets: [
         "Your sabotage signature: testing, picking fights, or ghosting first",
@@ -211,7 +211,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Secure Love Course",
       tagline: "From sabotage loops to a relationship that feels safe.",
-      price: "€29",
+      price: "$29",
       url: "https://sinadehesh.gumroad.com/l/sabotage-bundle",
       bullets: [
         "Week-by-week sabotage deconditioning",
@@ -227,7 +227,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "The Friendship Audit Kit",
       tagline: "Decide who stays, who gets distance, who goes.",
-      price: "€12",
+      price: "$12",
       url: "https://oopscupid.gumroad.com/l/friendship-audit",
       bullets: [
         "The keep/distance/cut decision matrix",
@@ -241,7 +241,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Boundaries Course",
       tagline: "Stop being the group's free therapist and doormat.",
-      price: "€24",
+      price: "$24",
       url: "https://oopscupid.gumroad.com/l/boundaries-course",
       bullets: [
         "Boundary scripts for the 8 hardest friend situations",
@@ -257,7 +257,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "playbook",
       name: "The Red Flag Decoder",
       tagline: "Rank his flags by actual danger, not vibes.",
-      price: "€12",
+      price: "$12",
       url: "https://oopscupid.gumroad.com/l/red-flag-decoder",
       bullets: [
         "All 47 flags ranked by escalation risk",
@@ -271,7 +271,7 @@ const ladders: Record<QuizTopic, TopicLadder> = {
       kind: "course",
       name: "The Smart Screening Course",
       tagline: "Filter out the wrong men in 3 dates, not 3 years.",
-      price: "€24",
+      price: "$24",
       url: "https://oopscupid.gumroad.com/l/smart-screening",
       bullets: [
         "The 3-date screening framework",
@@ -352,7 +352,7 @@ export function getDecoyTiers(topic: QuizTopic): DecoyTier[] {
     kind: "course",
     name: "The Pattern Pass",
     tagline: "The full report plus four-week guided programmes that work on the pattern itself.",
-    price: "€49",
+    price: "$49",
     bullets: [
       "Everything in the Premium Report",
       "Every guided programme on the site: 10 to 15 minutes a day, five days a week, for four weeks",

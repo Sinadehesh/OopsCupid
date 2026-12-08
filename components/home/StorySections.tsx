@@ -82,7 +82,7 @@ export function ProblemSection() {
 const STEPS = [
   { n: "1", title: "Pick your question", line: "Two minutes for the short quizzes, up to sixteen for the deepest tests. Answer about what you've actually seen." },
   { n: "2", title: "See your result, free", line: "It appears on screen straight away. No sign-up, no email, and your answers are deleted from our servers within 48 hours." },
-  { n: "3", title: "Go deeper, only if you want", line: "Your own answers quoted back, a 7-day plan and word-for-word scripts, from €9.99. One payment, 7-day refund." },
+  { n: "3", title: "Go deeper, only if you want", line: "Your own answers quoted back, a 7-day plan and word-for-word scripts, from $9.99. One payment, 7-day refund." },
 ];
 
 export function PlanSection() {
