@@ -7,6 +7,7 @@ import WhyPoll from "@/components/features/WhyPoll";
 import { funnelQuiz, skuFor } from "@/lib/funnel/registry";
 import type { Playbook, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { currentVia } from "@/lib/creators";
+import { countStep } from "@/lib/funnelCount";
 import {
   trackCheckoutClick,
   trackCheckoutOpen,
@@ -147,6 +148,8 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       else if (event === "email_prompt") trackEmailPrompt(slug);
       else if (event === "email_skip") trackEmailSkip(slug);
       else if (event === "share_success" || (event === "share_click" && p.method === "text")) trackShare(slug, String(p.method ?? "image"));
+      // "What stopped you?" after "No thanks" on the paywall: nobuy_price / _unsure / _fun / _euros.
+      else if (event === "decline_reason") countStep(`nobuy_${String(p.reason ?? "")}`, slug);
     },
     [slug, quiz.questions.length]
   );

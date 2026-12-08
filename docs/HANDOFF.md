@@ -2,7 +2,8 @@
 
 Written for the next person or AI picking up this repository. It covers
 what was changed, how the money path works now, what still needs work, and
-what only the owner can do. Read this first, then the docs it points to.
+what only the owner can do. Read this first, then the docs it points to. Since Dec 8, every funnel
+change also goes through the Panel gate in `docs/growth/PANEL.md`.
 
 ## The short version
 
@@ -406,3 +407,20 @@ therapist friend?", "Is my FWB catching feelings?".
   a plain Vercel environment variable. A Vercel "connector" does NOT work: the
   code reads process.env only. /api/email/status returned enabled:true and a
   real send to delivered@resend.dev returned ok and saved the Lead row.
+
+## The Panel and the "What stopped you?" poll (Dec 8)
+
+- Owner's rule: all funnel work is decided by five experts' published
+  methods (Levesque, Wolf, Wiebe, Laja, Fogg), with a written Panel Audit
+  before any UI or copy change. Checklists, jurisdiction and the audit log:
+  `docs/growth/PANEL.md`. `CLAUDE.md` carries the short version.
+- First audit (funnel quizzes): 21 paywall views, 1 checkout opened, 0 paid
+  in 30 days. The checkout step now says what happens next ("pay on
+  Stripe's secure page ... About a minute"), the pay button repeats the
+  paywall's words ("Show me my breakdown · €9.99") and the 7-day refund
+  line sits under it.
+- "No thanks, just my free result" asks once per session: "What stopped
+  you?" (price / not sure what I'd get / just for fun / paying in euros).
+  Counts only, FunnelCount events nobuy_price, nobuy_unsure, nobuy_fun,
+  nobuy_euros; never sent to GA4. The query and the decision each answer
+  leads to are in PANEL.md. Dollars vs euros waits on this data.

@@ -375,6 +375,7 @@ function Engine({
           onClose={() => setCheckoutOpen(false)}
           onCheckout={onCheckout}
           needsConsent={consent === "always" || (consent === "auto" && inUkOrEu())}
+          guarantee={guarantee}
         />
       )}
     </div>
@@ -894,7 +895,10 @@ function Paywall({
     trackBeginCheckout([{ item_id: quiz.unlock.id, item_name: quiz.unlock.name, price: quiz.unlock.price }]);
     onBuy();
   };
-  const decline = () => document.getElementById("after-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollPast = () => document.getElementById("after-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  // "No thanks" asks, once a session, what stopped her (one optional tap), then moves on.
+  const [askingWhy, setAskingWhy] = useState(false);
+  const decline = () => (askedWhyNot(quiz.id) ? scrollPast() : setAskingWhy(true));
 
   return (
     <section ref={ref} className={`${card} bg-[#FFF8EC] p-6`} aria-labelledby="unlock-title">
@@ -960,10 +964,98 @@ function Paywall({
         One-time {money(quiz.unlock.price)}. No subscription, no account. Opens right here and saves as a PDF.
         {guarantee ? ` ${guarantee}` : ""}
       </p>
-      <button type="button" onClick={decline} className="mx-auto mt-3 block text-xs font-semibold underline underline-offset-4 opacity-70">
-        No thanks, just my free result
-      </button>
+      {askingWhy ? (
+        <WhyNot quizId={quiz.id} onDone={scrollPast} />
+      ) : (
+        <button type="button" onClick={decline} className="mx-auto mt-3 block text-xs font-semibold underline underline-offset-4 opacity-70">
+          No thanks, just my free result
+        </button>
+      )}
     </section>
+  );
+}
+
+/**
+ * The Pivot Survey (Ryan Levesque, Ask): ask the people who didn't buy why not, so
+ * the offer changes on evidence instead of guesses. One optional tap, shown only
+ * after she has said no. Sent only to the host's onEvent (the site's anonymous step
+ * counter), never to GA4, so "anonymous" stays true.
+ */
+const WHY_NOT = [
+  { id: "price", label: "💸 The price" },
+  { id: "unsure", label: "🤷 Not sure what I'd get" },
+  { id: "fun", label: "😂 Just here for fun" },
+  { id: "euros", label: "💶 Paying in euros" },
+] as const;
+
+const whyNotKey = (quizId: string) => `funnel:whynot:${quizId}`;
+
+function askedWhyNot(quizId: string) {
+  try {
+    return !!sessionStorage.getItem(whyNotKey(quizId));
+  } catch {
+    return false;
+  }
+}
+
+function WhyNot({ quizId, onDone }: { quizId: string; onDone: () => void }) {
+  const { onEvent } = useContext(Settings);
+  const [thanked, setThanked] = useState(false);
+  const headingRef = useRef<HTMLParagraphElement>(null);
+  // The link she tapped is gone, so move focus to the question that replaced it.
+  useEffect(() => headingRef.current?.focus(), []);
+
+  const remember = (value: string) => {
+    try {
+      sessionStorage.setItem(whyNotKey(quizId), value);
+    } catch {
+      /* private mode: she may be asked again, nothing breaks */
+    }
+  };
+  const pick = (reason: string) => {
+    try {
+      onEvent?.("decline_reason", { quiz_id: quizId, reason });
+    } catch {
+      /* counting must never break the page */
+    }
+    remember(reason);
+    setThanked(true);
+    setTimeout(onDone, 900);
+  };
+  const skip = () => {
+    remember("skip");
+    onDone();
+  };
+
+  if (thanked) {
+    return (
+      <p role="status" className="mt-4 text-center text-sm font-black">
+        Thanks, that genuinely helps. 💛
+      </p>
+    );
+  }
+  return (
+    <div className="mt-4 rounded-xl border-2 border-dashed border-[#1A1033] bg-white p-4" role="group" aria-labelledby="why-not-title">
+      <p id="why-not-title" ref={headingRef} tabIndex={-1} className="font-black outline-none">
+        Fair enough. What stopped you?
+      </p>
+      <p className="mt-0.5 text-xs opacity-70">One tap, anonymous. It helps us decide what to make.</p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {WHY_NOT.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            onClick={() => pick(o.id)}
+            className="rounded-lg border-2 border-[#1A1033] bg-[#FFF8EC] px-3 py-2 text-left text-sm font-black hover:bg-[#FFE68A] active:bg-[#FFE68A]"
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <button type="button" onClick={skip} className="mx-auto mt-3 block text-xs font-semibold underline underline-offset-4 opacity-70">
+        Skip
+      </button>
+    </div>
   );
 }
 
@@ -1259,6 +1351,7 @@ function CheckoutModal({
   onClose,
   onCheckout,
   needsConsent,
+  guarantee,
 }: {
   quiz: QuizDefinition;
   result: QuizResult;
@@ -1268,6 +1361,8 @@ function CheckoutModal({
   onClose: () => void;
   onCheckout?: (items: CheckoutItem[], total: number) => void | Promise<void>;
   needsConsent: boolean;
+  /** The refund promise, repeated beside the pay button (the moment doubt peaks). */
+  guarantee?: string;
 }) {
   const track = useTrack();
   const trackBeginCheckout = useBeginCheckout();
@@ -1285,6 +1380,8 @@ function CheckoutModal({
       ? [scriptsItem]
       : [{ item_id: quiz.unlock.id, item_name: quiz.unlock.name, price: quiz.unlock.price }, ...(bump ? [scriptsItem] : [])];
   const total = Math.round(items.reduce((s, i) => s + i.price, 0) * 100) / 100;
+  // The same words as the paywall's own button, so the last tap matches the first.
+  const payLabel = mode === "scripts" ? "Show me my scripts" : bump ? "Show me my breakdown + scripts" : "Show me my breakdown";
 
   // Opening this step is counted on its own, so "tapped Get it, then left" can be
   // told apart from "never tapped". The final tap is counted as checkout_click.
@@ -1346,7 +1443,7 @@ function CheckoutModal({
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6 pb-4">
         <div className="flex items-start justify-between gap-4">
           <h3 id="checkout-title" className="text-xl font-black leading-tight">
-            {mode === "scripts" ? "Know exactly what to say 👀" : "Your breakdown is one tap away 👀"}
+            {mode === "scripts" ? "Know exactly what to say 👀" : "See your full breakdown 👀"}
           </h3>
           <button type="button" onClick={onClose} aria-label="Close checkout" className="h-9 w-9 shrink-0 rounded-lg border-2 border-[#1A1033] text-lg font-black">
             ×
@@ -1371,6 +1468,12 @@ function CheckoutModal({
             <p className="font-black">{money(quiz.unlock.price)}</p>
           </div>
         )}
+
+        {/* Right under what she's buying, above the fold on a phone: what happens next and how long it takes. */}
+        <p className="mt-3 text-sm">
+          <span className="font-black">How it works:</span> pay on Stripe&apos;s secure page, then you land straight back here and{" "}
+          {mode === "scripts" ? "your scripts open" : "your breakdown opens"}. About a minute.
+        </p>
 
         {mode === "unlock" && (
         <label
@@ -1427,11 +1530,11 @@ function CheckoutModal({
           aria-busy={busy}
           className={`mt-3 w-full rounded-xl bg-[#FFE68A] px-5 py-3.5 text-lg font-black disabled:opacity-70 ${pressable}`}
         >
-          <span className="block text-[10px] uppercase tracking-wider">Get it</span>
-          <span className="block">{busy ? "Opening checkout…" : money(total)}</span>
+          {busy ? "Opening secure checkout…" : `${payLabel} · ${money(total)}`}
         </button>
         {note && <p className="mt-3 rounded-lg bg-[#FFF8EC] px-3 py-2 text-sm font-semibold">{note}</p>}
-        <p className="mt-2 text-center text-xs opacity-60">Secure one-time payment · Instant access · No subscription</p>
+        <p className="mt-2 text-center text-xs opacity-70">One-time payment through Stripe · No subscription</p>
+        {guarantee && <p className="mt-1 text-center text-xs font-semibold">{guarantee}</p>}
         {quiz.checkoutNote && <p className="mt-1 text-center text-xs opacity-60">{quiz.checkoutNote}</p>}
         </div>
       </div>

@@ -18,6 +18,19 @@ The owner must never miss something only they can do. So:
 - If there is nothing for the owner to do, the section still appears and
   says **✅ Nothing for you to do right now.**
 
+## The Panel gate (owner's rule, Dec 8, 2026): before ANY funnel change
+
+Landing pages, quiz flows, paywalls, prices, email capture and all site
+copy are decided by five experts' published methods: Ryan Levesque (quiz
+flow, segmentation, gates), Talia Wolf (emotion, trust), Joanna Wiebe
+(headlines, microcopy, buttons), Peep Laja (hierarchy, friction, research)
+and BJ Fogg (effort, timing). Before writing or changing any UI component,
+route or copy block, output a **Panel Audit**: one section per expert,
+PASS or VETO, citing their framework. No code until all five PASS. After
+the diff, check it line by line against all five and strip habit-only
+additions. Log each audit in `docs/growth/PANEL.md`, which holds the
+checklists, who rules each layer, and how house rules still win.
+
 ## The owner's standing preferences
 
 - Goal: money, more visitors, more sales. Main market: the USA.

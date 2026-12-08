@@ -25,6 +25,11 @@ export const FUNNEL_EVENTS = [
   "why_bugging",
   "why_decide",
   "why_send",
+  // "What stopped you?" after "No thanks" on a funnel paywall (the Pivot Survey, docs/growth/PANEL.md)
+  "nobuy_price",
+  "nobuy_unsure",
+  "nobuy_fun",
+  "nobuy_euros",
 ] as const;
 
 export const FUNNEL_SOURCES = ["google", "bing", "tiktok", "instagram", "pinterest", "facebook", "x", "reddit", "youtube", "creator", "email", "direct", "other", "slides", "kit", "chatgpt", "perplexity", "gemini", "copilot", "claude"] as const;
