@@ -175,6 +175,12 @@ export interface Script {
   firmer: string;
 }
 
+/**
+ * The public part of each result's 7-day plan, keyed by result id: its name,
+ * Day 1 in full and the later days by title only. Safe to ship to every visitor.
+ */
+export type PlanPreviewData = Record<string, { name: string; first: { title: string; action: string }; later: string[] }>;
+
 /** The public part of a script pack: scenario names and a few sample first lines, safe to ship to every visitor. */
 export interface ScriptPreviewData {
   scenarios: { id: string; scenario: string }[];

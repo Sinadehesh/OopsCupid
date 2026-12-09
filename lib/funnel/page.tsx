@@ -5,7 +5,7 @@ import ClusterLinks from "@/components/seo/ClusterLinks";
 import { clusterForQuick } from "@/lib/seo/cluster";
 import { tickTestBySlug } from "@/lib/quizzes/tickTests";
 import { funnelQuiz } from "./registry";
-import { scriptPreviewFor } from "./paid";
+import { planPreviewFor, scriptPreviewFor } from "./paid";
 import { isFunnelSlug } from "./slugs";
 
 const baseUrl = "https://www.oopscupid.com";
@@ -47,7 +47,11 @@ export function FunnelPage({ slug }: { slug: string }) {
   return (
     <main className="min-h-screen bg-[#FAFAF7]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <FunnelQuiz slug={slug} preview={isFunnelSlug(slug) ? scriptPreviewFor(slug) : undefined} />
+      <FunnelQuiz
+        slug={slug}
+        preview={isFunnelSlug(slug) ? scriptPreviewFor(slug) : undefined}
+        planPreview={isFunnelSlug(slug) ? planPreviewFor(slug) : undefined}
+      />
       <section className="bg-[#FFF4FA] border-t-[2.5px] border-[#1A1033]/10 print:hidden">
         <div className="max-w-2xl mx-auto px-5 py-12 text-[#1A1033]">
           <h2 className="text-2xl md:text-3xl font-black leading-tight mb-3">{tick?.seo.about ?? quiz.title}</h2>

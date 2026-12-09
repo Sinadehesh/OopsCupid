@@ -1,10 +1,11 @@
-import type { Playbook, ScriptPack, ScriptPreviewData } from "./types";
+import type { Playbook, PlanPreviewData, ScriptPack, ScriptPreviewData } from "./types";
 import type { FunnelSlug } from "./slugs";
 import { makeCanOrWontProducts } from "./quizzes/can-or-wont-products";
 import { pickMePlaybooks, clapbackScriptPack } from "./quizzes/pick-me-products";
 import { avoidantPlaybooks, noChaseScriptPack } from "./quizzes/avoidant-products";
 import { mamasBoyPlaybooks, mumScriptPack } from "./quizzes/mamas-boy-products";
 import { funnelQuiz } from "./registry";
+import { planPreviewOf } from "./planPreview";
 
 /**
  * SERVER ONLY. The paid part of each funnel quiz: the per-result playbooks
@@ -38,4 +39,9 @@ export function scriptPreviewFor(slug: FunnelSlug): ScriptPreviewData {
     scenarios: pack.scripts.map((s) => ({ id: s.id, scenario: s.scenario })),
     samples: Object.fromEntries(pack.scripts.filter((s) => leads.has(s.id)).map((s) => [s.id, s.first])),
   };
+}
+
+/** What the paywall may show of each result's 7-day plan (lib/funnel/planPreview.ts). */
+export function planPreviewFor(slug: FunnelSlug): PlanPreviewData {
+  return planPreviewOf(PAID[slug].playbooks);
 }

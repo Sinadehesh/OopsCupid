@@ -5,7 +5,7 @@ import QuizEngine from "@/components/funnel/QuizEngine";
 import ProgramOffer from "@/components/program/ProgramOffer";
 import WhyPoll from "@/components/features/WhyPoll";
 import { funnelQuiz, skuFor } from "@/lib/funnel/registry";
-import type { Playbook, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
+import type { Playbook, PlanPreviewData, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { currentVia } from "@/lib/creators";
 import { countStep } from "@/lib/funnelCount";
 import {
@@ -34,7 +34,7 @@ const SITE = "https://www.oopscupid.com";
  * - Answers are saved in localStorage by the engine, so the result is still
  *   there when Stripe sends her back through /unlocked.
  */
-export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: ScriptPreviewData }) {
+export default function FunnelQuiz({ slug, preview, planPreview }: { slug: string; preview?: ScriptPreviewData; planPreview?: PlanPreviewData }) {
   const quiz = funnelQuiz(slug)!;
   const [owned, setOwned] = useState<string[]>([]);
   const [content, setContent] = useState<{ playbooks?: Record<string, Playbook> | null; scriptPack?: ScriptPack | null }>();
@@ -143,12 +143,14 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       else if (event === "quiz_complete") trackQuizComplete(slug, quiz.questions.length);
       else if (event === "result_view") trackResultView(slug, result);
       else if (event === "paywall_view") trackPaywallView(slug, result);
+      // The paywall's main button was at least half on screen (paywall_view fires on its first pixel).
+      else if (event === "paywall_cta_seen") countStep("paywall_cta_seen", slug);
       else if (event === "checkout_open") trackCheckoutOpen(slug, String(p.item_id ?? ""));
       else if (event === "email_optin") trackEmailSubmit(slug);
       else if (event === "email_prompt") trackEmailPrompt(slug);
       else if (event === "email_skip") trackEmailSkip(slug);
       else if (event === "share_success" || (event === "share_click" && p.method === "text")) trackShare(slug, String(p.method ?? "image"));
-      // "What stopped you?" after "No thanks" on the paywall: nobuy_price / _unsure / _fun / _euros.
+      // "What stopped you?" after "No thanks" on the paywall: nobuy_price / _unsure / _fun / _trust.
       else if (event === "decline_reason") countStep(`nobuy_${String(p.reason ?? "")}`, slug);
     },
     [slug, quiz.questions.length]
@@ -161,6 +163,7 @@ export default function FunnelQuiz({ slug, preview }: { slug: string; preview?: 
       content={content}
       contentPending={pending}
       scriptPreview={preview}
+      planPreview={planPreview}
       notice={owned.includes(quiz.unlock.id) ? "✅ You already have access here. Take the quiz and your full breakdown opens at the end." : undefined}
       onCheckout={onCheckout}
       onEvent={onEvent}

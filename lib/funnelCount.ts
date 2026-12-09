@@ -15,6 +15,8 @@ export const FUNNEL_EVENTS = [
   "email_skip",
   "result_view",
   "paywall_view",
+  // The paywall's main button at least half in view (components/funnel/QuizEngine.tsx).
+  "paywall_cta_seen",
   "checkout_open",
   "checkout_click",
   "purchase",
@@ -29,6 +31,8 @@ export const FUNNEL_EVENTS = [
   "nobuy_price",
   "nobuy_unsure",
   "nobuy_fun",
+  "nobuy_trust",
+  // Asked until Dec 8, 2026, when prices moved to dollars; kept so old rows still read.
   "nobuy_euros",
 ] as const;
 
