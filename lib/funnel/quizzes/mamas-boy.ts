@@ -43,9 +43,11 @@ export const mamasBoyQuiz: QuizDefinition = {
   subtitle:
     "12 real moments: the speakerphone at dinner, the ironed shirts she still drops off, Christmas that was “always at Mom's”. About 2 minutes to see whether she comes first, still looks after him, or neither, and what to do this week.",
   seo: {
-    titleTag: "Is He a Mama's Boy? Free 2-Minute Quiz (12 Real Moments)",
+    // Dec 8, 2026: Search Console showed "signs of mama's boy quiz" and "am i
+    // mothering my boyfriend quiz"; the title and description now use those words.
+    titleTag: "Is He a Mama's Boy? 12 Signs Quiz (Free, 2 Minutes)",
     metaDescription:
-      "Is he a mama's boy, or just close to his mom? 12 real moments, from Sunday dinner to who has a key to your place. Free result in 2 minutes, no sign-up.",
+      "Is he a mama's boy, or just close to his mom? Are you mothering him too? 12 signs, from Sunday dinner to his laundry. Free result in 2 minutes, no sign-up.",
   },
   introBadge: "12 real moments · about 2 min · free result",
   introNote:

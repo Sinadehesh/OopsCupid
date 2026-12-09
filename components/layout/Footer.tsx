@@ -31,6 +31,9 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-[15px] text-[#1A1033] font-black mb-6">His Behavior</h3>
             <ul className="space-y-4">
+              <li><Link href="/is-he-avoidant" className={linkClass}>Is He Avoidant? Quiz</Link></li>
+              <li><Link href="/is-he-a-mamas-boy" className={linkClass}>Is He a Mama&apos;s Boy? Quiz</Link></li>
+              <li><Link href="/is-my-boyfriend-stupid" className={linkClass}>Is My Boyfriend Dumb? Quiz</Link></li>
               <li><Link href="/is-he-cheating" className={linkClass}>Is He Cheating? Test</Link></li>
               <li><Link href="/is-he-manipulative" className={linkClass}>Is He Manipulative? Test</Link></li>
               <li><Link href="/is-he-gaslighting-me" className={linkClass}>Is He Gaslighting Me? Test</Link></li>
@@ -44,6 +47,7 @@ export default function Footer() {
               <li><Link href="/attachment-style-quiz" className={linkClass}>Attachment Style Quiz</Link></li>
               <li><Link href="/why-do-i-attract-toxic-people" className={linkClass}>Why Do I Attract Toxic People?</Link></li>
               <li><Link href="/why-do-i-sabotage-relationships" className={linkClass}>Why Do I Sabotage Relationships?</Link></li>
+              <li><Link href="/is-my-friend-a-pick-me" className={linkClass}>Is My Friend a Pick-Me? Quiz</Link></li>
               <li><Link href="/toxic-friend-test" className={linkClass}>Toxic Friend Test</Link></li>
               <li><Link href="/guides" className={linkClass}>Guides · $1.99</Link></li>
               <li><a href={shopUrl("footer")} target="_blank" rel="noopener" className={linkClass}>Shop the merch ↗</a></li>
@@ -64,6 +68,7 @@ export default function Footer() {
             <h3 className="font-semibold text-[15px] text-[#1A1033] font-black mb-6">Work With Us</h3>
             <ul className="space-y-4">
               <li><Link href="/quizzes" className={linkClass}>All Free Quizzes</Link></li>
+              <li><Link href="/games" className={linkClass}>Relationship Games</Link></li>
               <li><Link href="/creators" className={linkClass}>Creators: earn 30%</Link></li>
               <li><Link href="/privacy" className={linkClass}>Privacy Policy</Link></li>
               <li><Link href="/terms" className={linkClass}>Terms of Use</Link></li>

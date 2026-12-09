@@ -456,6 +456,25 @@ export function scoreTick(test: TickTest, selected: string[]): TickResult {
 }
 
 /**
+ * The 12-question quiz that goes deeper on the same question as a 40-second
+ * test (docs/growth/PANEL.md, Dec 8, 2026). NextUp suggests it first, until
+ * she has done it. Only real matches; every other test keeps walking the list.
+ */
+export const FUNNEL_NEXT: Record<string, string> = {
+  "waiting-for-his-reply": "is-he-avoidant",
+  "after-a-good-weekend": "is-he-avoidant",
+  "is-he-just-not-that-into-you": "is-he-avoidant",
+  "is-it-a-situationship": "is-he-avoidant",
+  "anxious-avoidant-trap": "is-he-avoidant",
+  "am-i-too-clingy": "is-he-avoidant",
+  "things-my-friend-says": "is-my-friend-a-pick-me",
+  "is-my-friend-manipulative": "is-my-friend-a-pick-me",
+  "am-i-a-pick-me": "is-my-friend-a-pick-me",
+  "is-he-a-pick-me-boy": "is-my-friend-a-pick-me",
+  "golden-retriever-or-black-cat-boyfriend": "is-my-boyfriend-stupid",
+};
+
+/**
  * The test to suggest next: the one after this in the list, wrapping round,
  * so following "next" walks through every test without repeating.
  */

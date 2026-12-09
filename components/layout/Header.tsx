@@ -17,7 +17,8 @@ const navLinks = [
   { label: "Friends", href: "/friends", title: "Friends Hub" },
   { label: "Programmes", href: "/workbook", title: "Guided Programmes" },
   { label: "Guides", href: "/articles", title: "Guides & Articles" },
-  { label: "Games", href: "/games", title: "Relationship Games" },
+  // Games left the top nav on Dec 8, 2026 (docs/growth/PANEL.md): they stay in
+  // the homepage's "Just for fun" band and the footer.
 ];
 
 export default function Header() {

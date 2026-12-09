@@ -3,14 +3,15 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { QUICK_TESTS } from "@/lib/quizzes/tickTests";
+import { FUNNEL_NEXT, QUICK_TESTS } from "@/lib/quizzes/tickTests";
 import { doneSlugs } from "@/lib/progress";
 import { sticker, display } from "@/lib/ui/sticker";
 
 /**
  * After a result: how many she has done, and the next one she hasn't.
- * The next pick walks on from this quiz in the list, skipping any she has
- * finished, so each result leads somewhere new.
+ * When a 12-question quiz goes deeper on the same question (FUNNEL_NEXT),
+ * that comes first; otherwise the pick walks on from this quiz in the list,
+ * skipping any she has finished, so each result leads somewhere new.
  */
 export default function NextUp({ slug, className = "" }: { slug: string; className?: string }) {
   const [done, setDone] = useState<string[]>([]);
@@ -32,6 +33,8 @@ export default function NextUp({ slug, className = "" }: { slug: string; classNa
       break;
     }
   }
+  const deeper = QUICK_TESTS.find((t) => t.slug === FUNNEL_NEXT[slug] && !done.includes(t.slug));
+  if (deeper) next = deeper;
 
   return (
     <div className={`my-8 ${className}`}>
@@ -45,7 +48,9 @@ export default function NextUp({ slug, className = "" }: { slug: string; classNa
       <Link href={`/${next.slug}`} className={`flex items-center gap-4 rounded-[24px] p-5 ${sticker}`} style={{ backgroundColor: next.bg, color: "#1A1033" }}>
         <span className="w-14 h-14 shrink-0 rounded-full bg-white border-2 border-[#1A1033] flex items-center justify-center text-3xl" aria-hidden="true">{next.emoji}</span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[10px] font-black uppercase tracking-[0.18em] opacity-70 mb-0.5">Up next{next.fun ? " · just for fun" : ""}</span>
+          <span className="block text-[10px] font-black uppercase tracking-[0.18em] opacity-70 mb-0.5">
+            {deeper ? "Up next · 12 questions, goes deeper" : `Up next${next.fun ? " · just for fun" : ""}`}
+          </span>
           <span className="block text-xl leading-snug" style={display}>{next.short}</span>
         </span>
         <ArrowRight className="w-6 h-6 shrink-0" strokeWidth={3} />

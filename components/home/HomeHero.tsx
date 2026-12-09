@@ -11,10 +11,12 @@ import ContinueCard from "./ContinueCard";
 /**
  * HOMEPAGE HERO, built for the phone and for TikTok.
  *
- * Since Dec 4 the first screen leads with the four flagship tests (the
- * searches people make and the reports worth paying for), each saying what
- * the free result and the full breakdown give. Games and 40-second tests
- * moved to FunBand, further down.
+ * Since Dec 8 the first screen leads with the four 12-question quizzes
+ * (docs/growth/PANEL.md, second audit): short, the searches women make, and
+ * each ends in a $9.99 breakdown. Each tile says what the free result and
+ * the breakdown give, in the words of the quiz's own paywall. The long tests
+ * sit in a "Go deeper" row under them; games and 40-second tests are in
+ * FunBand, further down.
  *
  * The look is "sticker" style: candy colours, thick ink outlines, hard
  * offset shadows that press in when tapped, a scrolling ticker and a few
@@ -36,11 +38,25 @@ const sticker =
   "border-[2.5px] border-[#1A1033] shadow-[4px_4px_0_#1A1033] active:shadow-[1px_1px_0_#1A1033] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-100";
 
 /**
- * The four tests the homepage leads with: the questions people search and
- * pay to go deeper on. Each says what the free result gives and what the
- * full breakdown adds, so nobody clicks into a surprise.
+ * The four quizzes the homepage leads with: 12 questions, about 2 or 3
+ * minutes, a free result and a breakdown. Each line under "The full
+ * breakdown adds" is in that quiz's own paywall list (lib/funnel/quizzes).
  */
 const FLAGSHIP = [
+  {
+    href: "/is-my-boyfriend-stupid",
+    emoji: "🙄",
+    title: "Is my boyfriend dumb, or just playing dumb?",
+    meta: "12 real moments · about 2 min",
+    deeper: ["Can't or won't, on all 4 fronts", "Every flagged answer quoted back to you", "A 7-day plan to hand 3 jobs back"],
+  },
+  {
+    href: "/is-my-friend-a-pick-me",
+    emoji: "💅",
+    title: "Is my friend a pick-me?",
+    meta: "12 real moments · about 2 min",
+    deeper: ["All 4 verdicts, not just the free one", "Every flagged answer quoted back to you", "A 7-day plan, no callouts or ultimatums"],
+  },
   {
     href: "/is-he-avoidant",
     emoji: "🥶",
@@ -49,26 +65,19 @@ const FLAGSHIP = [
     deeper: ["What his pattern looks like in your answers", "A 7-day test to see if he steps up", "What to text, word for word"],
   },
   {
-    href: "/attachment-style-quiz",
-    emoji: "🧠",
-    title: "What's my attachment style?",
-    meta: "92 questions · about 12 min",
-    deeper: ["Your style in 5 areas of your life", "Where it often starts, and what it adds up to", "A 7-day plan, a decoder and scripts"],
+    href: "/is-he-a-mamas-boy",
+    emoji: "👩‍👦",
+    title: "Is he a mama's boy, or just close to his mom?",
+    meta: "12 real moments · about 2 min",
+    deeper: ["Your verdict on 4 fronts, with receipts", "A calm 7-day plan, no ultimatums", "What to say on Day 3, word for word"],
   },
-  {
-    href: "/is-he-cheating",
-    emoji: "🕵️‍♀️",
-    title: "Is he cheating, or am I overthinking?",
-    meta: "100 questions · about 13 min",
-    deeper: ["Your strongest answers in 5 areas", "Other explanations to rule out", "A 7-day plan and what to say"],
-  },
-  {
-    href: "/is-he-manipulative",
-    emoji: "🚩",
-    title: "Is he manipulating me?",
-    meta: "20 questions · about 4 min",
-    deeper: ["Your answers in 4 areas, quoted back", "What each pattern does, and what helps", "A 7-day plan, safety first if needed"],
-  },
+];
+
+/** The long tests, one row under the four: for when she wants the whole picture. */
+const DEEPER = [
+  { href: "/attachment-style-quiz", emoji: "🧠", title: "What's my attachment style?", meta: "92 questions · about 12 min" },
+  { href: "/is-he-cheating", emoji: "🕵️‍♀️", title: "Is he cheating, or am I overthinking?", meta: "100 questions · about 13 min" },
+  { href: "/is-he-manipulative", emoji: "🚩", title: "Is he manipulating me?", meta: "20 questions · about 4 min" },
 ];
 
 export default function HomeHero() {
@@ -149,6 +158,28 @@ export default function HomeHero() {
               <span className="self-start inline-flex items-center gap-2 rounded-full bg-[#FF4FA3] text-white px-5 py-2.5 font-black text-[15px] border-2 border-[#1A1033]">
                 Take the free test <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" strokeWidth={3} />
               </span>
+            </Link>
+          ))}
+        </div>
+
+        <p className="mt-8 mb-3 text-[13px] font-black uppercase tracking-wider text-[#1A1033]/70">Go deeper: the longer tests</p>
+        <div className="grid gap-3 md:grid-cols-3">
+          {DEEPER.map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              onClick={() => trackHomeClick(`deeper:${t.href.slice(1)}`)}
+              className={`flex items-center gap-3 rounded-[20px] bg-white p-3.5 ${sticker}`}
+              style={{ color: INK }}
+            >
+              <span className="shrink-0 w-10 h-10 rounded-xl border-2 border-[#1A1033] bg-[#FFF4FA] flex items-center justify-center text-xl" aria-hidden="true">
+                {t.emoji}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[16px] font-black leading-tight">{t.title}</span>
+                <span className="block text-[12px] font-bold text-[#1A1033]/60 mt-0.5">{t.meta} · free result</span>
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={3} />
             </Link>
           ))}
         </div>
