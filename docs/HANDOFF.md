@@ -421,11 +421,19 @@ therapist friend?", "Is my FWB catching feelings?".
   paywall's words ("Show me my breakdown · $9.99") and the 7-day refund
   line sits under it.
 - "No thanks, just my free result" asks once per session: "What stopped
-  you?" (price / not sure what I'd get / just for fun / paying in euros).
-  Counts only, FunnelCount events nobuy_price, nobuy_unsure, nobuy_fun,
-  nobuy_euros; never sent to GA4. The query and the decision each answer
-  leads to are in PANEL.md. Dollars vs euros waits on this data.
-- Second audit (Dec 8, planned, not built): the paywall screen and
-  homepage routing. Plan and evidence in PANEL.md. The homepage gets 0
-  Google clicks; the funnel pages already get 65 of about 115. Dollars for
-  US visitors wait on the owner's OK on Stripe's conversion fee.
+  you?" (price / not sure what I'd get / just for fun / not sure it's
+  legit). Counts only, FunnelCount events nobuy_price, nobuy_unsure,
+  nobuy_fun, nobuy_trust (nobuy_euros until Dec 9); never sent to GA4. The
+  query and the decision each answer leads to are in PANEL.md.
+- Second audit (Dec 8) and its build (Dec 9), all logged in PANEL.md:
+  - **Dollars everywhere.** Every price and every Stripe charge is in US
+    dollars, same numbers (`CURRENCY` in `lib/stripe/products.ts`). The
+    payout is still in euros, so Stripe converts each sale (a small fee).
+  - **Paywall rebuilt.** The whole decision fits one phone screen; her
+    per-area flag counts replace the blurred text; Day 1 of her 7-day plan
+    is shown in full. New count `paywall_cta_seen` (button half on screen).
+    The poll's euros answer became "Not sure it's legit" (`nobuy_trust`).
+  - **Routing.** Homepage tiles lead with the four funnel quizzes; the long
+    tests are a second row; Games moved from the top nav to the footer;
+    40-second tests point "Up next" at the matching funnel quiz; the mama's
+    boy title uses the words people search.

@@ -155,8 +155,9 @@ WHERE event LIKE 'nobuy_%' GROUP BY 1, 2, 3 ORDER BY 4 DESC;
 
 ### Dec 8, 2026 (second): the paywall screen and homepage routing
 
-Status: audited and planned; nothing built yet. Waiting for the owner's go
-(and, for dollars, OK on Stripe's conversion fee).
+Status: built on Dec 8 and 9 after the owner's "it should be dollar and yes
+go". Phase 2 changed on the owner's word: dollars for everyone, not split by
+region. The build is logged in the next entry.
 
 **Evidence**
 - Step counter (Dec 4 to 8 only): 21 paywall views, 1 checkout opened.
@@ -207,3 +208,69 @@ in the Dec 8 conversation; summary of the plan below.
   as a second row; "Games" leaves the top nav for the fun band and footer;
   every 40-second test's next step becomes the funnel quiz that matches it.
   The real volume lever is Google position and the mama's boy title.
+
+### Dec 9, 2026: built (phases 0 to 3)
+
+The owner answered "it should be dollar and yes go". Before each part, the
+five checked the exact copy (all PASS); after it, each diff was checked
+line by line.
+
+**Phase 2, dollars (commit d0ffd75).** Every price on the site and every
+Checkout Session is in US dollars for everyone, same numbers (9.99 euros
+became $9.99). Not split by region as first planned: a static page cannot
+know where she is without showing the wrong price first, and the owner
+asked for dollars. `CURRENCY` in `lib/stripe/products.ts`; every line item
+is inline, so the old EUR dashboard Price is unused. The terms say USD;
+analytics sends USD; `/creators/stats` shows old euro sales in euros. The
+report checkout's "private therapy runs $60-120 an hour" line is gone: it
+was a euro figure with no source (house rules; Laja, no hype).
+
+**Phase 0 and 1, paywall (commit 7a72154).** New layout, top to bottom:
+product and price, the headline, her free area (bar and verdict), one box
+listing the other areas with her own count ("🚩 3 of 3"), the button
+("Show me my breakdown · $9.99"), then the refund line. Under that: "Inside:
+your 7-day plan" (the plan's name, Day 1 in full, Days 2 to 7 by title,
+built on the server by `planPreviewFor`), "What's inside", the button
+again, "No thanks". The poll's fourth answer is now "🤨 Not sure it's
+legit" (`nobuy_trust`). New count: `paywall_cta_seen`.
+
+Self-check, measured on a 390 x 664 phone under the 69 px site header:
+- First build: the button sat 686 to 730 px down, below the fold. The
+  headlines run to five lines and each locked area was a full box.
+- Changes, each with its reason: headline 17 px instead of 20 (same
+  words); the locked areas' bars removed, because the count says the same
+  thing more precisely (Laja: one signal per item); the three locked boxes
+  made one list (Fogg: less scrolling); the refund first under the button
+  and "saves as a PDF" dropped, because the checkout step already says how
+  it works (Wolf: trust first; Laja: no repeats).
+- Result: the whole decision, refund line included, takes 508 to 571 px of
+  the 595 available, on all 5 quizzes, for flagged and clean answers.
+- Leak check: the page carries Day 1's action and nothing else of the
+  plan; a test (tests/funnel/plan-preview.test.ts) fails if a "watch"
+  note, a later day's action or the write-up ever ships.
+
+**Phase 3, routing (commit 27068a8).** Homepage tiles: boyfriend, pick-me
+friend, avoidant, mama's boy, each with lines taken from its own paywall
+list; the 92, 100 and 20-question tests in a "Go deeper" row. Games left
+the top nav and joined the footer, which now links the four funnel
+quizzes too (internal links, for Google position). After a 40-second
+test, "Up next" is the matching funnel quiz (`FUNNEL_NEXT`, 11 pairs, only
+real matches). Mama's boy title: "Is He a Mama's Boy? 12 Signs Quiz (Free,
+2 Minutes)", from the Search Console queries "signs of mama's boy quiz"
+and "am i mothering my boyfriend quiz".
+
+**What to read next (about 2 weeks, or 50 paywall views):**
+
+```sql
+SELECT event, sum(n) FROM "FunnelCount"
+WHERE day >= '2026-12-09' AND event IN
+  ('paywall_view','paywall_cta_seen','checkout_open','purchase',
+   'nobuy_price','nobuy_unsure','nobuy_fun','nobuy_trust')
+GROUP BY 1 ORDER BY 2 DESC;
+```
+
+- `paywall_cta_seen` well below `paywall_view`: people still leave before
+  the button; look at the result card above it.
+- Seen but no `checkout_open`: the offer itself; read the nobuy answers.
+- `nobuy_trust` leads: add the trust signals the owner can stand behind
+  (the site's real refund record, who writes the quizzes), never invented ones.
