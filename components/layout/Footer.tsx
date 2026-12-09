@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import MoreQuickTests from '@/components/tick/MoreQuickTests';
+import FooterQuickTests from '@/components/layout/FooterQuickTests';
 import { shopUrl } from '@/lib/shop';
 import { CookieSettingsButton } from '@/components/layout/CookieBanner';
 
@@ -8,10 +8,8 @@ const linkClass = "text-[15px] font-semibold text-[#1A1033]/70 hover:text-[#FF4F
 export default function Footer() {
   return (
     <footer className="bg-[#FFE4F1] border-t-[2.5px] border-[#1A1033] pt-4 pb-8 md:pt-8 md:pb-12 text-[#1A1033]">
-      {/* Every page ends on another test, so no page is a dead end. */}
-      <div className="container mx-auto px-5 md:px-10 lg:px-14 mb-12 overflow-hidden">
-        <MoreQuickTests title="Got 40 seconds? Try one of these" className="!mt-6" />
-      </div>
+      {/* Every page ends on another test, so no page is a dead end (except the pages that sell). */}
+      <FooterQuickTests />
       <div className="container mx-auto px-6 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           <div>

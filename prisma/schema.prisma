@@ -21,6 +21,13 @@ model Lead {
   marketingConsent Boolean  @default(false)
   confirmedAt      DateTime?
   unsubscribedAt   DateTime?
+  /// When she last asked for a quiz result by email. The follow-up emails
+  /// (lib/email/followUp.ts) count their days from here. No result is stored.
+  quizAt           DateTime?
+  /// The quiz the follow-ups were last about, how many went (0 to 2) and when the last one went.
+  followQuiz       String?
+  followStep       Int      @default(0)
+  followAt         DateTime?
 }
 
 model WorkbookEntry {

@@ -152,6 +152,8 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
       else if (event === "share_success" || (event === "share_click" && p.method === "text")) trackShare(slug, String(p.method ?? "image"));
       // "What stopped you?" after "No thanks" on the paywall: nobuy_price / _unsure / _fun / _trust.
       else if (event === "decline_reason") countStep(`nobuy_${String(p.reason ?? "")}`, slug);
+      // "Did we get it right?" under the verdict: rate_yes / rate_partly / rate_no.
+      else if (event === "accuracy_rate") countStep(`rate_${String(p.rating ?? "")}`, slug);
     },
     [slug, quiz.questions.length]
   );

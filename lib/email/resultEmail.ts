@@ -1,18 +1,18 @@
 import type { ResultMail } from "@/lib/email/content";
 
-const SITE = "https://www.oopscupid.com";
+export const SITE = "https://www.oopscupid.com";
 
-const INK = "#1A1033";
-const SOFT = "#4A4060";
-const MUTED = "#7A7290";
-const PINK = "#E8358C";
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
-const SERIF = "Georgia,'Times New Roman',Times,serif";
+export const INK = "#1A1033";
+export const SOFT = "#4A4060";
+export const MUTED = "#7A7290";
+export const PINK = "#E8358C";
+export const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+export const SERIF = "Georgia,'Times New Roman',Times,serif";
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const tag = (url: string, medium: string) => `${url}${url.includes("?") ? "&" : "?"}utm_source=email&utm_medium=${medium}`;
+export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const tag = (url: string, medium: string) => `${url}${url.includes("?") ? "&" : "?"}utm_source=email&utm_medium=${medium}`;
 
-const p = (html: string, style = "") =>
+export const p = (html: string, style = "") =>
   `<p style="margin:0 0 16px;font-family:${SANS};font-size:16px;line-height:1.6;color:${INK};${style}">${html}</p>`;
 
 /**

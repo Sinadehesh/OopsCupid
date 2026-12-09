@@ -390,6 +390,69 @@ function Engine({
   );
 }
 
+/* -------------------------------------------------------------- rating */
+
+const RATINGS = [
+  { id: "yes", label: "🎯 Spot on" },
+  { id: "partly", label: "🤏 Partly" },
+  { id: "no", label: "🙅 Nope" },
+] as const;
+
+/**
+ * "Did we get it right?" One tap, counted as rate_yes / rate_partly / rate_no
+ * (aggregate counts only). Panel, Dec 9: a real accuracy figure is the honest
+ * version of a review; the page may quote it only once enough people answer.
+ * Asked once per result on a device.
+ */
+function AccuracyRating({ quizId, resultId }: { quizId: string; resultId: string }) {
+  const track = useTrack();
+  const key = `funnel:rated:${quizId}:${resultId}`;
+  const [state, setState] = useState<"ask" | "thanks" | "done">("ask");
+  useEffect(() => {
+    try {
+      // Reading localStorage has to wait for mount: the server renders the question.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (localStorage.getItem(key)) setState("done");
+    } catch {
+      /* private mode: ask */
+    }
+  }, [key]);
+  if (state === "done") return null;
+  if (state === "thanks") {
+    return (
+      <p role="status" className="mt-4 text-center text-sm font-black print:hidden">
+        Thanks. It helps us make the quiz more accurate.
+      </p>
+    );
+  }
+  const rate = (id: string) => {
+    try {
+      localStorage.setItem(key, id);
+    } catch {
+      /* private mode */
+    }
+    track("accuracy_rate", { quiz_id: quizId, result_id: resultId, rating: id });
+    setState("thanks");
+  };
+  return (
+    <div className="mt-4 print:hidden">
+      <p className="text-center text-sm font-black">Did we get it right?</p>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {RATINGS.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            onClick={() => rate(r.id)}
+            className="rounded-lg border-2 border-[#1A1033] bg-white px-2 py-2 text-[13px] font-black active:translate-y-[1px]"
+          >
+            {r.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ---------------------------------------------------------------- intro */
 
 function Intro({ quiz, notice, onStart }: { quiz: QuizDefinition; notice?: string; onStart: () => void }) {
@@ -591,6 +654,7 @@ function Result({
               <strong>🧾 {result.receiptIntro ?? "Your biggest tell"}:</strong> you picked “{receipt.text}”
             </p>
           )}
+          <AccuracyRating quizId={quiz.id} resultId={result.id} />
           <ShareButtons quiz={quiz} result={result} score={score} url={url} text={shareText} />
           {emailSent ? (
             <p role="status" className="mt-4 text-center text-sm font-black print:hidden">

@@ -156,7 +156,7 @@ export default function HomeHero() {
                 ))}
               </span>
               <span className="self-start inline-flex items-center gap-2 rounded-full bg-[#FF4FA3] text-white px-5 py-2.5 font-black text-[15px] border-2 border-[#1A1033]">
-                Take the free test <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" strokeWidth={3} />
+                Get my answer <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" strokeWidth={3} />
               </span>
             </Link>
           ))}

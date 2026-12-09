@@ -69,8 +69,8 @@ export async function POST(req: NextRequest) {
     const join = newsletter ? { marketingConsent: true, confirmedAt: new Date(), unsubscribedAt: null } : {};
     const lead = await prisma.lead.upsert({
       where: { email },
-      update: { quizType: slug, ...join },
-      create: { email, quizType: slug, ...join },
+      update: { quizType: slug, quizAt: new Date(), ...join },
+      create: { email, quizType: slug, quizAt: new Date(), ...join },
       select: { marketingConsent: true, unsubscribedAt: true },
     });
     onList = lead.marketingConsent && !lead.unsubscribedAt;

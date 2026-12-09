@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl">
       <h1 className="text-4xl font-bold mb-4 text-foreground">Privacy Policy</h1>
-      <p className="text-sm text-muted-foreground mb-10">Last updated: December 7, 2026</p>
+      <p className="text-sm text-muted-foreground mb-10">Last updated: December 9, 2026</p>
 
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
 
@@ -37,7 +37,8 @@ export default function PrivacyPage() {
               address with the name of the quiz. We don&apos;t store your answers with it. Giving it also adds you to our list
               for new quizzes and the occasional offer, as the form says under the button; in the UK and EU you join the list
               only if you tick its box. List emails come at most once a week, and every one has an unsubscribe link that works
-              with one tap. Emails are sent through Resend (Resend, Inc., USA), which processes your address only to deliver
+              with one tap. The first two are about the quiz you took: what its full breakdown adds, then a new quiz that
+              fits it. We note the date each one went, so none comes twice. Emails are sent through Resend (Resend, Inc., USA), which processes your address only to deliver
               them.
             </li>
           </ul>

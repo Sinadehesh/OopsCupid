@@ -83,15 +83,8 @@ export default function Header() {
                 </Link>
               );
             })}
-            <a
-              href={shopUrl("header")}
-              target="_blank"
-              rel="noopener"
-              onClick={() => trackShopClick("header")}
-              className="rounded-full px-4 py-1.5 text-[15px] font-medium tracking-[-0.01em] text-[#5E6E79] hover:bg-[#F3ECEB] hover:text-[#334B63] transition-all duration-200"
-            >
-              Shop ↗
-            </a>
+            {/* Merch left the top bar on Dec 9 (Panel: an exit to another site on every page).
+                It stays in the phone menu, the footer and the homepage. */}
           </nav>
 
           {/* Auth: Desktop */}

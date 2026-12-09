@@ -343,8 +343,14 @@ export default function Home() {
           <div className="absolute top-0 left-0 h-full w-12 md:w-32 bg-gradient-to-r from-[#1A1033] to-transparent z-10 pointer-events-none"></div>
           <div className="absolute top-0 right-0 h-full w-12 md:w-32 bg-gradient-to-l from-[#1A1033] to-transparent z-10 pointer-events-none"></div>
           <div className="marquee-track gap-6 px-6">
+            {/* The list runs twice so the loop never shows a gap. The second copy is hidden
+                from screen readers, and when motion is off (the track stands still). */}
             {carouselItems.map((item, index) => (
-              <div key={index} className="flex-shrink-0 w-80 md:w-96 rounded-2xl p-6 glass-dark shadow-[0_8px_30px_rgba(0,0,0,0.18)]">
+              <div
+                key={index}
+                aria-hidden={index >= proofPoints.length || undefined}
+                className={`flex-shrink-0 w-80 md:w-96 rounded-2xl p-6 glass-dark shadow-[0_8px_30px_rgba(0,0,0,0.18)] ${index >= proofPoints.length ? "motion-reduce:hidden" : ""}`}
+              >
                 <p className="text-[#FFE68A] font-black text-4xl leading-none mb-2">{item.stat}</p>
                 <p className="text-white font-bold text-[17px] leading-snug mb-3">{item.label}</p>
                 <p className="text-white/60 font-medium text-[15px] leading-relaxed">{item.detail}</p>

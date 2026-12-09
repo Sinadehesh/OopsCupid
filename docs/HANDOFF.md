@@ -263,7 +263,12 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
 5. **Search Console:** watch the four funnel pages for 2–4 weeks. If clicks
    fall, reverting `82358f3` brings the tap games back (the old data is
    still in `lib/quizzes/tickTests*`).
-6. **Trademarks:** check the new product names before printing them on
+6. **Postal address for list emails:** add MAIL_POSTAL_ADDRESS in Vercel
+   (one line, e.g. a PO box or registered mailbox). Until then the
+   follow-up emails stay off (US law, CAN-SPAM).
+7. **Google Pay:** Stripe Dashboard, Settings, Payment methods, Google Pay,
+   turn on (the API can't; Apple Pay is already on).
+8. **Trademarks:** check the new product names before printing them on
    anything:
    - programme names: Back to Your Own Mind, Steady Not Starving, Not My
      Type Anymore, Let Them In, Mutual, Off Duty, Hold Steady Don't Chase
@@ -376,7 +381,7 @@ therapist friend?", "Is my FWB catching feelings?".
   postal address, and will live in Promotions; that's normal.
 - The buy button in every email: /api/email/buy?k=funnel|report&q=<slug>&t=
   <signed buy token> makes a Stripe Checkout Session when tapped (breakdown
-  €9.99 on funnel quizzes, the €19.99 report elsewhere) with her email filled
+  $9.99 on funnel quizzes, the $19.99 report elsewhere) with her email filled
   in, and 303s to Stripe. Same metadata as /api/checkout plus source=email.
   Anything wrong goes back to the quiz page.
 - Original funnel note: switched on by /api/email/status when the key exists. It opens 0.7 s after a result she
@@ -396,9 +401,18 @@ therapist friend?", "Is my FWB catching feelings?".
   List-Unsubscribe / List-Unsubscribe-Post headers; /api/email/unsubscribe
   (GET and one-click POST) clears it. /api/email/confirm is kept only for
   old links. Signed links: lib/email/token.ts (HMAC with ACCESS_TOKEN_SECRET).
-- Not built yet: marketing emails themselves (welcome series, offers). They
-  need the owner's postal address in the footer (US CAN-SPAM) and must carry
-  the unsubscribe link and a List-Unsubscribe header.
+- Follow-up emails (built Dec 9, OFF until the owner sets
+  MAIL_POSTAL_ADDRESS in Vercel): lib/email/followUp.ts, sent by
+  /api/cron/follow-up daily at 15:00 UTC (vercel.json, CRON_SECRET). Two
+  emails after a funnel quiz, to people on the list who haven't bought:
+  day 3 what the breakdown adds + price + refund, day 10 a new quiz that
+  fits (FOLLOW_NEXT; the girlfriend quiz has none, so only day 3). Never
+  two within 7 days (the pop-up promises max 1 a week); skipped if it
+  would land weeks late. Each carries the postal address, a one-tap
+  unsubscribe and List-Unsubscribe headers. Lead.quizAt (set by
+  /api/email/result), followQuiz, followStep, followAt (prisma/sql/006).
+  Counts follow1_sent / follow2_sent (source email). Rows from before Dec 9
+  have no quizAt and get none. No result is stored, only the quiz.
 - Read the list: SELECT count(*) FILTER (WHERE "marketingConsent" AND
   "unsubscribedAt" IS NULL) AS subscribed, count(*) AS all_emails FROM "Lead";
   Leave out the test row 'delivered@resend.dev' (Resend's test inbox) when
@@ -437,3 +451,14 @@ therapist friend?", "Is my FWB catching feelings?".
     tests are a second row; Games moved from the top nav to the footer;
     40-second tests point "Up next" at the matching funnel quiz; the mama's
     boy title uses the words people search.
+- Third audit (Dec 9): the "Complete Growth Playbook" the owner pasted. The
+  verdict table, vetoes and reasons are in PANEL.md. Built: the follow-up
+  emails above; "Did we get it right?" under every funnel verdict (counts
+  rate_yes / rate_partly / rate_no; quote an accuracy figure only once a
+  quiz has 30+ ratings, as "N of M who rated it"); "Shop" out of the
+  desktop top bar; homepage tile button "Get my answer"; no 40-second row
+  under the funnel quizzes or the programme pages (FooterQuickTests);
+  the proof carousel's loop copy hidden from screen readers. Vetoed by
+  house rules: "Total value $X" stacks, countdowns, invented counters, "As
+  seen on". Waiting for data: new prices, a hard email gate, abandoned
+  checkout emails.

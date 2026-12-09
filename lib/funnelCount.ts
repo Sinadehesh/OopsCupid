@@ -32,6 +32,10 @@ export const FUNNEL_EVENTS = [
   "nobuy_unsure",
   "nobuy_fun",
   "nobuy_trust",
+  // "Did we get it right?" under a funnel result (Dec 9). Accuracy = rate_yes / all three.
+  "rate_yes",
+  "rate_partly",
+  "rate_no",
   // Asked until Dec 8, 2026, when prices moved to dollars; kept so old rows still read.
   "nobuy_euros",
 ] as const;

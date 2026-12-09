@@ -274,3 +274,89 @@ GROUP BY 1 ORDER BY 2 DESC;
 - Seen but no `checkout_open`: the offer itself; read the nobuy answers.
 - `nobuy_trust` leads: add the trust signals the owner can stand behind
   (the site's real refund record, who writes the quizzes), never invented ones.
+
+### Dec 9, 2026 (third): the "Complete Growth Playbook" the owner pasted
+
+A 19-part playbook (capture, offers, pricing, checkout, copy, social proof,
+emails, homepage, SEO, retention, metrics, a 30-day plan). Each item was
+checked against the five and the house rules before any code.
+
+**Evidence**
+- Step counter, Dec 4 to 9: 126 visits, 62 starts, 44 finished, 56 result
+  views, 22 paywall views, 1 paywall button seen, 1 checkout, 0 sales.
+  Dec 8 and 9: 7 and 4 visits. Traffic, not the page, is the limit now.
+- Email pop-up (live since Dec 7): 8 shown, 3 sent, 6 "no thanks". It
+  showed for 8 of the 11 tests finished since Dec 7. That gap is by
+  design, not a leak: it asks once per visit after a "no thanks" and once
+  per quiz a day. 5 emails in the list, 2 subscribed.
+- Stripe: Apple Pay, Link, Klarna and Amazon Pay are on. Google Pay is
+  off and the API cannot switch it on (owner, in the Dashboard).
+- The pop-up promises "new quizzes and the odd offer, max 1 a week", so
+  any list email must keep to that.
+
+**Already built (no change):** free result first with email asked after
+it (soft gate); the result email; the order bump (scripts, never
+pre-ticked); the Pass upgrade; the programme offer after results; the
+7-day refund on every paid thing; "one payment, no subscription"; the
+locked plan preview; the "What stopped you?" poll; named offers; the
+manipulation helpline note; halfway copy.
+
+**Verdicts on the new items**
+
+| Item | Levesque | Wolf | Wiebe | Laja | Fogg | Result |
+|---|---|---|---|---|---|---|
+| Follow-up emails after a funnel quiz | PASS | PASS | PASS | PASS | PASS | Build, 2 emails, max 1 a week, off until the postal address exists |
+| "Did this sound right?" one-tap rating | PASS | PASS | PASS | PASS | PASS | Build, count only; show a % only when real numbers exist |
+| Merch "Shop" out of the desktop top bar | PASS | PASS | PASS | PASS | PASS | Build (menu, footer and homepage keep it) |
+| Homepage tile button "Get my answer" | PASS | PASS | PASS | PASS | PASS | Build |
+| 40-second strip off the 5 funnel quizzes and programme pages | PASS | PASS | PASS | PASS | PASS | Build |
+| Proof carousel read twice | PASS | PASS | PASS | PASS | PASS | Fix: the loop copy is hidden from screen readers and when motion is off |
+| Value stack "Total value $35, today $12" | VETO | VETO | VETO | VETO | PASS | House rule: show what's inside, never "worth $X" |
+| "Bonus ends today", countdowns | VETO | VETO | VETO | VETO | VETO | House rule: no invented urgency |
+| Live "12,400 women" counter, "As seen on" | VETO | VETO | VETO | VETO | PASS | Not true at today's numbers; house rule |
+| New prices (single $9 to $14, programme $27 to $37, Pass $69 to $97) | PASS | PASS | PASS | VETO | PASS | Later: 0 sales, so nothing to compare; revisit at 50 paywall views |
+| Hard email gate A/B test | VETO | VETO | PASS | VETO | VETO | Later: 7 visits a day cannot run a test |
+| Abandoned-checkout emails | PASS | PASS | PASS | VETO | PASS | Later: 1 checkout in 6 days; needs Stripe's promotions consent box |
+| Founder face and story, therapist reviewer | PASS | PASS | PASS | PASS | PASS | Owner only (their face and words; a reviewer costs money) |
+| Testimonials | PASS | PASS | PASS | PASS | PASS | Later: ask real buyers; there are none yet |
+
+Reasons, one line each:
+- Levesque (follow-ups): the quiz segments people; the follow-up speaks to
+  that quiz, not a generic newsletter. Day 3 is the offer, day 10 is the
+  next quiz, so the second email gives before it asks again.
+- Wolf (rating): asking "did this sound right?" says we care whether it is
+  true, and later a real rating is the honest version of a review. Each
+  email says why it came and has a one-tap unsubscribe.
+- Wiebe: "Get my answer" finishes "I want to..." in her words; the
+  rating's three answers are her words, not a scale; subject lines name
+  her quiz.
+- Laja: one exit fewer in the top bar on every page and no row of 40
+  other tests under a paywall; prices and A/B tests wait for data.
+- Fogg: one tap to rate, nothing to type; emails land on day 3 and day
+  10, inside "max 1 a week"; the rating sits where the feeling is, right
+  after the verdict.
+
+**Rules for the follow-up emails:** only funnel quizzes; only people on
+the list (consent, not unsubscribed) who haven't bought anything; nothing
+until `MAIL_POSTAL_ADDRESS` is set in Vercel (US law, CAN-SPAM); each email
+carries the address, a one-tap unsubscribe and the List-Unsubscribe
+headers; no result is stored (only the quiz, which the Lead row already
+held), so no answers or verdicts are kept; no paid content in the email.
+
+**Built Dec 9 (same day).** Self-check, diff read line by line:
+- Rating: first build said "🙅 Not really", which wrapped to two lines on
+  a 390 px phone and made the row taller than the others; now "🙅 Nope"
+  (Fogg: one glance; Wiebe: her word). Placed after "Your biggest tell",
+  before Share, so it adds about 70 px above the paywall. Counted once per
+  result per phone; checked in a browser (`rate_yes` sent, not asked
+  again after a reload).
+- Follow-up emails, read as text: subject "The rest of your result: {quiz}"
+  (the first draft, "The rest of your "The Pick-Me Girl Test" result",
+  read badly); the P.S. no longer repeats the quiz name; "Your free result
+  is still saved" became "should still be on that phone", because private
+  mode doesn't keep it (Wolf: no promise we can't keep). A test fails on
+  em or en dashes, "worth $", "ends today", a missing postal address,
+  unsubscribe link or refund line, or any plan step or write-up text.
+- Privacy page: one sentence on the first two list emails and that we note
+  the date each went.
+- Nothing added out of habit: no new colours, no badge, no extra links.
