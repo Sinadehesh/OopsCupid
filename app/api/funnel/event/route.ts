@@ -14,7 +14,8 @@ export const dynamic = "force-dynamic";
  *   GROUP BY event ORDER BY 2 DESC;
  */
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|bingpreview/i;
-const QUIZ = /^[a-z0-9][a-z0-9/_-]{0,79}$/;
+// ":" lets homepage taps keep their button name (problem:x, flagship:x, xmas-band:x); it was dropped before Dec 13.
+const QUIZ = /^[a-z0-9][a-z0-9/_:-]{0,79}$/;
 
 export async function POST(req: NextRequest) {
   try {
