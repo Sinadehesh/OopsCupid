@@ -12,6 +12,16 @@ const nextConfig = {
   },
 
   /**
+   * Put the site's CSS (about 29 KB, 6 KB gzipped) in the HTML instead of
+   * separate <link> files. An SEO audit (Dec 15) flagged the two stylesheets as
+   * render-blocking: on a first visit on a phone the browser had to fetch them
+   * before drawing anything. Inlined, the first paint needs only the HTML.
+   */
+  experimental: {
+    inlineCss: true,
+  },
+
+  /**
    * Dead URLs Google is still crawling. Search Console reported these as
    * 404s, which wastes crawl budget on a site that has very little to
    * spare — every wasted fetch is one not spent on a page that matters.

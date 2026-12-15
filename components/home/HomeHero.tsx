@@ -107,6 +107,10 @@ export default function HomeHero() {
           className="text-center text-[44px] leading-[0.98] md:text-[72px] tracking-tight text-[#1A1033] mb-3"
           style={{ fontFamily: "var(--font-nunito), system-ui, sans-serif", fontWeight: 900, letterSpacing: "-0.03em" }}
         >
+          {/* What the page is, in the words people search: part of the H1 so Google and chatbots read it. */}
+          <span className="mb-3 block text-[13px] md:text-[15px] font-black uppercase tracking-[0.16em] text-[#E8358C]">
+            Free relationship quizzes
+          </span>
           Is it{" "}
           <span className="relative inline-block">
             <span className="absolute inset-x-[-4px] bottom-[6%] h-[42%] bg-[#FF4FA3]/45 -rotate-1 rounded-md" />

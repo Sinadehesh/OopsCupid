@@ -68,6 +68,7 @@ export default function Footer() {
               <li><Link href="/quizzes" className={linkClass}>All Free Quizzes</Link></li>
               <li><Link href="/games" className={linkClass}>Relationship Games</Link></li>
               <li><Link href="/creators" className={linkClass}>Creators: earn 30%</Link></li>
+              <li><Link href="/contact" className={linkClass}>Contact Us</Link></li>
               <li><Link href="/privacy" className={linkClass}>Privacy Policy</Link></li>
               <li><Link href="/terms" className={linkClass}>Terms of Use</Link></li>
               <li><CookieSettingsButton className={`${linkClass} text-left`} /></li>

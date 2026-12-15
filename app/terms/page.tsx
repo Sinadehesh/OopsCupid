@@ -90,7 +90,7 @@ export default function TermsPage() {
           <p>
             Reports, personal reads, guides and programmes can be refunded <strong>in full within 7 days of
             purchase, no questions asked</strong>. Email{" "}
-            <a href="mailto:Sinadehesh@gmail.com">Sinadehesh@gmail.com</a> from, or with, the email address you
+            <a href="mailto:hello@oopscupid.com">hello@oopscupid.com</a> from, or with, the email address you
             paid with. Refunds go back to your original payment method, usually within 5 to 10 business days.
           </p>
 
@@ -175,7 +175,7 @@ export default function TermsPage() {
           <h2>15. Contact Us</h2>
           <p>If you have any questions about these Terms, please contact us:</p>
           <ul>
-            <li>Email: <a href="mailto:Sinadehesh@gmail.com">Sinadehesh@gmail.com</a></li>
+            <li>Email: <a href="mailto:hello@oopscupid.com">hello@oopscupid.com</a></li>
             <li>Website: <a href="https://www.oopscupid.com">oopscupid.com</a></li>
           </ul>
         </section>

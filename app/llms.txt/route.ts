@@ -141,6 +141,7 @@ function build(): string {
   out.push("## Site", "");
   out.push(`- [All quizzes](${url("quizzes")})`);
   out.push(`- [Sitemap](${SITE}/sitemap.xml)`);
+  out.push(`- [Contact](${url("contact")}): hello@oopscupid.com`);
   out.push(`- [Privacy policy](${url("privacy")})`);
   out.push(`- [Terms of use](${url("terms")})`);
   out.push("");

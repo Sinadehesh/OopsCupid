@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/articles/is-my-friend-toxic",
     "/privacy",
     "/terms",
+    "/contact",
     "/signs",
     "/things-he-says",
     ...TICK_TESTS.map((t) => `/${t.slug}`),

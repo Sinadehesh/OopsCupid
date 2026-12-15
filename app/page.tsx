@@ -11,12 +11,12 @@ import MerchCard from "@/components/shop/MerchCard";
 import NewsletterForm from "@/components/features/NewsletterForm";
 
 export const metadata: Metadata = {
-  title: { absolute: "OopsCupid: Free Relationship Quizzes, Games & Attachment Test" },
+  title: { absolute: "Free Relationship Quizzes & Attachment Test | OopsCupid" },
   alternates: { canonical: "https://www.oopscupid.com" },
-  description: "Find your attachment style, who you attract, and whether his behaviour is a red flag. 15 free research-informed tests, no sign-up, no email, results on screen.",
+  description: "Free relationship quizzes: find your attachment style, who you attract, and whether his behaviour is a red flag. No sign-up, results on screen.",
   openGraph: {
-    title: "OopsCupid: Free Relationship Quizzes, Games & Attachment Test",
-    description: "Find your attachment style, who you attract, and whether his behaviour is a red flag. 15 free research-informed tests, no sign-up, no email, results on screen.",
+    title: "Free Relationship Quizzes & Attachment Test | OopsCupid",
+    description: "Free relationship quizzes: find your attachment style, who you attract, and whether his behaviour is a red flag. No sign-up, results on screen.",
     url: "https://www.oopscupid.com",
     siteName: "OopsCupid",
     images: [
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "OopsCupid: Free Relationship Quizzes, Games & Attachment Test",
-    description: "Find your attachment style, who you attract, and whether his behaviour is a red flag. 15 free research-informed tests, no sign-up, no email, results on screen.",
+    title: "Free Relationship Quizzes & Attachment Test | OopsCupid",
+    description: "Free relationship quizzes: find your attachment style, who you attract, and whether his behaviour is a red flag. No sign-up, results on screen.",
     images: ["https://www.oopscupid.com/logo.png"],
   },
 };
@@ -94,6 +94,14 @@ export default function Home() {
         "@id": "https://www.oopscupid.com/#organization",
         "name": "OopsCupid",
         "url": "https://www.oopscupid.com/",
+        "email": "hello@oopscupid.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "hello@oopscupid.com",
+          "url": "https://www.oopscupid.com/contact",
+          "availableLanguage": "English"
+        },
         "logo": {
           "@type": "ImageObject",
           "url": "https://www.oopscupid.com/logo.png"
@@ -124,11 +132,11 @@ export default function Home() {
         "@type": "CollectionPage",
         "@id": "https://www.oopscupid.com/#webpage",
         "url": "https://www.oopscupid.com/",
-        "name": "OopsCupid: Free Relationship Quizzes, Games & Attachment Test",
+        "name": "Free Relationship Quizzes & Attachment Test | OopsCupid",
         "isPartOf": {
           "@id": "https://www.oopscupid.com/#website"
         },
-        "description": "Find your attachment style, who you attract, and whether his behaviour is a red flag. 15 free research-informed tests, no sign-up, no email, results on screen."
+        "description": "Free relationship quizzes: find your attachment style, who you attract, and whether his behaviour is a red flag. No sign-up, results on screen."
       }
     ]
   };
