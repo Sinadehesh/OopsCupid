@@ -7,6 +7,8 @@ import { tickTestBySlug } from "@/lib/quizzes/tickTests";
 import { funnelQuiz } from "./registry";
 import { planPreviewFor, scriptPreviewFor } from "./paid";
 import { isFunnelSlug } from "./slugs";
+import { pricingFaq } from "@/lib/pricing";
+import type { FaqItem } from "./types";
 
 const baseUrl = "https://www.oopscupid.com";
 
@@ -43,7 +45,8 @@ export function FunnelPage({ slug }: { slug: string }) {
     hasPart: quiz.questions.map((q) => ({ "@type": "Question", name: q.prompt })),
   };
   const cluster = tick ? clusterForQuick(slug, tick.full.href) : null;
-  const faq = quiz.faq ?? [];
+  // The price question always comes from the quiz's bucket (lib/pricing.ts), so it says what the page sells.
+  const faq: FaqItem[] = [...(quiz.faq ?? []), pricingFaq(quiz.bucket)];
   return (
     <main className="min-h-screen bg-[#FAFAF7]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

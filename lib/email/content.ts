@@ -13,6 +13,10 @@ import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
  * exception is the long tests, which compute their results in ten different
  * engines: for those the browser sends the result's name, and cleanTitle()
  * only lets through a short plain name (no links, no @, no markup).
+ *
+ * The offer follows the quiz's bucket (lib/pricing.ts), exactly as the result
+ * page does: a joke quiz's email sells nothing, a relatable one only its
+ * tactical breakdown, and only a clinical one the full report.
  */
 export type EmailKind = "funnel" | "tick" | "type" | "test";
 
@@ -122,7 +126,7 @@ export function buildResultMail(input: { kind?: unknown; quiz?: unknown; result?
       blurb: result.blurb,
       summary: result.summary,
       subject: `Your result: ${result.title}`,
-      offer: {
+      offer: quiz.bucket === "pure_comedy" ? undefined : {
         kicker: "Want the full picture?",
         name: quiz.unlock.name,
         price: money(quiz.unlock.price),
@@ -152,7 +156,10 @@ export function buildResultMail(input: { kind?: unknown; quiz?: unknown; result?
       title,
       blurb: test.verdicts[band],
       subject: `Your result: ${test.short} (${count} of ${total})`,
-      offer: band === "none" ? undefined : reportOffer(test.full.href, { pitch: test.report.pitch, bullets: test.report.bullets, taken: false }),
+      offer:
+        band === "none" || test.bucket !== "clinical_diagnostic"
+          ? undefined
+          : reportOffer(test.full.href, { pitch: test.report.pitch, bullets: test.report.bullets, taken: false }),
     };
   }
 
@@ -177,7 +184,7 @@ export function buildResultMail(input: { kind?: unknown; quiz?: unknown; result?
         { heading: "✨ Try this", text: p.tip },
       ],
       subject: `Your result: ${p.title}`,
-      offer: full
+      offer: full && quiz.bucket === "clinical_diagnostic"
         ? reportOffer(full.slug, {
             pitch: `This was the 1-minute version. The full ${full.questionCount ? `${full.questionCount}-question ` : ""}test goes deeper, and its full report explains every part of what it finds.`,
             taken: false,

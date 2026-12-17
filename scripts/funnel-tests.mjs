@@ -11,7 +11,7 @@ const files = readdirSync(dir).filter((f) => f.endsWith(".test.ts"));
 let failed = 0;
 for (const f of files) {
   const bundle = join(out, f.replace(/\.ts$/, ".mjs"));
-  execFileSync("npx", ["--yes", "esbuild@0.25.10", join("tests/funnel", f), "--bundle", "--platform=node", "--format=esm", `--outfile=${bundle}`, "--log-level=error", "--alias:@=."], { stdio: "inherit" });
+  execFileSync("npx", ["--yes", "esbuild@0.25.10", join("tests/funnel", f), "--bundle", "--platform=node", "--format=esm", `--outfile=${bundle}`, "--log-level=error", "--alias:@=.", "--alias:server-only=./tests/stubs/server-only.ts"], { stdio: "inherit" });
   try {
     execFileSync("node", [bundle], { stdio: "inherit" });
   } catch {

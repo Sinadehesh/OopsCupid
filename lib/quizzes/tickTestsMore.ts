@@ -9,6 +9,7 @@ import type { TickTest } from "./tickTests";
 export const MORE_TICK_TESTS: TickTest[] = [
   {
     slug: "is-my-boyfriend-toxic",
+    bucket: "clinical_diagnostic",
     question: "Is my boyfriend toxic?",
     short: "Is my boyfriend toxic?",
     emoji: "☠️",
@@ -62,6 +63,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-boyfriend-stupid",
+    bucket: "pure_comedy",
     fun: true,
     question: "Is my boyfriend stupid, or just clueless?",
     short: "Is my boyfriend stupid?",
@@ -111,6 +113,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-friend-a-pick-me",
+    bucket: "pure_comedy",
     fun: true,
     question: "Is my friend a pick-me girl?",
     short: "Is she a pick-me?",
@@ -158,6 +161,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-he-a-mamas-boy",
+    bucket: "relatable_pain",
     fun: true,
     question: "Is he a mama's boy?",
     short: "Is he a mama's boy?",
@@ -207,6 +211,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-he-just-not-that-into-you",
+    bucket: "relatable_pain",
     question: "Is he just not that into you?",
     short: "Is he into you?",
     emoji: "🫠",
@@ -258,6 +263,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-the-toxic-one",
+    bucket: "relatable_pain",
     question: "Wait... am I the toxic one?",
     short: "Am I the toxic one?",
     emoji: "🪞",
@@ -307,6 +313,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "does-he-have-narcissistic-traits",
+    bucket: "clinical_diagnostic",
     question: "Does he have narcissistic traits?",
     short: "Is he a narcissist?",
     emoji: "👑",
@@ -358,6 +365,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-it-a-situationship",
+    bucket: "relatable_pain",
     question: "Is it a relationship, or a situationship?",
     short: "Is it a situationship?",
     emoji: "🌫️",
@@ -405,6 +413,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "are-you-the-therapist-friend",
+    bucket: "pure_comedy",
     fun: true,
     question: "Are you the therapist friend?",
     short: "The therapist friend?",

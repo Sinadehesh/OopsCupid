@@ -120,11 +120,12 @@ export default function TypeQuiz({ slug }: { slug: string }) {
             <ArrowRight className="w-6 h-6 shrink-0" strokeWidth={3} />
           </Link>
 
-          <GuideCards guides={guidesFor(slug)} title="Go deeper" />
+          {/* What a result sells follows the quiz's bucket (lib/pricing.ts): no self-help pitch after a joke quiz. */}
+          {quiz.bucket !== "pure_comedy" && <GuideCards guides={guidesFor(slug)} title="Go deeper" />}
 
-          <UnlockAllCard from={`result-${slug}`} />
+          {quiz.bucket === "clinical_diagnostic" && <UnlockAllCard from={`result-${slug}`} />}
 
-          {quiz.program && <ProgramOffer quizPath={quiz.program} className="!px-0 !py-4" />}
+          {quiz.bucket === "clinical_diagnostic" && quiz.program && <ProgramOffer quizPath={quiz.program} className="!px-0 !py-4" />}
 
           <NextUp slug={slug} />
 

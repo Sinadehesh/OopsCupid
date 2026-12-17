@@ -3,6 +3,7 @@ import { getStripe, siteUrl } from "@/lib/stripe/server";
 import { CURRENCY, STRIPE_PRODUCTS, isSku, passUpgradeAmount } from "@/lib/stripe/products";
 import { cleanVia } from "@/lib/creators";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
+import { bucketOf, compareKindOf } from "@/lib/monetization";
 import { programBySlug } from "@/lib/programs/registry";
 import { programMetaForQuiz } from "@/lib/programs/meta";
 import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
@@ -41,7 +42,18 @@ export async function POST(req: NextRequest) {
     // the pair before taking money for an entitlement that would be dropped.
     if (product.grants.breakdown || product.grants.scripts) {
       const slug = safeReturn.split(/[?#]/)[0].replace(/^\//, "");
-      if (!isFunnelSlug(slug)) {
+      // The comedy quizzes sell Compare & Roast, never the tactical breakdown.
+      if (!isFunnelSlug(slug) || bucketOf(slug) === "pure_comedy") {
+        return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+      }
+    }
+    // Nor does a joke page sell the personal read (lib/pricing.ts buckets).
+    if (sku === "quick-read" && bucketOf(safeReturn) === "pure_comedy") {
+      return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+    }
+    if (product.grants.compare) {
+      const slug = safeReturn.split(/[?#]/)[0].replace(/^\//, "");
+      if (!compareKindOf(slug)) {
         return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
       }
     }
@@ -102,7 +114,11 @@ export async function POST(req: NextRequest) {
       ...(typeof email === "string" && email.includes("@") ? { customer_email: email } : {}),
       success_url: `${origin}/unlocked?session_id={CHECKOUT_SESSION_ID}&next=${encodeURIComponent(safeReturn)}`,
       // Back where they started, with a note that nothing was charged (CheckoutNotice).
-      cancel_url: `${origin}${safeReturn}${safeReturn.includes("?") ? "&" : "?"}checkout=cancelled`,
+      // (A Compare & Roast link keeps the sender's name after #, so the flag goes before it.)
+      cancel_url: (() => {
+        const [base, hash] = safeReturn.split("#");
+        return `${origin}${base}${base.includes("?") ? "&" : "?"}checkout=cancelled${hash ? `#${hash}` : ""}`;
+      })(),
       allow_promotion_codes: true,
       billing_address_collection: "auto",
       metadata: { sku, returnTo: safeReturn, ...(bundledProgramme ? { programme: bundledProgramme } : {}), ...(via ? { via } : {}) },

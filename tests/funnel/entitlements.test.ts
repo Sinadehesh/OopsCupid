@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { PRICE } from "../../lib/pricing";
 
 // mintAccessToken signs with ACCESS_TOKEN_SECRET; a throwaway value is enough here.
 process.env.ACCESS_TOKEN_SECRET = "test-secret-for-entitlement-tests";
@@ -21,7 +22,7 @@ assert.deepEqual(reads("breakdown", "is-he-a-player"), [], "breakdown on a tap-t
 assert.deepEqual(reads("breakdown", "guides/some-guide"), [], "breakdown on a guide records nothing");
 assert.deepEqual(reads("scripts", "is-he-a-player"), [], "scripts on a tap-test page records nothing");
 const claims = readAccessToken(mintAccessToken("cs_x", "breakdown", null, "is-he-avoidant"));
-assert.equal(canRead(claims, "is-he-avoidant"), false, "the $9.99 breakdown does not unlock the $8.99 Quick Read on the same slug");
+assert.equal(canRead(claims, "is-he-avoidant"), false, "the breakdown does not unlock the Quick Read on the same slug");
 assert.equal(claims?.premiumReport, false);
 
 // The existing products behave exactly as before.
@@ -66,7 +67,8 @@ assert.ok(P.programme.amount! + passUpgradeAmount({ programme: true })! <= pass)
 assert.ok(P["premium-report"].amount! + passUpgradeAmount({ premiumReport: true })! <= pass);
 assert.ok(P["report-programme"].amount! + passUpgradeAmount({ premiumReport: true, programme: true })! <= pass);
 assert.ok(P["report-programme"].amount! < P["premium-report"].amount! + P.programme.amount!, "the bundle is cheaper than the two apart");
-assert.equal(P.breakdown.amount, 999);
+assert.equal(P.breakdown.amount, PRICE.tactical);
+assert.equal(P.compare.amount, PRICE.compare);
 assert.equal(P["breakdown-scripts"].amount, P.breakdown.amount! + P.scripts.amount!, "breakdown + scripts is the two prices added");
 
 // Dollars everywhere since Dec 8, 2026: every product is charged inline in

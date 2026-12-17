@@ -10,6 +10,7 @@ import { typeQuiz, type TypeQuiz as TypeQuizData } from "@/lib/quizzes/typeQuizz
 import TypeQuiz from "@/components/tick/TypeQuiz";
 import ClusterLinks from "@/components/seo/ClusterLinks";
 import { clusterForQuick } from "@/lib/seo/cluster";
+import { pricingFaq } from "@/lib/pricing";
 
 const baseUrl = "https://www.oopscupid.com";
 
@@ -74,10 +75,7 @@ function TickAbout({ t }: { t: TickTest }) {
         ? "No. It's just for fun, with one genuinely useful point about what the signs you picked have in common."
         : "No. It counts what you recognise and explains the pattern those signs usually belong to. It can't diagnose anyone, but it's a clear starting point for an honest conversation.",
     },
-    {
-      q: "Can I get more than the free result?",
-      a: "If you want it: a personal read of exactly what you picked is $8.99, and the full report, which also unlocks every guide on the site, is $19.99. The result itself is always free.",
-    },
+    pricingFaq(t.bucket),
   ];
   return (
     <section className="bg-[#FFF4FA] border-t-[2.5px] border-[#1A1033]/10">
@@ -208,10 +206,7 @@ function TypeAbout({ x }: { x: TypeQuizData }) {
       q: "Is it scientific?",
       a: `It's for fun, not a diagnosis. Each type explains one real idea from relationship psychology, and if you want a properly scored answer, the free full test linked from your result goes much deeper.${x.note ? ` ${x.note}` : ""}`,
     },
-    {
-      q: "Can I get more than the free result?",
-      a: "If you want it: the $19.99 report unlocks the full written report for every test on the site, plus every guide. Your type is always free.",
-    },
+    pricingFaq(x.bucket),
   ];
   return (
     <section className="bg-white border-t-[2.5px] border-[#1A1033]/10">

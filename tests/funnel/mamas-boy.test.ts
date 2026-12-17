@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { PRICE } from "../../lib/pricing";
 import { scoreOf, receiptOf } from "../../lib/funnel/scoring";
 import type { Counts, OptionKey } from "../../lib/funnel/types";
 import { mamasBoyResult, PATTERN_MIN, LEAD_MIN } from "../../lib/funnel/quizzes/mamas-boy";
@@ -107,8 +108,8 @@ assert.equal(Object.keys(quiz.playbooks ?? {}).length, quiz.results.length, "no 
 for (const b of quiz.unlock.bullets) assert.ok(b.length <= 200, `unlock bullet fits a phone: ${b.slice(0, 40)}…`);
 assert.ok(quiz.unlock.bullets.some((b) => /8 things he might say/.test(b)) && quiz.unlock.bullets.some((b) => /10 yes-or-no/.test(b)));
 assert.ok(quiz.unlock.bullets.some((b) => /No ultimatums, no making him choose/.test(b)));
-assert.equal(quiz.unlock.price, 9.99);
-assert.equal(quiz.orderBump.price, 8.99);
+assert.equal(quiz.unlock.price, PRICE.tactical / 100, "price from lib/pricing.ts");
+assert.equal(quiz.orderBump.price, PRICE.tacticalScripts / 100);
 
 const pack = quiz.scriptPack!;
 assert.equal(pack.scripts.length, 12, "exactly 12 scripts");

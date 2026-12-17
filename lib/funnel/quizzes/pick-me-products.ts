@@ -1,7 +1,8 @@
 import type { ExtraSection, Playbook, ScriptPack } from "../types";
 
 // Products for "Is My Friend a Pick Me? The Pick-Me Girl Test".
-// $9.99 "The Frenemy Decoder" (one playbook per result) and the $8.99 "Classy Clapback Pack".
+// "The Frenemy Decoder" (one playbook per result) and "Classy Clapback Pack". Bought before Dec 17, 2026;
+// a comedy quiz now sells Compare & Roast instead (lib/pricing.ts), and past buyers still get these.
 // The reader is dealing with a FRIEND. Everything here reads the pattern in what SHE has seen; nothing
 // claims to know the friend's intent. No callouts, no group-chat wars, no tests or traps, no jealousy games.
 

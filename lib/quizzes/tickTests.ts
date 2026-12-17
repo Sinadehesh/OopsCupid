@@ -1,3 +1,4 @@
+import type { MonetizationBucket } from "@/lib/pricing";
 import { MORE_TICK_TESTS } from "./tickTestsMore";
 import { NEW_TICK_TESTS } from "./tickTestsNew";
 import { TYPE_QUIZZES } from "./typeQuizzes";
@@ -34,6 +35,8 @@ export interface TickItem {
 }
 
 export interface TickTest {
+  /** What this quiz's result page sells (lib/pricing.ts). Required: a joke quiz must never end in a therapy pitch. */
+  bucket: MonetizationBucket;
   /** Light-hearted: labelled "just for fun", with a playful result. */
   fun?: boolean;
   slug: string;
@@ -63,6 +66,7 @@ export interface TickTest {
 const CORE_TESTS: TickTest[] = [
   {
     slug: "things-he-does",
+    bucket: "relatable_pain",
     question: "Which of these has he started doing?",
     short: "Things he's started doing",
     emoji: "📱",
@@ -119,6 +123,7 @@ const CORE_TESTS: TickTest[] = [
   },
   {
     slug: "waiting-for-his-reply",
+    bucket: "relatable_pain",
     question: "Which of these have you done waiting for his reply?",
     short: "Waiting for his reply",
     emoji: "⏳",
@@ -173,6 +178,7 @@ const CORE_TESTS: TickTest[] = [
   },
   {
     slug: "first-month-red-flags",
+    bucket: "relatable_pain",
     question: "Which of these happened in the first month?",
     short: "First-month red flags",
     emoji: "🚩",
@@ -230,6 +236,7 @@ const CORE_TESTS: TickTest[] = [
   },
   {
     slug: "things-my-friend-says",
+    bucket: "relatable_pain",
     question: "Which of these has your friend said to you?",
     short: "Things my friend says",
     emoji: "🐍",
@@ -286,6 +293,7 @@ const CORE_TESTS: TickTest[] = [
   },
   {
     slug: "when-it-gets-serious",
+    bucket: "relatable_pain",
     question: "Which of these do you do when it gets serious?",
     short: "When it gets serious",
     emoji: "💣",
@@ -340,6 +348,7 @@ const CORE_TESTS: TickTest[] = [
   },
   {
     slug: "after-a-good-weekend",
+    bucket: "relatable_pain",
     question: "Which of these does he do after a really good weekend?",
     short: "After a good weekend",
     emoji: "🥶",

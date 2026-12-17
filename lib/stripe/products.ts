@@ -1,3 +1,5 @@
+import { CURRENCY, PRICE, money, priceOf } from "@/lib/pricing";
+
 /**
  * STRIPE PRODUCT CATALOG, the server-side source of truth.
  *
@@ -12,6 +14,7 @@
  */
 
 export type Sku =
+  | "compare"
   | "premium-report"
   | "report-workbook-bundle"
   | "quick-read"
@@ -48,18 +51,29 @@ export interface StripeProduct {
     scripts?: boolean;
     /** Unlocks the one guided programme it was bought on (/workbook/<slug>). */
     programme?: boolean;
+    /** Unlocks Compare & Roast on the one comedy quiz page it was bought on. */
+    compare?: boolean;
     /** Unlocks the First Date Kit (/kits/first-date-kit). */
     kit?: boolean;
   };
 }
 
 export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
+  // pure_comedy quizzes (Dec 17): the 2-player Compare & Roast. Recorded as
+  // "<slug>:compare" for the one comedy quiz page it was bought on.
+  compare: {
+    sku: "compare",
+    amount: PRICE.compare,
+    displayPrice: priceOf("compare"),
+    name: "OopsCupid Compare & Roast",
+    grants: { premiumReport: false, workbook: false, coaching: false, compare: true },
+  },
   "premium-report": {
     sku: "premium-report",
     // 19.99 since Dec 2026, sent as inline price_data. The old €9.99 dashboard
     // Price was price_1UI5sNLxuKpAU8j4ZpfR1jRz.
-    amount: 1999,
-    displayPrice: "$19.99",
+    amount: PRICE.fullReport,
+    displayPrice: priceOf("fullReport"),
     name: "All Reports Unlock",
     grants: { premiumReport: true, workbook: false, coaching: false },
   },
@@ -67,8 +81,8 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     sku: "report-workbook-bundle",
     // Was the EUR dashboard Price price_1UI5soLxuKpAU8j45s8h90pd until Dec 8,
     // 2026; now inline like everything else, so it is charged in dollars.
-    amount: 4900,
-    displayPrice: "$49",
+    amount: PRICE.patternPass,
+    displayPrice: priceOf("patternPass"),
     name: "The Pattern Pass",
     grants: { premiumReport: true, workbook: true, coaching: false },
   },
@@ -76,8 +90,8 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     sku: "quick-read",
     // No dashboard Price: the amount goes to Checkout as inline price_data,
     // decided here on the server like every other price.
-    amount: 899,
-    displayPrice: "$8.99",
+    amount: PRICE.quickRead,
+    displayPrice: priceOf("quickRead"),
     name: "Quick Read",
     grants: { premiumReport: false, workbook: false, coaching: false, read: true },
   },
@@ -85,8 +99,8 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
   // $49 Pattern Pass (report-workbook-bundle) opens all seven.
   programme: {
     sku: "programme",
-    amount: 1900,
-    displayPrice: "$19",
+    amount: PRICE.programme,
+    displayPrice: priceOf("programme"),
     name: "OopsCupid Guided Programme",
     grants: { premiumReport: false, workbook: false, coaching: false, programme: true },
   },
@@ -96,48 +110,48 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
   // passUpgradeAmount says for what the buyer owns, and refuses everyone else.
   "pass-upgrade": {
     sku: "pass-upgrade",
-    amount: 3000,
-    displayPrice: "$30",
+    amount: PRICE.patternPass - PRICE.programme,
+    displayPrice: money(PRICE.patternPass - PRICE.programme),
     name: "The Pattern Pass (upgrade)",
     grants: { premiumReport: true, workbook: true, coaching: false },
   },
   "first-date-kit": {
     sku: "first-date-kit",
-    amount: 700,
-    displayPrice: "$7",
+    amount: PRICE.firstDateKit,
+    displayPrice: priceOf("firstDateKit"),
     name: "The First Date Field Kit",
     grants: { premiumReport: false, workbook: false, coaching: false, kit: true },
   },
   "report-first-date": {
     sku: "report-first-date",
-    amount: 2699,
-    displayPrice: "$26.99",
+    amount: PRICE.reportFirstDate,
+    displayPrice: priceOf("reportFirstDate"),
     name: "All Reports Unlock + The First Date Field Kit",
     grants: { premiumReport: true, workbook: false, coaching: false, kit: true },
   },
   guide: {
     sku: "guide",
-    amount: 199,
-    displayPrice: "$1.99",
+    amount: PRICE.guide,
+    displayPrice: priceOf("guide"),
     name: "OopsCupid Guide",
     grants: { premiumReport: false, workbook: false, coaching: false, read: true },
   },
-  // The 12-question quizzes (components/funnel): a $9.99 breakdown (€4.99
-  // until Dec 4, 2026: too little to ever pay for an ad click), with an
-  // opt-in $8.99 script pack as an order bump or as an upsell afterwards.
+  // The relatable_pain 12-question quizzes (components/funnel): the tactical
+  // breakdown, with an opt-in script pack as an order bump or as an upsell
+  // afterwards. Prices in lib/pricing.ts. The comedy ones sell Compare & Roast.
   // Bought together they are one Checkout line, so the bump never needs a
   // second payment. Each unlocks only the quiz page it was bought on.
   breakdown: {
     sku: "breakdown",
-    amount: 999,
-    displayPrice: "$9.99",
+    amount: PRICE.tactical,
+    displayPrice: priceOf("tactical"),
     name: "OopsCupid Quiz Breakdown",
     grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true },
   },
   "breakdown-scripts": {
     sku: "breakdown-scripts",
-    amount: 1898,
-    displayPrice: "$18.98",
+    amount: PRICE.tactical + PRICE.tacticalScripts,
+    displayPrice: money(PRICE.tactical + PRICE.tacticalScripts),
     name: "OopsCupid Quiz Breakdown + Script Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, breakdown: true, scripts: true },
   },
@@ -147,15 +161,15 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
   // recorded in the session metadata (app/api/checkout, /checkout/verify).
   "report-programme": {
     sku: "report-programme",
-    amount: 2999,
-    displayPrice: "$29.99",
+    amount: PRICE.reportProgramme,
+    displayPrice: priceOf("reportProgramme"),
     name: "OopsCupid Full Report + Guided Programme",
     grants: { premiumReport: true, workbook: false, coaching: false, programme: true },
   },
   scripts: {
     sku: "scripts",
-    amount: 899,
-    displayPrice: "$8.99",
+    amount: PRICE.tacticalScripts,
+    displayPrice: priceOf("tacticalScripts"),
     name: "OopsCupid Script Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, scripts: true },
   },
@@ -171,9 +185,11 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
  * The checkout route charges this, PassButton shows it.
  */
 export function passUpgradeAmount(owns: { premiumReport?: boolean; programme?: boolean }): number | null {
-  if (owns.premiumReport && owns.programme) return 1900;
-  if (owns.programme) return 3000;
-  if (owns.premiumReport) return 2900;
+  // What they already paid comes off the Pass, rounded down to whole dollars.
+  const remaining = (paid: number) => Math.floor((PRICE.patternPass - paid) / 100) * 100;
+  if (owns.premiumReport && owns.programme) return remaining(PRICE.reportProgramme);
+  if (owns.programme) return remaining(PRICE.programme);
+  if (owns.premiumReport) return remaining(PRICE.fullReport);
   return null;
 }
 
@@ -182,11 +198,10 @@ export function passUpgradeAmount(owns: { premiumReport?: boolean; programme?: b
  * is the USA). Before that the same numbers were euros. Checkout charges
  * CURRENCY; the account pays out in euros, so Stripe converts each sale.
  */
-export const CURRENCY = "usd" as const;
+export { CURRENCY };
 
-export function priceLabel(cents: number): string {
-  return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;
-}
+/** Kept for existing callers: the same as money() in lib/pricing.ts. */
+export const priceLabel = money;
 
 export function isSku(value: unknown): value is Sku {
   return typeof value === "string" && value in STRIPE_PRODUCTS;

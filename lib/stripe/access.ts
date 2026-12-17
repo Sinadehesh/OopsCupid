@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import type { Sku } from "./products";
 import { STRIPE_PRODUCTS } from "./products";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
+import { compareKindOf } from "@/lib/monetization";
 
 /**
  * ENTITLEMENTS
@@ -81,6 +82,8 @@ export function mintAccessToken(
     if (grants.breakdown) reads.add(`${readSlug}:breakdown`);
     if (grants.scripts) reads.add(`${readSlug}:scripts`);
   }
+  // Compare & Roast: "<slug>:compare", only for a comedy page that sells it.
+  if (grants.compare && readSlug && compareKindOf(readSlug)) reads.add(`${readSlug}:compare`);
   const claims: Entitlements = {
     sid: sessionId,
     sku,

@@ -9,7 +9,7 @@ const opts = [
   { key: "C" as const, text: "c", points: 0 },
 ];
 const quiz: QuizDefinition = {
-  id: "t", title: "t", subtitle: "", basis: "", scoring: "dominant",
+  id: "t", bucket: "relatable_pain", title: "t", subtitle: "", basis: "", scoring: "dominant",
   patternNames: { A: "A", B: "B", C: "C" },
   dimensions: [{ id: "d", name: "D", verdicts: { A: "a", B: "b", C: "c" } }],
   questions: Array.from({ length: 6 }, (_, i) => ({ id: i + 1, dimension: "d", prompt: `q${i + 1}`, options: opts })),

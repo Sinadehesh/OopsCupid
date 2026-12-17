@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { trackHomeClick } from "@/lib/track";
+import { priceOf } from "@/lib/pricing";
 
 /**
  * THE HOMEPAGE SALES STORY (Dec 6)
@@ -82,7 +83,7 @@ export function ProblemSection() {
 const STEPS = [
   { n: "1", title: "Pick your question", line: "Two minutes for the short quizzes, up to sixteen for the deepest tests. Answer about what you've actually seen." },
   { n: "2", title: "See your result, free", line: "It appears on screen straight away. No sign-up, no email, and your answers are deleted from our servers within 48 hours." },
-  { n: "3", title: "Go deeper, only if you want", line: "Your own answers quoted back, a 7-day plan and word-for-word scripts, from $9.99. One payment, 7-day refund." },
+  { n: "3", title: "Go deeper, only if you want", line: `On the funny quizzes, ${priceOf("compare")} lines your answers up against a friend's and roasts you both. On the serious ones, your own answers quoted back with word-for-word scripts, from ${priceOf("quickRead")}. One payment, no subscription.` },
 ];
 
 export function PlanSection() {

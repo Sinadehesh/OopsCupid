@@ -53,13 +53,18 @@ function render(input: Parameters<typeof buildResultMail>[0], where: string) {
   return mail;
 }
 
-// 12-question quizzes: $9.99 scorecard, straight to its checkout.
+// 12-question quizzes: the tactical breakdown, straight to its checkout; a joke quiz sells nothing by email.
+const { PRICE, money } = await import("../../lib/pricing");
 for (const [slug, quiz] of Object.entries(FUNNEL_QUIZZES)) {
   for (const result of quiz.results) {
     const m = render({ quiz: slug, result: result.id }, `${slug}/${result.id}`);
     assert.equal(m.title, result.title);
+    if (quiz.bucket === "pure_comedy") {
+      assert.equal(m.offer, undefined, `${slug}: a comedy quiz's email has no breakdown pitch`);
+      continue;
+    }
     assert.equal(m.offer?.buyPath, `/api/email/buy?k=funnel&q=${slug}`);
-    assert.equal(m.offer?.price, "$9.99");
+    assert.equal(m.offer?.price, money(PRICE.tactical).replace(/^\$(\d+)$/, "$$$1.00"));
     assert.ok(m.offer?.button.startsWith("Get "), m.offer?.button);
   }
   assert.equal(buildResultMail({ quiz: slug, result: "nope" }), null, `${slug}: unknown result refused`);
@@ -70,7 +75,7 @@ const funnelSlugs = new Set(Object.keys(FUNNEL_QUIZZES));
 for (const test of TICK_TESTS.filter((x) => !funnelSlugs.has(x.slug))) {
   for (let count = 0; count <= test.items.length; count++) {
     const m = render({ kind: "tick", quiz: test.slug, count }, `${test.slug}#${count}`);
-    if (count === 0) assert.equal(m.offer, undefined, `${test.slug}: nothing ticked, nothing sold`);
+    if (count === 0 || test.bucket !== "clinical_diagnostic") assert.equal(m.offer, undefined, `${test.slug}: nothing ticked (or not a clinical test), no report sold`);
     else assert.equal(m.offer?.buyPath, `/api/email/buy?k=report&q=${test.full.href.replace(/^\//, "")}`, `${test.slug}: report of its full test`);
     assert.ok(Object.values(test.verdicts).includes(m.blurb!), `${test.slug}: the verdict is the page's own`);
   }
@@ -85,7 +90,8 @@ for (const quiz of TYPE_QUIZZES) {
   for (const key of Object.keys(quiz.types)) {
     const m = render({ kind: "type", quiz: quiz.slug, result: key }, `${quiz.slug}/${key}`);
     assert.equal(m.points?.length, 3);
-    assert.equal(m.offer?.buyPath, `/api/email/buy?k=report&q=${quiz.own.href.replace(/^\//, "")}`);
+    if (quiz.bucket !== "clinical_diagnostic") assert.equal(m.offer, undefined, `${quiz.slug}: a fun type quiz sells no report`);
+    else assert.equal(m.offer?.buyPath, `/api/email/buy?k=report&q=${quiz.own.href.replace(/^\//, "")}`);
   }
   assert.equal(buildResultMail({ kind: "type", quiz: quiz.slug, result: "constructor" }), null, "no prototype keys");
 }

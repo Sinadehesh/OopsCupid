@@ -462,3 +462,34 @@ therapist friend?", "Is my FWB catching feelings?".
   house rules: "Total value $X" stacks, countdowns, invented counters, "As
   seen on". Waiting for data: new prices, a hard email gate, abandoned
   checkout emails.
+
+## The CRO pass: buckets, story cards, Compare & Roast (Dec 17)
+
+Full write-up: `docs/growth/CRO-PLAN.md`. Prices and SKUs:
+`PAYMENT_SETUP_CHECKLIST.md`.
+
+- **Prices live in one file**, `lib/pricing.ts`. Never type a `$` amount into a
+  page again; `tests/funnel/buckets.test.ts` fails if one of the files that used
+  to drift hardcodes a price.
+- **Every quiz has a `bucket`** (pure_comedy, relatable_pain,
+  clinical_diagnostic), required by the types. A new quiz won't compile
+  without one. After adding a quiz, run `UPDATE_BUCKETS=1 npm run test:funnel`
+  to regenerate `lib/bucketMap.ts` (analytics uses it in the browser).
+- **What a result sells follows the bucket.** Comedy: only the $2.99 Compare &
+  Roast. Relatable: the $6.99 breakdown (12-question) or the $4.99 read
+  (checklists). Clinical: the $19.99 report, programmes and the Pass, as before.
+- **Compare & Roast** works with no database: the answers travel in the link.
+  Paid wording is in `lib/compare/roast.ts` (server only). The entitlement is
+  `<slug>:compare` in the signed cookie.
+- **Analytics**: the eight CRO events are sent with
+  `{ quiz_slug, monetization_bucket, price_shown, currency }` through gtag
+  (the same route the funnel quiz's older events take) and pushed to the GTM
+  data layer as `oc_<event>`. If they don't appear in GA4's Realtime report,
+  add one GTM trigger on custom events matching `^oc_` feeding a GA4 event
+  tag. To split reports by bucket, register the four parameters as
+  event-scoped custom dimensions in GA4 (Admin, Custom definitions).
+  Our counter has three new steps: `share_card`, `challenge_shared`,
+  `challenge_opened`.
+- **Tests**: 15 funnel test files now, including `compare.test.ts` and
+  `buckets.test.ts`. The runner aliases `server-only` to a stub
+  (`tests/stubs/server-only.ts`).

@@ -1,3 +1,4 @@
+import type { MonetizationBucket } from "@/lib/pricing";
 /**
  * Pick-the-answer games: one moment per card, a handful of answers, the
  * verdict and the reason straight after. They play like a game show and
@@ -36,6 +37,8 @@ export interface ChoiceRank {
 }
 
 export interface ChoiceGame {
+  /** What this quiz's result page sells (lib/pricing.ts). Required: a joke quiz must never end in a therapy pitch. */
+  bucket: MonetizationBucket;
   slug: string;
   title: string;
   short: string;
@@ -64,6 +67,7 @@ const o = (id: string, emoji: string, label: string): ChoiceOption => ({ id, emo
 
 const DECODE: ChoiceGame = {
   slug: "decode-his-text",
+  bucket: "pure_comedy",
   title: "Decode his text",
   short: "Decode his text",
   emoji: "📱",
@@ -167,6 +171,7 @@ const ATTACH = [o("secure", "😌", "Secure"), o("anxious", "😰", "Anxious"), 
 
 const ATTACHMENT: ChoiceGame = {
   slug: "guess-the-attachment-style",
+  bucket: "pure_comedy",
   title: "Guess the attachment style",
   short: "Guess the attachment style",
   emoji: "🧸",
@@ -212,6 +217,7 @@ const GASLIGHT = [o("gaslighting", "🌀", "Gaslighting"), o("dismissive", "🙄
 
 const GASLIGHTING: ChoiceGame = {
   slug: "gaslighting-or-not",
+  bucket: "pure_comedy",
   title: "Gaslighting or not?",
   short: "Gaslighting or not?",
   emoji: "🌀",
@@ -257,6 +263,7 @@ const FRIEND = [o("real", "💖", "Real friend"), o("frenemy", "🐍", "Frenemy"
 
 const FRENEMY: ChoiceGame = {
   slug: "friend-or-frenemy",
+  bucket: "pure_comedy",
   title: "Friend or frenemy?",
   short: "Friend or frenemy?",
   emoji: "🐍",

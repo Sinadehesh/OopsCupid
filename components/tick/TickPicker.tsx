@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, RotateCcw, LifeBuoy } from "lucide-react";
 import { scoreTick, tickTestBySlug, nextQuickTest, type TickResult } from "@/lib/quizzes/tickTests";
@@ -24,6 +24,11 @@ import { guidesFor } from "@/lib/guides/meta";
 import MerchCard from "@/components/shop/MerchCard";
 import { CANDY, INK, sticker, stickerStatic, display } from "@/lib/ui/sticker";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import StoryCardBar from "@/components/share/StoryCardBar";
+import ComparePanel, { CompareInvite } from "@/components/compare/ComparePanel";
+import { maskOf, readChallenge, selectedFromMask, tickRows, type Challenge } from "@/lib/compare";
+import { tickCard } from "@/lib/share/receipt";
+import { croEvent, croOnce } from "@/lib/analytics";
 
 /**
  * A forty-second test that plays like a game.
@@ -36,6 +41,11 @@ import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
  *
  * The meter only ever shows how many she has ticked, never a verdict it
  * cannot support.
+ *
+ * What the result sells follows the test's bucket (lib/pricing.ts):
+ *   pure_comedy          story card + challenge link + the $2.99 Compare & Roast, nothing serious
+ *   relatable_pain       story card, then the personal read (QuickRead) and guides
+ *   clinical_diagnostic  the personal read, the full report and the programme, as before
  */
 
 const REACTIONS = ["😬", "👀", "🚩", "💀", "🙃", "😳", "🤭", "🔥"];
@@ -57,6 +67,40 @@ export default function TickPicker({ slug }: { slug: string }) {
   const game = tickGame(slug);
   const [tiers, setTiers] = useState<Record<string, Tier>>({});
   const [order, setOrder] = useState<string[]>([]);
+  const comedy = test.bucket === "pure_comedy";
+  const clinical = test.bucket === "clinical_diagnostic";
+  const itemIds = useMemo(() => test.items.map((i) => i.id), [test]);
+  const lastKey = `tick:last:${slug}`;
+  // A challenge link (lib/compare): someone else's ticks in ?vs=. Comedy tests only.
+  const [challenge, setChallenge] = useState<Challenge | null>(null);
+  const [ownsCompare, setOwnsCompare] = useState(false);
+
+  useEffect(() => {
+    if (!comedy) return;
+    const c = readChallenge(window.location.search, window.location.hash, { kind: "tick", itemIds });
+    if (!c) return;
+    // Read from the address after mount: the server renders the page without it.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setChallenge(c);
+    croOnce(`p2:${slug}:${c.vs}`, () => croEvent("challenge_opened_by_player2", slug, { extra: { mode: c.mode } }));
+    // Already played (or back from paying): her own ticks, straight to the comparison.
+    try {
+      const saved = JSON.parse(localStorage.getItem(lastKey) ?? "null");
+      if (Array.isArray(saved) && saved.every((x) => typeof x === "string")) {
+        const picks = saved.filter((x: string) => itemIds.includes(x));
+        setSelected(picks);
+        setResult(scoreTick(test, picks));
+      }
+    } catch {
+      /* private mode: she plays it */
+    }
+    fetch("/api/access", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.reads) && d.reads.includes(`${slug}:compare`)) setOwnsCompare(true);
+      })
+      .catch(() => {});
+  }, [comedy, slug, itemIds, lastKey, test]);
 
   // Back from Stripe with ?read=1: put her answers back exactly as they
   // were, so the read she just bought appears on the same result.
@@ -110,6 +154,13 @@ export default function TickPicker({ slug }: { slug: string }) {
     if (game?.mode === "tier") savePending(`${slug}:tiers`, tiers);
     const r = scoreTick(test, selected);
     setResult(r);
+    if (comedy) {
+      try {
+        localStorage.setItem(lastKey, JSON.stringify(selected));
+      } catch {
+        /* private mode */
+      }
+    }
     trackQuizComplete(slug, test.items.length);
     trackResultView(slug, r.band);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -120,9 +171,19 @@ export default function TickPicker({ slug }: { slug: string }) {
     return (
       <div className="bg-[#FFF4FA] min-h-screen overflow-x-hidden">
         <div className="max-w-2xl mx-auto px-4 py-8 md:py-12">
+          {!clinical && (
+            <StoryCardBar
+              card={tickCard(test, result, `oopscupid.com/${slug}`)}
+              slug={slug}
+              quizName={test.short}
+              challengeVs={comedy ? maskOf(itemIds, selected) : undefined}
+              className="mb-7"
+            />
+          )}
+
           {game && (
             <div className="mb-8">
-              <p className="text-center text-[12px] font-black uppercase tracking-[0.18em] text-[#1A1033]/60 mb-3">📸 screenshot it, post it</p>
+              {clinical && <p className="text-center text-[12px] font-black uppercase tracking-[0.18em] text-[#1A1033]/60 mb-3">📸 screenshot it, post it</p>}
               {game.mode === "bingo" && <BingoBoard items={test.items} selected={selected} name={game.name} emoji={test.emoji} />}
               {game.mode === "receipt" && (
                 <Receipt items={test.items} selected={selected} store={game.store ?? "OOPSCUPID"} paidWith={game.paidWith ?? "YOUR SANITY"} total={test.items.length} animate />
@@ -160,6 +221,24 @@ export default function TickPicker({ slug }: { slug: string }) {
 
           <ResultEmail subject={{ kind: "tick", quiz: slug, count: result.count }} className="-mt-3 mb-8 text-[#1A1033]" />
 
+          {comedy && (
+            <div className="mb-8">
+              {challenge ? (
+                <ComparePanel
+                  slug={slug}
+                  quizName={test.short}
+                  kind="tick"
+                  challenge={challenge}
+                  me={maskOf(itemIds, selected)}
+                  rows={tickRows(test.items, selectedFromMask(itemIds, challenge.vs) ?? [], selected)}
+                  owned={ownsCompare}
+                />
+              ) : (
+                <CompareInvite slug={slug} quizName={test.short} vs={maskOf(itemIds, selected)} />
+              )}
+            </div>
+          )}
+
           {result.support && (
             <div className={`rounded-2xl bg-[#FFE68A] p-5 mb-8 flex gap-3.5 ${stickerStatic}`}>
               <LifeBuoy className="w-5 h-5 text-[#1A1033] shrink-0 mt-0.5" />
@@ -167,9 +246,9 @@ export default function TickPicker({ slug }: { slug: string }) {
             </div>
           )}
 
-          <GuideCards guides={guidesFor(slug, result.groups.map((g) => g.key))} />
+          {!comedy && <GuideCards guides={guidesFor(slug, result.groups.map((g) => g.key))} />}
 
-          {result.count > 0 && (
+          {!comedy && result.count > 0 && (
             <QuickRead
               input={{ kind: "tick", slug, picks: result.chosen.map((i) => i.id), count: result.count }}
               pending={result.chosen.map((i) => i.id)}
@@ -200,8 +279,9 @@ export default function TickPicker({ slug }: { slug: string }) {
 
           <WhyPoll quiz={slug} />
 
-          {result.band !== "none" && (granted ? <Unlocked test={test} /> : <ReportOffer test={test} />)}
+          {result.band !== "none" && (granted ? <Unlocked test={test} /> : clinical ? <ReportOffer test={test} /> : null)}
 
+          {!comedy && (
           <div className={`rounded-[26px] bg-[#1A1033] text-white p-7 md:p-9 mb-8 ${stickerStatic}`}>
             <h2 className="text-2xl mb-3 leading-snug" style={display}>A few taps can only count.</h2>
             <p className="text-white/75 font-semibold leading-relaxed mb-6">
@@ -217,20 +297,21 @@ export default function TickPicker({ slug }: { slug: string }) {
               </p>
             )}
           </div>
+          )}
 
-          {result.band !== "none" && <ProgramOffer quizPath={test.full.href} className="!px-0 !py-4" />}
+          {clinical && result.band !== "none" && <ProgramOffer quizPath={test.full.href} className="!px-0 !py-4" />}
 
           {/* Keep playful discovery, but only after the relevant assessment
               and programme have had a chance to help the visitor. */}
           <NextUp slug={slug} className="!mt-0 mb-8" />
 
-          <ResultShare
+          {clinical && <ResultShare
             quiz={test.short}
             quizPath={`/${test.slug}`}
             title={game?.mode === "bingo" ? `${bingoBadge(completedLines(test.items, selected).length, selected.length === test.items.length)} on ${game.name}` : result.headline}
             score={result.count}
             scoreLabel={`of ${result.total}`}
-          />
+          />}
 
           <MerchCard from={`result-${slug}`} />
 

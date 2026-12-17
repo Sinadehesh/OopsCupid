@@ -88,9 +88,10 @@ export default function ChoiceGame({ slug }: { slug: string }) {
             <p className={`rounded-2xl bg-white p-4 mb-8 text-[15px] font-bold text-[#1A1033] leading-relaxed ${stickerStatic}`}>💡 {game.note}</p>
           )}
 
-          <GuideCards guides={guidesFor(slug)} title="Go deeper" />
+          {/* What a result sells follows the game's bucket (lib/pricing.ts): no self-help pitch after a joke. */}
+          {game.bucket !== "pure_comedy" && <GuideCards guides={guidesFor(slug)} title="Go deeper" />}
 
-          <UnlockAllCard from={`result-${slug}`} />
+          {game.bucket === "clinical_diagnostic" && <UnlockAllCard from={`result-${slug}`} />}
 
           <Link href={game.own.href} className={`flex items-center gap-4 rounded-[24px] p-5 mb-8 bg-[#FFE68A] text-[#1A1033] ${sticker}`}>
             <span className="w-14 h-14 shrink-0 rounded-full bg-white border-2 border-[#1A1033] flex items-center justify-center text-3xl" aria-hidden="true">{game.own.emoji}</span>
@@ -110,7 +111,7 @@ export default function ChoiceGame({ slug }: { slug: string }) {
             <ArrowRight className="w-6 h-6 shrink-0" strokeWidth={3} />
           </Link>
 
-          {game.program && <ProgramOffer quizPath={game.program} className="!px-0 !py-4" />}
+          {game.bucket === "clinical_diagnostic" && game.program && <ProgramOffer quizPath={game.program} className="!px-0 !py-4" />}
 
           <ResultShare quiz={game.title} quizPath={`/${slug}`} title={`${rank.emoji} ${rank.title}`} score={score} scoreLabel={`of ${total}`} />
           <MerchCard from={`result-${slug}`} />

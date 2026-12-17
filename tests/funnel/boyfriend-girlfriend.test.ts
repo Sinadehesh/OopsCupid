@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { PRICE } from "../../lib/pricing";
 import { breakdownOf, freeSampleOf, receiptOf, scoreOf } from "../../lib/funnel/scoring";
 import type { Counts, OptionKey, QuizDefinition } from "../../lib/funnel/types";
 import { resolveCanOrWont } from "../../lib/funnel/quizzes/boyfriend-dumb";
@@ -83,8 +84,8 @@ for (const quiz of quizzes) {
 
   /* ---------------------------------------------------------------- products */
 
-  assert.equal(quiz.unlock.price, 9.99, `${tag}: unlock $9.99`);
-  assert.equal(quiz.orderBump.price, 8.99, `${tag}: bump $8.99`);
+  assert.equal(quiz.unlock.price, PRICE.tactical / 100, `${tag}: unlock price from lib/pricing.ts`);
+  assert.equal(quiz.orderBump.price, PRICE.tacticalScripts / 100, `${tag}: bump price from lib/pricing.ts`);
   assert.match(quiz.unlock.name, /^(His|Her) Can't-or-Won't Scorecard$/, `${tag}: unlock name`);
   assert.equal(quiz.orderBump.name, "The “You're Just Better at It” Comeback Pack", `${tag}: bump name`);
   assert.ok(quiz.unlock.bullets.some((b) => b.includes("8 reactions")), `${tag}: decoder count stated`);

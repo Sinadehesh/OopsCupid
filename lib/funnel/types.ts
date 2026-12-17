@@ -1,3 +1,4 @@
+import type { MonetizationBucket } from "@/lib/pricing";
 // Shared types for every quiz on the site. A quiz is pure data; QuizEngine renders any of them.
 
 export type OptionKey = "A" | "B" | "C";
@@ -80,6 +81,8 @@ export interface ExtraSection {
 }
 
 export interface QuizDefinition {
+  /** What this quiz's result page sells (lib/pricing.ts). Required: a joke quiz must never end in a therapy pitch. */
+  bucket: MonetizationBucket;
   id: string;
   title: string;
   subtitle: string;

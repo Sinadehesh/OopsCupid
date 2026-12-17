@@ -4,6 +4,7 @@ import { track as vercelTrack } from "@vercel/analytics";
 import { markDone } from "./progress";
 import { STRIPE_PRODUCTS, isSku } from "./stripe/products";
 import { countStep } from "./funnelCount";
+import { croEvent, croOnce, lastCheckout, rememberCheckout } from "./analytics";
 
 /**
  * FUNNEL EVENTS
@@ -49,7 +50,10 @@ function send(event: string, props?: Props) {
 }
 
 /** Someone landed on a quiz and started answering. */
-export const trackQuizStart = (quiz: string) => send("quiz_start", { quiz });
+export const trackQuizStart = (quiz: string) => {
+  send("quiz_start", { quiz });
+  croEvent("quiz_started", quiz);
+};
 
 /** Halfway. The single most useful drop-off marker for long quizzes. */
 export const trackQuizHalfway = (quiz: string, questions: number) =>
@@ -59,6 +63,7 @@ export const trackQuizHalfway = (quiz: string, questions: number) =>
 export const trackQuizComplete = (quiz: string, questions: number) => {
   markDone(quiz);
   send("quiz_complete", { quiz, questions });
+  croEvent("quiz_completed", quiz, { extra: { questions } });
 };
 
 /** Email captured. The gap between complete and this is the gate's cost. */
@@ -73,16 +78,22 @@ export const trackResultView = (quiz: string, band: string) =>
   send("result_view", { quiz, band });
 
 /** The paywall was actually seen (not just present in the DOM). */
-export const trackPaywallView = (quiz: string, band: string) =>
+export const trackPaywallView = (quiz: string, band: string, priceCents?: number) => {
   send("paywall_view", { quiz, band });
+  croOnce(`paywall:${quiz}:${band}`, () => croEvent("paywall_viewed", quiz, { price: priceCents }));
+};
 
 /** They opened the last step before payment (the funnel quizzes' checkout sheet). */
 export const trackCheckoutOpen = (quiz: string, sku: string) =>
   send("checkout_open", { quiz, sku });
 
 /** They pressed the button. Everything after this is Stripe's problem. */
-export const trackCheckoutClick = (quiz: string, sku: string) =>
+export const trackCheckoutClick = (quiz: string, sku: string) => {
   send("checkout_click", { quiz, sku });
+  const cents = isSku(sku) ? STRIPE_PRODUCTS[sku].amount : undefined;
+  croEvent("checkout_clicked", quiz, { price: cents, extra: { sku } });
+  rememberCheckout(quiz, sku, cents ?? 0);
+};
 
 /**
  * Verified paid, fired once on /unlocked. Carries the value and currency so
@@ -98,6 +109,12 @@ export const trackPurchase = (sku: string, paidCents?: number) => {
       ? paidCents / 100
       : (product?.amount ?? 0) / 100;
   send("purchase", { sku, value, currency: "USD" });
+  const last = lastCheckout();
+  croEvent("purchase_completed", last?.sku === sku ? last.slug : "", {
+    price: Math.round(value * 100),
+    bucket: last?.sku === sku && last.bucket ? last.bucket : undefined,
+    extra: { sku },
+  });
 };
 
 /** A share sheet was opened or a result link copied, the viral loop. */

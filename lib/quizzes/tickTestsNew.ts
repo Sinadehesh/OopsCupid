@@ -62,6 +62,7 @@ const CONTROL_SUPPORT =
 export const NEW_TICK_TESTS: TickTest[] = [
   {
     slug: "am-i-too-clingy",
+    bucket: "relatable_pain",
     question: "Am I too clingy?",
     short: "Am I too clingy?",
     emoji: "🫂",
@@ -109,6 +110,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-he-avoidant",
+    bucket: "relatable_pain",
     question: "Is he avoidant, or just not interested?",
     short: "Is he avoidant?",
     emoji: "🧊",
@@ -155,6 +157,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-fwb-catching-feelings",
+    bucket: "pure_comedy",
     fun: true,
     question: "Is my FWB catching feelings?",
     short: "Is my FWB catching feelings?",
@@ -204,6 +207,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "do-i-have-trust-issues",
+    bucket: "clinical_diagnostic",
     question: "Do I have trust issues?",
     short: "Do I have trust issues?",
     emoji: "🔐",
@@ -250,6 +254,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "do-i-fall-in-love-too-fast",
+    bucket: "relatable_pain",
     question: "Do I fall in love too fast?",
     short: "Do I fall in love too fast?",
     emoji: "💘",
@@ -294,6 +299,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-scared-of-love",
+    bucket: "relatable_pain",
     question: "Am I scared of falling in love?",
     short: "Am I scared of love?",
     emoji: "🙈",
@@ -337,6 +343,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-friend-mad-at-me",
+    bucket: "pure_comedy",
     fun: true,
     question: "Is my friend mad at me?",
     short: "Is my friend mad at me?",
@@ -382,6 +389,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "emotional-cheating-or-friendship",
+    bucket: "relatable_pain",
     question: "Is it emotional cheating, or just a friendship?",
     short: "Emotional cheating or friends?",
     emoji: "💭",
@@ -428,6 +436,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-delulu",
+    bucket: "relatable_pain",
     fun: true,
     question: "Am I delulu about him?",
     short: "Am I delulu?",
@@ -472,6 +481,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-he-a-pick-me-boy",
+    bucket: "pure_comedy",
     fun: true,
     question: "Is he a pick-me boy?",
     short: "Is he a pick-me boy?",
@@ -521,6 +531,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-a-pick-me",
+    bucket: "pure_comedy",
     fun: true,
     question: "Am I a pick-me girl?",
     short: "Am I a pick-me?",
@@ -565,6 +576,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-being-love-bombed",
+    bucket: "relatable_pain",
     question: "Am I being love bombed?",
     short: "Am I being love bombed?",
     emoji: "💣",
@@ -614,6 +626,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-friend-manipulative",
+    bucket: "clinical_diagnostic",
     question: "Is my friend manipulative?",
     short: "Is my friend manipulative?",
     emoji: "🎭",
@@ -665,6 +678,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-avoidant",
+    bucket: "clinical_diagnostic",
     question: "Am I avoidant?",
     short: "Am I avoidant?",
     emoji: "🏝️",
@@ -712,6 +726,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "anxious-avoidant-trap",
+    bucket: "clinical_diagnostic",
     question: "Are we in the anxious-avoidant trap?",
     short: "The anxious-avoidant trap?",
     emoji: "🎢",
@@ -755,6 +770,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "do-i-have-attachment-issues",
+    bucket: "clinical_diagnostic",
     question: "Do I have attachment issues?",
     short: "Do I have attachment issues?",
     emoji: "🧷",
@@ -802,6 +818,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-codependent",
+    bucket: "clinical_diagnostic",
     question: "Am I codependent?",
     short: "Am I codependent?",
     emoji: "🪢",
@@ -849,6 +866,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-relationship-controlling",
+    bucket: "clinical_diagnostic",
     question: "Is my relationship controlling?",
     short: "Is my relationship controlling?",
     emoji: "⛓️",
@@ -899,6 +917,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-being-ghosted",
+    bucket: "relatable_pain",
     question: "Am I being ghosted?",
     short: "Am I being ghosted?",
     emoji: "👻",
@@ -943,6 +962,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-mothering-my-boyfriend",
+    bucket: "pure_comedy",
     fun: true,
     question: "Am I mothering my boyfriend?",
     short: "Am I mothering him?",
@@ -988,6 +1008,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-he-breadcrumbing-me",
+    bucket: "relatable_pain",
     question: "Is he breadcrumbing me?",
     short: "Is he breadcrumbing me?",
     emoji: "🍞",
@@ -1034,6 +1055,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-in-limerence",
+    bucket: "relatable_pain",
     question: "Am I in limerence?",
     short: "Am I in limerence?",
     emoji: "💭",
@@ -1085,6 +1107,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "do-i-have-commitment-issues",
+    bucket: "relatable_pain",
     question: "Do I have commitment issues?",
     short: "Commitment issues?",
     emoji: "🚪",
@@ -1130,6 +1153,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-friend-jealous-of-me",
+    bucket: "relatable_pain",
     question: "Is my friend jealous of me?",
     short: "Is she jealous of me?",
     emoji: "😒",
@@ -1176,6 +1200,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "am-i-the-mom-friend",
+    bucket: "pure_comedy",
     fun: true,
     question: "Am I the mom friend?",
     short: "Am I the mom friend?",
@@ -1222,6 +1247,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-my-girlfriend-dumb",
+    bucket: "pure_comedy",
     fun: true,
     question: "Is my girlfriend dumb, or just chaotic?",
     short: "Is my girlfriend dumb?",
@@ -1267,6 +1293,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "is-he-a-player",
+    bucket: "pure_comedy",
     fun: true,
     question: "Is he a player?",
     short: "Is he a player?",
@@ -1321,6 +1348,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   // name; OopsCupid isn't affiliated with the Gottman Institute.
   {
     slug: "four-horsemen-quiz",
+    bucket: "relatable_pain",
     question: "Which of the four horsemen show up when you argue?",
     short: "The four horsemen?",
     emoji: "🐎",
@@ -1369,6 +1397,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
   },
   {
     slug: "bids-for-connection-quiz",
+    bucket: "relatable_pain",
     question: "When you reach for him, does he turn towards you or away?",
     short: "Bids for connection",
     emoji: "🫶",

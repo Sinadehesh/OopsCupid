@@ -1,9 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import QuizEngine from "@/components/funnel/QuizEngine";
-import ProgramOffer from "@/components/program/ProgramOffer";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import QuizEngine, { type ResultContext } from "@/components/funnel/QuizEngine";
 import WhyPoll from "@/components/features/WhyPoll";
+import StoryCardBar from "@/components/share/StoryCardBar";
+import ComparePanel, { CompareInvite } from "@/components/compare/ComparePanel";
+import { answersFromLetters, funnelRows, lettersOf, readChallenge, type Challenge, type CompareRow } from "@/lib/compare";
+import { funnelCard, quizShortName } from "@/lib/share/receipt";
+import { croEvent, croOnce } from "@/lib/analytics";
 import { funnelQuiz, skuFor } from "@/lib/funnel/registry";
 import type { Playbook, PlanPreviewData, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { currentVia } from "@/lib/creators";
@@ -33,10 +37,29 @@ const SITE = "https://www.oopscupid.com";
  *   it is fetched from /api/funnel/content, which checks the cookie again.
  * - Answers are saved in localStorage by the engine, so the result is still
  *   there when Stripe sends her back through /unlocked.
+ * - What the result sells follows the quiz's bucket (lib/pricing.ts):
+ *   pure_comedy     the story card, a challenge link and the $2.99 Compare & Roast,
+ *                   never the breakdown, the scripts or a programme
+ *   relatable_pain  the story card, then the tactical breakdown and scripts
  */
 export default function FunnelQuiz({ slug, preview, planPreview }: { slug: string; preview?: ScriptPreviewData; planPreview?: PlanPreviewData }) {
   const quiz = funnelQuiz(slug)!;
+  const comedy = quiz.bucket === "pure_comedy";
   const [owned, setOwned] = useState<string[]>([]);
+  const [ownsCompare, setOwnsCompare] = useState(false);
+  // A challenge link: someone else's answers in ?vs= (lib/compare). Comedy quizzes only.
+  const [challenge, setChallenge] = useState<Challenge | null>(null);
+  const questionIds = useMemo(() => quiz.questions.map((q) => q.id), [quiz]);
+
+  useEffect(() => {
+    if (!comedy) return;
+    const c = readChallenge(window.location.search, window.location.hash, { kind: "funnel", questionIds });
+    if (!c) return;
+    // Read from the address after mount: the server renders the page without it.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setChallenge(c);
+    croOnce(`p2:${slug}:${c.vs}`, () => croEvent("challenge_opened_by_player2", slug, { extra: { mode: c.mode } }));
+  }, [comedy, slug, questionIds]);
   const [content, setContent] = useState<{ playbooks?: Record<string, Playbook> | null; scriptPack?: ScriptPack | null }>();
   const [pending, setPending] = useState(false);
   // The email pop-up shows only once the site can send (RESEND_API_KEY set in Vercel).
@@ -78,6 +101,7 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
         const d = res.ok ? await res.json().catch(() => null) : null;
         if (cancelled || !d) return;
         const reads: string[] = Array.isArray(d.reads) ? d.reads : [];
+        if (reads.includes(`${slug}:compare`)) setOwnsCompare(true);
         const ids: string[] = [];
         // The $19.99 report unlocks every report on the site, this one included, and a
         // Quick Read bought here before this page became a funnel quiz still counts.
@@ -158,6 +182,54 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
     [slug, quiz.questions.length]
   );
 
+  const ownsBreakdown = owned.includes(quiz.unlock.id);
+
+  // The story card and the challenge buttons, above the fold on every result here.
+  const renderTop = useCallback(
+    ({ answers, result }: ResultContext) => (
+      <StoryCardBar
+        card={funnelCard(quiz, answers, result, `oopscupid.com/${slug}`)}
+        slug={slug}
+        quizName={quizShortName(quiz)}
+        challengeVs={comedy ? lettersOf(questionIds, answers) || undefined : undefined}
+      />
+    ),
+    [quiz, slug, comedy, questionIds]
+  );
+
+  const compareFor = useCallback(
+    (answers: ResultContext["answers"]) => {
+      if (!challenge) return null;
+      const theirs = answersFromLetters(questionIds, challenge.vs)!;
+      const rows = funnelRows(quiz.questions, theirs, answers);
+      // A quiz about a friend never puts quotes about her on a card that gets posted.
+      const cardRows: CompareRow[] | undefined =
+        quiz.shareMode === "about-friend"
+          ? quiz.questions.map((q, i) => ({ ...rows[i], a: quiz.patternNames[theirs[q.id]], b: quiz.patternNames[answers[q.id]] }))
+          : undefined;
+      return (
+        <ComparePanel
+          slug={slug}
+          quizName={quizShortName(quiz)}
+          kind="funnel"
+          challenge={challenge}
+          me={lettersOf(questionIds, answers)}
+          rows={rows}
+          cardRows={cardRows}
+          owned={ownsCompare}
+        />
+      );
+    },
+    [challenge, questionIds, quiz, slug, ownsCompare]
+  );
+
+  // Comedy: Compare & Roast in place of the breakdown paywall (a breakdown bought before Dec 17 still opens).
+  const renderOffer = useCallback(
+    ({ answers }: ResultContext) =>
+      compareFor(answers) ?? <CompareInvite slug={slug} quizName={quizShortName(quiz)} vs={lettersOf(questionIds, answers)} />,
+    [compareFor, slug, quiz, questionIds]
+  );
+
   return (
     <QuizEngine
       quiz={quiz}
@@ -166,7 +238,13 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
       contentPending={pending}
       scriptPreview={preview}
       planPreview={planPreview}
-      notice={owned.includes(quiz.unlock.id) ? "✅ You already have access here. Take the quiz and your full breakdown opens at the end." : undefined}
+      notice={
+        challenge
+          ? `⚔️ ${challenge.name || "Someone"} sent you this. Answer it yourself, then see every answer you two disagreed on.`
+          : ownsBreakdown
+            ? "✅ You already have access here. Take the quiz and your full breakdown opens at the end."
+            : undefined
+      }
       onCheckout={onCheckout}
       onEvent={onEvent}
       onEmailCapture={emailOn ? onEmailCapture : undefined}
@@ -174,12 +252,9 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
       shareUrl={`${SITE}/${slug}`}
       guarantee="Not useful? Email us within 7 days for a full refund, no questions asked."
       showFaq={false}
-      afterResult={
-        <>
-          <WhyPoll quiz={slug} />
-          <ProgramOffer quizPath={`/${slug}`} className="!px-0" />
-        </>
-      }
+      renderTop={renderTop}
+      renderOffer={comedy && !ownsBreakdown ? renderOffer : undefined}
+      afterResult={<WhyPoll quiz={slug} />}
     />
   );
 }

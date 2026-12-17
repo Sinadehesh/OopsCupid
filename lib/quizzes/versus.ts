@@ -1,3 +1,4 @@
+import type { MonetizationBucket } from "@/lib/pricing";
 /**
  * VERSUS GAMES: "who would say this?"
  *
@@ -31,6 +32,8 @@ export interface VersusTier {
 }
 
 export interface VersusGame {
+  /** What this quiz's result page sells (lib/pricing.ts). Required: a joke quiz must never end in a therapy pitch. */
+  bucket: MonetizationBucket;
   slug: string;
   title: string;
   short: string;
@@ -54,6 +57,7 @@ export interface VersusGame {
 export const VERSUS_GAMES: VersusGame[] = [
   {
     slug: "friend-vs-friend",
+    bucket: "pure_comedy",
     title: "Friend vs Friend",
     short: "Friend vs Friend",
     emoji: "🥊",
@@ -101,6 +105,7 @@ export const VERSUS_GAMES: VersusGame[] = [
   },
   {
     slug: "him-vs-your-ex",
+    bucket: "pure_comedy",
     title: "Him vs Your Ex",
     short: "Him vs Your Ex",
     emoji: "💘",

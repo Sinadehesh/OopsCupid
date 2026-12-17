@@ -2,6 +2,7 @@ import Link from 'next/link';
 import FooterQuickTests from '@/components/layout/FooterQuickTests';
 import { shopUrl } from '@/lib/shop';
 import { CookieSettingsButton } from '@/components/layout/CookieBanner';
+import { priceOf } from "@/lib/pricing";
 
 const linkClass = "text-[15px] font-semibold text-[#1A1033]/70 hover:text-[#FF4FA3] transition-colors";
 
@@ -47,7 +48,7 @@ export default function Footer() {
               <li><Link href="/why-do-i-sabotage-relationships" className={linkClass}>Why Do I Sabotage Relationships?</Link></li>
               <li><Link href="/is-my-friend-a-pick-me" className={linkClass}>Is My Friend a Pick-Me? Quiz</Link></li>
               <li><Link href="/toxic-friend-test" className={linkClass}>Toxic Friend Test</Link></li>
-              <li><Link href="/guides" className={linkClass}>Guides · $1.99</Link></li>
+              <li><Link href="/guides" className={linkClass}>Guides · {priceOf("guide")}</Link></li>
               <li><a href={shopUrl("footer")} target="_blank" rel="noopener" className={linkClass}>Shop the merch ↗</a></li>
             </ul>
           </div>

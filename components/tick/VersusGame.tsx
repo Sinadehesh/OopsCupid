@@ -24,6 +24,7 @@ type Pending = { names: { a: string; b: string }; picks: Record<string, Pick> };
  */
 export default function VersusGame({ slug }: { slug: string }) {
   const game = versusBySlug(slug)!;
+  const comedy = game.bucket === "pure_comedy";
   const [stage, setStage] = useState<"names" | "play" | "result">("names");
   const [names, setNames] = useState({ a: "", b: "" });
   const [i, setI] = useState(0);
@@ -184,12 +185,13 @@ export default function VersusGame({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <GuideCards guides={guidesFor(slug)} title="Read about this" />
+      {/* What a result sells follows the game's bucket (lib/pricing.ts): a comedy game pitches nothing serious. */}
+      {!comedy && <GuideCards guides={guidesFor(slug)} title="Read about this" />}
 
-      <QuickRead
+      {!comedy && <QuickRead
         input={{ kind: "versus", slug, picks, names: { a, b }, count: game.cards.length }}
         pending={{ names, picks }}
-      />
+      />}
 
       <Link
         href={`/${next.slug}`}
@@ -204,7 +206,7 @@ export default function VersusGame({ slug }: { slug: string }) {
         <ArrowRight className="w-6 h-6 shrink-0" />
       </Link>
 
-      <div className={`rounded-[26px] bg-[#1A1033] text-white p-7 mb-8 ${stickerStatic}`}>
+      {!comedy && <div className={`rounded-[26px] bg-[#1A1033] text-white p-7 mb-8 ${stickerStatic}`}>
         <h2 className="text-2xl font-black mb-3 leading-snug">Worried about {loserName ?? "one of them"}?</h2>
         <p className="text-white/70 font-medium leading-relaxed mb-6">
           A guessing game can only show who you expect more from. The full test looks at what actually happens, how often, and what it costs you.
@@ -212,9 +214,9 @@ export default function VersusGame({ slug }: { slug: string }) {
         <Link href={game.full.href} className="inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg px-7 py-4 rounded-2xl transition-colors">
           {game.full.label} <ArrowRight className="w-5 h-5" />
         </Link>
-      </div>
+      </div>}
 
-      <ProgramOffer quizPath={game.full.href} className="!px-0 !py-4" />
+      {game.bucket === "clinical_diagnostic" && <ProgramOffer quizPath={game.full.href} className="!px-0 !py-4" />}
 
       <ResultShare
         quiz={game.title}

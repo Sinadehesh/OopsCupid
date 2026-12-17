@@ -1,3 +1,4 @@
+import { dollars } from "@/lib/pricing";
 import type { QuizDefinition } from "../types";
 import { resolveCanOrWont } from "./boyfriend-dumb";
 
@@ -16,6 +17,7 @@ const opts = (a: string, b: string, c: string) => [
 
 export const girlfriendDumbQuiz: QuizDefinition = {
   id: "is-my-girlfriend-dumb",
+  bucket: "pure_comedy",
   title: "Is My Girlfriend Dumb… or Just a Silly Goose?",
   subtitle:
     "12 suspiciously specific moments, from the keys she “can't find” to “just tell me what to do.” Lovable chaos or quiet mastermind? Works about your girlfriend, or, bravely, about yourself.",
@@ -270,7 +272,7 @@ export const girlfriendDumbQuiz: QuizDefinition = {
     id: "girlfriend-scorecard",
     name: "Her Can't-or-Won't Scorecard",
     subtitle: "4 verdicts with your receipts · the reaction decoder · the 7-Day Can't-or-Won't Week",
-    price: 9.99,
+    price: dollars("tactical"),
     bullets: [
       "Can't or won't, on all 4 fronts: errands, housework, the planning nobody sees, and what she does when you point it out.",
       "Your receipts: every flagged answer quoted back under its verdict, so you can say “here's the pattern” instead of “you never help.”",
@@ -283,7 +285,7 @@ export const girlfriendDumbQuiz: QuizDefinition = {
     id: "girlfriend-comeback-scripts",
     name: "The “You're Just Better at It” Comeback Pack",
     subtitle: "12 lines she actually says, each with a calm reply and a firmer follow-up",
-    price: 8.99,
+    price: dollars("tacticalScripts"),
     bullets: [
       "12 lines she actually says, each with a calm reply and a firmer follow-up",
       "The Who-Does-What list, thinking jobs included, to fill in together",
@@ -312,10 +314,6 @@ export const girlfriendDumbQuiz: QuizDefinition = {
     {
       q: "Is my girlfriend too dumb for me?",
       a: "Usually the real question is respect, not IQ. Some checks: Does she take you seriously when you explain something? Is she curious, and does she learn from mistakes? Can you talk about the things that matter to you? Do you feel like her partner, or her manager? A gap in trivia or book smarts is common and rarely the problem. Feeling like you have to think for both of you is. If that's the one, your result shows where it's happening.",
-    },
-    {
-      q: "What's in the $9.99 scorecard?",
-      a: "Your verdict on each of the 4 fronts with the answers behind it quoted back, a decoder for what her reaction means, and the 7-Day Can't-or-Won't Week: hand back 3 whole jobs, one line to say on Day 3, and what to watch each day. It's a one-time $9.99 with no subscription, and the basic result is always free.",
     },
   ],
   related: {

@@ -1,3 +1,4 @@
+import { dollars } from "@/lib/pricing";
 import type { Counts, QuizDefinition } from "../types";
 
 // Quiz: "Is My Friend a Pick Me? The Pick-Me Girl Test"
@@ -34,6 +35,7 @@ export function pickMeResult(counts: Counts): "pick-me" | "validation-seeker" | 
 
 export const pickMeQuiz: QuizDefinition = {
   id: "is-my-friend-a-pick-me",
+  bucket: "pure_comedy",
   title: "Is My Friend a Pick Me? The Pick-Me Girl Test",
   shortName: "The Pick-Me Girl Test",
   subtitle:
@@ -269,7 +271,7 @@ export const pickMeQuiz: QuizDefinition = {
     name: "The Frenemy Decoder",
     subtitle:
       "4 verdicts · every flagged answer quoted back · 7 daily steps · 8 lines decoded. A pattern check from your answers, not a verdict on her as a person.",
-    price: 9.99,
+    price: dollars("tactical"),
     bullets: [
       "All 4 verdicts, not just the free one: who she is around guys, how she talks about women, whether she competes with you, and whether she has your back.",
       "Your receipts: every flagged answer quoted back in the words you picked, so you're looking at what happened instead of second-guessing yourself at 2am.",
@@ -281,7 +283,7 @@ export const pickMeQuiz: QuizDefinition = {
   orderBump: {
     id: "clapback-scripts",
     name: "The Classy Clapback Pack",
-    price: 8.99,
+    price: dollars("tacticalScripts"),
     pitch:
       "12 word-for-word lines for the moments you replay in the shower afterwards, including “She says you're just jealous” and “The group-chat message that doesn't start drama”. Each has a light line to say with a smile and a firmer one if she keeps going.",
     bullets: [
@@ -317,10 +319,6 @@ export const pickMeQuiz: QuizDefinition = {
     {
       q: "Will she know I took this?",
       a: "No. There's no name field, nothing is sent to her, and your answers stay on your phone. If you share your result, the share card and text show only the verdict and a no-names caption, never your answers or a score about her.",
-    },
-    {
-      q: "What's in the $9.99 Frenemy Decoder?",
-      a: "The free result gives you her verdict and one of the 4 areas. The Frenemy Decoder adds all 4 area verdicts with every flagged answer quoted back, a 7-day drama-free plan with word-for-word lines, the Inner Circle / Fun-at-Parties / Slow Fade checklist, and a decoder for 8 classic lines. It's a one-time payment: no subscription, no account.",
     },
     {
       q: "Can I take the pick me test about myself?",

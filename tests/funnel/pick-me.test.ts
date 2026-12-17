@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { PRICE } from "../../lib/pricing";
 import { scoreOf, receiptOf, breakdownOf, freeSampleOf, type Answers } from "../../lib/funnel/scoring";
 import type { OptionKey } from "../../lib/funnel/types";
 import { pickMeResult } from "../../lib/funnel/quizzes/pick-me";
@@ -142,7 +143,7 @@ for (const r of quiz.results) {
 assert.equal(Object.keys(quiz.playbooks ?? {}).length, quiz.results.length, "no orphan playbooks");
 assert.ok(quiz.unlock.bullets.some((b) => /8 classic lines/.test(b)));
 assert.equal(quiz.unlock.name, "The Frenemy Decoder");
-assert.equal(quiz.unlock.price, 9.99);
+assert.equal(quiz.unlock.price, PRICE.tactical / 100, "price from lib/pricing.ts");
 
 /* ---------------------------------------------------------------- script pack & bump */
 
@@ -155,7 +156,7 @@ for (const s of pack.scripts) assert.ok(s.scenario && s.why && s.first && s.firm
 for (const id of ["good-news", "boyfriend", "jealous", "group-chat", "ditched"]) assert.ok(pack.scripts.some((s) => s.id === id), `required script ${id}`);
 assert.deepEqual(pack.scripts.slice(0, 3).map((s) => s.id), ["good-news", "boyfriend", "ditched"], "strongest three first (checkout preview)");
 assert.equal(quiz.orderBump.name, "The Classy Clapback Pack");
-assert.equal(quiz.orderBump.price, 8.99);
+assert.equal(quiz.orderBump.price, PRICE.tacticalScripts / 100);
 const quoted = [...(quiz.orderBump.pitch ?? "").matchAll(/“([^”]+)”/g)].map((m) => m[1]);
 assert.ok(quoted.length >= 2, "pitch names real scripts");
 for (const q of quoted) assert.ok(pack.scripts.some((s) => s.scenario === q), `pitch quotes a real script: “${q}”`);

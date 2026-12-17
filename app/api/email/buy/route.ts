@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getStripe, siteUrl } from "@/lib/stripe/server";
 import { CURRENCY, STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
+import { bucketOf } from "@/lib/monetization";
 import { longTest } from "@/lib/email/content";
 import { readEmailToken } from "@/lib/email/token";
 
@@ -10,8 +11,8 @@ export const dynamic = "force-dynamic";
 /**
  * The buy button in a result email: one tap from the inbox to Stripe Checkout.
  *
- *   /api/email/buy?k=funnel&q=is-he-a-mamas-boy  → that quiz's $9.99 breakdown
- *   /api/email/buy?k=report&q=is-he-cheating     → the $19.99 full report
+ *   /api/email/buy?k=funnel&q=is-he-a-mamas-boy  → that quiz's tactical breakdown (not on a comedy quiz)
+ *   /api/email/buy?k=report&q=is-he-cheating     → the full report
  *
  * Only these two products, only on pages that sell them (the same pairing
  * rules as /api/checkout), and the price comes from STRIPE_PRODUCTS. A Stripe
@@ -28,6 +29,12 @@ export async function GET(req: NextRequest) {
   const kind = q.get("k");
   const slug = (q.get("q") ?? "").replace(/^\/+/, "");
   const origin = siteUrl();
+
+  // A joke quiz no longer sells the breakdown (lib/pricing.ts): a buy link in an
+  // email sent before Dec 17 takes her back to the quiz, where Compare & Roast is.
+  if (kind === "funnel" && isFunnelSlug(slug) && bucketOf(slug) === "pure_comedy") {
+    return NextResponse.redirect(new URL(`/${slug}?utm_source=email&utm_medium=result_buy`, origin), 303);
+  }
 
   let sku: Sku | null = null;
   if (kind === "funnel" && isFunnelSlug(slug)) sku = "breakdown";

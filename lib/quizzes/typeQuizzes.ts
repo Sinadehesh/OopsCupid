@@ -1,3 +1,4 @@
+import type { MonetizationBucket } from "@/lib/pricing";
 /**
  * "Which one are you?" quizzes: a handful of quick questions, every answer
  * votes for a type, and the result is a type worth posting ("I got The
@@ -33,6 +34,8 @@ export interface TypeQuestion {
 }
 
 export interface TypeQuiz {
+  /** What this quiz's result page sells (lib/pricing.ts). Required: a joke quiz must never end in a therapy pitch. */
+  bucket: MonetizationBucket;
   slug: string;
   title: string;
   short: string;
@@ -61,6 +64,7 @@ const q = (id: string, prompt: string, ...opts: Opt[]): TypeQuestion => ({
 
 const DATING_TENDENCIES: TypeQuiz = {
   slug: "dating-tendencies-quiz",
+  bucket: "relatable_pain",
   title: "The 3 dating tendencies quiz",
   short: "Which dating tendency are you?",
   emoji: "🧭",
@@ -149,6 +153,7 @@ const DATING_TENDENCIES: TypeQuiz = {
 
 const TOXIC_TRAIT: TypeQuiz = {
   slug: "whats-my-toxic-trait",
+  bucket: "pure_comedy",
   title: "What's your toxic trait?",
   short: "What's my toxic trait?",
   emoji: "🧪",
@@ -277,6 +282,7 @@ const TOXIC_TRAIT: TypeQuiz = {
 
 const GIRLFRIEND: TypeQuiz = {
   slug: "what-kind-of-girlfriend-am-i",
+  bucket: "pure_comedy",
   title: "What kind of girlfriend are you?",
   short: "What kind of girlfriend am I?",
   emoji: "👑",
@@ -396,6 +402,7 @@ const GIRLFRIEND: TypeQuiz = {
 
 const BOYFRIEND: TypeQuiz = {
   slug: "golden-retriever-or-black-cat-boyfriend",
+  bucket: "pure_comedy",
   title: "Golden retriever or black cat boyfriend?",
   short: "Golden retriever or black cat?",
   emoji: "🐶",
@@ -506,6 +513,7 @@ const BOYFRIEND: TypeQuiz = {
 
 const QUICK_ATTACHMENT: TypeQuiz = {
   slug: "quick-attachment-style-quiz",
+  bucket: "clinical_diagnostic",
   title: "Quick attachment style quiz",
   short: "Quick attachment style quiz",
   emoji: "🧠",
@@ -617,6 +625,7 @@ const QUICK_ATTACHMENT: TypeQuiz = {
 
 const LOVE_STYLES: TypeQuiz = {
   slug: "love-styles-quiz",
+  bucket: "relatable_pain",
   title: "Which of the 6 love styles are you?",
   short: "Which love style are you?",
   emoji: "🌈",

@@ -173,6 +173,17 @@ export interface QuizEngineProps {
   notice?: string;
   /** Host content shown after the result and paywall, e.g. the matching programme offer. */
   afterResult?: React.ReactNode;
+  /** Shown inside the result card, right under the verdict (above the fold): the story card and challenge buttons. Replaces the older share buttons. */
+  renderTop?: (ctx: ResultContext) => React.ReactNode;
+  /** Replaces the paywall and script upsell (a comedy quiz sells Compare & Roast, never the breakdown). */
+  renderOffer?: (ctx: ResultContext) => React.ReactNode;
+}
+
+/** What a host slot gets to draw with. */
+export interface ResultContext {
+  answers: Answers;
+  result: QuizResult;
+  score: Score;
 }
 
 type Stage = "intro" | "questions" | "analysing" | "result";
@@ -195,6 +206,8 @@ export default function QuizEngine({
   planPreview,
   notice,
   afterResult,
+  renderTop,
+  renderOffer,
 }: QuizEngineProps) {
   const symbol = currency?.symbol ?? "$";
   const code = currency?.code ?? "USD";
@@ -217,6 +230,8 @@ export default function QuizEngine({
         planPreview={planPreview}
         notice={notice}
         afterResult={afterResult}
+        renderTop={renderTop}
+        renderOffer={renderOffer}
       />
     </Settings.Provider>
   );
@@ -238,6 +253,8 @@ function Engine({
   planPreview,
   notice,
   afterResult,
+  renderTop,
+  renderOffer,
 }: QuizEngineProps) {
   const track = useTrack();
   const playbooks = content?.playbooks ?? quiz.playbooks;
@@ -358,6 +375,8 @@ function Engine({
           onBuy={() => setCheckoutOpen("unlock")}
           onBuyScripts={() => setCheckoutOpen("scripts")}
           onRetake={retake}
+          renderTop={renderTop}
+          renderOffer={renderOffer}
         />
       )}
       {stage === "result" && afterResult && <div className="mt-7 print:hidden">{afterResult}</div>}
@@ -596,6 +615,8 @@ function Result({
   onBuy,
   onBuyScripts,
   onRetake,
+  renderTop,
+  renderOffer,
 }: {
   quiz: QuizDefinition;
   answers: Answers;
@@ -614,6 +635,8 @@ function Result({
   onBuy: () => void;
   onBuyScripts: () => void;
   onRetake: () => void;
+  renderTop?: (ctx: ResultContext) => React.ReactNode;
+  renderOffer?: (ctx: ResultContext) => React.ReactNode;
 }) {
   const track = useTrack();
   const score = scoreOf(quiz, answers);
@@ -647,6 +670,7 @@ function Result({
           <div className="mt-4 h-3 overflow-hidden rounded-full border-2 border-[#1A1033] bg-[#FFF8EC]" aria-hidden="true">
             <div className="h-full bg-[#1A1033]" style={{ width: `${Math.round(score.bar * 100)}%` }} />
           </div>
+          {renderTop && <div className="mt-5">{renderTop({ answers, result, score })}</div>}
           <p className="mt-5 text-[1.15rem] font-semibold leading-snug">“{result.blurb}”</p>
           <p className="mt-3 opacity-75">{result.summary}</p>
           {receipt && (
@@ -655,7 +679,7 @@ function Result({
             </p>
           )}
           <AccuracyRating quizId={quiz.id} resultId={result.id} />
-          <ShareButtons quiz={quiz} result={result} score={score} url={url} text={shareText} />
+          {!renderTop && <ShareButtons quiz={quiz} result={result} score={score} url={url} text={shareText} />}
           {emailSent ? (
             <p role="status" className="mt-4 text-center text-sm font-black print:hidden">
               📩 Sent to your inbox ✓
@@ -670,8 +694,10 @@ function Result({
         </div>
       </section>
 
-      {/* Paid breakdown: locked preview or unlocked content */}
-      {unlocked ? (
+      {/* Paid breakdown: locked preview or unlocked content (or the host's own offer, on a comedy quiz) */}
+      {renderOffer ? (
+        renderOffer({ answers, result, score })
+      ) : unlocked ? (
         <Unlocked
           quiz={quiz}
           answers={answers}
@@ -684,13 +710,13 @@ function Result({
         <Paywall quiz={quiz} result={result} breakdown={breakdown} plan={plans?.[result.id]} guarantee={guarantee} onBuy={onBuy} />
       )}
 
-      {pack && hasScripts && <ScriptPackView pack={pack} />}
-      {!pack && hasScripts && contentPending && (
+      {!renderOffer && pack && hasScripts && <ScriptPackView pack={pack} />}
+      {!renderOffer && !pack && hasScripts && contentPending && (
         <p className={`${card} p-5 font-black`} aria-live="polite">
           Opening your script pack…
         </p>
       )}
-      {preview && unlocked && !hasScripts && (
+      {!renderOffer && preview && unlocked && !hasScripts && (
         <section className={`${card} bg-[#FFF8EC] p-6 print:hidden`} aria-labelledby="scripts-upsell">
           <div className="flex items-start justify-between gap-4">
             <div>

@@ -36,6 +36,11 @@ export const FUNNEL_EVENTS = [
   "rate_yes",
   "rate_partly",
   "rate_no",
+  // The viral loop (Dec 17, lib/analytics.ts): a story card saved, a challenge link sent,
+  // and a challenge link opened by the second player.
+  "share_card",
+  "challenge_shared",
+  "challenge_opened",
   // Asked until Dec 8, 2026, when prices moved to dollars; kept so old rows still read.
   "nobuy_euros",
 ] as const;

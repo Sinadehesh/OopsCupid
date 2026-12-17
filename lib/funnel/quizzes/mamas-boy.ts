@@ -1,3 +1,4 @@
+import { dollars } from "@/lib/pricing";
 import type { Counts, QuizDefinition } from "../types";
 
 // Quiz: "Is He a Mama's Boy… or Just Close to His Mom?" (/is-he-a-mamas-boy, Dec 7).
@@ -38,6 +39,7 @@ const opts = (a: string, b: string, c: string) => [
 
 export const mamasBoyQuiz: QuizDefinition = {
   id: "is-he-a-mamas-boy",
+  bucket: "relatable_pain",
   title: "Is He a Mama's Boy… or Just Close to His Mom?",
   shortName: "Is He a Mama's Boy?",
   subtitle:
@@ -294,7 +296,7 @@ export const mamasBoyQuiz: QuizDefinition = {
     id: "mamas-boy-scorecard",
     name: "The Mom-or-Me Scorecard",
     subtitle: "4 verdicts · your answers quoted back · 7 daily steps · a 10-point Day-7 check · 8 decoded lines",
-    price: 9.99,
+    price: dollars("tactical"),
     bullets: [
       "Your verdict on all 4 fronts: everyday life, big decisions, when you and she disagree, and where you stand.",
       "Your receipts: every flagged answer quoted back, so you can say “here's the pattern” instead of “your mom again”.",
@@ -308,7 +310,7 @@ export const mamasBoyQuiz: QuizDefinition = {
     id: "mom-scripts",
     name: "The “That's Just How She Is” Script Pack",
     subtitle: "12 situations, a calm line and a firmer one each",
-    price: 8.99,
+    price: dollars("tacticalScripts"),
     pitch:
       "12 word-for-word lines for the key, the dig at Sunday dinner, Christmas, “She means well”, “You're overreacting” and more. Each has a calm version, plus a firmer one for when it happens again. Includes three lines he can use with his mom.",
     bullets: [

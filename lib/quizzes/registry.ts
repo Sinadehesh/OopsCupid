@@ -1,3 +1,4 @@
+import type { MonetizationBucket } from "@/lib/pricing";
 /**
  * CENTRAL QUIZ REGISTRY
  *
@@ -22,6 +23,8 @@ export type QuizTopic =
   | "red-flags";
 
 export interface QuizEntry {
+  /** What this quiz's result page sells (lib/pricing.ts). Required: a joke quiz must never end in a therapy pitch. */
+  bucket: MonetizationBucket;
   slug: string; // route, e.g. "/is-he-cheating"
   title: string; // display + link anchor text
   seoTitle: string; // for JSON-LD name
@@ -37,6 +40,7 @@ export const quizRegistry: QuizEntry[] = [
   // ── HIM: partner behavior ────────────────────────────────────────────────
   {
     slug: "/is-he-cheating",
+    bucket: "clinical_diagnostic",
     title: "Is He Cheating? Test",
     seoTitle: "Is He Cheating On Me? Behavioral Diagnostic Test",
     description:
@@ -49,6 +53,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/is-he-manipulative",
+    bucket: "clinical_diagnostic",
     title: "Is He Manipulative? Test",
     seoTitle: "Is He Manipulative? Manipulation Tactics Test",
     description:
@@ -61,6 +66,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/is-he-gaslighting-me",
+    bucket: "clinical_diagnostic",
     title: "Is He Gaslighting Me? Test",
     seoTitle: "Is He Gaslighting Me? Reality-Check Test",
     description:
@@ -73,6 +79,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/partners-attachment-style",
+    bucket: "clinical_diagnostic",
     title: "His Attachment Style Quiz",
     seoTitle: "What Is My Partner's Attachment Style? Quiz",
     description:
@@ -87,6 +94,7 @@ export const quizRegistry: QuizEntry[] = [
   // ── ME: own patterns ─────────────────────────────────────────────────────
   {
     slug: "/attachment-style-quiz",
+    bucket: "clinical_diagnostic",
     title: "Attachment Style Quiz",
     seoTitle: "What Is My Attachment Style? Free Quiz",
     description:
@@ -99,6 +107,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/why-do-i-attract-toxic-people",
+    bucket: "clinical_diagnostic",
     title: "Why Do I Attract Toxic People? Quiz",
     seoTitle: "Why Do I Attract Toxic People? Pattern Diagnostic",
     description:
@@ -111,6 +120,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/why-do-i-sabotage-relationships",
+    bucket: "clinical_diagnostic",
     title: "Why Do I Sabotage Relationships? Quiz",
     seoTitle: "Why Do I Self-Sabotage Relationships? Diagnostic",
     description:
@@ -123,6 +133,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/attraction-patterns",
+    bucket: "clinical_diagnostic",
     title: "Attraction Patterns Quiz",
     seoTitle: "What's My Attraction Pattern? Dating Type Quiz",
     description:
@@ -135,6 +146,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/why-do-i-pick-bad-guys",
+    bucket: "clinical_diagnostic",
     title: "Why Do I Pick Bad Guys? Quiz",
     seoTitle: "Why Do I Keep Picking Bad Guys? Pattern Quiz",
     description:
@@ -147,6 +159,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/why-do-i-keep-dating-the-same-type",
+    bucket: "clinical_diagnostic",
     title: "Why Do I Date The Same Type?",
     seoTitle: "Why Do I Keep Dating The Same Type? Explained",
     description:
@@ -157,6 +170,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/what-kind-of-person-do-i-attract",
+    bucket: "clinical_diagnostic",
     title: "What Kind of Person Do I Attract?",
     seoTitle: "What Kind of Person Do I Attract? Quiz",
     description:
@@ -169,6 +183,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/who-is-attracted-to-me",
+    bucket: "clinical_diagnostic",
     title: "Who Is Attracted To Me? Quiz",
     seoTitle: "Who Is Attracted To Me? Attraction Profile Quiz",
     description:
@@ -183,6 +198,7 @@ export const quizRegistry: QuizEntry[] = [
   // ── FRIENDS ──────────────────────────────────────────────────────────────
   {
     slug: "/toxic-friend-test",
+    bucket: "clinical_diagnostic",
     title: "Toxic Friend Test",
     seoTitle: "Is My Friend Toxic? Free Toxic Friend Test",
     description:
@@ -195,6 +211,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/are-my-friends-bad-for-me",
+    bucket: "clinical_diagnostic",
     title: "Are My Friends Bad For Me? Quiz",
     seoTitle: "Are My Friends Bad For Me? Friend Group Audit",
     description:
@@ -207,6 +224,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/are-your-friends-using-you",
+    bucket: "clinical_diagnostic",
     title: "Are Your Friends Using You? Quiz",
     seoTitle: "Are My Friends Using Me? One-Sided Friendship Test",
     description:
@@ -219,6 +237,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/friend-group-role",
+    bucket: "clinical_diagnostic",
     title: "Friend Group Role Quiz",
     seoTitle: "What's My Role In The Friend Group? Quiz",
     description:
@@ -231,6 +250,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/is-my-best-friend-toxic",
+    bucket: "clinical_diagnostic",
     title: "Is My Best Friend Toxic?",
     seoTitle: "Is My Best Friend Toxic? Signs & Test",
     description:
@@ -243,6 +263,7 @@ export const quizRegistry: QuizEntry[] = [
   // ── ARTICLES / INFO PAGES (internal-link targets) ────────────────────────
   {
     slug: "/love-bombing-signs",
+    bucket: "clinical_diagnostic",
     title: "Love Bombing Signs",
     seoTitle: "Love Bombing Signs: Too Much Too Fast",
     description: "How to tell intense romance from a manipulation on-ramp.",
@@ -252,6 +273,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/relationship-red-flags",
+    bucket: "clinical_diagnostic",
     title: "Relationship Red Flags",
     seoTitle: "Relationship Red Flags: The Complete Guide",
     description: "Every red flag, ranked by how dangerous it actually is.",
@@ -261,6 +283,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/red-flags-in-a-relationship",
+    bucket: "clinical_diagnostic",
     title: "Red Flags in a Relationship: The Checklist",
     seoTitle: "Red Flags in a Relationship: The 24-Sign Checklist",
     description: "24 warning signs, what each one looks like, and which ones count on their own.",
@@ -270,6 +293,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/understanding-attachment-styles",
+    bucket: "clinical_diagnostic",
     title: "Understanding Attachment Styles",
     seoTitle: "Attachment Styles Explained: Anxious, Avoidant, Secure",
     description: "The plain-language guide to attachment theory in dating.",
@@ -279,6 +303,7 @@ export const quizRegistry: QuizEntry[] = [
   },
   {
     slug: "/toxic-friendships",
+    bucket: "clinical_diagnostic",
     title: "Toxic Friendships Hub",
     seoTitle: "Toxic Friendships: Tests, Signs & What To Do",
     description: "Every toxic-friendship test and guide in one place.",

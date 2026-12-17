@@ -12,6 +12,7 @@ import GuideCards from "@/components/guides/GuideCards";
 import MerchCard from "@/components/shop/MerchCard";
 import UnlockAllCard from "@/components/offers/UnlockAllCard";
 import ProgramOffer from "@/components/program/ProgramOffer";
+import { bucketFor } from "@/lib/analytics";
 import MoreQuickTests from "./MoreQuickTests";
 import { CANDY, sticker, stickerStatic, display } from "@/lib/ui/sticker";
 
@@ -24,6 +25,7 @@ const SLUG = "red-flag-or-green-flag";
  * the reasons are the part that's actually useful.
  */
 export default function FlagGame() {
+  const comedy = bucketFor(SLUG) === "pure_comedy";
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
@@ -105,9 +107,10 @@ export default function FlagGame() {
             <p className="text-sm font-black text-white/80 mt-3">🔥 Best streak: {best}</p>
           </div>
 
-          <GuideCards guides={guidesFor(SLUG)} title="Sharpen your radar" />
+          {/* A swipe game is pure_comedy (lib/monetization.ts): no guide, report or programme pitch after it. */}
+          {!comedy && <GuideCards guides={guidesFor(SLUG)} title="Sharpen your radar" />}
 
-          <UnlockAllCard from={`result-${SLUG}`} />
+          {!comedy && <UnlockAllCard from={`result-${SLUG}`} />}
 
           <Link href="/first-month-red-flags" className={`flex items-center gap-4 rounded-[24px] p-5 mb-8 bg-[#FFE68A] text-[#1A1033] ${sticker}`}>
             <span className="w-14 h-14 shrink-0 rounded-full bg-white border-2 border-[#1A1033] flex items-center justify-center text-3xl" aria-hidden="true">🚩</span>
@@ -127,7 +130,7 @@ export default function FlagGame() {
             <ArrowRight className="w-6 h-6 shrink-0" strokeWidth={3} />
           </Link>
 
-          <ProgramOffer quizPath="/is-he-manipulative" className="!px-0 !py-4" />
+          {!comedy && <ProgramOffer quizPath="/is-he-manipulative" className="!px-0 !py-4" />}
 
           <ResultShare quiz="Red Flag or Green Flag?" quizPath={`/${SLUG}`} title={`${rank.emoji} ${rank.title}`} score={score} scoreLabel={`of ${FLAG_CARDS.length}`} />
           <MerchCard from={`result-${SLUG}`} />
