@@ -35,6 +35,11 @@ the table ever needs recreating (e.g. on a new branch or database).
 > Note: this Neon database is shared with another application's tables.
 > Only `Purchase` was added; nothing else was touched.
 
+> Note: this Stripe account is also used by the Gilded Alibi store
+> (murder-mystery.sinadehesh.com), whose checkouts carry `metadata.product`.
+> The webhook still sends those buyers a receipt (`ensureReceipt`) but writes
+> no `Purchase` or `Lead` for them (`lib/stripe/otherStores.ts`, Dec 18, 2026).
+
 ## 4. Test before announcing
 
 Use a **test-mode** key first (`sk_test_…` + a test webhook secret) and

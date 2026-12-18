@@ -4,6 +4,7 @@ import { getStripe } from "@/lib/stripe/server";
 import { STRIPE_PRODUCTS, isSku } from "@/lib/stripe/products";
 import { prisma } from "@/lib/prisma";
 import { ensureReceipt } from "@/lib/stripe/readSlug";
+import { isOtherStoreCheckout } from "@/lib/stripe/otherStores";
 
 export const dynamic = "force-dynamic";
 // Stripe signs the RAW body, any parsing or transformation breaks
@@ -47,6 +48,10 @@ export async function POST(req: NextRequest) {
         if (session.payment_status !== "paid") break;
         // A buyer who closes the tab before /unlocked still gets a receipt.
         await ensureReceipt(getStripe(), session);
+
+        // The Gilded Alibi store shares this Stripe account. Its buyers get the
+        // receipt above, but they are not OopsCupid purchases or leads.
+        if (isOtherStoreCheckout(session)) break;
 
         const sku = session.metadata?.sku;
         const email = session.customer_details?.email ?? session.customer_email ?? null;
