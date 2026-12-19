@@ -41,6 +41,17 @@ export const FUNNEL_EVENTS = [
   "share_card",
   "challenge_shared",
   "challenge_opened",
+  // "Who's playing?" (components/features/WhoPoll.tsx, Dec 19): self-reported, anonymous.
+  "who_woman",
+  "who_man",
+  "who_other",
+  "who_skip",
+  "age_u18",
+  "age_18_24",
+  "age_25_34",
+  "age_35_44",
+  "age_45_plus",
+  "age_skip",
   // Asked until Dec 8, 2026, when prices moved to dollars; kept so old rows still read.
   "nobuy_euros",
 ] as const;

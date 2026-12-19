@@ -493,3 +493,18 @@ Full write-up: `docs/growth/CRO-PLAN.md`. Prices and SKUs:
 - **Tests**: 15 funnel test files now, including `compare.test.ts` and
   `buckets.test.ts`. The runner aliases `server-only` to a stub
   (`tests/stubs/server-only.ts`).
+
+## "Who's playing?" poll (Dec 19)
+
+Google Analytics can't show gender, age or interests here by design: the site
+never grants Google advertising consent (the banner and privacy page promise
+"No ads, nothing sold"), and Google signals needs it. Instead
+`components/features/WhoPoll.tsx` asks two optional, anonymous taps (gender,
+then age band) under results on the 12-question quizzes, checklists and type
+quizzes, once per device. Only daily counts per quiz and traffic source are
+stored (FunnelCount events `who_*` and `age_*`). Read with:
+
+    SELECT event, sum(n) FROM "FunnelCount"
+    WHERE event LIKE 'who_%' OR event LIKE 'age_%' GROUP BY 1 ORDER BY 1;
+
+Group by "quiz" or "source" for the split per quiz or per traffic source.
