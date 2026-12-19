@@ -52,6 +52,7 @@ renders. Then open the report in a private window and confirm it is
 | `programme` | $19 | One guided programme (the page it was bought on) | Automatic |
 | `first-date-kit` | $7 | The First Date Field Kit (/kits/first-date-kit) | Automatic |
 | `report-first-date` | $26.99 | All-reports unlock + the kit (attraction add-on) | Automatic |
+| `prompt-pack` | $6.99 | The Hinge Prompt Pack on /hinge-prompts (Dec 18), written from her answers on the server | Automatic (`prompts:pack` in the cookie) |
 
 ### Coaching (retired Dec 2026)
 

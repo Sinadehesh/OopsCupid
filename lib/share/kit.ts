@@ -4,6 +4,7 @@ import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { blurb, caption, type SixPs } from "./sixPs";
 import { XMAS_KIT } from "./christmasKit";
+import { HINGE_KIT } from "./hingeKit";
 
 /**
  * THE SHARE KIT: everything needed to post a quiz on Pinterest and TikTok,
@@ -171,8 +172,8 @@ function typeEntry(x: (typeof TYPE_QUIZZES)[number]): KitEntry {
   };
 }
 
-/** Christmas first until it's over (Dec 4), then type quizzes: they're the most shareable thing on the site. */
-export const KIT: KitEntry[] = [...XMAS_KIT, ...TYPE_QUIZZES.map(typeEntry), ...TICK_TESTS.map(tickEntry)];
+/** Christmas first until it's over (Dec 4), then the Hinge pages for the January rush (Dec 18), then type quizzes: they're the most shareable thing on the site. */
+export const KIT: KitEntry[] = [...XMAS_KIT, ...HINGE_KIT, ...TYPE_QUIZZES.map(typeEntry), ...TICK_TESTS.map(tickEntry)];
 
 export function kitEntry(slug: string) {
   return KIT.find((k) => k.slug === slug);

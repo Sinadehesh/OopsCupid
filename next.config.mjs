@@ -79,6 +79,9 @@ const nextConfig = {
             { source: "/attachment", destination: "/attachment-style-quiz?utm_source=slides&utm_medium=social", permanent: false },
             { source: "/cheating", destination: "/is-he-cheating?utm_source=slides&utm_medium=social", permanent: false },
             { source: "/manipulative", destination: "/is-he-manipulative?utm_source=slides&utm_medium=social", permanent: false },
+            { source: "/prompts", destination: "/hinge-prompts?utm_source=slides&utm_medium=social", permanent: false },
+            { source: "/roast", destination: "/hinge-profile-roast?utm_source=slides&utm_medium=social", permanent: false },
+            { source: "/2truths", destination: "/hinge-prompts/two-truths-and-a-lie?utm_source=slides&utm_medium=social", permanent: false },
           ];
         },
 

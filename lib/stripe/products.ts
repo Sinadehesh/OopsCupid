@@ -26,7 +26,8 @@ export type Sku =
   | "first-date-kit"
   | "report-first-date"
   | "pass-upgrade"
-  | "report-programme";
+  | "report-programme"
+  | "prompt-pack";
 
 export interface StripeProduct {
   sku: Sku;
@@ -55,6 +56,8 @@ export interface StripeProduct {
     compare?: boolean;
     /** Unlocks the First Date Kit (/kits/first-date-kit). */
     kit?: boolean;
+    /** Unlocks the Hinge Prompt Pack (/hinge-prompts), recorded as "prompts:pack". */
+    promptPack?: boolean;
   };
 }
 
@@ -172,6 +175,15 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     displayPrice: priceOf("tacticalScripts"),
     name: "OopsCupid Script Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, scripts: true },
+  },
+  // The Hinge Prompt Pack (Dec 18, 2026): every prompt answer, opener and bio
+  // the writer builds from her answers. Sold only on /hinge-prompts.
+  "prompt-pack": {
+    sku: "prompt-pack",
+    amount: PRICE.promptPack,
+    displayPrice: priceOf("promptPack"),
+    name: "OopsCupid Hinge Prompt Pack",
+    grants: { premiumReport: false, workbook: false, coaching: false, promptPack: true },
   },
 };
 

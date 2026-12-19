@@ -6,6 +6,7 @@ import { VERSUS_GAMES } from "@/lib/quizzes/versus";
 import { CHOICE_GAMES } from "@/lib/quizzes/choiceGames";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { LIVE_PROGRAMS } from "@/lib/programs/registry";
+import { PROMPTS } from "@/lib/prompts/library";
 
 // FORCES NEXT.JS TO GENERATE THIS AT BUILD TIME FOR STATIC EXPORTS
 export const dynamic = "force-static";
@@ -54,6 +55,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/free-christmas-gifts-for-girlfriend",
     "/how-well-does-your-boyfriend-know-you",
     "/creators",
+    // The Hinge prompt writer, its example pages and the profile roast (Dec 18, 2026).
+    "/hinge-prompts",
+    ...PROMPTS.map((p) => `/hinge-prompts/${p.slug}`),
+    "/hinge-profile-roast",
     // Guide pages are paid: before buying they show only a title and a
     // hook, which Google won't rank. Kept out so it spends its visits on
     // pages that can rank. /guides itself stays.
@@ -65,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     changeFrequency: "weekly" as const,
     priority:
-      route === "" ? 1 : route === "/things-he-says" || TICK_TESTS.some((t) => route === `/${t.slug}`) ? 0.9 : 0.7,
+      route === "" ? 1 : route === "/things-he-says" || route === "/hinge-prompts" || route === "/hinge-profile-roast" || TICK_TESTS.some((t) => route === `/${t.slug}`) ? 0.9 : 0.7,
   }));
 
   // Every quiz & article funnel comes from the registry, adding a quiz

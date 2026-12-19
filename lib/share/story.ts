@@ -21,6 +21,8 @@ const GAMES: Record<string, StoryQuiz> = {
   "/kiss-the-frogs": { title: "Kiss the Frogs", emoji: "🐸", bg: "#D9F99D" },
   "/heart-wars": { title: "Heart Wars", emoji: "🏰", bg: "#FFB3C7" },
   "/things-he-says": { title: "Things he says", emoji: "💬", bg: "#BDE3FF" },
+  "/hinge-prompts": { title: "Hinge Prompt Writer", emoji: "💘", bg: "#C9B6FF" },
+  "/hinge-profile-roast": { title: "Hinge Profile Roast", emoji: "🔥", bg: "#FFE68A" },
 };
 
 const CANDY = ["#FFD1E8", "#FFE68A", "#B8F2D8", "#FFC9A8", "#BDE3FF", "#FFB3C7", "#D9F99D"];

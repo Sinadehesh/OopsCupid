@@ -51,6 +51,10 @@ export async function POST(req: NextRequest) {
     if (sku === "quick-read" && bucketOf(safeReturn) === "pure_comedy") {
       return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
     }
+    // The Prompt Pack is only sold on the prompt writer (and its example pages).
+    if (product.grants.promptPack && !/^\/hinge-prompts(\/|$|[?#])/.test(safeReturn)) {
+      return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+    }
     if (product.grants.compare) {
       const slug = safeReturn.split(/[?#]/)[0].replace(/^\//, "");
       if (!compareKindOf(slug)) {

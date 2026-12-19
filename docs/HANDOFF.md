@@ -43,6 +43,8 @@ Everything below is live on oopscupid.com (Vercel deploys `main`).
 - `docs/growth/meta-ads.md`: Meta funnels, Pixel setup, ad copy, test plan.
 - `docs/growth/quiz-market-research.md`: click-ordered research behind the
   quiz copy, including plans for the quizzes not built yet.
+- `docs/growth/PROMPTS.md`: the Hinge product (prompt writer, $6.99 Prompt
+  Pack, 30 example pages, profile roast), Dec 18.
 - `docs/growth/SHARE-KIT.md`: the free-traffic side: the `/kit` posting
   page, play-along slideshows, story cards, the friend quiz, the creator
   programme (`?via=`, which checkout must keep passing to Stripe) and
@@ -67,6 +69,7 @@ changes. The browser only ever sends a SKU.
 | `report-first-date` | $26.99 | Premium report + the kit (attraction quiz add-on) |
 | `programme` | $19 | One guided programme (the page it was bought on) |
 | `report-workbook-bundle` | $49 | The Pattern Pass: every programme + every report |
+| `prompt-pack` | $6.99 | The Hinge Prompt Pack on `/hinge-prompts`: every prompt in three tones, openers, bios, written from her answers |
 | `pass-upgrade` | $19 to $30 | The Pattern Pass for someone who owns a report or a programme; the price comes from `passUpgradeAmount` ($30 after a programme, $29 after a report, $19 after both) |
 
 After payment, `/unlocked` verifies the session with Stripe and sets a
@@ -79,6 +82,7 @@ recorded in the cookie's `reads` list:
 | Funnel script pack | `<slug>:scripts` |
 | Single programme | `programmes/<slug>` |
 | First Date Field Kit | `kits/first-date-kit` |
+| Hinge Prompt Pack | `prompts:pack` |
 
 `/api/checkout` refuses a product on a page it doesn't belong to, and sells
 `pass-upgrade` only to a report or programme owner, at the price `passUpgradeAmount` sets. `tests/funnel/entitlements.test.ts`
@@ -92,7 +96,7 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
 
 ## Checks to run before every push
 
-- `npm run test:funnel`: 5 test files. Must pass.
+- `npm run test:funnel`: 16 test files. Must pass.
 - `npx tsc --noEmit -p .`: there are **5 pre-existing errors**, in
   GuideCards and WorkbookAutosave (down from 13 on Dec 3: the unused
   ManipulationQuizWidget was deleted and ManipulationQuizEngine fixed).
@@ -493,3 +497,22 @@ Full write-up: `docs/growth/CRO-PLAN.md`. Prices and SKUs:
 - **Tests**: 15 funnel test files now, including `compare.test.ts` and
   `buckets.test.ts`. The runner aliases `server-only` to a stub
   (`tests/stubs/server-only.ts`).
+
+## The Hinge product (Dec 18)
+
+Full write-up: `docs/growth/PROMPTS.md`. Panel audits: `docs/growth/PANEL.md`.
+
+- **What:** `/hinge-prompts` (free writer: 12 questions, her vibe and 3 best
+  answers), the $6.99 Prompt Pack on the same page, 30 example pages at
+  `/hinge-prompts/<slug>` (270 hand-written answers) and a free roast at
+  `/hinge-profile-roast`. For the January rush on the apps.
+- **No AI, no cost per use:** `lib/prompts/engine.ts` (server only) writes
+  every answer from hand-written sentences and her words. The free preview
+  holds three answers and the names and counts of the rest, nothing else.
+- **Entitlement:** `prompts:pack` in the signed cookie. Checkout sells
+  `prompt-pack` only from `/hinge-prompts`.
+- **Counter:** quiz `hinge-prompts` and `hinge-profile-roast` in
+  `FunnelCount`.
+- **Posts:** three in `/kit` (`lib/share/hingeKit.ts`); short links `/prompts`,
+  `/roast`, `/2truths`.
+- **Tests:** `tests/funnel/prompts.test.ts`.

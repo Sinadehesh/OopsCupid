@@ -4,6 +4,8 @@ import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { CHRISTMAS_PAGES } from "@/lib/seo/christmas";
 import { priceOf } from "@/lib/pricing";
+import { PROMPTS, exampleCount } from "@/lib/prompts/library";
+import { WRITER_QUESTIONS } from "@/lib/prompts/questions";
 
 /**
  * /llms.txt: a plain-text map of the site for chatbots and AI search
@@ -62,6 +64,8 @@ const ANSWERS: [string, string][] = [
   ["What should I write in a Christmas letter to my girlfriend?", "christmas-letter-to-girlfriend"],
   ["A free personalised Christmas gift I can send online?", "gift-quiz"],
   ["A fun survey to send after a first date?", "after-date-survey"],
+  ["What should I write for my Hinge prompts?", "hinge-prompts"],
+  ["Is my Hinge profile any good?", "hinge-profile-roast"],
 ];
 
 function build(): string {
@@ -75,6 +79,8 @@ function build(): string {
     ...CHRISTMAS_PAGES.map((p) => [p.slug, p.h1] as [string, string]),
     ["gift-quiz", "The gift quiz"],
     ["after-date-survey", "The after-date survey"],
+    ["hinge-prompts", "The Hinge prompt writer"],
+    ["hinge-profile-roast", "The Hinge profile roast"],
   ]);
 
   const out: string[] = [];
@@ -86,7 +92,7 @@ function build(): string {
   out.push("Key facts:");
   out.push("- Free result on every quiz and checklist. No account and no email are needed to see it.");
   out.push(
-    `- Paid extras are optional one-time payments with no subscription. On the just-for-fun quizzes the only one is the ${priceOf("compare")} Compare & Roast: send the quiz to a friend or partner and see every answer you disagreed on, side by side. Elsewhere: a ${priceOf("tactical")} breakdown on the other 12-question quizzes, a ${priceOf("quickRead")} personal read on the checklists, a ${priceOf("fullReport")} full report on the long tests, ${priceOf("guide")} guides, and four-week programmes where week 1 is free.`
+    `- Paid extras are optional one-time payments with no subscription. On the just-for-fun quizzes the only one is the ${priceOf("compare")} Compare & Roast: send the quiz to a friend or partner and see every answer you disagreed on, side by side. Elsewhere: a ${priceOf("tactical")} breakdown on the other 12-question quizzes, a ${priceOf("quickRead")} personal read on the checklists, a ${priceOf("fullReport")} full report on the long tests, ${priceOf("guide")} guides, four-week programmes where week 1 is free, and the ${priceOf("promptPack")} Hinge Prompt Pack.`
   );
   out.push("- These are self-reflection tools, not diagnoses. A result describes the pattern in the answers given; it cannot diagnose anyone.");
   out.push(`- This file is generated from the site's own quiz data. Last built ${new Date().toISOString().slice(0, 10)}.`);
@@ -126,6 +132,13 @@ function build(): string {
   out.push(`- [How well do you know me?](${url("how-well-do-you-know-me")}): answer ten questions about yourself, send the link to friends, and see who really knows you.`);
   out.push(`- [The after-date survey](${url("after-date-survey")}): type your name, send the link to your date, and get their answers back: outfit rating, red flags, butterflies and whether there's a second date.`);
   out.push(`- [The after-hangout survey](${url("after-hangout-survey")}): the same idea for friends, rating the vibe, the gossip and the best moment.`);
+  out.push("");
+
+  out.push("## Dating profile help (free)", "");
+  out.push(`- [The Hinge prompt writer](${url("hinge-prompts")}): answer ${WRITER_QUESTIONS.length} quick questions and get three Hinge prompt answers written from your own words, free, plus your profile vibe. No AI. The optional ${priceOf("promptPack")} Prompt Pack (one payment) adds every prompt in funny, flirty and sincere versions, openers for when you match and bios for Tinder and Bumble, all built from your answers.`);
+  out.push(`- [Hinge prompt answers](${url("hinge-prompts")}#examples): ${exampleCount()} hand-written example answers for ${PROMPTS.length} Hinge prompts, all under Hinge's 150-character limit (as of December 2026), each prompt on its own page with a formula and what to avoid.`);
+  out.push(`- [The Hinge profile roast](${url("hinge-profile-roast")}): paste up to three prompt answers and get a playful score out of 10 with a fix for each problem. Free, and it runs in the browser, so nothing pasted is sent anywhere.`);
+  out.push("- Not affiliated with Hinge or Match Group.");
   out.push("");
 
   out.push("## Christmas pages (free)", "");

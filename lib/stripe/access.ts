@@ -18,6 +18,8 @@ import { compareKindOf } from "@/lib/monetization";
  */
 
 export const ACCESS_COOKIE = "oc_access";
+/** What the Hinge Prompt Pack is recorded as in the cookie's reads. */
+export const PROMPT_PACK_READ = "prompts:pack";
 // A year: long enough to finish every programme and come back to it.
 // Browsers cap cookie lifetimes at around 400 days, so "lifetime" access
 // is not something a cookie can honestly promise.
@@ -78,6 +80,8 @@ export function mintAccessToken(
   const programme = readSlug?.match(/^workbook\/([a-z0-9-]+)/)?.[1];
   if (grants.programme && programme) reads.add(`programmes/${programme}`);
   if (grants.kit) reads.add(`kits/first-date-kit`);
+  // The Hinge Prompt Pack: one entitlement, whatever answers she writes from.
+  if (grants.promptPack) reads.add(PROMPT_PACK_READ);
   if (readSlug && isFunnelSlug(readSlug)) {
     if (grants.breakdown) reads.add(`${readSlug}:breakdown`);
     if (grants.scripts) reads.add(`${readSlug}:scripts`);
@@ -146,4 +150,9 @@ export function canRead(claims: Entitlements | null, slug: string): boolean {
   if (!claims) return false;
   // The $19.99 report unlocks every report on the site, reads included.
   return claims.premiumReport || Boolean(claims.reads?.includes(slug));
+}
+
+/** Can this visitor see the whole Hinge Prompt Pack (/api/prompts)? */
+export function ownsPromptPack(claims: Entitlements | null): boolean {
+  return Boolean(claims?.reads?.includes(PROMPT_PACK_READ));
 }

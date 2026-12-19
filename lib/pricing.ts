@@ -46,6 +46,8 @@ export const PRICE = {
   reportFirstDate: 2699,
   /** A short guide. */
   guide: 199,
+  /** The Hinge Prompt Pack (/hinge-prompts): every answer, opener and bio built from hers. */
+  promptPack: 699,
 } as const;
 export type PriceKey = keyof typeof PRICE;
 

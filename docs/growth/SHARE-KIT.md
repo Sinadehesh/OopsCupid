@@ -25,8 +25,13 @@ phone; every step is spelled out there.
 - **Images** are drawn on request by `lib/share/art.tsx` (next/og):
   `/slides/<slug>/<n>.png` (add `?size=feed` for 4:5), `/pins/<slug>.png`.
 - **Short addresses** for the last slide, easy to type from a phone:
-  `/flags`, `/bf`, `/bestie` (temporary redirects in `next.config.mjs`,
-  tagged `utm_source=slides`).
+  `/flags`, `/bf`, `/bestie`, and for the Hinge posts `/prompts`, `/roast`,
+  `/2truths` (temporary redirects in `next.config.mjs`, tagged
+  `utm_source=slides`).
+- **Hinge posts** (`lib/share/hingeKit.ts`, Dec 18): a red flag or green
+  flag play-along (the roast's own verdicts), a writer post and a two
+  truths and a lie post, both with pins. Post them through January; the
+  product is in `docs/growth/PROMPTS.md`.
 - **Google checklist:** pages with no impressions, 10 inspection requests a
   day, ticked off on the device (`components/share/IndexChecklist.tsx`).
   `node scripts/indexnow.mjs <paths>` pings Bing and others after a deploy.

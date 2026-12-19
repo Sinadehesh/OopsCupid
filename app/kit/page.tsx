@@ -45,6 +45,7 @@ const DM_NUDGE =
   "Hi again! In case this got buried: I'm happy to send you a quiz idea that fits your page, or set up your link straight away. oopscupid.com/creators";
 
 const NOT_ON_GOOGLE = [
+  "/hinge-prompts", "/hinge-profile-roast", "/hinge-prompts/two-truths-and-a-lie", "/hinge-prompts/typical-sunday", "/hinge-prompts/im-looking-for",
   "/gift-quiz", "/free-personalized-christmas-gift", "/christmas-messages-for-boyfriend", "/christmas-messages-for-girlfriend", "/christmas-letter-to-boyfriend", "/christmas-letter-to-girlfriend", "/free-christmas-gifts-for-boyfriend", "/free-christmas-gifts-for-girlfriend", "/how-well-do-you-know-me", "/how-well-does-your-boyfriend-know-you",
   "/is-he-gaslighting-me", "/am-i-being-love-bombed", "/is-he-manipulative", "/is-he-cheating", "/toxic-friend-test",
   "/am-i-avoidant", "/do-i-have-attachment-issues", "/quick-attachment-style-quiz", "/why-do-i-sabotage-relationships", "/is-my-girlfriend-dumb",
@@ -61,6 +62,11 @@ const NOT_ON_GOOGLE = [
   "/daily", "/him", "/friends", "/signs", "/workbook", "/articles", "/guides", "/articles/manipulation-science", "/articles/is-my-friend-toxic",
 ];
 const LABELS: Record<string, string> = {
+  "/hinge-prompts": "Hinge prompt writer (new)",
+  "/hinge-profile-roast": "Hinge profile roast (new)",
+  "/hinge-prompts/two-truths-and-a-lie": "Hinge: two truths and a lie examples (new)",
+  "/hinge-prompts/typical-sunday": "Hinge: typical Sunday examples (new)",
+  "/hinge-prompts/im-looking-for": "Hinge: I'm looking for examples (new)",
   "/red-flags-in-a-relationship": "Red flags in a relationship: the checklist",
   "/after-date-survey": "After-date survey",
   "/after-hangout-survey": "After-hangout survey",

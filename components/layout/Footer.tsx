@@ -43,6 +43,8 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-[15px] text-[#1A1033] font-black mb-6">Your Patterns</h3>
             <ul className="space-y-4">
+              <li><Link href="/hinge-prompts" className={linkClass}>Hinge Prompt Writer</Link></li>
+              <li><Link href="/hinge-profile-roast" className={linkClass}>Hinge Profile Roast</Link></li>
               <li><Link href="/attachment-style-quiz" className={linkClass}>Attachment Style Quiz</Link></li>
               <li><Link href="/why-do-i-attract-toxic-people" className={linkClass}>Why Do I Attract Toxic People?</Link></li>
               <li><Link href="/why-do-i-sabotage-relationships" className={linkClass}>Why Do I Sabotage Relationships?</Link></li>

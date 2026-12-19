@@ -360,3 +360,72 @@ held), so no answers or verdicts are kept; no paid content in the email.
 - Privacy page: one sentence on the first two list emails and that we note
   the date each went.
 - Nothing added out of habit: no new colours, no badge, no extra links.
+
+### Dec 18, 2026: the Hinge product (writer, Prompt Pack, examples, roast)
+
+A new product for a new audience: women setting up Hinge for January.
+Details and files: `docs/growth/PROMPTS.md`.
+
+**Evidence**
+- Step counter, Dec 4 to 17: 270 visits, 115 starts, 88 result views, 30
+  paywall views, 1 checkout. Purchase table: 0 rows, ever.
+- Search Console, 28 days: 4,143 impressions, 48 clicks, all on joke
+  quizzes; zero impressions for any dating-profile search.
+- "Hinge prompts" searches peak Jan 1 to Feb 14; Dating Sunday is Jan 3,
+  2027. Hinge's own prompt feedback flags answers as too basic but doesn't
+  write them. Hinge shows three prompts, 150 characters each.
+
+**Verdicts (before any code)**
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | Micro-Commitment Bridge: two one-tap questions first, then the typed ones. The gate comes only after three free answers made from her words. "What stopped you?" is the Pivot Survey. |
+| Wolf | PASS | Her feeling: dread of writing about herself, fear of sounding basic. She sees her own answers before any price. Trust: answers stay on her phone, no sign-up, 7-day refund. |
+| Wiebe | PASS | Headline in her search words; buttons finish "I want to..."; click trigger "One payment, no subscription · 7-day refund"; every count computed from her pack. |
+| Laja | PASS | One main action per screen; no A/B tests at this traffic, the counter instead; no "more matches" promise. Example pages put content first. |
+| Fogg | PASS | Motivation peaks in January; ability is the problem, so tap-to-use chips, a short cap, Skip, "about 3 minutes". The roast prompts her when the score is low. |
+
+**Built Dec 18.** Changed from the audit, and why:
+- 12 questions, not 8: 10 short typed answers, each skippable, 4 needed.
+  More details mean better answers; Skip keeps the effort hers to choose
+  (Fogg). Typed answers are capped at 70 characters, not 60, because some
+  chips needed it.
+- Headline "Hinge prompt answers that actually sound like you": her search
+  words plus the fear it answers (Wiebe, Wolf).
+
+**Self-check after the diff, line by line.** Found and fixed:
+- "Shuffle for a second version of every answer" was not true: with only 4
+  answers, 13 of 37 stay the same. Now "Shuffle to try other wordings"
+  (Laja: no claim the page can't back).
+- "A fix for every answer" and "a fix for each one": a good answer gets
+  praise, not a fix. Now "a fix for every problem it finds".
+- "The most played prompt on Hinge" on the two truths page: not something
+  we can prove. Removed.
+- One template read badly ("Dating me is like watching me at parallel
+  parking..."). Rewritten.
+- "7-day refund" split over two lines under the button on a 390 px phone;
+  kept together (Wiebe: the click trigger reads as one unit).
+- Nothing added out of habit: no badge but "New · free" on the homepage
+  band, no countdown, no testimonials, no new colours.
+
+Checked in a browser at 390 px: questions, preview, paywall (fails
+politely without Stripe keys locally), edit, reload, the paid pack with a
+signed test cookie, Shuffle, tone tabs, the roast, a prompt page and the
+homepage band. No horizontal scroll.
+
+### Dec 18, 2026 (second): Hinge posts for `/kit`
+
+Three posts (`lib/share/hingeKit.ts`): a red flag or green flag play-along
+that leads to the roast, a writer post and a two truths and a lie post,
+each with a pin for Pinterest.
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | One small yes per slide (call it, then swipe); people who find their own prompts weak go to the roast, then the writer. One call to action per post. |
+| Wolf | PASS | Speaks to the cringe of writing about yourself; roasts answers, never people; the trust line is true. |
+| Wiebe | PASS | Hooks in her search words; verbs as calls to action; the exact short link. |
+| Laja | PASS | Red verdicts are the roast's own lines, green answers are the library's own examples; a test fails if either drifts. No "more matches" claim. |
+| Fogg | PASS | Timed for the New Year profile refresh; the roast takes about a minute. |
+
+The play-along sits between a bingo card and a friend quiz in the daily
+rotation, so two flag posts never run on consecutive days.

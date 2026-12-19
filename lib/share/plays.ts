@@ -6,6 +6,7 @@ import { TICK_GAMES } from "@/lib/quizzes/tickGames";
 import { tickTestBySlug } from "@/lib/quizzes/tickTests";
 import { SITE, kitEntry, post, type Deck, type Slide } from "./kit";
 import type { SixPs } from "./sixPs";
+import { HINGE_PLAY } from "./hingeKit";
 
 /**
  * PLAY-ALONG POSTS: slideshows she does something with, not just reads.
@@ -197,6 +198,8 @@ export const PLAYS: Deck[] = [
   bingo("is-he-a-pick-me-boy"),
   RGF2,
   bingo("is-it-a-situationship"),
+  // Dec 18: the Hinge play-along for the January rush on the apps, between two other formats.
+  HINGE_PLAY,
   ASK_BESTIE,
   RGF3,
   bingo("is-he-a-player"),

@@ -197,6 +197,29 @@ function daysToChristmas(now: Date): number | null {
  * reads it, and gone after Christmas. Rendered only after mount: the page is
  * built ahead of time, so a server-side count would be days out of date.
  */
+/**
+ * The Hinge prompt writer (Dec 18, 2026): dating-app season peaks from New
+ * Year to Valentine's Day, and the writer is free to try, so it gets a band
+ * of its own under the hero. Ink on white, quieter than the Christmas band.
+ */
+export function HingeBand() {
+  return (
+    <section className="bg-[#FFF4FA] px-4 py-4" aria-label="Hinge prompt writer">
+      <Link
+        href="/hinge-prompts"
+        onClick={() => trackHomeClick("hinge-band:hinge-prompts")}
+        className="mx-auto flex max-w-5xl flex-col items-start gap-3 rounded-[22px] border-[2.5px] border-[#1A1033] bg-white p-4 text-[#1A1033] shadow-[4px_4px_0_#1A1033] sm:flex-row sm:items-center sm:justify-between"
+      >
+        <span>
+          <span className="block text-[13px] font-black uppercase tracking-[0.16em]">💘 New · free</span>
+          <span className="block text-[18px] md:text-[20px] font-black leading-snug">Stuck on your Hinge prompts? Get three written from your own words.</span>
+        </span>
+        <span className="shrink-0 rounded-full border-[2.5px] border-[#1A1033] bg-[#FF4FA3] px-5 py-2.5 text-[16px] font-black text-white">Write mine →</span>
+      </Link>
+    </section>
+  );
+}
+
 export function ChristmasBand() {
   const [days, setDays] = useState<number | null>(null);
   useEffect(() => {

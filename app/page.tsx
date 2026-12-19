@@ -1,5 +1,5 @@
 import HomeHero, { FunBand, StickyTestBar } from "@/components/home/HomeHero";
-import { ProblemSection, PlanSection, BeforeAfterSection, ChristmasBand } from "@/components/home/StorySections";
+import { ProblemSection, PlanSection, BeforeAfterSection, ChristmasBand, HingeBand } from "@/components/home/StorySections";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import Card from "@/components/ui/Card";
 import { Metadata } from "next";
@@ -157,6 +157,7 @@ export default function Home() {
           See components/home/StorySections.tsx for the reasoning. The
           Christmas band shows 15 Nov to 25 Dec only. */}
       <ChristmasBand />
+      <HingeBand />
       <ProblemSection />
       <PlanSection />
       <BeforeAfterSection />
