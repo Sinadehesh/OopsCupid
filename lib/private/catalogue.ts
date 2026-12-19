@@ -2,7 +2,7 @@ import type { Sku } from "@/lib/stripe/products";
 import type { PrivateKitSlug, PrivateTestSlug } from "./types";
 
 /**
- * The public face of the three Private kits: what the sales page and the
+ * The public face of the Private kits: what the sales page and the
  * offer card may show before anyone pays. The kits themselves are in
  * lib/private/kits/* (server only).
  */
@@ -132,6 +132,85 @@ export const PRIVATE_KITS: PrivateKitMeta[] = [
       {
         q: "Does it cover our country?",
         a: "It explains the broad position in the US, England and Wales, Italy and the EU, and flags what to ask about wherever you are. The lawyers you each instruct will apply your local law.",
+      },
+      ...SHARED_FAQ,
+    ],
+  },
+  {
+    slug: "quiet-separation",
+    sku: "private-separation",
+    test: "separation-readiness-check",
+    title: "The Quiet Separation Playbook",
+    subtitle:
+      "Everything to get straight, calmly and lawfully, before you tell your partner or meet a lawyer: your safety and privacy, the money picture, your records, the children and the home, the conversation and the first meeting. Ends in a one-page brief for your lawyer.",
+    forWho:
+      "Anyone thinking about separating with a home, a business, investments, pensions or children at stake, who wants to walk into the first lawyer meeting prepared and keep the conversation as calm as it can be.",
+    inside: [
+      "The red lines: what not to do before you've seen a lawyer, and why",
+      "A privacy check for your phone, accounts and devices",
+      "The money picture: a full list of what you own and owe, and how it's usually treated in the US, England and Wales, and Italy",
+      "A lawful records checklist: what to copy, where to get it and where to keep it",
+      "A plan for the children and the home, including how to tell the children",
+      "Scripts for the first conversation, and for the reactions that follow",
+      "Questions for the first lawyer meeting, and how to choose a lawyer",
+      "A one-page brief to take to your first meeting",
+    ],
+    personal: [
+      "Opens with your own answers, and what each one means",
+      "Names the places your answers pull in different directions",
+      "Orders the sections by your scores, least ready first",
+    ],
+    isNot:
+      "Not legal advice, and not a safety plan. It gets you organised for your own lawyer and sticks to what you can do lawfully. If you're afraid of your partner, speak to a domestic abuse advocate first.",
+    faq: [
+      {
+        q: "Will my partner find out?",
+        a: "Not from us. Your card statement shows only the business name, never the product, and Stripe's receipt calls it \"OopsCupid Private: The Readiness File\", with no mention of separation. For more privacy, pay with an email only you can open, and read the playbook in a private browsing window on a device only you use. Closing the window clears it from that browser; Restore a purchase brings it back.",
+      },
+      {
+        q: "We're not married. Is it still for us?",
+        a: "Yes. Most of it applies to any couple who share a home, money or children, though the law usually treats unmarried couples differently, and the playbook flags where.",
+      },
+      {
+        q: "Does it cover our country?",
+        a: "It explains the broad position in the US, England and Wales, and Italy, and gives you the questions to ask your own lawyer wherever you are.",
+      },
+      ...SHARED_FAQ,
+    ],
+  },
+  {
+    slug: "rich-one",
+    sku: "private-rich-one",
+    test: "wealth-gap-check",
+    title: "When You're the Rich One",
+    subtitle:
+      "A plan for when you have far more money than your partner, or your family: fair ways to split the costs, money that doesn't turn into power, an answer ready for every request, and a generosity plan you both trust.",
+    forWho:
+      "Higher earners, founders, heirs and anyone with far more money than the people around them, who want to be generous without being used, and close without keeping score.",
+    inside: [
+      "Three fair ways to split shared costs, with worked numbers",
+      "Money without power: a decision map, and a fund your partner never has to ask about",
+      "The request rule: how to answer family and friends, with words for yes, no and not now",
+      "Gift or loan: how to decide, and how to write a family loan down",
+      "A generosity plan: how much, to whom, and the rules",
+      "Questions for the conversation about what the gap feels like, for both of you",
+      "Your money charter, on one page, to agree together",
+    ],
+    personal: [
+      "Opens with your own answers, and what each one means",
+      "Names the places your answers pull in different directions",
+      "Orders the sections by your scores, weakest area first",
+    ],
+    isNot:
+      "Not financial, tax or legal advice. It draws on published research on money and relationships, and tells you when to see an accountant or lawyer, such as before a large loan or gift.",
+    faq: [
+      {
+        q: "My partner doesn't know I took the check. Can I still use this?",
+        a: "Yes. Most of it is for you to decide first, then share. The last sections are designed to do together when you're ready.",
+      },
+      {
+        q: "Does it help with family who ask for money?",
+        a: "Yes. A whole section covers requests from family and friends, your partner's family included: how to decide, what to say, and how to write a loan down.",
       },
       ...SHARED_FAQ,
     ],

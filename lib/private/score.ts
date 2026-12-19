@@ -129,6 +129,28 @@ export function saveCheck(test: PrivateTest, answers: Answers, words: string): S
   return saved;
 }
 
+/** Whether the free safety card shows for these answers (any trigger is enough). */
+export function safetyShows(test: PrivateTest, answers: Answers): boolean {
+  return Boolean(test.safety?.triggers.some((t) => t.any.includes(answers[t.q])));
+}
+
+/**
+ * Removes the check and every worksheet of its kit from this browser
+ * (worksheet keys are "oc_private_ws:<kit>:<id>", see Worksheet.tsx).
+ */
+export function forgetOnDevice(test: PrivateTest) {
+  try {
+    localStorage.removeItem(storageKey(test.slug));
+    const prefix = `oc_private_ws:${test.kit}:`;
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(prefix)) localStorage.removeItem(key);
+    }
+  } catch {
+    // Storage blocked: nothing was kept, so there is nothing to clear.
+  }
+}
+
 export function clearCheck(test: PrivateTest) {
   try {
     localStorage.removeItem(storageKey(test.slug));

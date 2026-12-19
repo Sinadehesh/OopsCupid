@@ -550,3 +550,44 @@ signed test cookie (her answers quoted, contradictions, her own words,
 worksheets kept across a reload). A stranger, and the owner of a different
 kit, get the sales page. No horizontal scroll. No kit text in
 `.next/static`.
+
+### Dec 19, 2026 (third): Private products 4 and 5 (Quiet Separation, When You're the Rich One)
+
+Two more checks and kits on the same pattern, from the owner's second brief:
+a separation readiness check with **The Quiet Separation Playbook**, and a
+wealth gap check with **When You're the Rich One**. Same $249 price, four
+essays.
+
+| Expert | Verdict | Why |
+|---|---|---|
+| Levesque | PASS | Same flow: a context question first (where you are with it; where the gap comes from), three bands, the free result before the offer, no email gate, "What stopped you?" on every no (no partner reason on the solo separation check). |
+| Wolf | PASS | The feelings are named in their words ("I need to know where I stand before I say a word"; "the money is starting to sit between us"). The separation buyer's fear is being found out, so discretion is answered where it peaks: a Quick exit button, a private-window note, a neutral name on the Stripe receipt, and a button that clears the answers from the device. |
+| Wiebe | PASS | Headlines say what they get ("Thinking about separating: do you know where you stand?", "When you're the one with the money: is it shaping your relationship?"); buttons unchanged ("Start the check", "See my result", "Get my kit, $249"). |
+| Laja | PASS | One main action per screen. Every claim has a named source (Buchanan, Maccoby and Dornbusch 1991; Emery and colleagues 2001; Bertrand, Kamenica and Pan 2015; Pahl 1989; Clark and Mills 1979; Dew, Britt and Huston 2012) or a named law (California Family Code s.2040, White v White, the MIAM rule, IRC s.7872, Italian Civil Code art. 782). Helpline numbers checked against the services' own pages. No invented numbers. |
+| Fogg | PASS | About 3 minutes, one tap per question. Each result ends with a small private first step for tonight (a 15-minute list; the fair-split numbers). In the separation kit the hardest step, telling the partner, comes after the easy private ones. |
+
+House rules: the safety information is free, on the free result, above the
+offer; when answers show fear or control the offer says "speak to an
+advocate first" and the kit says it is not a safety plan. Nothing in the
+separation kit helps anyone snoop, hide money or move assets: it says the
+opposite, with the reasons. Not legal, tax or financial advice, said where
+it matters. $249, 7-day refund, no urgency, no reviews.
+
+**Self-check after the diff (Dec 19, third):** every new line read against
+the five.
+
+| Expert | Verdict | What the diff does |
+|---|---|---|
+| Levesque | PASS | Same check, result, offer order. The safety card sits above the result only when the answers show fear or control; it gates nothing, and the offer stays. |
+| Wolf | PASS | Quick exit takes the header slot on the four separation pages only; a one-line private-window note on the intro; "Clear my answers from this device" on the result and at the end of the kit; neutral Stripe name. Calm wording throughout, no alarm colours beyond the safety card's border. |
+| Wiebe | PASS | Buttons say what happens: "Quick exit", "Clear my answers from this device". The four essay titles answer the searches people type ("Preparing for divorce: a calm checklist before you tell anyone", "How to split bills when one partner earns more: 3 fair ways"). All meta titles under 70 characters. |
+| Laja | PASS | No new step in the flow. Every fact has a named source, and the new ones were checked: Carrère and Gottman 1999 (124 newlywed couples, six years), Dew, Britt and Huston 2012 (more than 4,500 couples), Clark and Mills 1979, IRC s.7872's $10,000 threshold. |
+| Fogg | PASS | One tap to leave, or Shift three times on a keyboard. One tap plus a confirm to clear (the confirm protects the worksheets from a slip). Helplines are links to the services' own pages, in the same tab. |
+
+Stripped as habit, or as claims we can't stand behind: a floating Quick
+exit over the page content (it now sits in the header instead); new tabs
+for the helpline links (they would leave the check open behind them);
+"That's less common than you might think" on the kit's personal panel
+(no evidence); how many years after separation Buchanan's teenagers were
+interviewed (not confirmed, so left out); a yearly romance-scam loss figure
+in the dating check's tip (not checked against the FTC's report).

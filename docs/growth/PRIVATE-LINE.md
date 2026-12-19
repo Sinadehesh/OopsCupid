@@ -18,6 +18,8 @@ Hub: `/private` (in the sitemap; the footer links to it as "OopsCupid Private").
 | `/private/couples-alignment-check`, "After the exit: are you two still on the same page?" (13 questions) | The 48-Hour Couples Offsite, `/private/kits/couples-offsite` | `private-offsite` | `life-after-selling-your-company-marriage`, `when-one-partner-earns-far-more` |
 | `/private/dating-privacy-check`, "How much can a date find out about your money?" (14 questions) | The Private Dating Protocol, `/private/kits/private-dating` | `private-dating` | `dating-with-money-how-much-to-share`, `dating-app-privacy-when-you-have-money` |
 | `/private/second-marriage-money-check`, "Marrying again: are you ready to talk to the lawyers?" (14 questions) | The Before-the-Lawyer Dossier, `/private/kits/second-marriage` | `private-dossier` | `how-to-bring-up-a-prenup-second-marriage`, `remarrying-with-adult-children-inheritance` |
+| `/private/separation-readiness-check`, "Thinking about separating: do you know where you stand?" (15 questions) | The Quiet Separation Playbook, `/private/kits/quiet-separation` | `private-separation` (Stripe name: "The Readiness File") | `preparing-for-divorce-checklist`, `how-to-tell-your-spouse-you-want-a-divorce` |
+| `/private/wealth-gap-check`, "When you're the one with the money: is it shaping your relationship?" (15 questions) | When You're the Rich One, `/private/kits/rich-one` | `private-rich-one` | `how-to-split-bills-when-one-partner-earns-more`, `family-asking-for-money-how-to-say-no` |
 
 Kit pages are `noindex`: the checks and essays are what search should find.
 `?preview=locked` on a kit page shows the sales view even to an owner.
@@ -43,6 +45,27 @@ Kit pages are `noindex`: the checks and essays are what search should find.
   what each means, the places her answers pull in different directions,
   her own words from the check, and the sections ordered weakest first
   (the couples kit builds its weekend timetable from her scores).
+- **Discreet pages** (the separation check, its kit and its essays; the
+  list is `lib/private/discreet.ts`, kept in step by the test):
+  - **Quick exit** replaces the header links. One tap, or the Shift key
+    tapped on its own three times (the GOV.UK "Exit this page" pattern),
+    swaps the page for google.com with `location.replace`, so Back skips it.
+    Shift held for capitals doesn't count.
+  - **Clear my answers from this device** (on the result and at the end of
+    the kit's personal panel) removes the check and that kit's worksheets,
+    after a confirm. Other checks and kits stay.
+  - **Safety first, free:** answering "afraid" (s1) or "account for
+    everything" (s2) shows a safety card with helplines (US 1-800-799-7233
+    or text START to 88788; England 0808 2000 247; Italy 1522) above the
+    result and above the kit's notes, and the offer adds "speak to an
+    advocate first". The kit says it isn't a safety plan.
+  - **Neutral receipt:** Stripe shows "OopsCupid Private: The Readiness
+    File". The card statement shows the business name only.
+  - What it can't hide: the visit in the browser's history. The check's
+    intro and FAQ suggest a private window on a device only they use.
+- **The separation kit's line:** lawful steps only. It says not to snoop,
+  record without checking the law, move or hide money, or delete messages,
+  with the reasons (wasting shared assets; California's automatic orders).
 - **Tests:** `tests/funnel/private.test.ts` (scoring, bands, ordering,
   notes for every low answer, server-only imports, SKUs, checkout guard,
   cookie grant, copy rules). Run `npm run test:funnel`.
@@ -110,11 +133,33 @@ Two Meta rules shape the copy:
 - Headline: "Ready to talk to the lawyers?"
 - Button: Learn more
 
+**Ad 4: the Separation Readiness Check**
+- Primary text:
+  "I need to know where I stand before I say a word."
+  For anyone thinking about separating with a home, a business or children at stake: get organised calmly and lawfully, before anyone else knows.
+  The Separation Readiness Check: oopscupid.com/private/separation-readiness-check
+  15 questions, about 3 minutes, and your answers never leave your phone. Free, result on screen, no sign-up, with a Quick exit button. The Quiet Separation Playbook is $249 if you want the full plan. Not legal advice: it gets you ready for your lawyer.
+- Headline: "Know where you stand, first"
+- Button: Learn more
+- Keep it third person ("for anyone thinking about separating"), never
+  "Thinking about divorce?": Meta rejects ads that imply things about the
+  person seeing them.
+
+**Ad 5: the Wealth Gap Check**
+- Primary text:
+  "I pay for almost everything, and we've never actually talked about it."
+  For couples where one of you earns, owns or inherited far more: see what the gap is doing to you both, and what a fair split looks like.
+  The Wealth Gap Check: oopscupid.com/private/wealth-gap-check
+  15 questions, about 3 minutes, and your answers stay on your phone. Free, result on screen, no sign-up. When You're the Rich One is $249 if you want the full plan.
+- Headline: "When one of you has far more money"
+- Button: Learn more
+
 **A first test, when you decide to spend (your call; it costs money).**
-One sales campaign optimised for Purchase, three ad sets (one per check),
-the same daily budget each, USA, broad audience, ages that fit the story
-(roughly 30 to 60 for the couples check, 28 to 55 for dating, 35 to 65 for
-marrying again). Run 7 days before judging. A sale is worth about $240
+One sales campaign optimised for Purchase, one ad set per check, the same
+daily budget each, USA, broad audience, ages that fit the story (roughly 30
+to 60 for the couples check, 28 to 55 for dating, 35 to 65 for marrying
+again, 30 to 60 for separating, 28 to 60 for the wealth gap). Start with two
+or three checks rather than all five if the budget is small. Run 7 days before judging. A sale is worth about $240
 after Stripe's fee (2.9% + 30 cents on a US card), so that is the most a
 purchase can cost before it loses money. With a small budget you will
 mostly be measuring check starts and checkout clicks, not sales: judge
@@ -139,11 +184,30 @@ the first week on `checkout_click` per click from the ad.
   Cassazione ord. 20415 of 21 July 2025, separazione dei beni, legittima,
   art. 540); EU Regulation 2016/1103 (18 states, from 29 Jan 2019); Brown
   and Lin 2012 (gray divorce); Papernow on stepfamilies.
+- Separation: Buchanan, Maccoby and Dornbusch 1991 (Child Development
+  62(5), 522 teenagers, feeling caught); Emery and colleagues 2001 (JCCP
+  69(2), mediation vs court, 12 years on); California Family Code s.2040
+  (automatic orders on the summons) and Penal Code s.632 (all-party
+  consent to record); the nine US community property states; White v White
+  [2000] UKHL 54 and Miller/McFarlane [2006] UKHL 24; Children and
+  Families Act 2014 s.10 (MIAM); Form E; Italian Civil Code art. 159
+  (comunione legale) and Cassazione SU 18287/2018; helplines checked on the
+  services' own pages (thehotline.org, nationaldahelpline.org.uk, 1522.eu).
+- Wealth gap: Bertrand, Kamenica and Pan 2015; Pahl 1989; Clark and Mills
+  1979 (JPSP 37(1)); Dew, Britt and Huston 2012 (more than 4,500 couples);
+  Carrère and Gottman 1999 (Family Process 38(3), 124 newlywed couples,
+  first three minutes); IRC s.7872 ($10,000 gift-loan threshold); HMRC's
+  seven-year rule for gifts; Italian Civil Code arts 782 and 783.
 - **Not used:** the "75% of founders regret selling" figure (no primary
-  source found). Don't add it.
+  source found). Don't add it. Nor a yearly dollar figure for romance-scam
+  losses (taken out of the dating check's tip on Dec 19 until it's checked
+  against the FTC's own report).
 
 ## Next
 
-Products 4 and 5 from the owner's Dec 19 brief: a quiet-separation and
-pre-lawyer readiness kit, and "When You're the Rich One" (a wealth gap
-between partners, family requests and boundaries). Same shape, same price.
+Products 4 and 5 shipped on Dec 19 (the separation check and playbook, the
+wealth gap check and "When You're the Rich One"), so the line has five.
+Watch the counts for a few weeks before adding more. Two open choices for
+the owner: show and charge euros to EU visitors (the line charges USD
+today), and a higher price for the separation playbook (the second brief
+suggested €399 to €499; it's $249 like the rest for now).

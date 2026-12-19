@@ -37,7 +37,7 @@ const FAQ = [
   },
 ];
 
-/** The OopsCupid Private hub (Dec 19, 2026): three free checks, each leading to a $249 kit. */
+/** The OopsCupid Private hub (Dec 19, 2026): five free checks, each leading to a $249 kit. */
 export default function PrivateHub() {
   const faqLd = {
     "@context": "https://schema.org",
@@ -52,8 +52,8 @@ export default function PrivateHub() {
         The relationship questions money makes harder
       </h1>
       <p className="text-[18px] md:text-[20px] text-[#3A4152] leading-relaxed mt-5 max-w-2xl">
-        Three free, private checks: after an exit, dating with money, and marrying again. Each takes about three minutes and ends with a
-        free result and something to try tonight.
+        Five free, private checks: after an exit, dating with money, marrying again, getting ready to separate, and being the one with
+        the money. Each takes about three minutes and ends with a free result and something to try tonight.
       </p>
       <p className="text-[14px] text-[#5B6272] mt-4">{PRIVACY_LINE}</p>
 

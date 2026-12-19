@@ -13,11 +13,13 @@ import {
   clearCheck,
   loadCheck,
   overallScore,
+  safetyShows,
   saveCheck,
   type Answers,
 } from "@/lib/private/score";
 import type { PrivateTest as Test } from "@/lib/private/types";
 import type { Sku } from "@/lib/stripe/products";
+import { DISCREET_LINE, ForgetButton, SafetyCard } from "./Discreet";
 import PivotPoll from "./PivotPoll";
 import { barColour, btnPrimary, btnQuiet, card, eyebrow, linkQuiet, serif } from "./style";
 
@@ -49,6 +51,7 @@ export default function PrivateTest({ test, kit, essays }: { test: Test; kit: Of
   const [answers, setAnswers] = useState<Answers>({});
   const [words, setWords] = useState("");
   const [declined, setDeclined] = useState(false);
+  const [cleared, setCleared] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   const counted = useRef({ half: false, result: false });
@@ -113,6 +116,17 @@ export default function PrivateTest({ test, kit, essays }: { test: Test; kit: Of
     window.setTimeout(() => topRef.current?.scrollIntoView({ block: "start" }), 0);
   };
 
+  // After "Clear my answers from this device": back to a blank start.
+  const forgotten = () => {
+    setAnswers({});
+    setWords("");
+    setDeclined(false);
+    setI(0);
+    setCleared(true);
+    setStage("intro");
+    keepInView();
+  };
+
   const retake = () => {
     clearCheck(test);
     setAnswers({});
@@ -140,6 +154,12 @@ export default function PrivateTest({ test, kit, essays }: { test: Test; kit: Of
           </div>
           <p className="text-[14px] text-[#5B6272] mt-4">{PRIVACY_LINE}</p>
           <p className="text-[14px] text-[#5B6272] mt-1">{n} questions · about 3 minutes · free result</p>
+          {test.discreet && <p className="text-[14px] text-[#5B6272] mt-1">{DISCREET_LINE}</p>}
+          {cleared && (
+            <p role="status" className="text-[14px] font-medium text-[#1B2233] mt-4">
+              Your answers were cleared from this device.
+            </p>
+          )}
         </div>
       ) : (
         <>
@@ -222,6 +242,7 @@ export default function PrivateTest({ test, kit, essays }: { test: Test; kit: Of
           declined={declined}
           onDecline={() => setDeclined(true)}
           onRetake={retake}
+          onForget={forgotten}
         />
       )}
     </div>
@@ -237,6 +258,7 @@ function Result({
   declined,
   onDecline,
   onRetake,
+  onForget,
 }: {
   test: Test;
   answers: Answers;
@@ -246,13 +268,21 @@ function Result({
   declined: boolean;
   onDecline: () => void;
   onRetake: () => void;
+  onForget: () => void;
 }) {
   const band = bandOf(test, overallScore(test, answers));
+  // Fear or control in the answers: the safety card comes first, free.
+  const safety = safetyShows(test, answers) ? test.safety : undefined;
   const areas = areasWeakestFirst(test, answers);
   const first = areas.slice(0, 2);
 
   return (
     <div className="mt-4">
+      {safety && (
+        <div className="mb-10">
+          <SafetyCard safety={safety} />
+        </div>
+      )}
       <p className="text-[14px] text-[#5B6272]">Your result</p>
       <h2 style={serif} className="text-[32px] md:text-[44px] leading-[1.1] text-[#1B2233] mt-2">
         {band.title}
@@ -314,6 +344,7 @@ function Result({
           {kit.title}
         </h3>
         <p className="text-[17px] font-medium text-[#1B2233] mt-3">{band.offer}</p>
+        {safety && <p className="text-[16px] font-medium text-[#A04A3B] leading-relaxed mt-3">{safety.offerNote}</p>}
         <p className="text-[16px] text-[#3A4152] leading-relaxed mt-3">{kit.subtitle}</p>
 
         <h4 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5B6272] mt-7 mb-3">Made from your answers</h4>
@@ -371,6 +402,7 @@ function Result({
           Retake the check
         </button>
         <span>Your answers are saved in this browser only.</span>
+        {test.discreet && <ForgetButton test={test} onDone={onForget} />}
       </div>
 
       {essays.length > 0 && (

@@ -11,9 +11,11 @@ import {
   orderSections,
   overallScore,
   ruleMatches,
+  safetyShows,
   type AnswerRule,
 } from "@/lib/private/score";
 import type { PrivateTest, SavedCheck } from "@/lib/private/types";
+import { ForgetButton, SafetyCard } from "./Discreet";
 import { barColour, btnPrimary, card, eyebrow, linkQuiet, serif } from "./style";
 
 /**
@@ -86,6 +88,7 @@ export function PersonalPanel({
           </Link>
         </div>
         <Order sections={sections} timetable={timetable} test={test} answers={null} />
+        {test.discreet && <Forget test={test} />}
       </section>
     );
   }
@@ -96,9 +99,15 @@ export function PersonalPanel({
   const lows = lowAnswers(test, answers).filter((l) => notes[l.question.id]);
   const hits = contradictions.filter((c) => ruleMatches(c, answers));
   const when = formatDate(saved.at);
+  const safety = safetyShows(test, answers) ? test.safety : undefined;
 
   return (
     <section className={`${card} p-6 md:p-8`} aria-label="Built from your answers">
+      {safety && (
+        <div className="mb-10">
+          <SafetyCard safety={safety} />
+        </div>
+      )}
       <p className={eyebrow}>Built from your answers</p>
       <h2 style={serif} className="text-[28px] md:text-[34px] leading-tight text-[#1B2233] mt-2">
         {band.title}
@@ -163,7 +172,7 @@ export function PersonalPanel({
         </ul>
       ) : (
         <p className="text-[16px] text-[#3A4152] leading-relaxed mt-3">
-          None of your answers pulled against each other. That&apos;s less common than you might think.
+          None of your answers pulled against each other: what you said fits together.
         </p>
       )}
 
@@ -180,7 +189,18 @@ export function PersonalPanel({
       )}
 
       <Order sections={sections} timetable={timetable} test={test} answers={answers} />
+      {test.discreet && <Forget test={test} />}
     </section>
+  );
+}
+
+/** Discreet kits: clear the check and the worksheets from this device, then reload so nothing stays on screen. */
+function Forget({ test }: { test: PrivateTest }) {
+  return (
+    <p className="mt-10 border-t border-[#D9D3C7] pt-5 text-[14px] text-[#5B6272] print:hidden">
+      <ForgetButton test={test} onDone={() => window.location.reload()} />
+      <span className="block mt-1">Your answers and worksheets are kept in this browser only. Clearing them can&apos;t be undone.</span>
+    </p>
   );
 }
 

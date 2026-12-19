@@ -31,7 +31,9 @@ export type Sku =
   | "prompt-pack"
   | "private-offsite"
   | "private-dating"
-  | "private-dossier";
+  | "private-dossier"
+  | "private-separation"
+  | "private-rich-one";
 
 export interface StripeProduct {
   sku: Sku;
@@ -214,6 +216,22 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     displayPrice: priceOf("privateKit"),
     name: "OopsCupid Private: The Before-the-Lawyer Dossier",
     grants: { premiumReport: false, workbook: false, coaching: false, privateKit: "second-marriage" },
+  },
+  // The receipt and checkout name stay neutral on purpose: buyers of the
+  // separation playbook may share an inbox or a card statement.
+  "private-separation": {
+    sku: "private-separation",
+    amount: PRICE.privateKit,
+    displayPrice: priceOf("privateKit"),
+    name: "OopsCupid Private: The Readiness File",
+    grants: { premiumReport: false, workbook: false, coaching: false, privateKit: "quiet-separation" },
+  },
+  "private-rich-one": {
+    sku: "private-rich-one",
+    amount: PRICE.privateKit,
+    displayPrice: priceOf("privateKit"),
+    name: "OopsCupid Private: When You're the Rich One",
+    grants: { premiumReport: false, workbook: false, coaching: false, privateKit: "rich-one" },
   },
 };
 

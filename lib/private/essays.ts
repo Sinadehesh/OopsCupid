@@ -408,6 +408,284 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       "US Employee Retirement Income Security Act and Retirement Equity Act of 1984: spousal consent rules for survivor benefits.",
     ],
   },
+  {
+    slug: "preparing-for-divorce-checklist",
+    title: "Preparing for divorce: what to get straight before you tell anyone",
+    metaTitle: "Preparing for divorce: a calm checklist before you tell anyone",
+    description:
+      "What to sort out before you tell your partner or meet a lawyer: your safety and privacy, the money picture, your records and the children, plus the red lines that can hurt you. Lawful steps only.",
+    dek: "Your safety and privacy, the money picture, your records and the children, and the red lines that can hurt you. Lawful steps only.",
+    check: "separation-readiness-check",
+    cta: "How ready are you, really? A private 3-minute check with a free result. Nothing is stored, and there's a quick exit button.",
+    published: "2026-12-19",
+    readMinutes: 6,
+    sections: [
+      {
+        h: "First, your safety",
+        paras: [
+          "If you're afraid of your partner, or they control where you go, what you spend or who you see, start with a domestic abuse advocate, not a checklist. Advocates help with safety plans, somewhere to stay and your legal options, confidentially and free of charge.",
+          "In the US, call the National Domestic Violence Hotline on 1-800-799-7233 or text START to 88788. In England, call the National Domestic Abuse Helpline on 0808 2000 247. In Italy, call 1522. In an emergency, call 911, 999 or 112.",
+        ],
+      },
+      {
+        h: "The red lines",
+        paras: [
+          "Some moves feel like protecting yourself and do the opposite. Don't move, hide or spend down shared money. Courts can treat it as wasting shared assets and order it back, and in some places automatic orders forbid it once a case is filed: in California, the divorce summons itself carries orders against transferring property or changing insurance beneficiaries without consent or a court order.",
+          "Don't log in to your partner's email, phone, cloud or bank accounts, and don't put tracking apps on their devices. Depending on where you live, that can break the law and count against you. Check the law before you record a conversation: some places, California among them, require everyone's consent. And don't delete messages or files, which can look like hiding.",
+        ],
+      },
+      {
+        h: "The money picture",
+        paras: [
+          "The most useful thing you can bring to a first lawyer meeting is a list of what you both own and owe: homes, accounts, investments, the business, pensions, valuables and debts, with whose name each is in, roughly what it's worth and when it came. Write \"not sure\" wherever you are. Every gap becomes a question your lawyer can answer through formal disclosure.",
+          "How it's treated depends on where you live. Nine US states are community property states, where most of what was acquired during the marriage is usually split equally; the others divide it \"equitably\", which doesn't always mean equally. In England and Wales, courts look at needs first and use equal sharing as the yardstick for what was built during the marriage. In Italy, unless you chose separate property, most of what was acquired during the marriage is owned jointly.",
+        ],
+      },
+      {
+        h: "Your records, gathered lawfully",
+        paras: [
+          "Copy what's yours or jointly yours: tax returns, twelve months of statements for your own and joint accounts, pension statements, the mortgage or lease, insurance policies, pay slips, and any prenup, will or trust you signed. Your bank, your pension provider and, in the US, the IRS can give you copies without asking your partner.",
+          "Leave your partner's own accounts, post and devices to your lawyer. In a divorce, both of you will normally have to disclose your finances in full: in England and Wales, on a court form called Form E. Keep your copies where only you can open them, not on a shared computer or a family cloud account.",
+        ],
+      },
+      {
+        h: "The children",
+        paras: [
+          "In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off. Being asked to carry messages, or to report on the other home, were among the ways it happened. Decide now what you'll never do in front of the children, and plan how you'll tell them, together if it's safe.",
+          "When it's time to agree arrangements, ask about mediation. In a study that randomly assigned families in custody disputes to mediation or to court, Robert Emery and colleagues found that 12 years later the parent the children didn't live with had stayed more involved when the family had mediated, without more conflict between the parents.",
+        ],
+      },
+      {
+        h: "Choosing your own lawyer",
+        paras: [
+          "Don't use the lawyer your family or your business already uses: they may act for your partner or the business, and may be unable to act for you. A family law specialist, ideally one used to business assets, is worth more than a famous name. Bring your list, your copies and your questions, and ask how they charge before you start.",
+          "In England and Wales, you'll usually need to attend a mediation information meeting (a MIAM) before you can apply to court about children or money. Mediation, and collaborative law, where everyone agrees to settle without going to court, keep the temperature down and can cost far less than a court fight.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Should I move money into my own account before I file?",
+        a: "Not without your lawyer's advice. Opening an account in your own name is normally fine, but moving shared money into it can be treated as hiding or wasting shared assets, and courts can order it back. Your lawyer can tell you what's allowed where you live.",
+      },
+      {
+        q: "Can I look through my spouse's phone or email for evidence?",
+        a: "No. Depending on where you live, it can break the law, and it can count against you. Gather only what's yours or jointly yours, and let your lawyer ask for the rest through disclosure.",
+      },
+      {
+        q: "Should I move out first?",
+        a: "Get advice before you do. Depending on where you live, moving out can affect the home and the arrangements for the children. If you're not safe at home, your safety comes first: talk to an advocate.",
+      },
+    ],
+    sources: [
+      "Buchanan, C. M., Maccoby, E. E. and Dornbusch, S. M. (1991). Caught between parents: Adolescents' experience in divorced homes. Child Development, 62(5), 1008-1029.",
+      "Emery, R. E., Laumann-Billings, L., Waldron, M. C., Sbarra, D. A. and Dillon, P. (2001). Child custody mediation and litigation: Custody, contact, and coparenting 12 years after initial dispute resolution. Journal of Consulting and Clinical Psychology, 69(2), 323-332.",
+      "California Family Code section 2040 (standard restraining orders on the summons).",
+      "California Penal Code section 632 (recording confidential conversations).",
+      "White v White [2000] UKHL 54 (England and Wales).",
+      "Children and Families Act 2014, section 10 (the MIAM).",
+      "Italian Civil Code, article 159 (comunione legale).",
+      "National Domestic Violence Hotline (thehotline.org); Refuge, National Domestic Abuse Helpline; 1522 (Italy).",
+    ],
+  },
+  {
+    slug: "how-to-tell-your-spouse-you-want-a-divorce",
+    title: "How to tell your spouse you want a divorce",
+    metaTitle: "How to tell your spouse you want a divorce, calmly and safely",
+    description:
+      "The conversation that shapes everything after it: when and where to say it, the first sentence, what to say when they ask why or start to argue, and when not to do it face to face. Scripts included.",
+    dek: "When and where to say it, the first sentence, and what to say when they ask why or start to argue. Safety first.",
+    check: "separation-readiness-check",
+    cta: "Ready for the conversation, and for everything after it? A private 3-minute check with a free result. Nothing is stored.",
+    published: "2026-12-19",
+    readMinutes: 5,
+    sections: [
+      {
+        h: "If you're afraid of them, start somewhere else",
+        paras: [
+          "Everything below assumes you're safe. If your partner frightens you, controls you or has threatened you, telling them can be the most dangerous moment. Talk to an advocate first, have somewhere to go, and don't tell them alone at home. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247; in Italy call 1522.",
+          "If it isn't safe to tell them in person, you don't have to. An advocate or a lawyer can help you plan how they find out.",
+        ],
+      },
+      {
+        h: "Choose the moment",
+        paras: [
+          "Pick a calm, private time when the children are out of the house and neither of you has to be anywhere. Not during or straight after an argument, not on a birthday or a holiday, and not by message unless it's unsafe to do it in person.",
+          "Decide in advance that you won't negotiate anything that night: not the house, not the money, not the children. This conversation has one job, which is for them to hear it from you, clearly and kindly. Plan where you'll go afterwards, and who you'll call.",
+        ],
+      },
+      {
+        h: "The first sentence",
+        paras: [
+          "Keep it short, decided and kind: \"I need to tell you something difficult. I've thought about it for a long time, and I've decided I want to separate.\" A sentence that sounds like a question (\"I've been wondering whether...\") invites a debate you've already had with yourself.",
+          "How it starts matters. In a study of 124 newlywed couples, Sybil Carrère and John Gottman found that the first three minutes of a disagreement predicted which couples divorced over the next six years. Start without blame, and you give the rest of the conversation its best chance.",
+        ],
+      },
+      {
+        h: "What they might say, and what you can say back",
+        paras: [
+          "If they ask why: \"I've been unhappy for a long time, and I don't think that's going to change. I don't want to go through every reason tonight.\"",
+          "If they say you can fix it: \"I know this is a shock. I've thought about it very carefully, and I'm sure.\" If you're open to it, offer counselling to help you separate well, not to reopen the decision.",
+          "If they ask about money or the house: \"I want us both to be treated fairly. I'm not going to decide anything tonight. We'll each get advice.\" If it turns into an argument: \"I don't want to fight. I'm going to stop here, and we can talk again when we're both calmer.\" Then leave, as planned.",
+        ],
+      },
+      {
+        h: "Before the children hear it",
+        paras: [
+          "Agree with your partner what you'll tell the children, and tell them together if you can: short, honest, and clear that it isn't their fault. Say what will stay the same, and what happens next week.",
+          "Then keep them out of the middle. In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off, and carrying messages was one of the ways it happened.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Should I see a lawyer before I tell my spouse?",
+        a: "Many people do, so they understand their position and know what not to do in the first weeks. If you're afraid of your partner, talk to a domestic abuse advocate first.",
+      },
+      {
+        q: "Should we tell the children together?",
+        a: "If it's safe, yes: together, in one conversation, with a simple message you've agreed in advance. Children need to hear that it isn't their fault and that you'll both go on loving them.",
+      },
+      {
+        q: "What if my spouse refuses to accept it?",
+        a: "You don't need their agreement to separate, only to settle the arrangements. Stay calm, don't argue the decision, and suggest you each take advice. Mediation can help when you're both ready.",
+      },
+    ],
+    sources: [
+      "Carrère, S. and Gottman, J. M. (1999). Predicting divorce among newlyweds from the first three minutes of a marital conflict discussion. Family Process, 38(3), 293-301.",
+      "Buchanan, C. M., Maccoby, E. E. and Dornbusch, S. M. (1991). Caught between parents: Adolescents' experience in divorced homes. Child Development, 62(5), 1008-1029.",
+      "National Domestic Violence Hotline (thehotline.org); Refuge, National Domestic Abuse Helpline; 1522 (Italy).",
+    ],
+  },
+  {
+    slug: "how-to-split-bills-when-one-partner-earns-more",
+    title: "How to split bills when one partner earns far more",
+    metaTitle: "How to split bills when one partner earns more: 3 fair ways",
+    description:
+      "Fifty-fifty stops being fair when incomes are far apart. Three fair ways to split shared costs, worked through with real numbers, and how to stop the partner who pays more from having more say.",
+    dek: "Fifty-fifty stops being fair when incomes are far apart. Three fair ways, worked through with real numbers.",
+    check: "wealth-gap-check",
+    cta: "Is the money gap shaping your relationship? A private 3-minute check with a free result. Nothing is stored.",
+    published: "2026-12-19",
+    readMinutes: 5,
+    sections: [
+      {
+        h: "Why fifty-fifty stops being fair",
+        paras: [
+          "Take a couple where one partner earns $300,000 a year and the other $75,000, and their shared life (home, bills, food, holidays averaged out) costs $6,000 a month. Split fifty-fifty, each pays $3,000 a month, or $36,000 a year. For the partner earning $300,000, that's 12% of their income. For the partner earning $75,000, it's nearly half.",
+          "Equal payments, very unequal lives. The partner with less either struggles to keep up with a life priced for the richer partner, or quietly holds the couple back. Either way, it builds a resentment neither of them chose.",
+        ],
+      },
+      {
+        h: "Three fair ways to split",
+        paras: [
+          "In proportion to income. Each of you pays the same percentage of what you earn. In the example, the higher earner pays $4,800 a month and the other pays $1,200: about 19% of each income. It's simple to explain, and it adjusts when incomes change.",
+          "A base you can both afford, plus upgrades. Shared costs are set at a level the partner with less could manage on their share. Anything above it (the bigger flat, the nicer holiday) is paid by whoever wants it, as a gift with no strings.",
+          "One pot. All income goes into joint accounts, and each of you gets the same personal allowance to spend freely. It suits couples who already see all the money as shared, and it only works if both of you do.",
+        ],
+      },
+      {
+        h: "Work out your own numbers",
+        paras: [
+          "Write down both incomes, as best you know them, and add up what your shared life costs in a month. Your share in a proportional split is your income divided by both incomes together; your partner's share is the rest. Compare that with what each of you pays now. The difference is the conversation worth having.",
+          "Whichever method you choose, leave each of you some money to spend without asking, and look at the numbers again once a year, or whenever an income changes.",
+        ],
+      },
+      {
+        h: "Don't let paying become deciding",
+        paras: [
+          "Sociologist Jan Pahl studied how couples organise their money and found that the way it's managed, not only who earns it, was linked to who had the say in major decisions. When one partner pays for most things, their preferences tend to win, often without either of them noticing.",
+          "Agree which decisions are joint (the home, where you live, big purchases, schools), whoever pays, and keep \"my money\" out of arguments. Using data on more than 4,500 US couples, Jeffrey Dew, Sonya Britt and Sandra Huston found that disagreements about money predicted divorce more strongly than other common disagreements. The method matters less than whether you both feel it's fair.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is it fair to split bills by income?",
+        a: "For many couples with a large gap, yes: each pays the same share of what they earn, so neither is stretched. It's fair when you both chose it knowing the alternatives, and you check it again when incomes change.",
+      },
+      {
+        q: "Should the higher earner just pay for everything?",
+        a: "It can work if it comes without strings and you've both agreed it. It goes wrong when it's never discussed, or when paying comes with the final say. Keep money your partner can spend without asking, and make big decisions together.",
+      },
+      {
+        q: "Do we need a joint account?",
+        a: "Not necessarily. Many couples use three accounts: a joint one for shared costs and a personal one each. It keeps shared life simple and personal spending private.",
+      },
+    ],
+    sources: [
+      "Pahl, J. (1989). Money and Marriage. Macmillan.",
+      "Dew, J., Britt, S. and Huston, S. (2012). Examining the relationship between financial issues and divorce. Family Relations, 61(4), 615-628.",
+    ],
+  },
+  {
+    slug: "family-asking-for-money-how-to-say-no",
+    title: "When family keep asking for money: how to say no, or yes, and keep them",
+    metaTitle: "Family asking for money? How to say no without losing them",
+    description:
+      "When you have more than the people around you, the requests keep coming. One rule for every request, words for saying no and yes, how to handle loans and tax, and how to keep it off your relationship.",
+    dek: "One rule for every request, words for saying no and yes, how to handle loans, and how to keep it off your relationship.",
+    check: "wealth-gap-check",
+    cta: "Are requests from family landing on your relationship? A private 3-minute check with a free result. Nothing is stored.",
+    published: "2026-12-19",
+    readMinutes: 5,
+    sections: [
+      {
+        h: "Why it feels impossible",
+        paras: [
+          "Psychologists Margaret Clark and Judson Mills described two kinds of relationship: communal, where people help because they care, and exchange, where people keep track of what's given and owed. Family is meant to be communal, which is why money requests are so uncomfortable. A no can feel like a refusal to care, and a loan that isn't repaid turns a relationship into a ledger.",
+          "The way out isn't to say yes to everything, or no to everything. It's to stop deciding each request under pressure.",
+        ],
+      },
+      {
+        h: "One rule: never decide on the spot",
+        paras: [
+          "No money decision in the same conversation as the request. \"Let me think about it and come back to you by Friday\" is always an answer, and it gives you time to talk to your partner and to work out what you can afford.",
+          "Before you say yes, decide two things: is it a gift or a loan, and could you afford never to see it again? Only lend what you could. If it's a loan, write down the amount, when it will be paid back and what happens if a payment is missed, and both sign it.",
+        ],
+      },
+      {
+        h: "Words for no, and for yes",
+        paras: [
+          "Saying no: \"I've thought about it, and I'm not able to help with this one. I know that's disappointing.\" If they push: \"I understand you're upset. My answer is still no, and I hope we can leave it there.\" You don't owe a list of reasons; reasons invite a debate.",
+          "Saying yes, as a gift: \"I'd like to help, and I want this to be a gift, not a loan. There's nothing to pay back.\" Saying yes, as a loan: \"I can lend you this. Let's write down the amount and when you'll pay it back, so neither of us has to remember.\"",
+        ],
+      },
+      {
+        h: "When it's your partner's family",
+        paras: [
+          "Requests from your partner's family put your partner in the hardest seat: loyal to their family, and aware it's your money. Agree together how you'll handle them, including a yearly limit, so your partner can answer without asking you each time. Then answer together.",
+          "Do the same with your own family, so your partner never learns about large gifts after the fact. A yearly giving plan, with an amount, a short list of who comes first and your partner's part in it, turns a hundred decisions into one.",
+        ],
+      },
+      {
+        h: "Large loans and gifts: the tax side",
+        paras: [
+          "In the US, a loan of more than $10,000 to a relative or friend that charges no interest, or less than the IRS's minimum rate (the applicable federal rate), can be taxed as though you'd charged it. In the UK, a gift is usually free of inheritance tax if the giver lives for seven years after making it. In Italy, a gift that isn't of modest value generally needs a notary's deed. Ask an accountant before a large one.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is it wrong to say no to family when I can afford to help?",
+        a: "No. Being able to afford something doesn't make it right for you, or for them. A clear, kind no is better than a resentful yes, and a giving plan makes it easier to say yes to the requests that matter most to you.",
+      },
+      {
+        q: "Should I charge family interest on a loan?",
+        a: "For small loans, usually not. In the US, loans of more than $10,000 that charge less than the IRS's minimum rate can have tax consequences, so ask an accountant before lending a large sum.",
+      },
+      {
+        q: "What if they don't pay me back?",
+        a: "That's why you only lend what you could afford never to see again. If a loan isn't being repaid, raise it once, calmly, or decide to treat it as a gift and say so. Either is better than silent resentment.",
+      },
+    ],
+    sources: [
+      "Clark, M. S. and Mills, J. (1979). Interpersonal attraction in exchange and communal relationships. Journal of Personality and Social Psychology, 37(1), 12-24.",
+      "US Internal Revenue Code, section 7872 (below-market loans).",
+      "HMRC: inheritance tax on gifts and the seven-year rule (gov.uk).",
+      "Italian Civil Code, articles 782 and 783 (gifts).",
+    ],
+  },
 ];
 
 export function privateEssayBySlug(slug: string): PrivateEssay | undefined {

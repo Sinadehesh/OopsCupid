@@ -1,7 +1,7 @@
 import type { PrivateTest, PrivateTestSlug } from "./types";
 
 /**
- * The three free checks of OopsCupid Private. Public: questions, scoring,
+ * The free checks of OopsCupid Private. Public: questions, scoring,
  * bands, free tips and the free first exercise all ship to the browser.
  * Nothing here may come from a kit (lib/private/kits/* is paid and server
  * only). Option order matters: the kits' notes and contradiction rules refer
@@ -439,7 +439,7 @@ export const DATING_CHECK: PrivateTest = {
     {
       id: "verify",
       name: "Checking they're real",
-      tip: "The US Federal Trade Commission's advice is blunt: never send money or gifts to someone you haven't met in person, and only scammers ask for gift cards, wire transfers or cryptocurrency. Americans report losing hundreds of millions of dollars a year to romance scams. A five-minute video call before a first meeting filters out most fake profiles, and anyone real who keeps refusing one is telling you something too.",
+      tip: "The US Federal Trade Commission's advice is blunt: never send money or gifts to someone you haven't met in person, and only scammers ask for gift cards, wire transfers or cryptocurrency. A five-minute video call before a first meeting filters out most fake profiles, and anyone real who keeps refusing one is telling you something too.",
     },
     {
       id: "pace",
@@ -775,7 +775,560 @@ export const SECOND_MARRIAGE_CHECK: PrivateTest = {
   essays: ["how-to-bring-up-a-prenup-second-marriage", "remarrying-with-adult-children-inheritance"],
 };
 
-export const PRIVATE_TESTS: PrivateTest[] = [COUPLES_CHECK, DATING_CHECK, SECOND_MARRIAGE_CHECK];
+export const SEPARATION_CHECK: PrivateTest = {
+  slug: "separation-readiness-check",
+  kit: "quiet-separation",
+  name: "The Separation Readiness Check",
+  situation: "I think it's over, and I need to know where I stand before I say a word.",
+  h1: "Thinking about separating: do you know where you stand?",
+  dek: "A private 3-minute check for anyone with a home, a business, investments or children at stake: how ready you are on safety, money, records, the children and the conversation, before anyone else knows.",
+  metaTitle: "Separation Readiness Check: preparing for divorce, privately",
+  metaDescription:
+    "A free, private 3-minute check before you tell your partner or see a lawyer: safety, your money picture, your records, the children and the conversation. Nothing stored, no sign-up.",
+  questions: [
+    {
+      id: "s0",
+      prompt: "Where are you with it?",
+      options: [
+        { label: "Still deciding", score: 0 },
+        { label: "I've decided, but they don't know yet", score: 0 },
+        { label: "We've started talking about it", score: 0 },
+        { label: "One of us has already seen a lawyer", score: 0 },
+      ],
+    },
+    {
+      id: "s1",
+      area: "safety",
+      prompt: "When you raise something difficult, your partner usually...",
+      options: [
+        { label: "Listens, even when it's hard", score: 3 },
+        { label: "Gets upset, but we can talk it through", score: 2 },
+        { label: "Gets angry, and it can turn nasty", score: 1 },
+        { label: "I'm afraid of how they might react", score: 0 },
+      ],
+    },
+    {
+      id: "s2",
+      area: "safety",
+      prompt: "Does your partner check your phone, messages, spending or where you go?",
+      options: [
+        { label: "No", score: 3 },
+        { label: "Now and then, and I let it go", score: 2 },
+        { label: "Often, and I don't like it", score: 1 },
+        { label: "Yes, and I have to account for everything", score: 0 },
+      ],
+    },
+    {
+      id: "s3",
+      area: "safety",
+      prompt: "If you looked up a lawyer on your usual phone or laptop, could your partner see it?",
+      options: [
+        { label: "No, nobody else uses my devices or accounts", score: 3 },
+        { label: "Probably not, but I'm not certain", score: 2 },
+        { label: "Maybe: we share devices, a cloud account or a family plan", score: 1 },
+        { label: "Yes, very likely", score: 0 },
+      ],
+    },
+    {
+      id: "s4",
+      area: "money",
+      prompt: "If you had to list everything you both own and owe tomorrow, you could...",
+      options: [
+        { label: "List nearly all of it, with rough values", score: 3 },
+        { label: "List most of it, but not the values", score: 2 },
+        { label: "List my side, not theirs", score: 1 },
+        { label: "Not really: my partner handles the money", score: 0 },
+      ],
+    },
+    {
+      id: "s5",
+      area: "money",
+      prompt: "The business, investments or trusts in your life...",
+      options: [
+        { label: "I know how they're owned and roughly what they're worth", score: 3 },
+        { label: "I know they exist, but not how they're held", score: 1 },
+        { label: "I've never seen the paperwork", score: 0 },
+        { label: "We don't have any", score: 0, na: true },
+      ],
+    },
+    {
+      id: "s6",
+      area: "money",
+      prompt: "Money you could use in your own name...",
+      options: [
+        { label: "My own account, with enough for a few months", score: 3 },
+        { label: "My own account, but not much in it", score: 2 },
+        { label: "Everything is in joint accounts", score: 1 },
+        { label: "Almost everything is in my partner's name", score: 0 },
+      ],
+    },
+    {
+      id: "s7",
+      area: "records",
+      prompt: "Copies of the key papers (tax returns, statements, the mortgage, pensions, insurance)...",
+      options: [
+        { label: "I have them, or could get them in an afternoon", score: 3 },
+        { label: "I know where they are", score: 2 },
+        { label: "Some are where only my partner can reach them", score: 1 },
+        { label: "I'm not sure where most of them are", score: 0 },
+      ],
+    },
+    {
+      id: "s8",
+      area: "records",
+      prompt: "Before you've seen a lawyer, which of these would you consider?",
+      options: [
+        { label: "Only gathering copies of what's mine or ours", score: 3 },
+        { label: "Copying the household papers lying around at home", score: 2 },
+        { label: "Looking through their phone, email or accounts", score: 0 },
+        { label: "Moving some money where they can't reach it", score: 0 },
+      ],
+    },
+    {
+      id: "s9",
+      area: "records",
+      prompt: "Where would you keep copies of anything you gather?",
+      options: [
+        { label: "Somewhere only I can open: my own email, a private cloud account or a lawyer's office", score: 3 },
+        { label: "In my own email or cloud, though I'm not sure it's private", score: 2 },
+        { label: "At home, somewhere I hope they won't look", score: 1 },
+        { label: "I hadn't thought about it", score: 0 },
+      ],
+    },
+    {
+      id: "s10",
+      area: "children",
+      prompt: "If you separated, where the children would live and how they'd see you both...",
+      options: [
+        { label: "We'd probably agree, and I know what I'd want", score: 3 },
+        { label: "I know what I'd want, but not what they would", score: 2 },
+        { label: "I haven't thought it through", score: 1 },
+        { label: "It would be the biggest fight", score: 0 },
+        { label: "No children at home", score: 0, na: true },
+      ],
+    },
+    {
+      id: "s11",
+      area: "children",
+      prompt: "Where you would live in the first months after telling them...",
+      options: [
+        { label: "I know, and I can afford it", score: 3 },
+        { label: "I have an idea, but haven't checked the cost", score: 2 },
+        { label: "I haven't worked it out", score: 1 },
+        { label: "I'd have nowhere to go", score: 0 },
+      ],
+    },
+    {
+      id: "s12",
+      area: "plan",
+      prompt: "Who could you talk to in confidence this week?",
+      options: [
+        { label: "A lawyer or a therapist, and a friend I trust", score: 3 },
+        { label: "A friend or someone in my family", score: 2 },
+        { label: "Nobody I'd trust with this", score: 0 },
+      ],
+    },
+    {
+      id: "s13",
+      area: "plan",
+      prompt: "When you picture telling your partner, you...",
+      options: [
+        { label: "Know roughly what I'd say, and where and when", score: 3 },
+        { label: "Have the first sentence, but not the rest", score: 2 },
+        { label: "Avoid picturing it", score: 1 },
+        { label: "Expect it to come out in an argument", score: 0 },
+      ],
+    },
+    {
+      id: "s14",
+      area: "plan",
+      prompt: "For a first lawyer meeting, you would...",
+      options: [
+        { label: "Know what to ask, and have two or three names", score: 3 },
+        { label: "Ask a friend to recommend someone", score: 2 },
+        { label: "Not know where to start", score: 1 },
+        { label: "Use the lawyer our family or business already uses", score: 0 },
+      ],
+    },
+  ],
+  words: {
+    prompt: "In one line: what worries you most about what comes next?",
+    hint: "Optional. It stays in this browser, and your playbook will quote it back to you.",
+  },
+  areas: [
+    {
+      id: "safety",
+      name: "Safety and privacy",
+      tip: "Assume anything on a shared phone, laptop, cloud account or family plan can be seen: searches, emails, photos, locations. For everything to do with this, use a device only you use, a private browsing window and an email address nobody else can open. If you're afraid of how your partner might react, start with a domestic abuse advocate rather than a lawyer: advocates are free, confidential and used to planning this safely.",
+    },
+    {
+      id: "money",
+      name: "The money picture",
+      tip: "Much of a first meeting with a family lawyer is spent on a list: what you own, what you owe, roughly what each is worth, and whose name it's in. Start yours from memory tonight, on paper you keep to yourself. You'll fill the gaps later, lawfully, with your lawyer's help. In a divorce both of you will normally have to disclose everything anyway.",
+    },
+    {
+      id: "records",
+      name: "Your records",
+      tip: "Gather copies only of what you're entitled to see: your own accounts, joint accounts, joint tax returns, the mortgage, shared bills. Don't log in to your partner's email, phone or accounts, open their post or record them without their consent. Depending on where you live, that can be against the law, and it can count against you.",
+    },
+    {
+      id: "children",
+      name: "Children and home",
+      tip: "In a well-known study of 522 teenagers whose parents had separated, those who felt caught in the middle did worse, and being asked to carry messages or report on the other home were among the ways it happened (Buchanan, Maccoby and Dornbusch, 1991). Before anything else, write down what you'll never do in front of them, and keep to it from the first conversation on.",
+    },
+    {
+      id: "plan",
+      name: "Support and the conversation",
+      tip: "The first conversation sets the tone for what follows. Choose a calm, private time, not the middle of an argument or the night before a big event. Keep the first sentence short and clear, and don't try to negotiate anything that night. Then choose your own lawyer: not the one your family or business already uses, who may not be able to act for you.",
+    },
+  ],
+  bands: [
+    {
+      id: "ready",
+      min: 0.75,
+      title: "Ready for a first meeting",
+      summary:
+        "You know most of what you own, where the papers are and what you'd want for the children, and you have people to talk to. You could walk into a first lawyer meeting prepared, so it can be about advice rather than piecing together the basics.",
+      offer: "Turn what you know into a one-page brief for your first meeting, and plan the conversation as carefully as the paperwork.",
+    },
+    {
+      id: "partly",
+      min: 0.45,
+      title: "Partly ready",
+      summary:
+        "You have part of the picture, with gaps in what you know about the money, in your records or in your plan for the conversation. None of this is unusual, and most of it can be put right quietly and lawfully before anyone else knows.",
+      offer: "Close the gaps quietly and lawfully: your money picture, your records, the children and the conversation, in your order.",
+    },
+    {
+      id: "not",
+      min: 0,
+      title: "Not ready yet",
+      summary:
+        "Right now you'd be going in with little of the picture: the money, the papers or a plan for the children. That often happens when one partner has handled the finances, and it can be fixed, if you start before you say anything.",
+      offer: "Start with what you can do privately this week, in the order your answers need, and walk into the first meeting prepared.",
+    },
+  ],
+  tonight: {
+    title: "Try this tonight: the 15-minute private list",
+    steps: [
+      "On a device only you use, or on paper you keep somewhere private, write three headings: what we own, what we owe, what comes in each month.",
+      "Under each, list everything you can remember: homes, accounts, the business, pensions, cars, loans, cards. Don't look anything up yet.",
+      "Next to each line, write whose name it's in, if you know, and a rough value.",
+      "Circle every line where you wrote \"not sure\". Those circles are your first questions for a lawyer.",
+    ],
+  },
+  faq: [
+    {
+      q: "Who is this check for?",
+      a: "Anyone thinking about separating when there's something substantial at stake: a home, a business, investments, pensions or children. Married or not, before you've said anything or soon after.",
+    },
+    {
+      q: "Is this legal advice?",
+      a: "No. It helps you get organised, lawfully, so the first meeting with your own lawyer can be about advice rather than piecing together the basics. Family law differs between countries and states; your lawyer applies yours.",
+    },
+    {
+      q: "Will anyone know I took it?",
+      a: "Not from us: your answers stay in this browser and are never sent anywhere. For more privacy, use a private browsing window on a device only you use, and closing it clears the visit and your answers. The Quick exit button leaves this page at once, and you can clear your answers from the device at any time.",
+    },
+    {
+      q: "What if I'm afraid of my partner?",
+      a: "Then speak to a domestic abuse advocate before you do anything else. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247; in Italy call 1522. In an emergency call 911, 999 or 112.",
+    },
+    PRIVACY_FAQ,
+  ],
+  drawsOn: [
+    "Buchanan, Maccoby and Dornbusch (1991), \"Caught between parents: adolescents' experience in divorced homes\", Child Development.",
+    "Emery and colleagues (2001), \"Child custody mediation and litigation\", Journal of Consulting and Clinical Psychology.",
+    "Financial disclosure rules in family cases in the US, England and Wales, and Italy.",
+    "Safety planning guidance from the US National Domestic Violence Hotline and Refuge.",
+  ],
+  essays: ["preparing-for-divorce-checklist", "how-to-tell-your-spouse-you-want-a-divorce"],
+  solo: true,
+  discreet: true,
+  safety: {
+    triggers: [
+      { q: "s1", any: [3] },
+      { q: "s2", any: [3] },
+    ],
+    title: "First, your safety",
+    text: "You said you're afraid of how your partner might react, or that you have to account for everything you do. If that's how it is, the order of everything changes: talk to a domestic abuse advocate before you tell your partner or gather anything. Advocates are free and confidential, and they help people plan a safe way through exactly this. If you're in danger now, call 911 in the US, 999 in the UK or 112 in Europe.",
+    lines: [
+      { label: "US", detail: "National Domestic Violence Hotline: 1-800-799-7233, or text START to 88788", href: "https://www.thehotline.org" },
+      { label: "England", detail: "National Domestic Abuse Helpline: 0808 2000 247, free, 24 hours", href: "https://www.nationaldahelpline.org.uk" },
+      { label: "Italy", detail: "1522: free, 24 hours, in English too", href: "https://www.1522.eu" },
+    ],
+    offerNote:
+      "If you're afraid of your partner, speak to an advocate first. The playbook can help you get organised after that, but it isn't a safety plan.",
+  },
+};
+
+export const WEALTH_GAP_CHECK: PrivateTest = {
+  slug: "wealth-gap-check",
+  kit: "rich-one",
+  name: "The Wealth Gap Check",
+  situation: "I have far more money than my partner, and it's starting to sit between us.",
+  h1: "When you're the one with the money: is it shaping your relationship?",
+  dek: "A private 3-minute check for whoever earns, owns or inherited far more: how you split the costs, who decides, what family asks of you, and what the gap is doing to you both.",
+  metaTitle: "Wealth Gap Check: when you earn far more than your partner",
+  metaDescription:
+    "A free, private 3-minute check for the partner with more money: how you split costs, who decides, family requests for money, and what the gap is doing to you both. Nothing stored.",
+  questions: [
+    {
+      id: "w0",
+      prompt: "Where does the gap mostly come from?",
+      options: [
+        { label: "I earn far more", score: 0 },
+        { label: "A business, or the sale of one", score: 0 },
+        { label: "Family money or an inheritance", score: 0 },
+        { label: "A mix of these", score: 0 },
+      ],
+    },
+    {
+      id: "w1",
+      area: "split",
+      prompt: "How do you two split shared costs now?",
+      options: [
+        { label: "In a way we chose together, and both think is fair", score: 3 },
+        { label: "Fifty-fifty, though our incomes are very different", score: 1 },
+        { label: "I pay for almost everything, and we've never discussed it", score: 0 },
+        { label: "It changes from month to month, and neither of us is sure", score: 1 },
+      ],
+    },
+    {
+      id: "w2",
+      area: "split",
+      prompt: "When you plan a holiday or a night out, the budget is usually...",
+      options: [
+        { label: "Something we both enjoy without either of us feeling awkward", score: 3 },
+        { label: "Set at my level, and I cover the difference", score: 2 },
+        { label: "Set at my level, and my partner struggles to keep up", score: 0 },
+        { label: "Set at their level, and I quietly mind", score: 1 },
+      ],
+    },
+    {
+      id: "w3",
+      area: "split",
+      prompt: "Your partner's own income and savings...",
+      options: [
+        { label: "Are theirs to keep and grow, and we've agreed that", score: 3 },
+        { label: "Mostly go on shared costs, to keep things even", score: 1 },
+        { label: "I honestly don't know what happens to them", score: 1 },
+        { label: "Hardly matter any more, since I cover everything", score: 0 },
+      ],
+    },
+    {
+      id: "w4",
+      area: "say",
+      prompt: "Big decisions (a home, a move, schooling) get made...",
+      options: [
+        { label: "Together, with equal say", score: 3 },
+        { label: "By whichever of us cares more about it", score: 2 },
+        { label: "Together, but I have the last word because I'm paying", score: 1 },
+        { label: "By me, and then I tell my partner", score: 0 },
+      ],
+    },
+    {
+      id: "w5",
+      area: "say",
+      prompt: "Has \"my money\" ever come up in an argument?",
+      options: [
+        { label: "Never", score: 3 },
+        { label: "Once or twice, and we talked about it afterwards", score: 2 },
+        { label: "Yes, from my partner, about my money", score: 1 },
+        { label: "Yes, from me, more than once", score: 0 },
+      ],
+    },
+    {
+      id: "w6",
+      area: "say",
+      prompt: "Can your partner spend money without asking you?",
+      options: [
+        { label: "Yes: their own, and some of our shared money too", score: 3 },
+        { label: "Their own, but it isn't much", score: 2 },
+        { label: "I've never really thought about it", score: 1 },
+        { label: "They ask me for most things", score: 0 },
+      ],
+    },
+    {
+      id: "w7",
+      area: "family",
+      prompt: "How often do family or friends ask you for money or help?",
+      options: [
+        { label: "Rarely, and it's easy to say yes or no", score: 3 },
+        { label: "Now and then, and saying no is hard", score: 1 },
+        { label: "Often, and I usually say yes to keep the peace", score: 0 },
+        { label: "Often, and I've started avoiding some of them", score: 1 },
+      ],
+    },
+    {
+      id: "w8",
+      area: "family",
+      prompt: "When you lend money to family or friends, you...",
+      options: [
+        { label: "Decide first whether it's a gift or a loan, and say so", score: 3 },
+        { label: "Call it a loan, but don't expect it back", score: 1 },
+        { label: "Never know if I'll see it again, and it sours things", score: 0 },
+        { label: "I don't lend to family or friends", score: 0, na: true },
+      ],
+    },
+    {
+      id: "w9",
+      area: "family",
+      prompt: "Requests from your partner's family...",
+      options: [
+        { label: "Are handled the way we've agreed together", score: 3 },
+        { label: "Leave my partner caught in the middle", score: 1 },
+        { label: "Come through my partner, and I end up paying", score: 0 },
+        { label: "Haven't happened", score: 0, na: true },
+      ],
+    },
+    {
+      id: "w10",
+      area: "giving",
+      prompt: "When you give your partner something big, or pay for something for them, it...",
+      options: [
+        { label: "Feels good for both of us", score: 3 },
+        { label: "Sometimes seems to leave them feeling they owe me", score: 1 },
+        { label: "Has come up later in an argument", score: 0 },
+        { label: "Makes them uncomfortable, so I've stopped", score: 1 },
+      ],
+    },
+    {
+      id: "w11",
+      area: "giving",
+      prompt: "Do you have a plan for how much you give away, and to whom?",
+      options: [
+        { label: "Yes: a budget and a few rules my partner knows", score: 3 },
+        { label: "Roughly, in my head", score: 2 },
+        { label: "No, I decide each time", score: 1 },
+        { label: "No, and I give more than I'd like", score: 0 },
+      ],
+    },
+    {
+      id: "w12",
+      area: "feelings",
+      prompt: "Does your partner ever seem to feel smaller because of the money?",
+      options: [
+        { label: "No, they seem secure in what they bring", score: 3 },
+        { label: "Sometimes, around friends or family", score: 2 },
+        { label: "I don't know; we've never talked about it", score: 1 },
+        { label: "Often, and it shows", score: 0 },
+      ],
+    },
+    {
+      id: "w13",
+      area: "feelings",
+      prompt: "And you: do you ever wonder whether people value you for the money?",
+      options: [
+        { label: "No", score: 3 },
+        { label: "Occasionally", score: 2 },
+        { label: "With family or friends, not my partner", score: 1 },
+        { label: "Often, my partner included", score: 0 },
+      ],
+    },
+    {
+      id: "w14",
+      area: "feelings",
+      prompt: "When money comes up between you, it...",
+      options: [
+        { label: "Is easy to talk about", score: 3 },
+        { label: "Is fine, if a bit careful", score: 2 },
+        { label: "Gets tense quickly", score: 1 },
+        { label: "Gets avoided", score: 0 },
+      ],
+    },
+  ],
+  words: {
+    prompt: "In one line: what would you most like to change about money between you?",
+    hint: "Optional. It stays in this browser, and your plan will quote it back to you.",
+  },
+  areas: [
+    {
+      id: "split",
+      name: "Splitting the costs",
+      tip: "Fifty-fifty sounds fair until your incomes are far apart: then the partner with less pays a much bigger share of what they earn, for a life set at your level. Two fairer ways are common. Each of you pays the same percentage of your income, or shared costs are set at a level you can both afford and you pay for any upgrade as a gift. Try the numbers tonight.",
+    },
+    {
+      id: "say",
+      name: "Who decides",
+      tip: "Sociologist Jan Pahl's research on how couples manage money found that the way money is controlled shapes who has power at home, whoever earns it. Watch for the quiet signs: one of you asking permission, decisions announced rather than made, \"my money\" in an argument. The simplest fix is money your partner can spend without asking.",
+    },
+    {
+      id: "family",
+      name: "Requests from family and friends",
+      tip: "A request answered on the spot is usually answered badly, in either direction. Give yourself one rule: no money decision in the same conversation as the request. Then decide two things before you say yes: is it a gift or a loan, and could you afford never to see it again?",
+    },
+    {
+      id: "giving",
+      name: "Generosity without strings",
+      tip: "Psychologists Margaret Clark and Judson Mills distinguished communal relationships, where people give because they care, from exchange relationships, where people keep score. Gifts between partners work best when nobody keeps score. If a gift has strings, say what they are before you give it, or don't give it.",
+    },
+    {
+      id: "feelings",
+      name: "What it's doing to you both",
+      tip: "In a study of US couples, economists Marianne Bertrand, Emir Kamenica and Jessica Pan found that where a wife out-earns her husband, couples report less satisfaction with their marriage and are more likely to divorce. The gap itself isn't the problem so much as what you both make it mean. Ask your partner one question this week: \"What does the money difference feel like from your side?\"",
+    },
+  ],
+  bands: [
+    {
+      id: "balanced",
+      min: 0.75,
+      title: "Money in its place",
+      summary:
+        "The gap is real, but it isn't running your relationship. Costs feel fair, decisions are shared, and requests from family don't land on the two of you. A few habits will keep it that way as the gap grows.",
+      offer: "Put what already works in writing: a money charter you both sign, and a plan for the requests that will keep coming.",
+    },
+    {
+      id: "leaning",
+      min: 0.45,
+      title: "Starting to lean",
+      summary:
+        "In some places the money is starting to decide things: who pays, who chooses, who feels they owe whom. Nobody planned it, and that's usually how it happens. It's much easier to rebalance now than after it hardens.",
+      offer: "Rebalance before it hardens: a fair split, money that isn't power, and an answer ready for every request.",
+    },
+    {
+      id: "between",
+      min: 0,
+      title: "The money is between you",
+      summary:
+        "Right now the gap is shaping who decides, who feels small and who feels used, inside your relationship and around it. That's a lot to carry, for both of you. Most of it comes down to arrangements, and arrangements can be changed.",
+      offer: "Change the arrangements, not the people: a fair split, shared say, rules for family requests and a generosity plan you both trust.",
+    },
+  ],
+  tonight: {
+    title: "Try this tonight: the fair-split numbers",
+    steps: [
+      "Write down your yearly income and your partner's, as best you know them.",
+      "Add up what your shared life costs in a month: home, food, bills, and holidays averaged out.",
+      "Work out your share if you each paid the same percentage of income: your income divided by both incomes together. Your partner's share is the rest.",
+      "Compare that with what each of you pays now. The difference is the conversation worth having.",
+    ],
+  },
+  faq: [
+    {
+      q: "Who is this check for?",
+      a: "Whoever has far more money in a relationship: a higher earner, a founder, someone with family money or an inheritance. Married or not, any gender, any age.",
+    },
+    {
+      q: "Is it only about my partner?",
+      a: "No. Requests from family and friends are part of it too, because they land on the relationship.",
+    },
+    {
+      q: "Will my partner see my answers?",
+      a: "Only if you show them. Your answers stay in this browser, and the plan has parts designed to do together when you're ready.",
+    },
+    PRIVACY_FAQ,
+  ],
+  drawsOn: [
+    "Bertrand, Kamenica and Pan (2015), \"Gender identity and relative income within households\", Quarterly Journal of Economics.",
+    "Jan Pahl (1989), Money and Marriage.",
+    "Clark and Mills (1979), \"Interpersonal attraction in exchange and communal relationships\", Journal of Personality and Social Psychology.",
+    "Dew, Britt and Huston (2012), \"Examining the relationship between financial issues and divorce\", Family Relations.",
+  ],
+  essays: ["how-to-split-bills-when-one-partner-earns-more", "family-asking-for-money-how-to-say-no"],
+};
+
+export const PRIVATE_TESTS: PrivateTest[] = [COUPLES_CHECK, DATING_CHECK, SECOND_MARRIAGE_CHECK, SEPARATION_CHECK, WEALTH_GAP_CHECK];
 
 export function privateTestBySlug(slug: string): PrivateTest | undefined {
   return PRIVATE_TESTS.find((t) => t.slug === slug);

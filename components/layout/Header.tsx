@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { Menu, X, LogIn, LogOut, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
+import QuickExit from "@/components/private/QuickExit";
+import { isDiscreetPath } from "@/lib/private/discreet";
 import { shopUrl } from "@/lib/shop";
 import { trackShopClick } from "@/lib/track";
 
@@ -41,10 +43,15 @@ export default function Header() {
               Private
             </span>
           </Link>
-          <nav className="flex items-center gap-5 text-[14px] text-[#5B6272]" aria-label="OopsCupid Private">
-            <Link href="/private" className="hover:text-[#1B2233]">Checks</Link>
-            <Link href="/restore" className="hover:text-[#1B2233]">Restore</Link>
-          </nav>
+          {/* Subjects someone may need to keep private get a Quick exit instead of links (lib/private/discreet.ts). */}
+          {isDiscreetPath(pathname) ? (
+            <QuickExit />
+          ) : (
+            <nav className="flex items-center gap-5 text-[14px] text-[#5B6272]" aria-label="OopsCupid Private">
+              <Link href="/private" className="hover:text-[#1B2233]">Checks</Link>
+              <Link href="/restore" className="hover:text-[#1B2233]">Restore</Link>
+            </nav>
+          )}
         </div>
       </header>
     );

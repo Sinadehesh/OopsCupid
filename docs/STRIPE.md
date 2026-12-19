@@ -61,6 +61,8 @@ renders. Then open the report in a private window and confirm it is
 | `private-offsite` | $249 | OopsCupid Private: The 48-Hour Couples Offsite (/private/kits/couples-offsite), Dec 19 | Automatic (`private/couples-offsite` in the cookie) |
 | `private-dating` | $249 | OopsCupid Private: The Private Dating Protocol (/private/kits/private-dating), Dec 19 | Automatic (`private/private-dating` in the cookie) |
 | `private-dossier` | $249 | OopsCupid Private: The Before-the-Lawyer Dossier (/private/kits/second-marriage), Dec 19 | Automatic (`private/second-marriage` in the cookie) |
+| `private-separation` | $249 | OopsCupid Private: The Readiness File (the Quiet Separation Playbook, /private/kits/quiet-separation; neutral name on purpose), Dec 19 | Automatic (`private/quiet-separation` in the cookie) |
+| `private-rich-one` | $249 | OopsCupid Private: When You're the Rich One (/private/kits/rich-one), Dec 19 | Automatic (`private/rich-one` in the cookie) |
 
 ### Coaching (retired Dec 2026)
 

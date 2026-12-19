@@ -6,17 +6,22 @@ import { STRIPE_PRODUCTS, isSku } from "../../lib/stripe/products";
 import { FUNNEL_EVENTS } from "../../lib/funnelCount";
 import { PRIVATE_KITS, kitPath, privateKitMeta, privateReturnOk } from "../../lib/private/catalogue";
 import { PRIVATE_TESTS, privateTestBySlug, privateTestForKit } from "../../lib/private/tests";
-import { PRIVATE_ESSAYS, privateEssayBySlug } from "../../lib/private/essays";
+import { PRIVATE_ESSAYS, essayHref, privateEssayBySlug } from "../../lib/private/essays";
+import { DISCREET_PATHS, isDiscreetPath } from "../../lib/private/discreet";
 import { ALL_PRIVATE_KITS, privateKitBySlug } from "../../lib/private/kits";
 import {
   areaScores,
   areasWeakestFirst,
   bandOf,
+  forgetOnDevice,
   isComplete,
+  loadCheck,
   lowAnswers,
   orderSections,
   overallScore,
   ruleMatches,
+  safetyShows,
+  saveCheck,
   type Answers,
 } from "../../lib/private/score";
 import type { PrivateTest } from "../../lib/private/types";
@@ -46,6 +51,9 @@ const readsOf = (sku: Parameters<typeof mintAccessToken>[1], slug?: string) =>
 assert.deepEqual(readsOf("private-offsite", "private/kits/couples-offsite"), ["private/couples-offsite"]);
 assert.deepEqual(readsOf("private-dating", "private/kits/private-dating"), ["private/private-dating"]);
 assert.deepEqual(readsOf("private-dossier", "private/kits/second-marriage"), ["private/second-marriage"]);
+assert.deepEqual(readsOf("private-separation", "private/kits/quiet-separation"), ["private/quiet-separation"]);
+assert.deepEqual(readsOf("private-rich-one", "private/kits/rich-one"), ["private/rich-one"]);
+assert.deepEqual(readsOf("private-separation", "private/kits/rich-one"), [], "the separation kit bought on another page records nothing");
 assert.deepEqual(readsOf("private-offsite", "private/kits/private-dating"), [], "a kit bought on another kit's page records nothing");
 assert.deepEqual(readsOf("private-dating", "private/dating-privacy-check"), [], "nor on the check page");
 assert.deepEqual(readsOf("private-dating"), []);
@@ -200,6 +208,71 @@ for (const kit of ALL_PRIVATE_KITS) {
     assert.equal(kit.timetable.slots.length, areaSections, `${kit.slug}: one weekend slot per area session`);
     for (const b of kit.timetable.between ?? []) assert.ok(b.afterSlot >= 0 && b.afterSlot < kit.timetable.slots.length);
   }
+}
+
+/* ---------- Discreet checks: safety first, free; Quick exit; nothing left behind. ---------- */
+
+for (const t of PRIVATE_TESTS) {
+  if (t.safety) {
+    assert.ok(t.discreet, `${t.slug}: a check with a safety card is discreet`);
+    assert.ok(t.safety.lines.length >= 2 && t.safety.lines.every((l) => /\d/.test(l.detail)), `${t.slug}: helplines have numbers`);
+    for (const tr of t.safety.triggers) {
+      const q = t.questions.find((x) => x.id === tr.q);
+      assert.ok(q, `${t.slug}: safety trigger ${tr.q} exists`);
+      assert.ok(tr.any.every((i) => i >= 0 && i < q.options.length && q.options[i].score === 0), `${t.slug}: safety triggers are the lowest answers`);
+      const a = best(t);
+      a[tr.q] = tr.any[0];
+      assert.ok(safetyShows(t, a), `${t.slug}: ${tr.q} shows the safety card`);
+    }
+    assert.equal(safetyShows(t, best(t)), false, `${t.slug}: no safety card for calm answers`);
+  } else {
+    assert.equal(safetyShows(t, worst(t)), false);
+  }
+  // Every page about a discreet subject gets Quick exit in the header, and only those pages.
+  const pages = [`/private/${t.slug}`, kitPath(t.kit), ...t.essays.map(essayHref)];
+  for (const path of pages) assert.equal(isDiscreetPath(path), Boolean(t.discreet), `${path}: Quick exit ${t.discreet ? "shows" : "stays off"}`);
+}
+for (const path of DISCREET_PATHS) {
+  assert.ok(
+    PRIVATE_TESTS.some((t) => t.discreet && [`/private/${t.slug}`, kitPath(t.kit), ...t.essays.map(essayHref)].includes(path)),
+    `${path}: belongs to a discreet check`
+  );
+}
+assert.equal(isDiscreetPath("/private/separation-readiness-check/"), true);
+assert.equal(isDiscreetPath("/private"), false);
+assert.match(readFileSync("components/layout/Header.tsx", "utf8"), /isDiscreetPath\(pathname\) \? \(\s*<QuickExit \/>/, "the header shows Quick exit");
+assert.match(readFileSync("components/private/QuickExit.tsx", "utf8"), /location\.replace\(/, "Quick exit replaces the page in the history");
+// The receipt and the checkout page never say what the separation kit is about.
+assert.ok(!/separat|divorce|split|leav/i.test(STRIPE_PRODUCTS["private-separation"].name), "a neutral Stripe name");
+// Clearing removes the check and that kit's worksheets, and nothing else.
+{
+  const store = new Map<string, string>();
+  const fake = {
+    get length() {
+      return store.size;
+    },
+    key: (i: number) => [...store.keys()][i] ?? null,
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, String(v)),
+    removeItem: (k: string) => void store.delete(k),
+    clear: () => store.clear(),
+  };
+  const before = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", { value: fake, configurable: true, writable: true });
+  const t = privateTestBySlug("separation-readiness-check")!;
+  const other = privateTestBySlug("wealth-gap-check")!;
+  saveCheck(t, best(t), "");
+  saveCheck(other, best(other), "");
+  store.set("oc_private_ws:quiet-separation:assets", "{}");
+  store.set("oc_private_ws:quiet-separation:talk", "{}");
+  store.set("oc_private_ws:rich-one:split", "{}");
+  assert.ok(loadCheck(t));
+  forgetOnDevice(t);
+  assert.equal(loadCheck(t), null, "the check is gone");
+  assert.ok(![...store.keys()].some((k) => k.startsWith("oc_private_ws:quiet-separation:")), "its worksheets are gone");
+  assert.ok(loadCheck(other) && store.has("oc_private_ws:rich-one:split"), "other checks and kits stay");
+  if (before) Object.defineProperty(globalThis, "localStorage", before);
+  else delete (globalThis as { localStorage?: unknown }).localStorage;
 }
 
 /* ---------- House rules on every word of the line. ---------- */

@@ -76,6 +76,8 @@ changes. The browser only ever sends a SKU.
 | `private-offsite` | $249 | OopsCupid Private: The 48-Hour Couples Offsite, `/private/kits/couples-offsite` (Dec 19) |
 | `private-dating` | $249 | OopsCupid Private: The Private Dating Protocol, `/private/kits/private-dating` (Dec 19) |
 | `private-dossier` | $249 | OopsCupid Private: The Before-the-Lawyer Dossier, `/private/kits/second-marriage` (Dec 19) |
+| `private-separation` | $249 | The Quiet Separation Playbook, `/private/kits/quiet-separation` (Dec 19). Stripe name kept neutral on purpose: "OopsCupid Private: The Readiness File" |
+| `private-rich-one` | $249 | OopsCupid Private: When You're the Rich One, `/private/kits/rich-one` (Dec 19) |
 
 After payment, `/unlocked` verifies the session with Stripe and sets a
 signed httpOnly cookie (`lib/stripe/access.ts`). Single-page purchases are
@@ -544,12 +546,20 @@ Group by "quiz" or "source" for the split per quiz or per traffic source.
 ## OopsCupid Private (Dec 19)
 
 - **What:** a $249 line for people with money, inside OopsCupid: hub
-  `/private`, three free checks (after an exit, dating with money, marrying
-  again), three kits built from the buyer's answers, six essays. Its own
+  `/private`, five free checks (after an exit, dating with money, marrying
+  again, getting ready to separate, being the partner with the money), five
+  kits built from the buyer's answers, ten essays. Its own
   quiet design: the site header and footer are swapped for a private
   header and footer on `/private` pages.
 - **Rules:** answers stay in the browser (localStorage); kit text is server
   only; entitlement `private/<kit>`; checkout sells a kit only on its own
   page. Details, counting queries and Meta ad copy:
   `docs/growth/PRIVATE-LINE.md`.
+- **Discreet pages** (the separation check, its kit and its two essays,
+  listed in `lib/private/discreet.ts`): the header shows Quick exit instead
+  of links, and "Clear my answers from this device" removes the check and
+  that kit's worksheets. Answers that show fear or control bring up a free
+  safety card with helplines, above the result and the offer. Never put
+  the safety information behind the paywall, and never add anything that
+  helps someone snoop, hide money or move assets.
 - **Tests:** `tests/funnel/private.test.ts`.
