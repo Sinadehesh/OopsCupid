@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import QuizEngine, { type ResultContext } from "@/components/funnel/QuizEngine";
 import WhyPoll from "@/components/features/WhyPoll";
+import WhoPoll from "@/components/features/WhoPoll";
 import StoryCardBar from "@/components/share/StoryCardBar";
 import ComparePanel, { CompareInvite } from "@/components/compare/ComparePanel";
 import { answersFromLetters, funnelRows, lettersOf, readChallenge, type Challenge, type CompareRow } from "@/lib/compare";
@@ -254,7 +255,12 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
       showFaq={false}
       renderTop={renderTop}
       renderOffer={comedy && !ownsBreakdown ? renderOffer : undefined}
-      afterResult={<WhyPoll quiz={slug} />}
+      afterResult={
+        <>
+          <WhyPoll quiz={slug} />
+          <WhoPoll quiz={slug} />
+        </>
+      }
     />
   );
 }

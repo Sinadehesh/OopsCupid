@@ -24,5 +24,5 @@ console.log("sources.test: ok");
 
 // The "What brought you here?" answers must be on the counter's list, or the API drops them.
 const { FUNNEL_EVENTS } = await import("../../lib/funnelCount");
-for (const e of ["why_fun", "why_bugging", "why_decide", "why_send", "checkout_open", "nobuy_price", "nobuy_unsure", "nobuy_fun", "nobuy_trust", "nobuy_euros", "paywall_cta_seen", "rate_yes", "rate_partly", "rate_no"]) assert.ok((FUNNEL_EVENTS as readonly string[]).includes(e), e);
+for (const e of ["who_woman", "who_man", "who_other", "who_skip", "age_u18", "age_18_24", "age_25_34", "age_35_44", "age_45_plus", "age_skip", "why_fun", "why_bugging", "why_decide", "why_send", "checkout_open", "nobuy_price", "nobuy_unsure", "nobuy_fun", "nobuy_trust", "nobuy_euros", "paywall_cta_seen", "rate_yes", "rate_partly", "rate_no"]) assert.ok((FUNNEL_EVENTS as readonly string[]).includes(e), e);
 console.log("why-poll events: ok");

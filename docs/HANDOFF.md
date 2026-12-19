@@ -96,7 +96,7 @@ quizzes (`lib/funnel/paid.ts`, server only) and the kit
 
 ## Checks to run before every push
 
-- `npm run test:funnel`: 16 test files. Must pass.
+- `npm run test:funnel`: 17 test files. Must pass.
 - `npx tsc --noEmit -p .`: there are **5 pre-existing errors**, in
   GuideCards and WorkbookAutosave (down from 13 on Dec 3: the unused
   ManipulationQuizWidget was deleted and ManipulationQuizEngine fixed).
@@ -516,3 +516,18 @@ Full write-up: `docs/growth/PROMPTS.md`. Panel audits: `docs/growth/PANEL.md`.
 - **Posts:** three in `/kit` (`lib/share/hingeKit.ts`); short links `/prompts`,
   `/roast`, `/2truths`.
 - **Tests:** `tests/funnel/prompts.test.ts`.
+
+## "Who's playing?" poll (Dec 19)
+
+Google Analytics can't show gender, age or interests here by design: the site
+never grants Google advertising consent (the banner and privacy page promise
+"No ads, nothing sold"), and Google signals needs it. Instead
+`components/features/WhoPoll.tsx` asks two optional, anonymous taps (gender,
+then age band) under results on the 12-question quizzes, checklists and type
+quizzes, once per device. Only daily counts per quiz and traffic source are
+stored (FunnelCount events `who_*` and `age_*`). Read with:
+
+    SELECT event, sum(n) FROM "FunnelCount"
+    WHERE event LIKE 'who_%' OR event LIKE 'age_%' GROUP BY 1 ORDER BY 1;
+
+Group by "quiz" or "source" for the split per quiz or per traffic source.

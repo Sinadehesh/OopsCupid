@@ -15,6 +15,7 @@ import UnlockAllCard from "@/components/offers/UnlockAllCard";
 import ProgramOffer from "@/components/program/ProgramOffer";
 import MoreQuickTests from "./MoreQuickTests";
 import NextUp from "./NextUp";
+import WhoPoll from "@/components/features/WhoPoll";
 import { CANDY, sticker, stickerStatic, display } from "@/lib/ui/sticker";
 
 /**
@@ -126,6 +127,8 @@ export default function TypeQuiz({ slug }: { slug: string }) {
           {quiz.bucket === "clinical_diagnostic" && <UnlockAllCard from={`result-${slug}`} />}
 
           {quiz.bucket === "clinical_diagnostic" && quiz.program && <ProgramOffer quizPath={quiz.program} className="!px-0 !py-4" />}
+
+          <WhoPoll quiz={slug} />
 
           <NextUp slug={slug} />
 
