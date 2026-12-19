@@ -24,6 +24,10 @@ phone; every step is spelled out there.
   Pinterest's bulk-upload file.
 - **Images** are drawn on request by `lib/share/art.tsx` (next/og):
   `/slides/<slug>/<n>.png` (add `?size=feed` for 4:5), `/pins/<slug>.png`.
+  The Nunito fonts are read from disk (`outputFileTracingIncludes` in
+  `next.config.mjs` ships them). Don't fetch them over the network: a
+  protected preview address answers with a login page, which then got
+  cached as the font and broke every image on that server (fixed Dec 19).
 - **Short addresses** for the last slide, easy to type from a phone:
   `/flags`, `/bf`, `/bestie`, and for the Hinge posts `/prompts`, `/roast`,
   `/2truths` (temporary redirects in `next.config.mjs`, tagged

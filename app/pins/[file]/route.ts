@@ -8,5 +8,5 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
   const { file } = await params;
   const k = file.endsWith(".png") ? kitEntry(file.slice(0, -4)) : undefined;
   if (!k) return new Response("Not found", { status: 404 });
-  return pinImage(k, new URL(req.url).origin);
+  return pinImage(k);
 }

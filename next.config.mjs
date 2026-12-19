@@ -22,6 +22,16 @@ const nextConfig = {
   },
 
   /**
+   * The pin, slide and story images read their fonts from disk
+   * (lib/share/art.tsx), so ship the font files with those routes.
+   */
+  outputFileTracingIncludes: {
+    "/pins/*": ["./public/fonts/*.woff"],
+    "/slides/**": ["./public/fonts/*.woff"],
+    "/api/story": ["./public/fonts/*.woff"],
+  },
+
+  /**
    * Dead URLs Google is still crawling. Search Console reported these as
    * 404s, which wastes crawl budget on a site that has very little to
    * spare — every wasted fetch is one not spent on a page that matters.

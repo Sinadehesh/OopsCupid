@@ -12,5 +12,5 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     return new Response("Not found", { status: 404 });
   }
   const url = new URL(req.url);
-  return slideImage(k, n - 1, url.origin, url.searchParams.get("size") === "feed");
+  return slideImage(k, n - 1, url.searchParams.get("size") === "feed");
 }

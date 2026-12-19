@@ -1,4 +1,6 @@
 import React from "react";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { Deck, KitEntry, Slide } from "./kit";
 
@@ -15,14 +17,18 @@ const PINK = "#FF4FA3";
 type Fonts = { name: string; data: ArrayBuffer; weight: 800 | 900; style: "normal" }[];
 let fontCache: Promise<Fonts> | null = null;
 
-/** The fonts are public files, so read them from the site serving this. */
-function fonts(origin: string): Promise<Fonts> {
+/**
+ * Read the fonts from disk: next.config.mjs ships public/fonts with the image
+ * routes. (Fetching them from the request's own address broke on protected
+ * preview addresses, which answer with a login page, and the page then stayed
+ * cached as the "font", breaking every image on that server.)
+ */
+function fonts(): Promise<Fonts> {
   if (!fontCache) {
     fontCache = Promise.all(
       ([800, 900] as const).map(async (weight) => {
-        const res = await fetch(`${origin}/fonts/Nunito-${weight}.woff`);
-        if (!res.ok) throw new Error(`font ${weight}: ${res.status}`);
-        return { name: "Nunito", data: await res.arrayBuffer(), weight, style: "normal" as const };
+        const file = await readFile(join(process.cwd(), "public", "fonts", `Nunito-${weight}.woff`));
+        return { name: "Nunito", data: new Uint8Array(file).buffer, weight, style: "normal" as const };
       })
     ).catch((e) => {
       fontCache = null;
@@ -241,13 +247,13 @@ function SlideArt({ k, s, feed }: { k: Deck; s: Slide; feed: boolean }) {
   );
 }
 
-export async function pinImage(k: KitEntry, origin: string) {
-  return new ImageResponse(<Pin k={k} />, { width: 1000, height: 1500, fonts: await fonts(origin), headers: HEADERS });
+export async function pinImage(k: KitEntry) {
+  return new ImageResponse(<Pin k={k} />, { width: 1000, height: 1500, fonts: await fonts(), headers: HEADERS });
 }
 
 /** `feed`: Instagram's 4:5 feed shape. The story shape suits TikTok, Reels and Stories. */
-export async function slideImage(k: Deck, n: number, origin: string, feed = false) {
-  return new ImageResponse(<SlideArt k={k} s={k.slides[n]} feed={feed} />, { width: 1080, height: feed ? 1350 : 1920, fonts: await fonts(origin), headers: HEADERS });
+export async function slideImage(k: Deck, n: number, feed = false) {
+  return new ImageResponse(<SlideArt k={k} s={k.slides[n]} feed={feed} />, { width: 1080, height: feed ? 1350 : 1920, fonts: await fonts(), headers: HEADERS });
 }
 
 export interface StoryCard {
@@ -290,6 +296,6 @@ function Story({ c }: { c: StoryCard }) {
   );
 }
 
-export async function storyImage(c: StoryCard, origin: string) {
-  return new ImageResponse(<Story c={c} />, { width: 1080, height: 1920, fonts: await fonts(origin), headers: HEADERS });
+export async function storyImage(c: StoryCard) {
+  return new ImageResponse(<Story c={c} />, { width: 1080, height: 1920, fonts: await fonts(), headers: HEADERS });
 }

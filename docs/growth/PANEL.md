@@ -429,3 +429,24 @@ each with a pin for Pinterest.
 
 The play-along sits between a bingo card and a friend quiz in the daily
 rotation, so two flag posts never run on consecutive days.
+
+### Dec 19, 2026: image font fix (`lib/share/art.tsx`)
+
+Pins, slides and story cards loaded their font over the network from the
+address the request came in on. A protected Vercel preview address answers
+with a login page, which was then kept as the "font" and broke every image
+on that server. Now the fonts are read from disk. Nothing a visitor sees
+changes: same pictures, same words, same flow.
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | No step, question or gate changes. |
+| Wolf | PASS | A broken share picture costs trust; this removes the break. |
+| Wiebe | PASS | No copy changes. |
+| Laja | PASS | Removes a failure point; no layout or hierarchy change. |
+| Fogg | PASS | Sharing takes the same effort and now always works. |
+
+Checked by rendering every Hinge slide, both Hinge pins and a story card
+locally (14 + 4 + 5 slides): all text fits, no font fetched over the
+network.
+

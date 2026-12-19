@@ -21,5 +21,5 @@ export async function GET(req: Request) {
   const n = raw === "" ? NaN : Number(raw);
   const label = clean(u.searchParams.get("l"), 16);
   const score = Number.isFinite(n) ? `${Math.round(n)}${label ? ` ${label}` : ""}` : undefined;
-  return storyImage({ ...quiz, path, result, score }, u.origin);
+  return storyImage({ ...quiz, path, result, score });
 }
