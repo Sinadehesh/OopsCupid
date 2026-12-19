@@ -207,7 +207,9 @@ the first week on `checkout_click` per click from the ad.
 
 Products 4 and 5 shipped on Dec 19 (the separation check and playbook, the
 wealth gap check and "When You're the Rich One"), so the line has five.
-Watch the counts for a few weeks before adding more. Two open choices for
-the owner: show and charge euros to EU visitors (the line charges USD
-today), and a higher price for the separation playbook (the second brief
-suggested €399 to €499; it's $249 like the rest for now).
+Watch the counts for a few weeks before adding more.
+
+**Owner's decision (Dec 19): the whole line stays at $249 in US dollars**,
+EU visitors and the separation playbook included. No euro pricing, and the
+€399 to €499 idea for the separation playbook from the second brief is
+parked.
