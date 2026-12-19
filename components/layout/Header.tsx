@@ -27,6 +27,29 @@ export default function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { data: session, status } = useSession();
 
+  // OopsCupid Private (app/private) gets a quiet header of its own: no quiz nav, no account menu.
+  if (pathname?.startsWith("/private")) {
+    return (
+      <header
+        className="sticky top-0 z-50 w-full border-b border-[#D9D3C7] bg-[#F6F3EC]/95 backdrop-blur print:hidden"
+        style={{ fontFamily: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}
+      >
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3.5">
+          <Link href="/private" className="flex items-baseline gap-1.5" aria-label="OopsCupid Private: all checks">
+            <span className="text-[17px] font-semibold tracking-[-0.01em] text-[#1B2233]">OopsCupid</span>
+            <span className="text-[19px] italic text-[#9C7A3C]" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+              Private
+            </span>
+          </Link>
+          <nav className="flex items-center gap-5 text-[14px] text-[#5B6272]" aria-label="OopsCupid Private">
+            <Link href="/private" className="hover:text-[#1B2233]">Checks</Link>
+            <Link href="/restore" className="hover:text-[#1B2233]">Restore</Link>
+          </nav>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-50 w-full border-b-[2.5px] border-[#1A1033] bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1500px] items-center justify-between px-6 py-3 md:px-10 md:py-4 lg:px-14">

@@ -82,6 +82,9 @@ export function mintAccessToken(
   if (grants.kit) reads.add(`kits/first-date-kit`);
   // The Hinge Prompt Pack: one entitlement, whatever answers she writes from.
   if (grants.promptPack) reads.add(PROMPT_PACK_READ);
+  // An OopsCupid Private kit: "private/<kit>", only when it was bought on that
+  // kit's own page (the checkout route refuses any other page anyway).
+  if (grants.privateKit && readSlug === `private/kits/${grants.privateKit}`) reads.add(`private/${grants.privateKit}`);
   if (readSlug && isFunnelSlug(readSlug)) {
     if (grants.breakdown) reads.add(`${readSlug}:breakdown`);
     if (grants.scripts) reads.add(`${readSlug}:scripts`);
@@ -155,4 +158,12 @@ export function canRead(claims: Entitlements | null, slug: string): boolean {
 /** Can this visitor see the whole Hinge Prompt Pack (/api/prompts)? */
 export function ownsPromptPack(claims: Entitlements | null): boolean {
   return Boolean(claims?.reads?.includes(PROMPT_PACK_READ));
+}
+
+/**
+ * Does this visitor own an OopsCupid Private kit? Only that kit's own
+ * purchase opens it: the $19.99 report and the Pattern Pass do not.
+ */
+export function ownsPrivateKit(claims: Entitlements | null, slug: string): boolean {
+  return Boolean(claims?.reads?.includes(`private/${slug}`));
 }

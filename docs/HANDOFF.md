@@ -45,6 +45,8 @@ Everything below is live on oopscupid.com (Vercel deploys `main`).
   quiz copy, including plans for the quizzes not built yet.
 - `docs/growth/PROMPTS.md`: the Hinge product (prompt writer, $6.99 Prompt
   Pack, 30 example pages, profile roast), Dec 18.
+- `docs/growth/PRIVATE-LINE.md`: OopsCupid Private, the $249 line (free
+  checks, kits, essays, counting, Meta ad copy, sources), Dec 19.
 - `docs/growth/SHARE-KIT.md`: the free-traffic side: the `/kit` posting
   page, play-along slideshows, story cards, the friend quiz, the creator
   programme (`?via=`, which checkout must keep passing to Stripe) and
@@ -71,6 +73,9 @@ changes. The browser only ever sends a SKU.
 | `report-workbook-bundle` | $49 | The Pattern Pass: every programme + every report |
 | `prompt-pack` | $6.99 | The Hinge Prompt Pack on `/hinge-prompts`: every prompt in three tones, openers, bios, written from her answers |
 | `pass-upgrade` | $19 to $30 | The Pattern Pass for someone who owns a report or a programme; the price comes from `passUpgradeAmount` ($30 after a programme, $29 after a report, $19 after both) |
+| `private-offsite` | $249 | OopsCupid Private: The 48-Hour Couples Offsite, `/private/kits/couples-offsite` (Dec 19) |
+| `private-dating` | $249 | OopsCupid Private: The Private Dating Protocol, `/private/kits/private-dating` (Dec 19) |
+| `private-dossier` | $249 | OopsCupid Private: The Before-the-Lawyer Dossier, `/private/kits/second-marriage` (Dec 19) |
 
 After payment, `/unlocked` verifies the session with Stripe and sets a
 signed httpOnly cookie (`lib/stripe/access.ts`). Single-page purchases are
@@ -83,20 +88,24 @@ recorded in the cookie's `reads` list:
 | Single programme | `programmes/<slug>` |
 | First Date Field Kit | `kits/first-date-kit` |
 | Hinge Prompt Pack | `prompts:pack` |
+| OopsCupid Private kit | `private/<kit>`, e.g. `private/second-marriage` (check with `ownsPrivateKit`, never `canRead`) |
 
-`/api/checkout` refuses a product on a page it doesn't belong to, and sells
+`/api/checkout` refuses a product on a page it doesn't belong to (a Private
+kit sells only on its own kit page), and sells
 `pass-upgrade` only to a report or programme owner, at the price `passUpgradeAmount` sets. `tests/funnel/entitlements.test.ts`
 covers all of this.
 
 **Rule that matters:** paid content must be rendered or returned by the
 server after the cookie check, never shipped in a client bundle. The funnel
 quizzes (`lib/funnel/paid.ts`, server only) and the kit
-(`app/kits/[slug]/page.tsx`) do this. Never import `lib/funnel/paid.ts` or
-`lib/kits/first-date.ts` from a client component.
+(`app/kits/[slug]/page.tsx`) do this, and so do the Private kits
+(`lib/private/kits/*`, `import "server-only"`). Never import
+`lib/funnel/paid.ts`, `lib/kits/first-date.ts` or `lib/private/kits/*` from
+a client component.
 
 ## Checks to run before every push
 
-- `npm run test:funnel`: 17 test files. Must pass.
+- `npm run test:funnel`: 18 test files. Must pass.
 - `npx tsc --noEmit -p .`: there are **5 pre-existing errors**, in
   GuideCards and WorkbookAutosave (down from 13 on Dec 3: the unused
   ManipulationQuizWidget was deleted and ManipulationQuizEngine fixed).
@@ -531,3 +540,16 @@ stored (FunnelCount events `who_*` and `age_*`). Read with:
     WHERE event LIKE 'who_%' OR event LIKE 'age_%' GROUP BY 1 ORDER BY 1;
 
 Group by "quiz" or "source" for the split per quiz or per traffic source.
+
+## OopsCupid Private (Dec 19)
+
+- **What:** a $249 line for people with money, inside OopsCupid: hub
+  `/private`, three free checks (after an exit, dating with money, marrying
+  again), three kits built from the buyer's answers, six essays. Its own
+  quiet design: the site header and footer are swapped for a private
+  header and footer on `/private` pages.
+- **Rules:** answers stay in the browser (localStorage); kit text is server
+  only; entitlement `private/<kit>`; checkout sells a kit only on its own
+  page. Details, counting queries and Meta ad copy:
+  `docs/growth/PRIVATE-LINE.md`.
+- **Tests:** `tests/funnel/private.test.ts`.

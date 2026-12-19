@@ -58,6 +58,9 @@ renders. Then open the report in a private window and confirm it is
 | `first-date-kit` | $7 | The First Date Field Kit (/kits/first-date-kit) | Automatic |
 | `report-first-date` | $26.99 | All-reports unlock + the kit (attraction add-on) | Automatic |
 | `prompt-pack` | $6.99 | The Hinge Prompt Pack on /hinge-prompts (Dec 18), written from her answers on the server | Automatic (`prompts:pack` in the cookie) |
+| `private-offsite` | $249 | OopsCupid Private: The 48-Hour Couples Offsite (/private/kits/couples-offsite), Dec 19 | Automatic (`private/couples-offsite` in the cookie) |
+| `private-dating` | $249 | OopsCupid Private: The Private Dating Protocol (/private/kits/private-dating), Dec 19 | Automatic (`private/private-dating` in the cookie) |
+| `private-dossier` | $249 | OopsCupid Private: The Before-the-Lawyer Dossier (/private/kits/second-marriage), Dec 19 | Automatic (`private/second-marriage` in the cookie) |
 
 ### Coaching (retired Dec 2026)
 

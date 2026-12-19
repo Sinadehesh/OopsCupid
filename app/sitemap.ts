@@ -7,6 +7,8 @@ import { CHOICE_GAMES } from "@/lib/quizzes/choiceGames";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { LIVE_PROGRAMS } from "@/lib/programs/registry";
 import { PROMPTS } from "@/lib/prompts/library";
+import { PRIVATE_TEST_SLUGS } from "@/lib/private/tests";
+import { PRIVATE_ESSAYS, essayHref } from "@/lib/private/essays";
 
 // FORCES NEXT.JS TO GENERATE THIS AT BUILD TIME FOR STATIC EXPORTS
 export const dynamic = "force-static";
@@ -59,6 +61,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/hinge-prompts",
     ...PROMPTS.map((p) => `/hinge-prompts/${p.slug}`),
     "/hinge-profile-roast",
+    // OopsCupid Private (Dec 19, 2026): the hub, its free checks and essays.
+    // The $249 kit pages are noindex and stay out.
+    "/private",
+    ...PRIVATE_TEST_SLUGS.map((slug) => `/private/${slug}`),
+    ...PRIVATE_ESSAYS.map((e) => essayHref(e.slug)),
     // Guide pages are paid: before buying they show only a title and a
     // hook, which Google won't rank. Kept out so it spends its visits on
     // pages that can rank. /guides itself stays.

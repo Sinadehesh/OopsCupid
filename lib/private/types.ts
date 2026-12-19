@@ -1,0 +1,87 @@
+/**
+ * OopsCupid Private (Dec 19, 2026): three free checks and three $249 kits
+ * for buyers with more at stake (after an exit, dating with money, a second
+ * marriage). Plan, sources and rules: docs/growth/PRIVATE-LINE.md.
+ *
+ * The checks and their free results are public (this file, tests.ts,
+ * score.ts and catalogue.ts are safe for the browser). The kits' text lives
+ * in lib/private/kits/*, which is server only.
+ */
+
+export type PrivateTestSlug = "couples-alignment-check" | "dating-privacy-check" | "second-marriage-money-check";
+export type PrivateKitSlug = "couples-offsite" | "private-dating" | "second-marriage";
+
+export interface PrivateOption {
+  label: string;
+  /** 0 (needs attention) to 3 (in good shape). Ignored on context questions. */
+  score: number;
+  /** "Doesn't apply to us": left out of the scores. */
+  na?: boolean;
+}
+
+export interface PrivateQuestion {
+  id: string;
+  prompt: string;
+  /** The area it scores. Context questions have none and are never scored. */
+  area?: string;
+  options: PrivateOption[];
+}
+
+export interface PrivateArea {
+  id: string;
+  name: string;
+  /** Free: one paragraph and one thing to do, shown on the result. */
+  tip: string;
+}
+
+export interface PrivateBand {
+  id: string;
+  /** Lowest overall score (0 to 1) that lands in this band. */
+  min: number;
+  title: string;
+  summary: string;
+  /** How the offer is framed for this band (same kit, different reason). */
+  offer: string;
+}
+
+export interface PrivateFaq {
+  q: string;
+  a: string;
+}
+
+export interface PrivateTest {
+  slug: PrivateTestSlug;
+  kit: PrivateKitSlug;
+  /** Short name used in links and on the hub. */
+  name: string;
+  /** Who it's for, in their words (hub card). */
+  situation: string;
+  h1: string;
+  dek: string;
+  metaTitle: string;
+  metaDescription: string;
+  questions: PrivateQuestion[];
+  /** The optional free-text line at the end. Kept in the browser only. */
+  words: { prompt: string; hint: string };
+  areas: PrivateArea[];
+  /** Highest band first. */
+  bands: PrivateBand[];
+  /** The free first exercise on every result (a real piece of the kit). */
+  tonight: { title: string; steps: string[]; source?: string };
+  faq: PrivateFaq[];
+  /** "What this check draws on": shown under the check. */
+  drawsOn: string[];
+  essays: string[];
+  /** Couples: invite the partner to take it too. */
+  sendToPartner?: boolean;
+  /** Bought and used alone (no "talk to my partner first" in the pivot poll). */
+  solo?: boolean;
+}
+
+/** What the browser keeps after a check (localStorage, never sent anywhere). */
+export interface SavedCheck {
+  v: 1;
+  answers: Record<string, number>;
+  words: string;
+  at: string;
+}

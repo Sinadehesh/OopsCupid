@@ -1,4 +1,5 @@
 import { CURRENCY, PRICE, money, priceOf } from "@/lib/pricing";
+import type { PrivateKitSlug } from "@/lib/private/types";
 
 /**
  * STRIPE PRODUCT CATALOG, the server-side source of truth.
@@ -27,7 +28,10 @@ export type Sku =
   | "report-first-date"
   | "pass-upgrade"
   | "report-programme"
-  | "prompt-pack";
+  | "prompt-pack"
+  | "private-offsite"
+  | "private-dating"
+  | "private-dossier";
 
 export interface StripeProduct {
   sku: Sku;
@@ -58,6 +62,8 @@ export interface StripeProduct {
     kit?: boolean;
     /** Unlocks the Hinge Prompt Pack (/hinge-prompts), recorded as "prompts:pack". */
     promptPack?: boolean;
+    /** Unlocks one OopsCupid Private kit (/private/kits/<slug>), recorded as "private/<slug>". */
+    privateKit?: PrivateKitSlug;
   };
 }
 
@@ -184,6 +190,30 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     displayPrice: priceOf("promptPack"),
     name: "OopsCupid Hinge Prompt Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, promptPack: true },
+  },
+  // OopsCupid Private (Dec 19, 2026): $249 kits for buyers with more at stake,
+  // each sold only on its own page (/private/kits/<slug>, checked in
+  // app/api/checkout). Their text is server only (lib/private/kits).
+  "private-offsite": {
+    sku: "private-offsite",
+    amount: PRICE.privateKit,
+    displayPrice: priceOf("privateKit"),
+    name: "OopsCupid Private: The 48-Hour Couples Offsite",
+    grants: { premiumReport: false, workbook: false, coaching: false, privateKit: "couples-offsite" },
+  },
+  "private-dating": {
+    sku: "private-dating",
+    amount: PRICE.privateKit,
+    displayPrice: priceOf("privateKit"),
+    name: "OopsCupid Private: The Private Dating Protocol",
+    grants: { premiumReport: false, workbook: false, coaching: false, privateKit: "private-dating" },
+  },
+  "private-dossier": {
+    sku: "private-dossier",
+    amount: PRICE.privateKit,
+    displayPrice: priceOf("privateKit"),
+    name: "OopsCupid Private: The Before-the-Lawyer Dossier",
+    grants: { premiumReport: false, workbook: false, coaching: false, privateKit: "second-marriage" },
   },
 };
 

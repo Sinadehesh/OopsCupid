@@ -450,3 +450,103 @@ Checked by rendering every Hinge slide, both Hinge pins and a story card
 locally (14 + 4 + 5 slides): all text fits, no font fetched over the
 network.
 
+
+### Dec 19, 2026 (second): the Private line (3 free checks, 3 kits at $249, 6 essays)
+
+The owner asked for new tests and essays for wealthy buyers, still on
+OopsCupid ("if it works we push the website more and more toward that
+direction"), all three products, $249 each. Plan and sources:
+`docs/growth/PRIVATE-LINE.md`.
+
+**What was audited (first proposal).**
+- `/private` hub; three free checks at `/private/<check>`; three paid kits
+  at `/private/kits/<kit>`; six essays at `/private/essays/<essay>`.
+- A calm look of its own (ivory, ink, a serif for headings; no stickers,
+  no emoji), because the pink quiz style reads as a game to this buyer.
+- Each check: one question per screen, about 3 minutes, a free result with
+  three bands and five areas, then one offer: the matching kit at $249.
+- Kits rendered on the server after the cookie check, personalised from the
+  check (answers quoted, areas ordered weakest first, contradictions named),
+  worksheets saved on the device, a printable one-page summary.
+
+**Evidence.** No visitors yet for this audience. Published research for
+each situation (Gottman, Dew, Britt and Huston, Moen, Kim and Hofmeister,
+Goldbart and DiFuria, Altman and Taylor, Clark and Mills, Papernow, Brown
+and Lin; court rulings and statutes for the prenup material). Public
+writing by and for these buyers for their words: forum threads and advice
+columns on when to tell a date about your money, marriage after a company
+sale, and prenups with adult children.
+
+**Round 1**
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | VETO | Bucketed segmentation is there (three bands per check, each with its own read and its own angle on the offer) and the Micro-Commitment Bridge works (an easy context question first, the personal ones later, the free-text line last and optional). But a $249 offer with no Pivot Survey means every "no" teaches us nothing. |
+| Wolf | VETO | Emotional Targeting: for this buyer the first feeling is "is this safe to answer?", not curiosity. The proposal answered privacy only in the FAQ, far from where the worry happens. |
+| Wiebe | VETO | The draft headlines were brand-speak ("relationship intelligence for complex lives"). Clear before clever, in their words: "when do you tell a date about your money", "after we sold the company", "the prenup talk". |
+| Laja | PASS | New pages, so nothing to A/B test on tiny traffic; the step counter covers every step. One main action per screen. No claim the page can't back up. |
+| Fogg | VETO | Ability: $249 from a cold visit is a big step, and the result asked for it with nothing smaller to try first. |
+
+**Changes.**
+- Levesque: "Not now" under each offer opens "What stopped you?" (the price,
+  not sure it fits, want to talk to my partner first, I don't trust it
+  yet). One new counter event, `nobuy_partner`; the rest reuse existing
+  ones.
+- Wolf: the answers never leave the browser. They are kept in
+  localStorage; the paid page receives every possible note from the server
+  and the browser picks the ones that match, so nothing about her answers
+  is sent anywhere. The line "Your answers never leave this browser. No
+  name, no email, no account." sits under the start button and again by
+  the price, where the worry happens.
+- Wiebe: plain headlines ("After the exit: are you two still on the same
+  page?", "How much can a date find out about your money?", "Marrying
+  again: are you ready to talk to the lawyers?"); buttons that finish "I
+  want to" ("Start the check", "See my result", "Get my kit, $249"); the
+  click trigger by the price: "One payment · Instant access · 7-day
+  money-back guarantee".
+- Fogg: every result ends with a free 10 to 15 minute exercise to do
+  tonight, a real piece of the kit, so the first step is small and shows
+  the style; the kit page lists everything inside before the price.
+
+**Round 2**
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | Buckets, bridge, gate after the free result (no email gate: free result, no sign-up), Pivot Survey on every "no". |
+| Wolf | PASS | The privacy worry is answered at the start and at the price; copy speaks to the feeling (drift, exposure, dread of the conversation), not to features. |
+| Wiebe | PASS | Headlines say what they get in their words; buttons and click trigger as above. |
+| Laja | PASS | One main action per screen; sources named under each claim; no invented numbers. |
+| Fogg | PASS | About 3 minutes, one tap per question, no sign-up; a tiny free first step before the big one. |
+
+House rules: no reviews, buyer counts, urgency, countdowns or "was" prices;
+dollars like the rest of the site; the 7-day refund; "not legal advice"
+and "not therapy" said where it matters; research "draws on", no
+diagnosis; British spelling, no dashes in copy. PAID-CONTENT: a kit cannot
+be written before the buyer arrives: it opens with her own answers quoted,
+her areas ordered by her scores (the couples kit builds its weekend
+timetable from them), the contradictions between her answers, and her own
+words from the check. The free result has none of that.
+
+**Self-check after the diff, line by line.** Found and fixed:
+- By the price, "No name, no email, no account" was not true: Stripe takes
+  an email for the receipt. The line by the price now reads "Your answers
+  never leave this browser. No account needed; Stripe handles the
+  payment." The check keeps the first line, where it is true (Laja: no
+  claim the page can't back).
+- "All of it can be fixed in an evening" (dating result): broker removals
+  take weeks. Now "one evening is enough to close the biggest gaps", which
+  matches the 30-minute sweep.
+- "Most people with money are easier to find than they think": no source.
+  Now "often easier".
+- The kit FAQ said "the link in your receipt email restores it"; restore
+  asks for the email and the receipt number. Corrected.
+- Nothing added out of habit: no badges, countdowns, testimonials, buyer
+  counts, "was" prices or emoji; one main button per screen, the rest are
+  quiet links.
+
+Checked in a browser at 390 px and 1280 px: the hub, a check, its result
+with the offer, a locked kit page, an essay, and all three kits with a
+signed test cookie (her answers quoted, contradictions, her own words,
+worksheets kept across a reload). A stranger, and the owner of a different
+kit, get the sales page. No horizontal scroll. No kit text in
+`.next/static`.

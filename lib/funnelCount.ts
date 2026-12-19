@@ -32,6 +32,8 @@ export const FUNNEL_EVENTS = [
   "nobuy_unsure",
   "nobuy_fun",
   "nobuy_trust",
+  // OopsCupid Private's pivot poll adds a fourth reason (Dec 19, docs/growth/PANEL.md).
+  "nobuy_partner",
   // "Did we get it right?" under a funnel result (Dec 9). Accuracy = rate_yes / all three.
   "rate_yes",
   "rate_partly",

@@ -48,6 +48,8 @@ export const PRICE = {
   guide: 199,
   /** The Hinge Prompt Pack (/hinge-prompts): every answer, opener and bio built from hers. */
   promptPack: 699,
+  /** OopsCupid Private (Dec 19, 2026): each $249 kit under /private/kits (one price for the line). */
+  privateKit: 24900,
 } as const;
 export type PriceKey = keyof typeof PRICE;
 

@@ -8,7 +8,8 @@ const linkClass = "text-[15px] font-semibold text-[#1A1033]/70 hover:text-[#FF4F
 
 export default function Footer() {
   return (
-    <footer className="bg-[#FFE4F1] border-t-[2.5px] border-[#1A1033] pt-4 pb-8 md:pt-8 md:pb-12 text-[#1A1033]">
+    // data-site-chrome: hidden inside OopsCupid Private, which has its own footer (app/globals.css).
+    <footer data-site-chrome className="bg-[#FFE4F1] border-t-[2.5px] border-[#1A1033] pt-4 pb-8 md:pt-8 md:pb-12 text-[#1A1033]">
       {/* Every page ends on another test, so no page is a dead end (except the pages that sell). */}
       <FooterQuickTests />
       <div className="container mx-auto px-6 md:px-10 lg:px-14">
@@ -69,6 +70,7 @@ export default function Footer() {
             <h3 className="font-semibold text-[15px] text-[#1A1033] font-black mb-6">Work With Us</h3>
             <ul className="space-y-4">
               <li><Link href="/quizzes" className={linkClass}>All Free Quizzes</Link></li>
+              <li><Link href="/private" className={linkClass}>OopsCupid Private</Link></li>
               <li><Link href="/games" className={linkClass}>Relationship Games</Link></li>
               <li><Link href="/creators" className={linkClass}>Creators: earn 30%</Link></li>
               <li><Link href="/contact" className={linkClass}>Contact Us</Link></li>

@@ -290,3 +290,14 @@ body::before {
 @keyframes oc-floatup { 0% { transform: translateY(10px) scale(0.6); opacity: 0; } 12% { transform: translateY(0) scale(1.08); opacity: 1; } 22% { transform: translateY(-6px) scale(1); } 75% { opacity: 1; } 100% { transform: translateY(-110px) scale(0.95); opacity: 0; } }
 .oc-floatup { animation: oc-floatup 1.9s ease-out forwards; }
 @media (prefers-reduced-motion: reduce) { .oc-floatup { animation: oc-floatup 1.9s linear forwards; } }
+
+/* OopsCupid Private (app/private, Dec 19, 2026): ivory pages with their own
+   quiet footer, so the site's pink footer steps aside, and a plain sans for
+   reading. The kit's one-page summary can print on its own. */
+body:has([data-private-shell]) [data-site-chrome] { display: none; }
+[data-private-shell] { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+@media print {
+  body.pv-print-summary * { visibility: hidden; }
+  body.pv-print-summary #pv-summary, body.pv-print-summary #pv-summary * { visibility: visible; }
+  body.pv-print-summary #pv-summary { position: absolute; left: 0; top: 0; width: 100%; border: 0; }
+}
