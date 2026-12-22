@@ -9,7 +9,7 @@ import { OrderedSections, PersonalPanel } from "@/components/private/PersonalKit
 import PrintButton from "@/components/private/PrintButton";
 import type { SummarySheet } from "@/components/private/PrintSummary";
 import { card, eyebrow, linkQuiet, serif } from "@/components/private/style";
-import { CLICK_TRIGGER, PAY_PRIVACY_LINE, kitPath, privateKitMeta } from "@/lib/private/catalogue";
+import { CHECKED_LINE, CLICK_TRIGGER, PAY_PRIVACY_LINE, kitPath, privateKitMeta } from "@/lib/private/catalogue";
 import { privateKitBySlug } from "@/lib/private/kits";
 import { privateTestForKit } from "@/lib/private/tests";
 import { ACCESS_COOKIE, ownsPrivateKit, readAccessToken } from "@/lib/stripe/access";
@@ -83,7 +83,9 @@ export default async function PrivateKitPage({
             </div>
             <p className="text-[14px] text-[#1B2233] mt-4">{CLICK_TRIGGER}</p>
             <p className="text-[14px] text-[#5B6272] mt-1">{PAY_PRIVACY_LINE}</p>
-            <p className="text-[13px] text-[#5B6272] leading-relaxed mt-4">{meta.isNot}</p>
+            <p className="text-[13px] text-[#5B6272] leading-relaxed mt-4">
+              {meta.isNot} {CHECKED_LINE}
+            </p>
           </div>
         </section>
 
@@ -190,6 +192,7 @@ export default async function PrivateKitPage({
             <li key={s}>{s}</li>
           ))}
         </ul>
+        <p className="mt-4 text-[14px] text-[#5B6272]">{CHECKED_LINE}</p>
         <p className="mt-5 text-[14px] text-[#5B6272] print:hidden">
           A question, or want a refund within 7 days?{" "}
           <Link href="/contact" className={linkQuiet}>

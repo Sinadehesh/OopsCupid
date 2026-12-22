@@ -64,9 +64,9 @@ export const RICH_ONE: PrivateKit = {
           kind: "list",
           title: "Three fair ways to split shared costs",
           items: [
-            "In proportion to income: each of you pays the same percentage of what you earn. Simple to explain, and it adjusts when incomes change. Check the numbers once a year.",
-            "A base you can both afford, plus upgrades: shared costs are set at a level your partner could manage on their share, and anything above it (the bigger flat, the nicer holiday) is paid by whoever wants it, as a gift with no strings.",
-            "One pot: all income goes into joint accounts, and each of you gets the same personal allowance to spend freely. It suits couples who already see all the money as shared, and it only works if both of you do.",
+            "In proportion to income: each of you pays the same percentage of what you earn. In the example, that's $4,800 and $1,200 a month, about 19% of each income. Simple to explain, and it adjusts when incomes change. Check the numbers once a year.",
+            "A base you can both afford, plus upgrades: shared costs are set at a level your partner could manage on their share, and anything above it (the bigger flat, the nicer holiday) is paid by whoever wants it, as a gift with no strings. In the example, set the base at $3,000 a month and pay half each, $1,500. You add the other $3,000 as upgrades. Your partner now pays 24% of their income instead of 48%, and you pay 18%.",
+            "One pot: all income goes into joint accounts, and each of you gets the same personal allowance to spend freely. In the example, $375,000 a year comes in before tax and $72,000 goes on the life you share. Give yourselves, say, $2,000 a month each that nobody asks about ($48,000 a year between you), and what's left after tax is savings you both own. It suits couples who already see all the money as shared, and it only works if both of you do.",
           ],
         },
         {
@@ -88,7 +88,7 @@ export const RICH_ONE: PrivateKit = {
         {
           kind: "note",
           tone: "legal",
-          text: "If you're not married, paying large sums for your partner, or giving them money, can count as a gift for tax purposes in some countries. In the US, for example, gifts to one person above the yearly exclusion need a gift tax return, even though tax is rarely due. Ask an accountant if the sums are large.",
+          text: "If you're not married, paying large sums for your partner, or giving them money, can count as a gift for tax purposes in some countries. In the US, for example, gifts to one person above the yearly exclusion ($19,000 in 2026, $20,000 in 2027) need a gift tax return, even though tax is rarely due. Married to someone who isn't a US citizen? Gifts to them have their own yearly limit: $194,000 in 2026, $201,000 in 2027. Ask an accountant if the sums are large.",
         },
         {
           kind: "worksheet",
@@ -114,7 +114,7 @@ export const RICH_ONE: PrivateKit = {
       blocks: [
         {
           kind: "p",
-          text: "Sociologist Jan Pahl studied how couples organise their money and found that the way it's managed, not only who earns it, was linked to who had the say in major decisions. The partner who controls the money tends to have the last word, often without either of them noticing.",
+          text: "Research by sociologists Carolyn Vogler and Jan Pahl, who studied couples in Britain, links control over the money with power at home more generally. Pooling alone doesn't fix that. Even when couples put their money together, they found, one of them usually controls the pool. Things were most equal where both controlled it together, so aim for shared control, not only shared accounts.",
         },
         {
           kind: "steps",
@@ -146,20 +146,20 @@ export const RICH_ONE: PrivateKit = {
           items: [
             {
               moment: "Raising it for the first time",
-              say: "\"I've realised the money is making some of our decisions for us. I don't want that. Can we sit down and agree how we decide things, so it's ours, not mine?\"",
+              say: "I've realised the money is making some of our decisions for us. I don't want that. Can we sit down and agree how we decide things, so it's ours, not mine?",
             },
             {
               moment: "Offering money without questions",
-              say: "\"I'd like you to have money each month that's simply yours, no questions asked. Not as a favour: it's how I want us to run things.\"",
-              ifPushed: "\"I know it might feel strange. Let's try it for three months, and then talk about it again.\"",
+              say: "I'd like you to have money each month that's simply yours, no questions asked. Not as a favour: it's how I want us to run things.",
+              ifPushed: "I know it might feel strange. Let's try it for three months, and then talk about it again.",
             },
             {
               moment: "When you've used the money to win an argument",
-              say: "\"I brought up the money just now to win. That wasn't fair. Can we go back to what we were actually disagreeing about?\"",
+              say: "I brought up the money just now to win. That wasn't fair. Can we go back to what we were actually disagreeing about?",
             },
             {
               moment: "If they say they don't want your money",
-              say: "\"I understand. This isn't about paying for you; it's about both of us having an equal say. What would make it feel fair to you?\"",
+              say: "I understand. This isn't about paying for you; it's about both of us having an equal say. What would make it feel fair to you?",
             },
           ],
         },
@@ -199,20 +199,20 @@ export const RICH_ONE: PrivateKit = {
           kind: "scripts",
           title: "What to say",
           items: [
-            { moment: "When you're asked on the spot", say: "\"I want to give this proper thought. Let me come back to you by Friday.\"" },
+            { moment: "When you're asked on the spot", say: "I want to give this proper thought. Let me come back to you by Friday." },
             {
               moment: "Saying no",
-              say: "\"I've thought about it, and I'm not able to help with this one. I know that's disappointing.\"",
-              ifPushed: "\"I understand you're upset. My answer is still no, and I hope we can leave it there.\"",
+              say: "I've thought about it, and I'm not able to help with this one. I know that's disappointing.",
+              ifPushed: "I understand you're upset. My answer is still no, and I hope we can leave it there.",
             },
-            { moment: "Saying yes, as a gift", say: "\"I'd like to help, and I want this to be a gift, not a loan. There's nothing to pay back.\"" },
+            { moment: "Saying yes, as a gift", say: "I'd like to help, and I want this to be a gift, not a loan. There's nothing to pay back." },
             {
               moment: "Saying yes, as a loan",
-              say: "\"I can lend you this. Let's write down the amount and when you'll pay it back, so neither of us has to remember.\"",
+              say: "I can lend you this. Let's write down the amount and when you'll pay it back, so neither of us has to remember.",
             },
             {
               moment: "When it's your partner's family",
-              say: "\"This is one we decide together. Let's talk tonight, and we'll answer together.\"",
+              say: "This is one we decide together. Let's talk tonight, and we'll answer together.",
             },
           ],
         },
@@ -229,7 +229,7 @@ export const RICH_ONE: PrivateKit = {
         {
           kind: "note",
           tone: "legal",
-          text: "Large loans and gifts can have tax consequences. In the US, a loan of more than $10,000 to a relative or friend that charges no interest, or less than the IRS's minimum rate (the applicable federal rate), can be taxed as though you'd charged it. In the UK, a gift is usually free of inheritance tax if the giver lives for seven years after making it. In Italy, a gift that isn't of modest value generally needs a notary's deed (Civil Code, article 782). Ask an accountant before a large one.",
+          text: "Large loans and gifts can have tax consequences. In the US, a loan of more than $10,000 to a relative or friend that charges no interest, or less than the IRS's minimum rate (the applicable federal rate), can be taxed as though you'd charged it. While the loans between you total $100,000 or less, the interest you're treated as charging is usually capped at the borrower's own investment income for the year. In the UK, a gift is usually free of inheritance tax if the giver lives for seven years after making it. In Italy, a gift that isn't of modest value generally needs a notary's deed (Civil Code, article 782). Ask an accountant before a large one.",
         },
         {
           kind: "worksheet",
@@ -299,7 +299,7 @@ export const RICH_ONE: PrivateKit = {
       blocks: [
         {
           kind: "p",
-          text: "Economists Marianne Bertrand, Emir Kamenica and Jessica Pan found that in US couples where the wife earns more than her husband, couples are less satisfied with the marriage and more likely to divorce. They point to expectations about who should earn more, not the money itself. Whatever your genders, the lesson carries over: a gap does its damage through what you both make it mean.",
+          text: "Economists Marianne Bertrand, Emir Kamenica and Jessica Pan found that in US couples where the wife earns more than her husband, couples are less satisfied with the marriage and more likely to divorce. They point to expectations about who should earn more, not the money itself. That may be fading: looking at couples from 1968 to 2009, Christine Schwartz and Pilar Gonalons-Pons found the link with divorce among those who married in the late 1960s and 1970s, but not among those who married in the 1990s. Whatever your genders, the lesson carries over: a gap does its damage through what you both make it mean.",
         },
         {
           kind: "p",
@@ -413,11 +413,13 @@ export const RICH_ONE: PrivateKit = {
     "You wrote this at the end of your check. Keep it in mind as you read: the sections below are ordered to change it, and your money charter at the end should answer it.",
   sources: [
     "Bertrand, M., Kamenica, E. and Pan, J. (2015). Gender identity and relative income within households. Quarterly Journal of Economics, 130(2), 571-614.",
+    "Schwartz, C. R. and Gonalons-Pons, P. (2016). Trends in relative earnings and marital dissolution: are wives who outearn their husbands still more likely to divorce? RSF: The Russell Sage Foundation Journal of the Social Sciences, 2(4).",
     "Pahl, J. (1989). Money and Marriage. Basingstoke: Macmillan.",
+    "Vogler, C. and Pahl, J. (1994). Money, power and inequality within marriage. The Sociological Review, 42(2), 263-288.",
     "Clark, M. S. and Mills, J. (1979). Interpersonal attraction in exchange and communal relationships. Journal of Personality and Social Psychology, 37(1), 12-24.",
     "Dew, J., Britt, S. and Huston, S. (2012). Examining the relationship between financial issues and divorce. Family Relations, 61(4), 615-628.",
     "Carrère, S. and Gottman, J. M. (1999). Predicting divorce among newlyweds from the first three minutes of a marital conflict discussion. Family Process, 38(3), 293-301.",
-    "US Internal Revenue Code, section 7872 (below-market loans); HMRC guidance on gifts and inheritance tax; Italian Civil Code, articles 782 and 783 (gifts).",
+    "US Internal Revenue Code, section 7872 (below-market loans); IRS yearly gift tax exclusions for 2026 and 2027 (Rev. Proc. 2026-35 for 2027); HMRC guidance on gifts and inheritance tax; Italian Civil Code, articles 782 and 783 (gifts).",
   ],
   disclaimer:
     "General information to help the two of you talk about money and agree how you handle it. It isn't financial, tax or legal advice. Where the sums are large or the structure is complicated, talk to an accountant or a lawyer where you live.",

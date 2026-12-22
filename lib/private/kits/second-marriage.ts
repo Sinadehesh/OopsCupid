@@ -32,7 +32,8 @@ export const SECOND_MARRIAGE: PrivateKit = {
           title: "Where you live changes the rules",
           items: [
             "United States: more than half of the states have adopted the Uniform Premarital Agreement Act or its successor. Broadly, an agreement can be set aside if it wasn't signed voluntarily, or if it was unfair and one person wasn't given fair disclosure of the other's finances. States add their own rules: California, for example, requires at least seven calendar days between being given the final agreement and signing it, and independent legal advice or a written waiver of it.",
-            "England and Wales: prenups aren't automatically binding, but since the Supreme Court's decision in Radmacher v Granatino (2010) a court will give effect to an agreement freely entered into, with a full understanding of what it means, unless that would be unfair. Missing disclosure or missing legal advice weakens it. Separately, marriage cancels a will made before it, unless the will was written with that marriage in mind.",
+            "England and Wales: prenups aren't automatically binding, but since the Supreme Court's decision in Radmacher v Granatino (2010) a court will give effect to an agreement freely entered into, with a full understanding of what it means, unless that would be unfair. Missing disclosure or missing legal advice weakens it. In Standish v Standish (2025) the same court confirmed that equal sharing applies to what the two of you build during the marriage, not to what one of you brought or inherited, unless over time you both came to treat it as shared. Either can still be used to meet needs. Separately, marriage cancels a will made before it, unless the will was written with that marriage in mind.",
+            "Changes to watch in England and Wales: in summer 2026 the government consulted on making some agreements binding, if they're made as a deed, with full financial disclosure, at least 28 days before the wedding. In May 2025 the Law Commission recommended ending the rule that marriage cancels a will. Neither was law when we last checked, in December 2026. Ask your lawyer where both stand before you sign anything.",
             "Italy: there is no prenup law. Couples can choose separate property (separazione dei beni) at or after the wedding. In July 2025 the Court of Cassation (ordinance no. 20415) accepted an agreement between spouses about what would happen if they separated, which many lawyers read as opening a path, but agreements that limit maintenance remain on weak ground. Italian inheritance law also reserves a share for a spouse and children that a will can't remove (la legittima), and a surviving spouse has the right to go on living in the family home (diritto di abitazione, article 540 of the Civil Code).",
             "European Union: since 29 January 2019, couples in the 18 EU countries that apply Regulation 2016/1103 can choose which country's law governs their property as a married couple. If you live, own property or might retire in more than one country, ask both lawyers about this first.",
           ],
@@ -111,7 +112,7 @@ export const SECOND_MARRIAGE: PrivateKit = {
         },
         {
           kind: "p",
-          text: "It's also worth knowing why careful couples plan this at all. Sociologists Susan Brown and I-Fen Lin found that the divorce rate among Americans over 50 doubled between 1990 and 2010, and that it was about two and a half times higher for those in a remarriage than in a first marriage. Planning isn't pessimism. It's what lets everyone relax.",
+          text: "It's also worth knowing why careful couples plan this at all. Sociologists Susan Brown and I-Fen Lin found that the divorce rate among Americans over 50 doubled between 1990 and 2010, and that it was about two and a half times higher for those in a remarriage than in a first marriage. The rate has levelled off since, except among people over 65, where it has kept rising. Planning isn't pessimism. It's what lets everyone relax.",
         },
         {
           kind: "list",
@@ -213,7 +214,7 @@ export const SECOND_MARRIAGE: PrivateKit = {
         {
           kind: "note",
           tone: "tip",
-          text: "The mixing trap: money you meant to keep separate can lose that status once it's mixed in, for example paid into a joint account, used to pay down the shared mortgage, or spent improving a property in the other person's name. In the US this is often called commingling; English courts talk about assets becoming \"matrimonialised\". Keep separate money in separate accounts, and write down what each of you puts in.",
+          text: "The mixing trap: money you meant to keep separate can lose that status once it's mixed in, for example paid into a joint account, used to pay down the shared mortgage, or spent improving a property in the other person's name. In the US this is often called commingling; English courts talk about assets becoming \"matrimonialised\", and ask whether, over time, you both treated them as shared. Keep separate money in separate accounts, and write down what each of you puts in.",
         },
         {
           kind: "worksheet",
@@ -246,7 +247,7 @@ export const SECOND_MARRIAGE: PrivateKit = {
             "Full disclosure, on paper, both ways, before anything is drafted (your pages from the full picture section are the start).",
             "Sign well before the wedding. An agreement signed in the final days invites the argument that one of you was under pressure.",
             "New wills, made after the agreement. In England and Wales, a will made before marriage is cancelled by the marriage unless it was written with that marriage in mind.",
-            "Every beneficiary form: pensions, retirement accounts, life insurance, death-in-service benefits. In many places these pass outside the will.",
+            "Every beneficiary form: pensions, retirement accounts, life insurance, death-in-service benefits. In many places these pass outside the will. In the UK, most unused pension funds count towards inheritance tax for deaths on or after 6 April 2027: what passes to a husband, wife or civil partner stays exempt, but what you leave to your children counts. If your plan uses a pension to provide for them, have it checked.",
             "Powers of attorney and healthcare decisions: who decides for you if you can't, your spouse or your children, or both together.",
             "A review date. Agree to look at the agreement again after big changes: a sale, a death, a move abroad, or every five years.",
           ],
@@ -389,7 +390,9 @@ export const SECOND_MARRIAGE: PrivateKit = {
   wordsIntro:
     "You wrote this at the end of your check. It's the reason the rest of this dossier exists: every section below should protect it, and your brief for the lawyers should say it in its first line.",
   sources: [
-    "Radmacher v Granatino [2010] UKSC 42 (UK Supreme Court).",
+    "Radmacher v Granatino [2010] UKSC 42 and Standish v Standish [2025] UKSC 26 (UK Supreme Court).",
+    "Ministry of Justice, A fairer end to relationships (consultation, 5 June to 14 August 2026); Law Commission of England and Wales, Modernising Wills Law (May 2025).",
+    "HMRC: inheritance tax on unused pension funds and death benefits, from 6 April 2027 (gov.uk).",
     "Uniform Premarital Agreement Act (1983), adopted in more than half of US states, and California Family Code section 1615.",
     "US Employee Retirement Income Security Act and Retirement Equity Act of 1984: spousal consent rules for survivor benefits.",
     "Wills Act 1837, section 18 (England and Wales).",
@@ -397,6 +400,7 @@ export const SECOND_MARRIAGE: PrivateKit = {
     "Corte di Cassazione, ordinance no. 20415 of 21 July 2025; Italian Civil Code, article 540.",
     "Papernow, P. L. (2013). Surviving and Thriving in Stepfamily Relationships: What Works and What Doesn't. Routledge.",
     "Brown, S. L. and Lin, I-F. (2012). The gray divorce revolution: rising divorce among middle-aged and older adults, 1990-2010. Journals of Gerontology: Series B, 67(6), 731-741.",
+    "Brown, S. L. and Lin, I-F. (2022). The graying of divorce: a half century of change. Journals of Gerontology: Series B, 77(9), 1710-1720.",
     "Gottman, J. M. and Silver, N. (1999). The Seven Principles for Making Marriage Work.",
   ],
   disclaimer:

@@ -23,9 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: essay.metaTitle,
     description: essay.description,
     alternates: { canonical: url },
-    openGraph: { title: essay.metaTitle, description: essay.description, url, type: "article", publishedTime: essay.published },
+    openGraph: { title: essay.metaTitle, description: essay.description, url, type: "article", publishedTime: essay.published, modifiedTime: essay.updated ?? essay.published },
   };
 }
+
+const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** An OopsCupid Private essay (lib/private/essays.ts), ending in its free check. */
 export default async function PrivateEssayPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,7 +46,7 @@ export default async function PrivateEssayPage({ params }: { params: Promise<{ s
       headline: essay.title,
       description: essay.description,
       datePublished: essay.published,
-      dateModified: essay.published,
+      dateModified: essay.updated ?? essay.published,
       mainEntityOfPage: url,
       author: { "@type": "Organization", name: "OopsCupid", url: baseUrl },
       publisher: { "@type": "Organization", name: "OopsCupid", url: baseUrl },
@@ -124,8 +127,8 @@ export default async function PrivateEssayPage({ params }: { params: Promise<{ s
           ))}
         </ul>
         <p className="mt-4 text-[13px] text-[#5B6272] leading-relaxed">
-          General information, not legal, financial or psychological advice. Published{" "}
-          {new Date(essay.published).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.
+          General information, not legal, financial or psychological advice. Published {longDate(essay.published)}
+          {essay.updated ? `, updated ${longDate(essay.updated)}` : ""}.
         </p>
       </section>
 

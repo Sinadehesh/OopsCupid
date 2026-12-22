@@ -70,7 +70,8 @@ export const PRIVATE_DATING: PrivateKit = {
           kind: "list",
           title: "Removing yourself from people-search sites",
           items: [
-            "California: residents can send one deletion request to every registered data broker through the state's free Delete Request and Opt-out Platform (DROP), run by CalPrivacy. It opened to consumers on 1 January 2026, and brokers have had to process requests from it since 1 August 2026.",
+            "California: residents can send one deletion request to every registered data broker through the state's free Delete Request and Opt-out Platform (DROP), run by CalPrivacy. Brokers have had to act on requests from it since 1 August 2026, checking for new ones at least every 45 days, and every 30 days from 1 January 2027.",
+            "Google: the free \"Results about you\" tool looks for search results that show your phone number, address or email, and lets you ask Google to take them out of search. The page itself stays up, so ask the site too.",
             "Elsewhere in the US: most people-search sites have their own opt-out page. Paid removal services will work through the main ones for you.",
             "EU and UK: data protection law gives you the right to ask organisations to erase your personal data in many situations (the right to erasure, Article 17 of the GDPR). Send the request to the site's privacy contact and keep a copy.",
           ],
@@ -87,23 +88,24 @@ export const PRIVATE_DATING: PrivateKit = {
       area: "verify",
       title: "The verification ladder",
       minutes: 15,
-      intro: "Four steps, in order, before you meet anyone from an app or a loose introduction. Each takes minutes, and anyone real passes them without noticing.",
+      intro: "Four checks, in order, before you meet anyone from an app or a loose introduction. Each takes minutes. No single one proves who someone is, because photos and even live video can now be faked. Passing all four is much harder than passing one.",
       blocks: [
         {
           kind: "steps",
           items: [
             { label: "Consistency", detail: "Do their photos, job, location and story hang together across the profile and your messages? Small inconsistencies are normal; a pattern isn't." },
-            { label: "Reverse image search", detail: "Run two of their photos through Google Lens or TinEye. Photos that belong to someone else, a model or a stock library end the conversation." },
-            { label: "A short video call", detail: "Five minutes, framed as normal: \"I always do a quick video call before meeting, it saves us both a wasted evening.\" Real people say yes. Repeated excuses are an answer." },
-            { label: "Meet in public, on your terms", detail: "A place you chose, at a time you chose, with your own way home." },
+            { label: "Reverse image search", detail: "Run two of their photos through Google Lens or TinEye. Photos that belong to someone else, a model or a stock library end the conversation. No match isn't proof: a face made by AI won't appear anywhere else." },
+            { label: "A short video call", detail: "Five minutes, framed as normal: \"I always do a quick video call before meeting, it saves us both a wasted evening.\" Repeated excuses are an answer. A good call isn't proof either: in December 2026 Google warned that faces and voices can now be faked live on a short call. Treat it as a filter." },
+            { label: "A second source", detail: "Find one thing about them that doesn't come from them: a staff page, a professional register, a friend in common, a company listing. It should match the name, job and city they gave you. If nothing does, ask them about it before you meet." },
           ],
         },
+        { kind: "p", text: "Then meet in public, on your terms: a place you chose, at a time you chose, with your own way home. The first-date protocol covers the rest." },
         {
           kind: "list",
           title: "The money rule (US Federal Trade Commission guidance)",
           items: [
             "Never send money or gifts to someone you haven't met in person, even if they send you money first.",
-            "Only scammers ask you to pay with gift cards, wire transfers or cryptocurrency.",
+            "Only scammers insist that you pay with gift cards, cryptocurrency, a wire transfer or a payment app.",
             "Nobody legitimate asks you to invest, or to \"help with\" an investment, through a dating conversation. Romance-and-investment scams, sometimes called pig butchering, often start exactly like a promising match.",
           ],
         },
@@ -111,7 +113,8 @@ export const PRIVATE_DATING: PrivateKit = {
           kind: "list",
           title: "Patterns to treat as a stop sign",
           items: [
-            "They quickly try to move you off the app to a private chat.",
+            "They quickly try to move you off the app to a private or encrypted chat.",
+            "They ask you to share your screen, or to install an app so they can \"help\" you.",
             "They can't meet: working abroad, on an oil rig, deployed, travelling for a deal.",
             "A crisis appears: a medical bill, a customs fee, a frozen account.",
             "They know an investment opportunity and want to share it with you.",
@@ -129,7 +132,7 @@ export const PRIVATE_DATING: PrivateKit = {
         {
           kind: "note",
           tone: "safety",
-          text: "If you've already sent money: contact your bank straight away and ask them to stop or reverse it, then report it. In the US, report it to the FTC at ReportFraud.ftc.gov and to the FBI at ic3.gov. Elsewhere, report it to your national fraud reporting service or the police, and report the profile to the app.",
+          text: "If you've already sent money: contact your bank straight away and ask them to stop or reverse it, then report it. In the US, report it to the FTC at ReportFraud.ftc.gov and to the FBI at ic3.gov. In England, Wales and Northern Ireland, use Report Fraud (reportfraud.police.uk, 0300 123 2040), which replaced Action Fraud; in Scotland, call the police on 101. Elsewhere, report it to your national fraud reporting service or the police, and report the profile to the app.",
         },
       ],
     },
@@ -287,8 +290,8 @@ export const PRIVATE_DATING: PrivateKit = {
     d1: "If your name brings up your company, a deal or press coverage, a curious match knows your money before you've chosen to tell them, and so do the few who are looking for exactly that. If you've never checked, do the sweep's first pass tonight: it takes ten minutes.",
     d2: "Photos that match your LinkedIn, press shots or public accounts let anyone with a reverse image search find your name in seconds. Replace them with photos used nowhere else; it's the single fastest fix in this kit.",
     d3: "Profiles speak before you do. A house, a car or a boat in the background attracts some people for the wrong reasons and puts others off for the right ones. Swap them for photos that show you doing what you enjoy.",
-    d4: "Meeting without a video call skips the cheapest check there is. Five minutes on video filters out most fake profiles, and the way someone reacts to the request tells you something too. Add it to every first meeting.",
-    d5: "A reverse image search takes under a minute: upload a photo to Google Lens or TinEye and see where else it appears. Stolen photos are the backbone of most fake profiles, so make it a habit, not an occasional check.",
+    d4: "Meeting without a video call skips the cheapest check there is. Five minutes on video still stops anyone who can't show a face to match the photos, and the way they react to the request tells you something too. It isn't proof any more, because faces can be faked live, so use it with the other three checks.",
+    d5: "A reverse image search takes under a minute: upload a photo to Google Lens or TinEye and see where else it appears. Many fake profiles use stolen photos, so make it a habit, not an occasional check. A clean result isn't proof: a face made by AI won't appear anywhere else.",
     d6: "Any request for money from someone you haven't met in person is the pattern the FTC warns about, however long you've been talking. Long conversations are part of the method, not proof of sincerity. The rule is simple: never send money to someone you haven't met.",
     d7: "When your money comes out early, or your profile announces it, you lose the chance to see who someone is before they know what you have. Write your first-date sentence in the disclosure section, and practise it out loud once.",
     d8: "Meeting at your place or theirs on a first date removes the exits that keep everyone safe, and it tells a stranger where you live. Choose somewhere public and ordinary until you know someone. Somewhere impressive also does the talking for you, which works against the disclosure ladder.",
@@ -338,6 +341,8 @@ export const PRIVATE_DATING: PrivateKit = {
   wordsIntro: "You wrote this at the end of your check. Keep it in mind as you read: each section below should make that worry smaller, and your protocol card should answer it directly.",
   sources: [
     "US Federal Trade Commission, consumer guidance on romance scams (consumer.ftc.gov).",
+    "Google, fraud and scams advisory, December 2026 (blog.google); Google Search Help, Results about you.",
+    "Report Fraud, the national reporting service for England, Wales and Northern Ireland (reportfraud.police.uk).",
     "Altman, I. and Taylor, D. A. (1973). Social Penetration: The Development of Interpersonal Relationships.",
     "Clark, M. S. and Mills, J. (1979). Interpersonal attraction in exchange and communal relationships. Journal of Personality and Social Psychology, 37(1), 12-24.",
     "California Privacy Protection Agency (CalPrivacy): the Delete Request and Opt-out Platform (DROP) under the Delete Act.",

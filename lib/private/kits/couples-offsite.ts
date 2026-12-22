@@ -178,7 +178,7 @@ export const COUPLES_OFFSITE: PrivateKit = {
       blocks: [
         {
           kind: "p",
-          text: "In Dew, Britt and Huston's 2012 study of more than 4,500 American couples, money disagreements predicted divorce more strongly than any other kind of disagreement they measured, and a sense that money was handled unfairly did its damage through those arguments. Sociologist Jan Pahl's research on money in marriage found that how a couple manages money (pooled, split, or run by one partner) shapes who feels powerful at home, often more than who earned it.",
+          text: "In Dew, Britt and Huston's 2012 study of more than 4,500 American couples, money disagreements predicted divorce more strongly than any other kind of disagreement they measured, and a sense that money was handled unfairly did its damage through those arguments. Research by sociologists Carolyn Vogler and Jan Pahl, who studied couples in Britain, links control over the money with power at home more generally. Even when couples pool what they have, they found, one of them usually controls the pool. Things were most equal where both controlled it together.",
         },
         {
           kind: "worksheet",
@@ -415,7 +415,7 @@ export const COUPLES_OFFSITE: PrivateKit = {
   notes: {
     c1: "Public answers matter more than they seem. Every awkward \"So what do you do now?\" at a dinner reminds the person whose role changed that they haven't replaced it yet. In the identity session, write a two-sentence answer they actually like, even a provisional one.",
     c2: "Restlessness and flatness after an exit are common, and they're signals, not flaws: structure and purpose went with the job. Give the identity session your full attention, and treat its 90-day plan as one of the main things you take home.",
-    c3: "When one person decides, or advisers decide and you both sign, the other partner slowly becomes a guest in the marriage's finances. Jan Pahl's research ties that pattern to feeling powerless at home. Make the decision-rights map your priority worksheet.",
+    c3: "When one person decides, or advisers decide and you both sign, the other partner slowly becomes a guest in the marriage's finances. Vogler and Pahl's research links control over the money with power at home more generally. Make the decision-rights map your priority worksheet.",
     c4: "If you don't know what your partner would write, or you know it would differ, every spending decision becomes a stand-in for a conversation you haven't had. Do the \"money is for\" exercise first, before the decision-rights map.",
     c5: "An imbalance in say that nobody names is the most corrosive kind, and jokes with an edge are how it usually leaks out. Use the money session's rule: neither of you uses \"I earned it\" in an argument. Then talk about why it would be tempting to.",
     c6: "A mismatch in rhythm (one of you busy, the other with empty hours, or two people on separate schedules in one house) is the pattern Moen's retirement research found most strained. The calendar session's ordinary week is where you fix it.",
@@ -470,7 +470,8 @@ export const COUPLES_OFFSITE: PrivateKit = {
     "The Gottman Institute: the weekly State of the Union meeting.",
     "Johnson, S. Hold Me Tight: Seven Conversations for a Lifetime of Love (2008): A.R.E., accessible, responsive, engaged.",
     "Perel, E. Mating in Captivity (2006): desire, distance and the domestic.",
-    "Pahl, J. Money and Marriage (1989): how couples manage money, and power at home.",
+    "Pahl, J. Money and Marriage (1989): how couples manage money.",
+    "Vogler, C. and Pahl, J. (1994). Money, power and inequality within marriage. The Sociological Review, 42(2), 263-288.",
     "Dew, J., Britt, S. and Huston, S. (2012). Examining the relationship between financial issues and divorce. Family Relations, 61(4), 615-628.",
     "Moen, P., Kim, J. E. and Hofmeister, H. (2001). Couples' work/retirement transitions, gender, and marital quality. Social Psychology Quarterly, 64(1), 55-71.",
     "Goldbart, S. and DiFuria, J. (Money, Meaning & Choices Institute): sudden wealth and identity.",

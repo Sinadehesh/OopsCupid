@@ -17,6 +17,8 @@ export interface PrivateEssay {
   /** The line above the button to the check. */
   cta: string;
   published: string;
+  /** Set when the text changes, with the date: shown on the page and to search engines. */
+  updated?: string;
   readMinutes: number;
   sections: { h: string; paras: string[] }[];
   faq: { q: string; a: string }[];
@@ -34,13 +36,14 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     check: "couples-alignment-check",
     cta: "Where are the two of you out of step? A private 3-minute check, with a free result.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 6,
     sections: [
       {
         h: "The part nobody prepares you for",
         paras: [
           "Selling a company is supposed to be the happy ending. The wire arrives, the congratulations come in, and for a few weeks it feels like one. Then something stranger starts. The founder wakes up with no board meeting, no team waiting and no reason to be anywhere. The partner who held the house together through the hard years finds the other person suddenly home all day, restless, and asking questions about things that were never theirs to run.",
-          "Founders often describe losing three things at once: the structure of their days, the sense of purpose the company gave them, and the identity that came with the title. Psychologists Stephen Goldbart and Joan DiFuria coined the phrase \"sudden wealth syndrome\" for the stress, guilt and isolation that can follow a large, sudden change in money. It isn't a medical diagnosis, but it names something real: money solves the problems it was meant to solve and brings a few new ones.",
+          "Founders often describe losing three things at once: the structure of their days, the sense of purpose the company gave them, and the identity that came with the title. Psychologist Stephen Goldbart and psychotherapist Joan DiFuria coined the phrase \"sudden wealth syndrome\" for the stress, guilt and isolation that can follow a large, sudden change in money. It isn't a medical diagnosis, but it names something real: money solves the problems it was meant to solve and brings a few new ones.",
           "Those new problems land on the marriage first, because that's where the change is lived every day.",
         ],
       },
@@ -55,7 +58,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
         h: "Money that used to be an abstraction",
         paras: [
           "Before the sale, the company's value was a number on paper. Afterwards it's real, and real money has to be decided about. In a study of more than 4,500 couples, Jeffrey Dew, Sonya Britt and Sandra Huston found that disagreements about money were a stronger predictor of divorce than disagreements about other topics.",
-          "It usually isn't the amount that causes trouble. It's who decides. British sociologist Jan Pahl showed in her research on money and marriage that the way couples organise money, and who has the final say, shapes the balance of power between them. After an exit, the person whose name was on the cap table often assumes the say by default. The other partner, who may have carried the family through the years that made the exit possible, can find themselves asking permission.",
+          "It usually isn't the amount that causes trouble. It's who decides. Research by sociologists Carolyn Vogler and Jan Pahl, who studied couples in Britain, links control over the money with power at home more generally. Even when couples pool what they have, they found, one of them usually controls the pool. After an exit, the person whose name was on the cap table often assumes the say by default. The other partner, who may have carried the family through the years that made the exit possible, can find themselves asking permission.",
         ],
       },
       {
@@ -81,7 +84,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     sources: [
       "Moen, P., Kim, J. E. and Hofmeister, H. (2001). Couples' work/retirement transitions, gender, and marital quality. Social Psychology Quarterly, 64(1), 55-71.",
       "Dew, J., Britt, S. and Huston, S. (2012). Examining the relationship between financial issues and divorce. Family Relations, 61(4), 615-628.",
-      "Pahl, J. (1989). Money and Marriage. Macmillan.",
+      "Vogler, C. and Pahl, J. (1994). Money, power and inequality within marriage. The Sociological Review, 42(2), 263-288.",
       "Goldbart, S. and DiFuria, J., on sudden wealth syndrome (Money, Meaning and Choices Institute).",
       "The Gottman Institute, the weekly State of the Union meeting.",
     ],
@@ -96,19 +99,20 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     check: "couples-alignment-check",
     cta: "Is money quietly deciding things between you? A private 3-minute check, with a free result.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 5,
     sections: [
       {
         h: "The research is uncomfortable",
         paras: [
-          "Economists Marianne Bertrand, Emir Kamenica and Jessica Pan looked at large samples of American couples and found that when a wife earns more than her husband, couples report lower satisfaction with their marriage and are more likely to divorce. The authors connect it to lingering expectations about who \"should\" earn more.",
+          "Economists Marianne Bertrand, Emir Kamenica and Jessica Pan looked at large samples of American couples and found that when a wife earns more than her husband, couples report lower satisfaction with their marriage and are more likely to divorce. The authors connect it to lingering expectations about who \"should\" earn more. There is some good news since: Christine Schwartz and Pilar Gonalons-Pons, using US data from 1968 to 2009, found the link with divorce among couples who married in the late 1960s and 1970s, but not among those who married in the 1990s.",
           "Whichever of you earns more, the lesson is the same: an income gap carries meanings that nobody chose. If you don't talk about them, they decide things for you.",
         ],
       },
       {
         h: "Money becomes power unless you decide otherwise",
         paras: [
-          "Jan Pahl's research on money and marriage showed that how couples organise money, and who has the final say, shapes power between them. When one partner earns far more, the default is that their preferences win, often without anyone noticing. Holidays get chosen around their calendar. Purchases get approved, or not. The partner who earns less starts explaining small spending and stops raising big wishes.",
+          "Research by sociologists Carolyn Vogler and Jan Pahl links control over a couple's money with power at home more generally. When one partner earns far more, the default is that their preferences win, often without anyone noticing. Holidays get chosen around their calendar. Purchases get approved, or not. The partner who earns less starts explaining small spending and stops raising big wishes.",
           "In a study of more than 4,500 couples, Jeffrey Dew and colleagues found that disagreements about money predicted divorce more strongly than disagreements about other topics. The gap itself isn't the danger. Silent rules about it are.",
         ],
       },
@@ -142,7 +146,8 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     ],
     sources: [
       "Bertrand, M., Kamenica, E. and Pan, J. (2015). Gender identity and relative income within households. The Quarterly Journal of Economics, 130(2), 571-614.",
-      "Pahl, J. (1989). Money and Marriage. Macmillan.",
+      "Schwartz, C. R. and Gonalons-Pons, P. (2016). Trends in relative earnings and marital dissolution: are wives who outearn their husbands still more likely to divorce? RSF: The Russell Sage Foundation Journal of the Social Sciences, 2(4).",
+      "Vogler, C. and Pahl, J. (1994). Money, power and inequality within marriage. The Sociological Review, 42(2), 263-288.",
       "Dew, J., Britt, S. and Huston, S. (2012). Examining the relationship between financial issues and divorce. Family Relations, 61(4), 615-628.",
     ],
   },
@@ -222,6 +227,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     check: "dating-privacy-check",
     cta: "How exposed is your dating profile? A private 3-minute check, with a free result.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 6,
     sections: [
       {
@@ -244,8 +250,9 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       {
         h: "Getting off people-search sites",
         paras: [
-          "California residents can now send a single deletion request to every registered data broker through the state's free Delete Request and Opt-out Platform (DROP), run by the California Privacy Protection Agency. It opened to consumers on 1 January 2026, and brokers have had to process its requests since 1 August 2026, checking for new ones every 45 days.",
+          "California residents can now send a single deletion request to every registered data broker through the state's free Delete Request and Opt-out Platform (DROP), run by the California Privacy Protection Agency. Brokers have had to act on its requests since 1 August 2026, checking for new ones at least every 45 days, and every 30 days from 1 January 2027.",
           "Elsewhere in the US, most people-search sites have their own opt-out page, and paid removal services will work through the main ones for you.",
+          "Anywhere, Google's free \"Results about you\" tool looks for search results that show your phone number, address or email, and lets you ask Google to take them out of search. The page itself stays up, so ask the site too.",
           "In the EU and the UK, data protection law gives you a right to ask organisations to erase your personal data in many situations: the right to erasure in Article 17 of the GDPR. Send the request to the site's privacy contact and keep a copy.",
         ],
       },
@@ -253,8 +260,9 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
         h: "Checking they're real",
         paras: [
           "Run two of their photos through a reverse image search. Ask for a short video call before meeting (\"I always do a quick call first, it saves us both a wasted evening\"). Meet somewhere public, on your terms, with your own way home.",
-          "The FTC's guidance on romance scams is blunt: never send money or gifts to someone you haven't met in person, and only scammers ask to be paid with gift cards, wire transfers or cryptocurrency. Be especially wary of a match who mentions an investment opportunity. Romance and investment scams often begin exactly like a promising conversation.",
-          "If you've already sent money, contact your bank straight away, then report it: in the US to the FTC at ReportFraud.ftc.gov and the FBI at ic3.gov, and elsewhere to your national fraud reporting service or the police.",
+          "Neither the photo search nor the call is proof on its own any more. A face made by AI won't show up in an image search, and in December 2026 Google warned that faces and voices can now be faked live on a short call. So add one check that doesn't come from them: a staff page, a professional register, a friend in common.",
+          "The FTC's guidance on romance scams is blunt: never send money or gifts to someone you haven't met in person, and only scammers insist on being paid with gift cards, cryptocurrency, a wire transfer or a payment app. Be especially wary of a match who mentions an investment opportunity. Romance and investment scams often begin exactly like a promising conversation.",
+          "If you've already sent money, contact your bank straight away, then report it: in the US to the FTC at ReportFraud.ftc.gov and the FBI at ic3.gov; in England, Wales and Northern Ireland to Report Fraud (reportfraud.police.uk, 0300 123 2040); in Scotland to the police on 101; and elsewhere to your national fraud reporting service or the police.",
         ],
       },
     ],
@@ -272,6 +280,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       "US Federal Trade Commission, consumer guidance on romance scams.",
       "California Privacy Protection Agency (CalPrivacy): the Delete Request and Opt-out Platform (DROP) under the Delete Act.",
       "General Data Protection Regulation (EU) 2016/679, Article 17: the right to erasure.",
+      "Google, fraud and scams advisory, December 2026 (blog.google); Google Search Help, Results about you.",
     ],
   },
   {
@@ -284,13 +293,14 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     check: "second-marriage-money-check",
     cta: "Are the two of you ready to talk to the lawyers? A private 3-minute check, with a free result.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 6,
     sections: [
       {
         h: "Why second marriages are different",
         paras: [
           "A first marriage usually starts with little to divide. A second one often starts with a home, savings, a pension, a business, and children from before who have their own expectations. The agreement is rarely about the two of you. It's about making sure that marrying each other doesn't accidentally disinherit anyone's children.",
-          "It's also worth knowing the backdrop. Sociologists Susan Brown and I-Fen Lin found that the divorce rate among Americans over 50 doubled between 1990 and 2010, and that it was about two and a half times higher for those in a remarriage than in a first marriage. Planning isn't pessimism. It's what lets everyone relax.",
+          "It's also worth knowing the backdrop. Sociologists Susan Brown and I-Fen Lin found that the divorce rate among Americans over 50 doubled between 1990 and 2010, and that it was about two and a half times higher for those in a remarriage than in a first marriage. It has levelled off since, except among people over 65, where it has kept rising. Planning isn't pessimism. It's what lets everyone relax.",
         ],
       },
       {
@@ -310,7 +320,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
         h: "What makes an agreement hold",
         paras: [
           "United States: more than half of the states have adopted the Uniform Premarital Agreement Act or its successor. Broadly, an agreement can be set aside if it wasn't signed voluntarily, or if it was unfair and one person didn't get fair disclosure of the other's finances. California adds at least seven calendar days between being given the final agreement and signing it, plus independent legal advice or a written waiver of it.",
-          "England and Wales: since Radmacher v Granatino (2010), courts give effect to an agreement freely entered into, with a full understanding of what it means, unless that would be unfair. Missing disclosure or legal advice weakens it.",
+          "England and Wales: since Radmacher v Granatino (2010), courts give effect to an agreement freely entered into, with a full understanding of what it means, unless that would be unfair. Missing disclosure or legal advice weakens it. In Standish v Standish (2025) the Supreme Court added that equal sharing applies to what the two of you build during the marriage, not to what one of you brought or inherited, unless over time you both treated it as shared. In summer 2026 the government consulted on making some agreements binding; that wasn't law when we last checked, in December 2026.",
           "Italy: there's no prenup law. Couples can choose separate property (separazione dei beni), and a Court of Cassation ruling in July 2025 (ordinance no. 20415) opened a path for some agreements about separation, though agreements that limit maintenance remain on weak ground.",
           "European Union: in the 18 countries that apply Regulation 2016/1103, couples can choose which country's law governs their property as a married couple. If your life spans more than one country, ask about this first.",
         ],
@@ -325,7 +335,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     faq: [
       {
         q: "How long before the wedding should we sign?",
-        a: "Well before. California requires at least seven days between receiving the final agreement and signing it, and an agreement signed in the last days anywhere invites the argument that someone was under pressure. Aim for months, not days.",
+        a: "Well before. California requires at least seven days between receiving the final agreement and signing it, and an agreement signed in the last days anywhere invites the argument that someone was under pressure. The 2026 government proposal for England and Wales would ask for at least 28 days before the wedding. Aim for months, not days.",
       },
       {
         q: "Can we share one lawyer to keep costs down?",
@@ -334,10 +344,12 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     ],
     sources: [
       "Uniform Premarital Agreement Act (1983); California Family Code section 1615.",
-      "Radmacher v Granatino [2010] UKSC 42 (UK Supreme Court).",
+      "Radmacher v Granatino [2010] UKSC 42 and Standish v Standish [2025] UKSC 26 (UK Supreme Court).",
+      "Ministry of Justice, A fairer end to relationships (consultation, 5 June to 14 August 2026).",
       "Corte di Cassazione, ordinance no. 20415 of 21 July 2025.",
       "Council Regulation (EU) 2016/1103 on matrimonial property regimes.",
       "Brown, S. L. and Lin, I-F. (2012). The gray divorce revolution. Journals of Gerontology: Series B, 67(6), 731-741.",
+      "Brown, S. L. and Lin, I-F. (2022). The graying of divorce: a half century of change. Journals of Gerontology: Series B, 77(9), 1710-1720.",
       "Gottman, J. M. and Silver, N. (1999). The Seven Principles for Making Marriage Work.",
     ],
   },
@@ -351,6 +363,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     check: "second-marriage-money-check",
     cta: "Is your plan for the children, the home and the paperwork ready? A private 3-minute check, with a free result.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 6,
     sections: [
       {
@@ -379,8 +392,9 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       {
         h: "The paperwork that quietly overrides you",
         paras: [
-          "In England and Wales, marriage cancels a will made before it, unless the will was written with that marriage in mind. Plenty of people remarry believing their old will still protects their children. It doesn't.",
+          "In England and Wales, marriage cancels a will made before it, unless the will was written with that marriage in mind. Plenty of people remarry believing their old will still protects their children. It doesn't. In May 2025 the Law Commission recommended ending that rule, but it was still the law when we last checked, in December 2026.",
           "In many places, pensions, retirement accounts and life insurance pass by beneficiary form, outside the will entirely. Forms filled in during a previous marriage can still name a former spouse. In the US, a new spouse's right to survivor benefits from many workplace retirement plans can only be waived by that spouse, after the wedding, on the plan's own form, so a prenup alone can't do it.",
+          "In the UK, there's a new reason to check pensions: most unused pension funds count towards inheritance tax for deaths on or after 6 April 2027. What passes to a husband, wife or civil partner stays exempt, but what you leave to your children counts.",
           "List every will, pension, policy and account, and when each was last updated. Then take the list to your lawyer.",
         ],
       },
@@ -403,7 +417,8 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     ],
     sources: [
       "Papernow, P. L. (2013). Surviving and Thriving in Stepfamily Relationships: What Works and What Doesn't. Routledge.",
-      "Wills Act 1837, section 18 (England and Wales).",
+      "Wills Act 1837, section 18 (England and Wales); Law Commission of England and Wales, Modernising Wills Law (May 2025).",
+      "HMRC: inheritance tax on unused pension funds and death benefits, from 6 April 2027 (gov.uk).",
       "Italian Civil Code, article 540.",
       "US Employee Retirement Income Security Act and Retirement Equity Act of 1984: spousal consent rules for survivor benefits.",
     ],
@@ -416,21 +431,22 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       "What to sort out before you tell your partner or meet a lawyer: your safety and privacy, the money picture, your records and the children, plus the red lines that can hurt you. Lawful steps only.",
     dek: "Your safety and privacy, the money picture, your records and the children, and the red lines that can hurt you. Lawful steps only.",
     check: "separation-readiness-check",
-    cta: "How ready are you, really? A private 3-minute check with a free result. Nothing is stored, and there's a quick exit button.",
+    cta: "How ready are you, really? A private 3-minute check with a free result. Your answers stay on your device, you can clear them, and there's a quick exit button.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 6,
     sections: [
       {
         h: "First, your safety",
         paras: [
           "If you're afraid of your partner, or they control where you go, what you spend or who you see, start with a domestic abuse advocate, not a checklist. Advocates help with safety plans, somewhere to stay and your legal options, confidentially and free of charge.",
-          "In the US, call the National Domestic Violence Hotline on 1-800-799-7233 or text START to 88788. In England, call the National Domestic Abuse Helpline on 0808 2000 247. In Italy, call 1522. In an emergency, call 911, 999 or 112.",
+          "In the US, call the National Domestic Violence Hotline on 1-800-799-7233 or text START to 88788. In England, call the National Domestic Abuse Helpline on 0808 2000 247; in Wales, Live Fear Free on 0808 80 10 800; in Scotland, 0800 027 1234; in Northern Ireland, 0808 802 1414. In Italy, call 1522. In an emergency, call 911, 999 or 112.",
         ],
       },
       {
         h: "The red lines",
         paras: [
-          "Some moves feel like protecting yourself and do the opposite. Don't move, hide or spend down shared money. Courts can treat it as wasting shared assets and order it back, and in some places automatic orders forbid it once a case is filed: in California, the divorce summons itself carries orders against transferring property or changing insurance beneficiaries without consent or a court order.",
+          "Some moves feel like protecting yourself and do the opposite. Don't move, hide or spend down shared money. Courts can treat it as wasting shared assets and order it back, and in some places automatic orders forbid it once a case is filed: in California, the divorce summons itself carries orders against transferring property or changing insurance beneficiaries without consent or a court order, and from 1 January 2027 against letting insurance lapse.",
           "Don't log in to your partner's email, phone, cloud or bank accounts, and don't put tracking apps on their devices. Depending on where you live, that can break the law and count against you. Check the law before you record a conversation: some places, California among them, require everyone's consent. And don't delete messages or files, which can look like hiding.",
         ],
       },
@@ -438,7 +454,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
         h: "The money picture",
         paras: [
           "The most useful thing you can bring to a first lawyer meeting is a list of what you both own and owe: homes, accounts, investments, the business, pensions, valuables and debts, with whose name each is in, roughly what it's worth and when it came. Write \"not sure\" wherever you are. Every gap becomes a question your lawyer can answer through formal disclosure.",
-          "How it's treated depends on where you live. Nine US states are community property states, where most of what was acquired during the marriage is usually split equally; the others divide it \"equitably\", which doesn't always mean equally. In England and Wales, courts look at needs first and use equal sharing as the yardstick for what was built during the marriage. In Italy, unless you chose separate property, most of what was acquired during the marriage is owned jointly.",
+          "How it's treated depends on where you live. Nine US states are community property states, where most of what was acquired during the marriage belongs to you both. Even there it isn't always half each: California divides it equally, while judges in Texas divide it in a way that's \"just and right\". The other states divide it \"equitably\", which doesn't always mean equally either. In England and Wales, courts look at needs first and use equal sharing as the yardstick for what was built during the marriage, not for what one of you brought or inherited (Standish v Standish, 2025). In Italy, unless you chose separate property, most of what was acquired during the marriage is owned jointly.",
         ],
       },
       {
@@ -451,7 +467,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       {
         h: "The children",
         paras: [
-          "In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off. Being asked to carry messages, or to report on the other home, were among the ways it happened. Decide now what you'll never do in front of the children, and plan how you'll tell them, together if it's safe.",
+          "In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off. They felt it more when their parents were hostile and didn't cooperate, and less when they stayed close to both. Decide now what you'll never do in front of the children, such as asking them to carry messages or report on the other home, and plan how you'll tell them, together if it's safe.",
           "When it's time to agree arrangements, ask about mediation. In a study that randomly assigned families in custody disputes to mediation or to court, Robert Emery and colleagues found that 12 years later the parent the children didn't live with had stayed more involved when the family had mediated, without more conflict between the parents.",
         ],
       },
@@ -459,7 +475,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
         h: "Choosing your own lawyer",
         paras: [
           "Don't use the lawyer your family or your business already uses: they may act for your partner or the business, and may be unable to act for you. A family law specialist, ideally one used to business assets, is worth more than a famous name. Bring your list, your copies and your questions, and ask how they charge before you start.",
-          "In England and Wales, you'll usually need to attend a mediation information meeting (a MIAM) before you can apply to court about children or money. Mediation, and collaborative law, where everyone agrees to settle without going to court, keep the temperature down and can cost far less than a court fight.",
+          "In England and Wales, you'll usually need to attend a mediation information meeting (a MIAM) before you can apply to court about children or money, unless an exemption applies, such as domestic abuse. Mediation, and collaborative law, where everyone agrees to settle without going to court, keep the temperature down and can cost far less than a court fight.",
         ],
       },
     ],
@@ -480,9 +496,9 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     sources: [
       "Buchanan, C. M., Maccoby, E. E. and Dornbusch, S. M. (1991). Caught between parents: Adolescents' experience in divorced homes. Child Development, 62(5), 1008-1029.",
       "Emery, R. E., Laumann-Billings, L., Waldron, M. C., Sbarra, D. A. and Dillon, P. (2001). Child custody mediation and litigation: Custody, contact, and coparenting 12 years after initial dispute resolution. Journal of Consulting and Clinical Psychology, 69(2), 323-332.",
-      "California Family Code section 2040 (standard restraining orders on the summons).",
+      "California Family Code section 2040, as amended by AB 1297 from 1 January 2027 (automatic orders on the summons); Texas Family Code section 7.001.",
       "California Penal Code section 632 (recording confidential conversations).",
-      "White v White [2000] UKHL 54 (England and Wales).",
+      "White v White [2000] UKHL 54 and Standish v Standish [2025] UKSC 26 (England and Wales).",
       "Children and Families Act 2014, section 10 (the MIAM).",
       "Italian Civil Code, article 159 (comunione legale).",
       "National Domestic Violence Hotline (thehotline.org); Refuge, National Domestic Abuse Helpline; 1522 (Italy).",
@@ -496,14 +512,15 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       "The conversation that shapes everything after it: when and where to say it, the first sentence, what to say when they ask why or start to argue, and when not to do it face to face. Scripts included.",
     dek: "When and where to say it, the first sentence, and what to say when they ask why or start to argue. Safety first.",
     check: "separation-readiness-check",
-    cta: "Ready for the conversation, and for everything after it? A private 3-minute check with a free result. Nothing is stored.",
+    cta: "Ready for the conversation, and for everything after it? A private 3-minute check with a free result. Your answers stay on your device, and you can clear them.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 5,
     sections: [
       {
         h: "If you're afraid of them, start somewhere else",
         paras: [
-          "Everything below assumes you're safe. If your partner frightens you, controls you or has threatened you, telling them can be the most dangerous moment. Talk to an advocate first, have somewhere to go, and don't tell them alone at home. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247; in Italy call 1522.",
+          "Everything below assumes you're safe. If your partner frightens you, controls you or has threatened you, telling them can be the most dangerous moment. Talk to an advocate first, have somewhere to go, and don't tell them alone at home. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247, in Wales 0808 80 10 800, in Scotland 0800 027 1234 and in Northern Ireland 0808 802 1414; in Italy call 1522.",
           "If it isn't safe to tell them in person, you don't have to. An advocate or a lawyer can help you plan how they find out.",
         ],
       },
@@ -533,7 +550,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
         h: "Before the children hear it",
         paras: [
           "Agree with your partner what you'll tell the children, and tell them together if you can: short, honest, and clear that it isn't their fault. Say what will stay the same, and what happens next week.",
-          "Then keep them out of the middle. In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off, and carrying messages was one of the ways it happened.",
+          "Then keep them out of the middle. In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off, and felt it more when their parents were hostile and didn't cooperate. So no messages carried by the children, and no questions about the other home.",
         ],
       },
     ],
@@ -565,8 +582,9 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       "Fifty-fifty stops being fair when incomes are far apart. Three fair ways to split shared costs, worked through with real numbers, and how to stop the partner who pays more from having more say.",
     dek: "Fifty-fifty stops being fair when incomes are far apart. Three fair ways, worked through with real numbers.",
     check: "wealth-gap-check",
-    cta: "Is the money gap shaping your relationship? A private 3-minute check with a free result. Nothing is stored.",
+    cta: "Is the money gap shaping your relationship? A private 3-minute check with a free result. Your answers stay on your device.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 5,
     sections: [
       {
@@ -580,8 +598,8 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
         h: "Three fair ways to split",
         paras: [
           "In proportion to income. Each of you pays the same percentage of what you earn. In the example, the higher earner pays $4,800 a month and the other pays $1,200: about 19% of each income. It's simple to explain, and it adjusts when incomes change.",
-          "A base you can both afford, plus upgrades. Shared costs are set at a level the partner with less could manage on their share. Anything above it (the bigger flat, the nicer holiday) is paid by whoever wants it, as a gift with no strings.",
-          "One pot. All income goes into joint accounts, and each of you gets the same personal allowance to spend freely. It suits couples who already see all the money as shared, and it only works if both of you do.",
+          "A base you can both afford, plus upgrades. Shared costs are set at a level the partner with less could manage on their share. Anything above it (the bigger flat, the nicer holiday) is paid by whoever wants it, as a gift with no strings. In the example, set the base at $3,000 a month and pay half each, $1,500. The higher earner adds the other $3,000 as upgrades. The partner earning less now pays 24% of their income instead of 48%, and the higher earner pays 18%.",
+          "One pot. All income goes into joint accounts, and each of you gets the same personal allowance to spend freely. In the example, $375,000 a year comes in before tax and $72,000 goes on the life they share. Each has, say, $2,000 a month that nobody asks about, and what's left after tax is savings they both own. It suits couples who already see all the money as shared, and it only works if both of you do.",
         ],
       },
       {
@@ -594,7 +612,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       {
         h: "Don't let paying become deciding",
         paras: [
-          "Sociologist Jan Pahl studied how couples organise their money and found that the way it's managed, not only who earns it, was linked to who had the say in major decisions. When one partner pays for most things, their preferences tend to win, often without either of them noticing.",
+          "Research by sociologists Carolyn Vogler and Jan Pahl, who studied couples in Britain, links control over the money with power at home more generally. Even when couples pool what they have, they found, one of them usually controls the pool. When one partner pays for most things, their preferences tend to win, often without either of them noticing.",
           "Agree which decisions are joint (the home, where you live, big purchases, schools), whoever pays, and keep \"my money\" out of arguments. Using data on more than 4,500 US couples, Jeffrey Dew, Sonya Britt and Sandra Huston found that disagreements about money predicted divorce more strongly than other common disagreements. The method matters less than whether you both feel it's fair.",
         ],
       },
@@ -614,7 +632,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       },
     ],
     sources: [
-      "Pahl, J. (1989). Money and Marriage. Macmillan.",
+      "Vogler, C. and Pahl, J. (1994). Money, power and inequality within marriage. The Sociological Review, 42(2), 263-288.",
       "Dew, J., Britt, S. and Huston, S. (2012). Examining the relationship between financial issues and divorce. Family Relations, 61(4), 615-628.",
     ],
   },
@@ -626,8 +644,9 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       "When you have more than the people around you, the requests keep coming. One rule for every request, words for saying no and yes, how to handle loans and tax, and how to keep it off your relationship.",
     dek: "One rule for every request, words for saying no and yes, how to handle loans, and how to keep it off your relationship.",
     check: "wealth-gap-check",
-    cta: "Are requests from family landing on your relationship? A private 3-minute check with a free result. Nothing is stored.",
+    cta: "Are requests from family landing on your relationship? A private 3-minute check with a free result. Your answers stay on your device.",
     published: "2026-12-19",
+    updated: "2026-12-22",
     readMinutes: 5,
     sections: [
       {
@@ -661,7 +680,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
       {
         h: "Large loans and gifts: the tax side",
         paras: [
-          "In the US, a loan of more than $10,000 to a relative or friend that charges no interest, or less than the IRS's minimum rate (the applicable federal rate), can be taxed as though you'd charged it. In the UK, a gift is usually free of inheritance tax if the giver lives for seven years after making it. In Italy, a gift that isn't of modest value generally needs a notary's deed. Ask an accountant before a large one.",
+          "In the US, a loan of more than $10,000 to a relative or friend that charges no interest, or less than the IRS's minimum rate (the applicable federal rate), can be taxed as though you'd charged it. A gift to one person above the yearly exclusion ($19,000 in 2026, $20,000 in 2027) needs a gift tax return, even though tax is rarely due. In the UK, a gift is usually free of inheritance tax if the giver lives for seven years after making it. In Italy, a gift that isn't of modest value generally needs a notary's deed. Ask an accountant before a large one.",
         ],
       },
     ],
@@ -681,7 +700,7 @@ export const PRIVATE_ESSAYS: PrivateEssay[] = [
     ],
     sources: [
       "Clark, M. S. and Mills, J. (1979). Interpersonal attraction in exchange and communal relationships. Journal of Personality and Social Psychology, 37(1), 12-24.",
-      "US Internal Revenue Code, section 7872 (below-market loans).",
+      "US Internal Revenue Code, section 7872 (below-market loans); IRS yearly gift tax exclusions for 2026 and 2027.",
       "HMRC: inheritance tax on gifts and the seven-year rule (gov.uk).",
       "Italian Civil Code, articles 782 and 783 (gifts).",
     ],

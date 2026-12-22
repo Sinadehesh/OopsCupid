@@ -235,6 +235,18 @@ export function privateReturnOk(kit: PrivateKitSlug, returnTo: string): boolean 
   return path === kitPath(kit);
 }
 
+/**
+ * When the laws, helplines and sources in the kits were last checked. Shown to
+ * visitors, so move it only after re-checking every claim (the list is in
+ * docs/growth/PRIVATE-LINE.md). tests/funnel/private.test.ts warns after six months.
+ */
+export const PRIVATE_CHECKED = "2026-12-22";
+export const CHECKED_LINE = `Laws, helplines and sources last checked in ${new Date(PRIVATE_CHECKED).toLocaleDateString("en-GB", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+})}.`;
+
 export const CLICK_TRIGGER = "One payment · Instant access · 7-day money-back guarantee";
 export const PRIVACY_LINE = "Your answers never leave this browser. No name, no email, no account.";
 /** By the price: Stripe takes an email for the receipt, so "no email" would not be true there. */

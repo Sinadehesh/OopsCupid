@@ -591,3 +591,41 @@ for the helpline links (they would leave the check open behind them);
 (no evidence); how many years after separation Buchanan's teenagers were
 interviewed (not confirmed, so left out); a yearly romance-scam loss figure
 in the dating check's tip (not checked against the FTC's report).
+
+### Dec 22, 2026: Private line corrections (kits, checks, essays, hub)
+
+What was audited: every fact, law, helpline, sum and privacy promise in the
+five $249 kits, their checks and the ten essays, after the owner asked that
+the expensive products are "all correct and up to date".
+
+**The gate was broken this time, and this is the record of it.** The first
+round of edits to the kits, checks and essays was made *before* the audit was
+written. Nothing had been committed. Work stopped, the audit was written, two
+lines from that first round failed it, and they were changed. Next time the
+audit comes first, for fact fixes too.
+
+Evidence: 19 days of our own counter show no visits at all to `/private`, so
+there is no behaviour to test. These are accuracy fixes, not conversion bets.
+
+| Expert | Verdict | Why |
+|---|---|---|
+| Levesque | PASS | Questions, order, scores, bands and the place of the offer are unchanged, so the Micro-Commitment Bridge stands. The hub's description and first FAQ now name all five buckets, not three. |
+| Wolf | VETO, then PASS | "Nothing stored" was false: answers are kept on the visitor's device. For someone thinking about leaving, being found out is the fear, so a false all-clear is the worst line on the site. Now "Your answers stay on your device, and you can clear them". At $249, "is this out of date?" is the doubt; the "last checked" line answers it beside the offer. |
+| Wiebe | VETO, then PASS | "None of these is proof" didn't say of what; now "Neither the photo search nor the call is proof on its own any more." Scripts showed doubled quotation marks; removed. The promise "with worked numbers" is now kept for all three ways to split costs, not one. |
+| Laja | VETO, then PASS | A page can't say "sources last checked" until every source has been; every one now has (list in PRIVATE-LINE.md). The money-and-power finding now says what the study says, not more. No A/B test at this traffic. |
+| Fogg | PASS, with a condition | Each new line must make a step easier to do. A line that only shows off knowledge gets cut. |
+
+**Self-check after the diff (Dec 22):** every changed line read against the five.
+
+| Expert | Verdict | What the diff does |
+|---|---|---|
+| Levesque | PASS | No question, option order, score or band changed; the notes still point at the same options. |
+| Wolf | PASS | Six helplines where there were three (Wales, Scotland and Northern Ireland had none). "Nothing stored" is gone from all eight places, and a test keeps it out. |
+| Wiebe | PASS after one more fix | "That amount is usually capped" didn't say which amount; now "the interest you're treated as charging". |
+| Laja | PASS | Newer findings are given beside the old ones (Schwartz and Gonalons-Pons 2016; Brown and Lin 2022), and changes that aren't law yet are called that. |
+| Fogg | PASS | New lines are things to do or to avoid: the second-source check, Safety Check on an iPhone, how long a divorce takes at the least, how many months of statements to gather. |
+
+Stripped, or never added: independent advice as a condition for a binding
+prenup (one summary only); the name of the bill behind the 30-day DROP rule
+(not confirmed); Gottman's success rates (his own figures differ); which states
+recognise common law marriage (sources differ).

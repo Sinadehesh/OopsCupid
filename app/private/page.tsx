@@ -9,7 +9,7 @@ import { priceOf } from "@/lib/pricing";
 const url = "https://www.oopscupid.com/private";
 const title = "OopsCupid Private: free checks for the relationship questions money makes harder";
 const description =
-  "Free, private 3-minute checks for after an exit, dating with money and marrying again. A free result with something to try tonight, and a kit built from your answers if you want the whole plan.";
+  "Free, private 3-minute checks: after an exit, dating with money, marrying again, getting ready to separate, or having far more money than your partner. Your answers stay on your device.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Who is OopsCupid Private for?",
-    a: "People whose relationship decisions come with more at stake: after selling a company or a big career change, dating when you have money, or marrying again with children, a home or a business to think about.",
+    a: "People whose relationship decisions come with more at stake: after selling a company or a big career change, dating when you have money, marrying again with children, a home or a business to think about, getting ready to separate, or having far more money than your partner or your family.",
   },
   {
     q: "What does it cost?",

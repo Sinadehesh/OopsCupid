@@ -270,7 +270,7 @@ export const DATING_CHECK: PrivateTest = {
   dek: "A private 3-minute check for people dating with something to protect: what a match can find, how well you check they're real, and how fast your money enters the story.",
   metaTitle: "Dating Exposure Check: privacy and safety when you date with money",
   metaDescription:
-    "A free, private 3-minute check for founders, executives and anyone dating with wealth: what a match can find about you, how well you verify them, and how fast you share. Research-informed, nothing stored.",
+    "A free, private 3-minute check for founders, executives and anyone dating with wealth: what a match can find about you, how well you verify them, and how fast you share. Your answers stay on your device.",
   questions: [
     {
       id: "d0",
@@ -439,7 +439,7 @@ export const DATING_CHECK: PrivateTest = {
     {
       id: "verify",
       name: "Checking they're real",
-      tip: "The US Federal Trade Commission's advice is blunt: never send money or gifts to someone you haven't met in person, and only scammers ask for gift cards, wire transfers or cryptocurrency. A five-minute video call before a first meeting filters out most fake profiles, and anyone real who keeps refusing one is telling you something too.",
+      tip: "The US Federal Trade Commission's advice is blunt: never send money or gifts to someone you haven't met in person, and only scammers insist on gift cards, cryptocurrency, wire transfers or a payment app. A five-minute video call before a first meeting is still worth asking for, and someone who keeps refusing one is telling you something. It isn't proof, though: faces and voices can now be faked live. So check one thing about them that doesn't come from them, such as a staff page or a friend in common.",
     },
     {
       id: "pace",
@@ -526,7 +526,7 @@ export const SECOND_MARRIAGE_CHECK: PrivateTest = {
   dek: "A private 3-minute check for couples remarrying with children, a home, a business or an inheritance to think about. Five areas, a free result, and what to sort out first.",
   metaTitle: "Second Marriage Readiness Check: money, children and the prenup talk",
   metaDescription:
-    "A free, private 3-minute check for couples marrying again: the full financial picture, the children and inheritance, the home, the paperwork and the prenup conversation. Research-informed, nothing stored.",
+    "A free, private 3-minute check for couples marrying again: the full financial picture, the children and inheritance, the home, the paperwork and the prenup conversation. Your answers stay on your device.",
   questions: [
     {
       id: "m0",
@@ -784,7 +784,7 @@ export const SEPARATION_CHECK: PrivateTest = {
   dek: "A private 3-minute check for anyone with a home, a business, investments or children at stake: how ready you are on safety, money, records, the children and the conversation, before anyone else knows.",
   metaTitle: "Separation Readiness Check: preparing for divorce, privately",
   metaDescription:
-    "A free, private 3-minute check before you tell your partner or see a lawyer: safety, your money picture, your records, the children and the conversation. Nothing stored, no sign-up.",
+    "A free, private 3-minute check before you tell your partner or see a lawyer: safety, your money picture, your records, the children and the conversation. Your answers stay on your device, and you can clear them. No sign-up.",
   questions: [
     {
       id: "s0",
@@ -974,7 +974,7 @@ export const SEPARATION_CHECK: PrivateTest = {
     {
       id: "children",
       name: "Children and home",
-      tip: "In a well-known study of 522 teenagers whose parents had separated, those who felt caught in the middle did worse, and being asked to carry messages or report on the other home were among the ways it happened (Buchanan, Maccoby and Dornbusch, 1991). Before anything else, write down what you'll never do in front of them, and keep to it from the first conversation on.",
+      tip: "In a well-known study of 522 teenagers whose parents had separated, those who felt caught in the middle did worse, and they felt it more when their parents were hostile and didn't cooperate (Buchanan, Maccoby and Dornbusch, 1991). Before anything else, write down what you'll never do in front of them, such as asking them to carry messages, and keep to it from the first conversation on.",
     },
     {
       id: "plan",
@@ -1032,7 +1032,7 @@ export const SEPARATION_CHECK: PrivateTest = {
     },
     {
       q: "What if I'm afraid of my partner?",
-      a: "Then speak to a domestic abuse advocate before you do anything else. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247; in Italy call 1522. In an emergency call 911, 999 or 112.",
+      a: "Then speak to a domestic abuse advocate before you do anything else. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247, in Wales 0808 80 10 800, in Scotland 0800 027 1234 and in Northern Ireland 0808 802 1414; in Italy call 1522. In an emergency call 911, 999 or 112.",
     },
     PRIVACY_FAQ,
   ],
@@ -1055,7 +1055,10 @@ export const SEPARATION_CHECK: PrivateTest = {
     lines: [
       { label: "US", detail: "National Domestic Violence Hotline: 1-800-799-7233, or text START to 88788", href: "https://www.thehotline.org" },
       { label: "England", detail: "National Domestic Abuse Helpline: 0808 2000 247, free, 24 hours", href: "https://www.nationaldahelpline.org.uk" },
-      { label: "Italy", detail: "1522: free, 24 hours, in English too", href: "https://www.1522.eu" },
+      { label: "Wales", detail: "Live Fear Free: 0808 80 10 800, free, 24 hours", href: "https://www.gov.wales/live-fear-free" },
+      { label: "Scotland", detail: "Domestic Abuse and Forced Marriage Helpline: 0800 027 1234, free, 24 hours", href: "https://www.sdafmh.org.uk" },
+      { label: "Northern Ireland", detail: "Domestic and Sexual Abuse Helpline: 0808 802 1414, free, 24 hours", href: "https://dsahelpline.org" },
+      { label: "Italy", detail: "1522: free, 24 hours, with English on weekdays from 8:00 to 20:00", href: "https://www.1522.eu" },
     ],
     offerNote:
       "If you're afraid of your partner, speak to an advocate first. The playbook can help you get organised after that, but it isn't a safety plan.",
@@ -1071,7 +1074,7 @@ export const WEALTH_GAP_CHECK: PrivateTest = {
   dek: "A private 3-minute check for whoever earns, owns or inherited far more: how you split the costs, who decides, what family asks of you, and what the gap is doing to you both.",
   metaTitle: "Wealth Gap Check: when you earn far more than your partner",
   metaDescription:
-    "A free, private 3-minute check for the partner with more money: how you split costs, who decides, family requests for money, and what the gap is doing to you both. Nothing stored.",
+    "A free, private 3-minute check for the partner with more money: how you split costs, who decides, family requests for money, and what the gap is doing to you both. Your answers stay on your device.",
   questions: [
     {
       id: "w0",
@@ -1251,7 +1254,7 @@ export const WEALTH_GAP_CHECK: PrivateTest = {
     {
       id: "say",
       name: "Who decides",
-      tip: "Sociologist Jan Pahl's research on how couples manage money found that the way money is controlled shapes who has power at home, whoever earns it. Watch for the quiet signs: one of you asking permission, decisions announced rather than made, \"my money\" in an argument. The simplest fix is money your partner can spend without asking.",
+      tip: "Research by sociologists Carolyn Vogler and Jan Pahl links control over the money with power at home more generally. Even when couples pool what they have, they found, one of them usually controls the pool. Watch for the quiet signs: one of you asking permission, decisions announced rather than made, \"my money\" in an argument. The simplest fix is money your partner can spend without asking.",
     },
     {
       id: "family",
@@ -1266,7 +1269,7 @@ export const WEALTH_GAP_CHECK: PrivateTest = {
     {
       id: "feelings",
       name: "What it's doing to you both",
-      tip: "In a study of US couples, economists Marianne Bertrand, Emir Kamenica and Jessica Pan found that where a wife out-earns her husband, couples report less satisfaction with their marriage and are more likely to divorce. The gap itself isn't the problem so much as what you both make it mean. Ask your partner one question this week: \"What does the money difference feel like from your side?\"",
+      tip: "In a study of US couples, economists Marianne Bertrand, Emir Kamenica and Jessica Pan found that where a wife out-earns her husband, couples report less satisfaction with their marriage and are more likely to divorce. Later research found that link with divorce in couples who married in the late 1960s and 1970s, but not in those who married in the 1990s. The gap itself isn't the problem so much as what you both make it mean. Ask your partner one question this week: \"What does the money difference feel like from your side?\"",
     },
   ],
   bands: [
@@ -1321,7 +1324,8 @@ export const WEALTH_GAP_CHECK: PrivateTest = {
   ],
   drawsOn: [
     "Bertrand, Kamenica and Pan (2015), \"Gender identity and relative income within households\", Quarterly Journal of Economics.",
-    "Jan Pahl (1989), Money and Marriage.",
+    "Schwartz and Gonalons-Pons (2016), \"Trends in relative earnings and marital dissolution\", RSF: The Russell Sage Foundation Journal of the Social Sciences.",
+    "Vogler and Pahl (1994), \"Money, power and inequality within marriage\", The Sociological Review.",
     "Clark and Mills (1979), \"Interpersonal attraction in exchange and communal relationships\", Journal of Personality and Social Psychology.",
     "Dew, Britt and Huston (2012), \"Examining the relationship between financial issues and divorce\", Family Relations.",
   ],

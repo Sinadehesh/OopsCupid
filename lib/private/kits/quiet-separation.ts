@@ -24,13 +24,13 @@ export const QUIET_SEPARATION: PrivateKit = {
         {
           kind: "note",
           tone: "safety",
-          text: "If you're afraid of your partner, or they control where you go, what you spend or who you see, talk to a domestic abuse advocate before you tell them anything or gather anything. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247; in Italy call 1522. In an emergency call 911, 999 or 112. An advocate's safety plan comes before everything in this playbook.",
+          text: "If you're afraid of your partner, or they control where you go, what you spend or who you see, talk to a domestic abuse advocate before you tell them anything or gather anything. In the US call 1-800-799-7233 or text START to 88788; in England call 0808 2000 247, in Wales 0808 80 10 800, in Scotland 0800 027 1234 and in Northern Ireland 0808 802 1414; in Italy call 1522. In an emergency call 911, 999 or 112. An advocate's safety plan comes before everything in this playbook.",
         },
         {
           kind: "list",
           title: "The red lines, until a lawyer tells you otherwise",
           items: [
-            "Don't move, hide, spend down or give away shared money or property. Courts can treat it as wasting shared assets and order it back, and in some places automatic orders forbid it once a case is filed. In California, for example, the divorce summons itself carries orders that stop either spouse transferring or hiding property (beyond everyday spending and the usual course of business) or changing insurance beneficiaries without the other's written consent or a court order.",
+            "Don't move, hide, spend down or give away shared money or property. Courts can treat it as wasting shared assets and order it back, and in some places automatic orders forbid it once a case is filed. In California, for example, the divorce summons itself carries orders that stop either spouse transferring or hiding property (beyond everyday spending and the usual course of business) or changing insurance beneficiaries without the other's written consent or a court order. From 1 January 2027 they also forbid letting insurance lapse.",
             "Don't log in to your partner's email, phone, cloud or bank accounts, open their post, or put tracking apps on their devices. Depending on where you live, that can break the law, and it can count against you.",
             "Don't record calls or conversations without checking the law where you live. Some places, California among them, require everyone's consent.",
             "Don't take on new debts, cancel insurance or change beneficiaries without advice.",
@@ -68,7 +68,7 @@ export const QUIET_SEPARATION: PrivateKit = {
           items: [
             "Use a device only you use for anything to do with this. A work laptop isn't private either: your employer may be able to see what's on it.",
             "Open a new email address that only you can open, and use it for lawyers, advocates and this playbook. Don't save its password on a shared device.",
-            "Check where your phone shares your location: Find My on an iPhone, location sharing in Google Maps, family-plan apps, car apps and smart-home apps.",
+            "Check where your phone shares your location: Find My on an iPhone, location sharing in Google Maps, family-plan apps, car apps and smart-home apps. On an iPhone with iOS 16 or later, Safety Check (in Settings, under Privacy & Security) lists the people and apps that can see your location and information. Read the safety note below before you switch anything off.",
             "Check which devices are signed in to your own email and cloud accounts (their security settings list them).",
             "Look for shared cloud accounts and backups: photos, messages and notes can sync to a computer or tablet your partner uses.",
             "Search in a private browsing window, and close it when you're done.",
@@ -143,10 +143,10 @@ export const QUIET_SEPARATION: PrivateKit = {
           kind: "list",
           title: "How it's usually treated, broadly",
           items: [
-            "US: nine states treat most property acquired during the marriage as community property, usually divided equally (Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington and Wisconsin). The rest divide marital property \"equitably\", which doesn't always mean equally. Property owned before the marriage, or inherited, is often treated as separate, but mixing it with shared money can change that.",
-            "England and Wales: courts look first at what each of you and any children need, and at sharing what was built during the marriage, with equal sharing as the yardstick (White v White, 2000). Wealth from before the marriage, or inherited, can be treated differently, especially when it's been kept apart.",
+            "US: nine states treat most property acquired during the marriage as community property, belonging to you both (Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington and Wisconsin). That doesn't always mean half each. California divides it equally, but judges in Texas divide it in a way that's \"just and right\", and in Washington \"just and equitable\", which can be uneven. The other states divide marital property \"equitably\", which doesn't always mean equally either. Property owned before the marriage, or inherited, is often treated as separate, but mixing it with shared money can change that.",
+            "England and Wales: courts look first at what each of you and any children need, and at sharing what was built during the marriage, with equal sharing as the yardstick (White v White, 2000). In Standish v Standish (2025) the Supreme Court confirmed that sharing doesn't reach what one of you brought or inherited, unless over time you both treated it as shared. It can still be used to meet needs.",
             "Italy: unless you chose separazione dei beni, the default is comunione legale, where most of what was acquired during the marriage is owned jointly. After a divorce, the allowance one spouse may pay the other also recognises what each contributed to family life (Corte di Cassazione, Sezioni Unite, ruling 18287 of 2018).",
-            "If you're not married: the rules above are for married couples and civil partners. Unmarried partners usually keep what's in their own name, and the home and shared savings turn on whose name they're in and what you agreed, so written agreements and proof of what each of you paid matter more. There's no \"common law marriage\" in England and Wales, and only a few US states recognise it. Arrangements for children apply whether or not you married.",
+            "If you're not married: the rules above are for married couples and civil partners. Unmarried partners usually keep what's in their own name, and the home and shared savings turn on whose name they're in and what you agreed, so written agreements and proof of what each of you paid matter more. There's no \"common law marriage\" in England and Wales, and only a few US states recognise it. In 2026 the government consulted on giving unmarried couples in England and Wales some rights after three years together, or a child, but that wasn't law when we last checked. Arrangements for children apply whether or not you married.",
             "Everywhere: in a divorce, both of you will normally have to disclose everything you own and owe. Hiding assets backfires, and so does guessing.",
           ],
         },
@@ -201,7 +201,7 @@ export const QUIET_SEPARATION: PrivateKit = {
           title: "What to gather, if you're entitled to see it",
           items: [
             "Tax returns for the last three to five years, including joint returns you signed.",
-            "Twelve months of statements for your own and joint bank, savings, card and investment accounts.",
+            "At least twelve months of statements for your own and joint bank, savings, card and investment accounts. In Italy, go back three years.",
             "Pension and retirement statements in your name, and for joint accounts.",
             "The mortgage, deeds or lease, and any other loans.",
             "Insurance policies: life, home, health and car.",
@@ -234,7 +234,7 @@ export const QUIET_SEPARATION: PrivateKit = {
         {
           kind: "note",
           tone: "legal",
-          text: "If your partner controls the paperwork, don't take matters into your own hands. In a divorce, both of you will normally have to disclose your finances in full: in England and Wales on a court form called Form E, and in the US through mandatory disclosure or discovery. Your lawyer can ask for what you can't see.",
+          text: "If your partner controls the paperwork, don't take matters into your own hands. In a divorce, both of you will normally have to disclose your finances in full: in England and Wales on a court form called Form E, with twelve months of statements for every account; in the US through mandatory disclosure or discovery; and in Italy with three years of tax returns and bank statements. Your lawyer can ask for what you can't see.",
         },
         {
           kind: "check",
@@ -268,7 +268,7 @@ export const QUIET_SEPARATION: PrivateKit = {
       blocks: [
         {
           kind: "p",
-          text: "In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off. Being asked to carry messages, or to report on the other home, were among the ways it happened.",
+          text: "In a study of 522 teenagers whose parents had separated, Christy Buchanan, Eleanor Maccoby and Sanford Dornbusch found that those who felt caught between their parents were worse off. They felt it more when their parents were hostile and didn't cooperate, and less when they stayed close to both.",
         },
         {
           kind: "list",
@@ -358,27 +358,27 @@ export const QUIET_SEPARATION: PrivateKit = {
           items: [
             {
               moment: "The first sentence",
-              say: "\"I need to tell you something difficult. I've thought about it for a long time, and I've decided I want to separate.\"",
-              ifPushed: "\"I'm not asking you to agree with it tonight. I wanted you to hear it from me, calmly.\"",
+              say: "I need to tell you something difficult. I've thought about it for a long time, and I've decided I want to separate.",
+              ifPushed: "I'm not asking you to agree with it tonight. I wanted you to hear it from me, calmly.",
             },
             {
               moment: "If they ask why",
-              say: "\"I've been unhappy for a long time, and I don't think that's going to change. I don't want to go through every reason tonight.\"",
-              ifPushed: "\"We can talk about it more, with help if you want. Tonight I just wanted to be honest.\"",
+              say: "I've been unhappy for a long time, and I don't think that's going to change. I don't want to go through every reason tonight.",
+              ifPushed: "We can talk about it more, with help if you want. Tonight I just wanted to be honest.",
             },
             {
               moment: "If they say you can fix it",
-              say: "\"I know this is a shock. I've thought about it very carefully, and I'm sure.\"",
-              ifPushed: "\"If you'd like us to see a counsellor to help us do this well, I'm open to that.\"",
+              say: "I know this is a shock. I've thought about it very carefully, and I'm sure.",
+              ifPushed: "If you'd like us to see a counsellor to help us do this well, I'm open to that.",
             },
             {
               moment: "If they ask about money or the house",
-              say: "\"I want us both to be treated fairly. I'm not going to decide anything tonight. We'll each get advice.\"",
+              say: "I want us both to be treated fairly. I'm not going to decide anything tonight. We'll each get advice.",
             },
             {
-              moment: "If it turns into an argument",
-              say: "\"I don't want to fight. I'm going to stop here, and we can talk again when we're both calmer.\"",
-              ifPushed: "Leave the room, and go to the place you planned.",
+              moment: "If it turns into an argument (say this, then go to the place you planned)",
+              say: "I don't want to fight. I'm going to stop here, and we can talk again when we're both calmer.",
+              ifPushed: "I'm going now. We can talk tomorrow.",
             },
           ],
         },
@@ -386,9 +386,20 @@ export const QUIET_SEPARATION: PrivateKit = {
           kind: "list",
           title: "Ways to separate that keep the temperature down",
           items: [
-            "Mediation: a neutral mediator helps you both reach an agreement, and each of you can still take your own legal advice. In England and Wales you'll usually need to attend a mediation information meeting (a MIAM) before applying to court about children or money.",
+            "Mediation: a neutral mediator helps you both reach an agreement, and each of you can still take your own legal advice. In England and Wales you'll usually need to attend a mediation information meeting (a MIAM) before applying to court about children or money, unless an exemption applies, such as domestic abuse or real urgency. Until March 2027 a government voucher can pay up to £500 towards mediation about children.",
             "Collaborative law: each of you has a lawyer, and everyone agrees to settle without going to court.",
             "Negotiation through lawyers, with court as the last resort.",
+          ],
+        },
+        {
+          kind: "list",
+          title: "How long the divorce itself takes, at the least",
+          items: [
+            "California: six months from the day your partner is served with the papers, and often longer. One of you normally needs to have lived in the state for six months, and in the county for three.",
+            "Other US states: each has its own rules. Some have a waiting period, and some ask you to live apart first.",
+            "England and Wales: normally at least seven months. You don't have to give a reason. You wait 20 weeks before you can ask for the conditional order, then at least 43 days before the final one.",
+            "Italy: you normally separate first. You can divorce six months after an agreed separation, or twelve after a contested one, and both can be asked for in one application.",
+            "Settling the money and the children can take longer than the divorce, so ask your lawyer about those separately.",
           ],
         },
         {
@@ -506,12 +517,16 @@ export const QUIET_SEPARATION: PrivateKit = {
   sources: [
     "Buchanan, C. M., Maccoby, E. E. and Dornbusch, S. M. (1991). Caught between parents: Adolescents' experience in divorced homes. Child Development, 62(5), 1008-1029.",
     "Emery, R. E., Laumann-Billings, L., Waldron, M. C., Sbarra, D. A. and Dillon, P. (2001). Child custody mediation and litigation: Custody, contact, and coparenting 12 years after initial dispute resolution. Journal of Consulting and Clinical Psychology, 69(2), 323-332.",
-    "California Family Code section 2040: the standard restraining orders on the divorce summons.",
+    "California Family Code section 2040, as amended by AB 1297 from 1 January 2027: the automatic orders on the divorce summons. California Courts self-help guide: the six-month minimum and residence rules.",
+    "How community property is divided: Texas Family Code section 7.001; Revised Code of Washington 26.09.080.",
     "California Penal Code section 632: recording a confidential conversation needs everyone's consent.",
-    "White v White [2000] UKHL 54, and Miller v Miller; McFarlane v McFarlane [2006] UKHL 24 (England and Wales).",
+    "White v White [2000] UKHL 54, Miller v Miller; McFarlane v McFarlane [2006] UKHL 24, and Standish v Standish [2025] UKSC 26 (England and Wales).",
+    "Ministry of Justice, A fairer end to relationships (consultation, 5 June to 14 August 2026); GOV.UK guidance on getting a divorce and the family mediation voucher scheme.",
     "Children and Families Act 2014, section 10: the mediation information and assessment meeting (MIAM).",
+    "What each side has to disclose: Form E (England and Wales); California Courts self-help guide, declarations of disclosure; Italian Code of Civil Procedure, article 473-bis.12.",
     "Italian Civil Code, article 159 (the default regime of comunione legale); Corte di Cassazione, Sezioni Unite, ruling 18287 of 11 July 2018 (the divorce allowance).",
-    "US National Domestic Violence Hotline (thehotline.org) and Refuge's National Domestic Abuse Helpline: safety planning guidance.",
+    "US National Domestic Violence Hotline (thehotline.org) and Refuge's National Domestic Abuse Helpline: safety planning guidance. Helplines: Live Fear Free (Wales), Scotland's Domestic Abuse and Forced Marriage Helpline, the Domestic and Sexual Abuse Helpline (Northern Ireland) and 1522 (Italy).",
+    "Apple Personal Safety User Guide: Safety Check.",
   ],
   disclaimer:
     "General information to help you prepare for your own lawyer. It isn't legal, financial or tax advice, and it isn't a safety plan. Laws differ between countries and states and change over time. If you're in danger, call 911, 999 or 112.",

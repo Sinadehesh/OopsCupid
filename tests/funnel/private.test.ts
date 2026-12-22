@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { PRICE, priceOf } from "../../lib/pricing";
 import { STRIPE_PRODUCTS, isSku } from "../../lib/stripe/products";
 import { FUNNEL_EVENTS } from "../../lib/funnelCount";
-import { PRIVATE_KITS, kitPath, privateKitMeta, privateReturnOk } from "../../lib/private/catalogue";
+import { CHECKED_LINE, PRIVATE_CHECKED, PRIVATE_KITS, kitPath, privateKitMeta, privateReturnOk } from "../../lib/private/catalogue";
 import { PRIVATE_TESTS, privateTestBySlug, privateTestForKit } from "../../lib/private/tests";
 import { PRIVATE_ESSAYS, essayHref, privateEssayBySlug } from "../../lib/private/essays";
 import { DISCREET_PATHS, isDiscreetPath } from "../../lib/private/discreet";
@@ -203,6 +203,16 @@ for (const kit of ALL_PRIVATE_KITS) {
   if (blocks.some((b) => b.kind === "summary")) assert.ok(sheets.some((s) => s.summary), `${kit.slug}: the summary has worksheets`);
   assert.ok(kit.sources.length >= 3, `${kit.slug}: cites its sources`);
 
+  // KitBlocks puts the quotation marks round every script, so the text must not carry its own (Dec 22, 2026: 19 did).
+  for (const b of blocks) {
+    if (b.kind !== "scripts") continue;
+    for (const it of b.items) {
+      for (const line of [it.say, it.ifPushed ?? ""]) {
+        assert.ok(!/^["\u201c]|["\u201d]$/.test(line), `${kit.slug}: a script without its own quotation marks: ${line.slice(0, 60)}`);
+      }
+    }
+  }
+
   if (kit.timetable) {
     const areaSections = kit.sections.filter((s) => s.area).length;
     assert.equal(kit.timetable.slots.length, areaSections, `${kit.slug}: one weekend slot per area session`);
@@ -287,6 +297,75 @@ for (const s of copy) {
 }
 assert.ok(!copy.some((s) => /75% of founders/i.test(s)), "the unverified founder-regret figure stays out");
 
+/* ---------- Facts corrected on Dec 22, 2026 stay corrected (sources: docs/growth/PRIVATE-LINE.md). ---------- */
+
+const allText = copy.join("\n");
+for (const wrong of [
+  /community property, usually divided equally/i, // not in Texas or Washington
+  /filters out most fake profiles/i, // live video can be faked now
+  /(were among|was one of) the ways it happened/i, // not in the 1991 study's abstract
+  /24 hours, in English too/i, // 1522 answers in English on weekdays, 8:00 to 20:00
+  /Psychologists Stephen Goldbart and Joan DiFuria/i, // DiFuria is a psychotherapist
+  /often more than who earned it|tended? to feel(ing)? powerless/i, // not what Vogler and Pahl measured
+]) {
+  assert.ok(!wrong.test(allText), `a retired claim stays out: ${wrong}`);
+}
+
+// Answers ARE kept, on the visitor's own device, until they clear them. On the separation pages
+// "nothing stored" could stop someone clearing a shared phone, so no Private page may say it.
+for (const [where, text] of [
+  ["the Private copy", allText],
+  ["the hub", readFileSync("app/private/page.tsx", "utf8")],
+] as const) {
+  assert.ok(!/nothing (is |gets )?(stored|saved)/i.test(text), `${where} doesn't say "nothing stored"`);
+}
+
+const separation = privateTestBySlug("separation-readiness-check")!;
+assert.deepEqual(
+  separation.safety?.lines.map((l) => l.label),
+  ["US", "England", "Wales", "Scotland", "Northern Ireland", "Italy"],
+  "every country the kit covers has its helpline"
+);
+const safetyCard = JSON.stringify(separation.safety);
+const separationKit = JSON.stringify(privateKitBySlug("quiet-separation"));
+for (const n of ["1-800-799-7233", "0808 2000 247", "0808 80 10 800", "0800 027 1234", "0808 802 1414", "1522"]) {
+  assert.ok(safetyCard.includes(n), `the free safety card has ${n}`);
+  assert.ok(separationKit.includes(n), `the kit has ${n}`);
+}
+
+// The sales page promises "three fair ways to split shared costs, with worked numbers": the sums are
+// right, and both the kit and its essay show them for all three.
+const [hi, lo, month] = [300_000, 75_000, 6_000];
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const pct = (perMonth: number, income: number) => `${Math.round((perMonth * 12 * 100) / income)}%`;
+const share = hi / (hi + lo);
+assert.equal(pct(month / 2, lo), "48%");
+assert.equal(pct(month / 2, hi), "12%");
+assert.equal(pct(month * share, hi), pct(month * (1 - share), lo), "in proportion, both pay the same share");
+const worked = [usd(month * share), usd(month * (1 - share)), usd(1_500), pct(1_500, lo), pct(1_500 + 3_000, hi), usd(hi + lo), usd(month * 12), usd(2_000)];
+for (const [where, text] of [
+  ["the kit", JSON.stringify(privateKitBySlug("rich-one"))],
+  ["its essay", JSON.stringify(privateEssayBySlug("how-to-split-bills-when-one-partner-earns-more"))],
+] as const) {
+  for (const n of worked) assert.ok(text.includes(n), `${where} shows ${n} in the worked example`);
+}
+
+// "Four quick checks before you meet anyone": four of them, and none is the meeting itself.
+const ladder = privateKitBySlug("private-dating")!
+  .sections.flatMap((s) => (s.id === "verify" ? s.blocks : []))
+  .flatMap((b) => (b.kind === "steps" ? [b] : []))[0];
+assert.equal(ladder.items.length, 4);
+assert.ok(!ladder.items.some((i) => /^meet\b/i.test(i.label)), "meeting isn't one of the checks");
+
+// "Last checked" is a promise to the buyer: say so when it's getting old.
+assert.match(PRIVATE_CHECKED, /^\d{4}-\d{2}-\d{2}$/);
+assert.match(CHECKED_LINE, /last checked in [A-Z][a-z]+ \d{4}\.$/);
+const checkedDaysAgo = (Date.now() - Date.parse(PRIVATE_CHECKED)) / 86_400_000;
+assert.ok(checkedDaysAgo > -2, "PRIVATE_CHECKED isn't in the future");
+if (checkedDaysAgo > 183) {
+  console.warn(`private: facts last checked ${Math.round(checkedDaysAgo)} days ago. Re-check them (docs/growth/PRIVATE-LINE.md), then move PRIVATE_CHECKED.`);
+}
+
 /* ---------- Essays. ---------- */
 
 assert.equal(new Set(PRIVATE_ESSAYS.map((e) => e.slug)).size, PRIVATE_ESSAYS.length);
@@ -296,6 +375,7 @@ for (const e of PRIVATE_ESSAYS) {
   assert.ok(e.description.length >= 80 && e.description.length <= 240, `${e.slug}: description length (${e.description.length})`);
   assert.ok(e.sections.length >= 3 && e.faq.length >= 2 && e.sources.length >= 2, `${e.slug}: sections, FAQs and sources`);
   assert.ok(PRIVATE_TESTS.some((t) => t.essays.includes(e.slug)), `${e.slug}: linked from its check`);
+  if (e.updated) assert.ok(e.updated > e.published, `${e.slug}: updated after it was published`);
 }
 
 /* ---------- The pivot poll's fourth reason is counted. ---------- */

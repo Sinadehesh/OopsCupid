@@ -56,7 +56,9 @@ Kit pages are `noindex`: the checks and essays are what search should find.
     after a confirm. Other checks and kits stay.
   - **Safety first, free:** answering "afraid" (s1) or "account for
     everything" (s2) shows a safety card with helplines (US 1-800-799-7233
-    or text START to 88788; England 0808 2000 247; Italy 1522) above the
+    or text START to 88788; England 0808 2000 247; Wales 0808 80 10 800;
+    Scotland 0800 027 1234; Northern Ireland 0808 802 1414; Italy 1522,
+    in English on weekdays 8:00 to 20:00) above the
     result and above the kit's notes, and the offer adds "speak to an
     advocate first". The kit says it isn't a safety plan.
   - **Neutral receipt:** Stripe shows "OopsCupid Private: The Readiness
@@ -165,43 +167,63 @@ purchase can cost before it loses money. With a small budget you will
 mostly be measuring check starts and checkout clicks, not sales: judge
 the first week on `checkout_click` per click from the ad.
 
-## Sources used (and not used)
+## Checked claims and their sources (last full check: Dec 22, 2026)
 
-- Couples: Gottman (bids for connection, State of the Union meeting,
-  gentle start-up); Dew, Britt and Huston 2012 (Family Relations 61(4));
-  Moen, Kim and Hofmeister 2001 (Social Psychology Quarterly 64(1));
-  Goldbart and DiFuria on sudden wealth (not a diagnosis); Bertrand,
-  Kamenica and Pan 2015 (QJE 130(2)); Pahl 1989.
-- Dating: FTC romance-scam guidance (never send money to someone you
-  haven't met in person; gift cards, wires or crypto mean a scam;
-  ReportFraud.ftc.gov, ic3.gov); California's DROP (open to consumers from
-  1 Jan 2026, brokers process requests from 1 Aug 2026, every 45 days);
-  GDPR Art. 17; Altman and Taylor 1973; Clark and Mills 1979.
-- Second marriage: UPAA (adopted in more than half of US states);
-  California Family Code s.1615 (7 days, counsel or a waiver); ERISA
-  spousal waivers only after the wedding; Radmacher v Granatino [2010]
-  UKSC 42; Wills Act 1837 s.18; Italy (no statute on prenups,
-  Cassazione ord. 20415 of 21 July 2025, separazione dei beni, legittima,
-  art. 540); EU Regulation 2016/1103 (18 states, from 29 Jan 2019); Brown
-  and Lin 2012 (gray divorce); Papernow on stepfamilies.
-- Separation: Buchanan, Maccoby and Dornbusch 1991 (Child Development
-  62(5), 522 teenagers, feeling caught); Emery and colleagues 2001 (JCCP
-  69(2), mediation vs court, 12 years on); California Family Code s.2040
-  (automatic orders on the summons) and Penal Code s.632 (all-party
-  consent to record); the nine US community property states; White v White
-  [2000] UKHL 54 and Miller/McFarlane [2006] UKHL 24; Children and
-  Families Act 2014 s.10 (MIAM); Form E; Italian Civil Code art. 159
-  (comunione legale) and Cassazione SU 18287/2018; helplines checked on the
-  services' own pages (thehotline.org, nationaldahelpline.org.uk, 1522.eu).
-- Wealth gap: Bertrand, Kamenica and Pan 2015; Pahl 1989; Clark and Mills
-  1979 (JPSP 37(1)); Dew, Britt and Huston 2012 (more than 4,500 couples);
-  Carrère and Gottman 1999 (Family Process 38(3), 124 newlywed couples,
-  first three minutes); IRC s.7872 ($10,000 gift-loan threshold); HMRC's
-  seven-year rule for gifts; Italian Civil Code arts 782 and 783.
-- **Not used:** the "75% of founders regret selling" figure (no primary
-  source found). Don't add it. Nor a yearly dollar figure for romance-scam
-  losses (taken out of the dating check's tip on Dec 19 until it's checked
-  against the FTC's own report).
+`PRIVATE_CHECKED` in `lib/private/catalogue.ts` puts "Laws, helplines and
+sources last checked in December 2026." on every kit page. **Move that date
+only after checking every line below again**, and change the text in the kit,
+the check and the essay together. The test prints a warning after six months.
+Dates that change what the kits say: **1 Jan 2027** (California's summons
+orders cover lapsing insurance; DROP goes to every 30 days; the 2027 gift tax
+limits), **March 2027** (England and Wales mediation voucher ends unless
+extended), **6 April 2027** (UK pensions and inheritance tax), and any new
+law from the 2026 consultation on prenups and cohabiting couples.
+
+**How it was checked, honestly:** by web search, reading what the search
+returned from each page. This environment can't open outside sites, so nobody
+opened the pages themselves. Two details rest on a single secondary source or
+were left out: that a "qualifying" prenup would need independent legal advice
+(only in STEP's summary, so the kit doesn't say it), and which California bill
+brought in the 30-day DROP rule (the kit gives the date only).
+
+**Couples (The 48-Hour Couples Offsite)**
+- Money rows and divorce: [Dew, Britt and Huston 2012](https://scholarsarchive.byu.edu/facpub/4526).
+- Who controls the money: [Vogler and Pahl 1994](https://scilit.com/publications/07da74ace00cb612fbb2060212caeb1a).
+- Gottman: [bids, 86% and 33%](https://www.gottman.com/blog/an-introduction-to-emotional-bids-and-trust/), [perpetual problems](https://www.gottman.com/blog/managing-conflict-solvable-vs-perpetual-problems/), [six hours a week](https://www.gottman.com/blog/6-hours-a-week-to-a-better-relationship/), [the first three minutes](https://www.gottman.com/blog/the-6-things-that-predict-divorce/) (his own figures vary from 90 to 96%, so the kits give none).
+- [Moen, Kim and Hofmeister 2001](https://experts.umn.edu/en/publications/couples-workretirement-transitions-gender-and-marital-quality/); [Goldbart and DiFuria](https://psychologytoday.com/gb/blog/affluence-intelligence/202109/when-cryptocurrency-leads-sudden-and-immense-wealth) (a psychologist and a psychotherapist; not a diagnosis); [Johnson](https://www.hachettebookgroup.com/titles/dr-sue-johnson-edd/hold-me-tight/9780316031998/); [Perel](https://www.themarginalian.org/2016/10/13/mating-in-captivity-esther-perel/).
+
+**Dating (The Private Dating Protocol)**
+- [FTC on romance scams](https://consumer.ftc.gov/consumer-alerts/2024/02/romance-scammers-love-take-your-money); [Google's December 2026 advisory on live fake faces and voices](https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/); [Results about you](https://support.google.com/websearch/answer/12719076).
+- California's [DROP](https://privacy.ca.gov/drop-for-data-brokers/) and its [2027 changes](https://privacy.ca.gov/wp-content/uploads/sites/357/2026/12/Whats-new-in-the-new-year_2027.pdf); [GDPR art. 17](https://gdpr-info.eu/art-17-gdpr/).
+- [Report Fraud](https://www.reportfraud.police.uk/reporting-a-fraud/) (replaced Action Fraud).
+- [Altman and Taylor](https://www.ebsco.com/research-starters/communication-and-mass-media/social-penetration-theory); [Clark and Mills 1979](https://clarkrelationshiplab.yale.edu/sites/default/files/files/Interpersonal%20attraction%20in%20exchance%20and%20commual%20relationships.pdf).
+
+**Marrying again (The Before-the-Lawyer Dossier)**
+- US: [the prenup states](https://www.recordinglaw.com/us-laws/prenuptial-agreements/); [California Family Code 1615](https://www.leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201920200AB1380); [spousal consent on retirement plans](https://www.law.cornell.edu/cfr/text/26/1.401(a)-20); [IRS transcripts](https://www.irs.gov/pub/irs-pdf/f4506t.pdf).
+- England and Wales: Radmacher v Granatino [2010] UKSC 42; [Standish v Standish [2025] UKSC 26](https://supremecourt.uk/cases/press-summary/uksc-2024-0089); [the 2026 consultation](https://www.gov.uk/government/consultations/a-fairer-end-to-relationships/a-fairer-end-to-relationships-consultation-document) and [STEP on it](https://www.step.org/industry-news/consultation-begins-cohabitation-and-financial-remedy-reform-england-and-wales); wills: [Lords committee](https://committees.parliament.uk/committee/519/justice-and-home-affairs-committee/news/218642/end-delays-to-wills-reform-says-lords-committee/), [Leonard Gray](https://leonardgray.co.uk/2026/03/proposed-changes-to-the-wills-act-1837-what-are-they/); [pensions and inheritance tax](https://www.gov.uk/government/publications/inheritance-tax-unused-pension-funds-and-death-benefits/inheritance-tax-unused-pension-funds-and-death-benefits).
+- Italy and the EU: [Cassazione 20415/2025](https://www.lexia.it/2025/10/07/cassazione-accordi-patrimoniali/); [Law 182/2025](https://www.notariato.it/wp-content/uploads/Studio6-2026Cgi.pdf); [Civil Code art. 540](https://www.brocardi.it/codice-civile/libro-secondo/titolo-i/capo-x/sezione-i/art540.html); [EU Regulation 2016/1103](https://e-justice.europa.eu/pdf-export/5691_en).
+- [Brown and Lin 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9434459) (gray divorce, and the levelling off); [Papernow](https://www.routledge.com/Surviving-and-Thriving-in-Stepfamily-Relationships-What-Works-and-What-Doesnt/Papernow/p/book/9780415894388).
+
+**Separating (The Quiet Separation Playbook)**
+- Children: [Buchanan, Maccoby and Dornbusch 1991](https://pubmed.ncbi.nlm.nih.gov/1756655/); [Emery and colleagues 2001](https://pubmed.ncbi.nlm.nih.gov/11393609/).
+- California: [Family Code 2040 as amended by AB 1297, from 1 Jan 2027](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1297) and [the Judicial Council's note](https://courts.ca.gov/system/files/itc/spr26-19.pdf); [Penal Code 632](https://law.justia.com/codes/california/code-pen/part-1/title-15/chapter-1-5/section-632/); [how long it takes](https://selfhelp.courts.ca.gov/divorce-california) and [six months and a day](https://sanmateo.courts.ca.gov/self-help/divorce-legal-separation); [financial disclosures](https://selfhelp.courts.ca.gov/divorce/joint-petition/financial-disclosures).
+- Community property isn't always half each: [Texas 7.001](https://statutes.capitol.texas.gov/Docs/FA/pdf/FA.7.pdf), [Washington 26.09.080](https://app.leg.wa.gov/rcw/default.aspx?cite=26.09.080). Common law marriage in a few states: [FindLaw](https://www.findlaw.com/family/marriage/common-law-marriage-states.html) (sources differ on Utah; the kit names none).
+- England and Wales: White v White [2000] UKHL 54; [Miller/McFarlane](https://www.bailii.org/uk/cases/UKHL/2006/24.html); [MIAM, s.10](https://www.legislation.gov.uk/ukpga/2014/6/section/10) and [exemptions](https://mediationguide.co.uk/miam/do-i-need-a-miam/); [the voucher](https://fullersfamilylaw.com/blog/2026/11/family-mediation-voucher-scheme/); [how long a divorce takes](https://www.gov.uk/divorce/finalise-your-divorce); [Form E, 12 months of statements](https://assets.publishing.service.gov.uk/media/63c132468fa8f516ac0d5a6d/Form_E_0123_save.pdf).
+- Italy: [timing](https://leggeinchiaro.it/divorzio-breve-2026/); [separation comes first](https://brocardi.it/legge-sul-divorzio/art3.html); [three years of accounts](https://brocardi.it/codice-di-procedura-civile/libro-secondo/titolo-iv-bis/capo-ii/sezione-i/art473bis12.html); [Cassazione SU 18287/2018](https://www.cortedicassazione.it/resources/cms/documents/20180711_comunicato_stampa_assegno_divorzio.pdf).
+- Safety: [Apple's Safety Check](https://support.apple.com/guide/personal-safety/how-safety-check-works-ips2aad835e1/web); helplines [US](https://www.thehotline.org), [England](https://refuge.org.uk/i-need-help-now/how-we-can-help-you/national-domestic-abuse-helpline/), [Wales](https://www.gov.wales/live-fear-free/domestic-abuse-wales), [Scotland](https://www.sdafmh.org.uk/en/contact-us/), [Northern Ireland](https://www.nidirect.gov.uk/contacts/contacts-az/24-hour-domestic-and-sexual-abuse-helpline), [Italy](https://www.pariopportunita.gov.it/media/axpl4lue/relazione-1522-dicembre-2025-gennaio-febbraio-2026.pdf).
+
+**The one with the money (When You're the Rich One)**
+- [Bertrand, Kamenica and Pan 2015](https://www.nber.org/papers/w19023), and the later finding, [Schwartz and Gonalons-Pons 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5021537/); Vogler and Pahl, Clark and Mills, Dew and colleagues as above; [Carrere and Gottman 1999](https://pubmed.ncbi.nlm.nih.gov/10526767/).
+- US tax: [IRC 7872](https://www.law.cornell.edu/uscode/text/26/7872) ($10,000 and $100,000); yearly gift limits for [2027](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) ([IRS release](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts)).
+- UK: [the seven-year rule](https://www.bishopfleming.co.uk/insights/autumn-budget-2026-summary-key-tax-changes-and-announcements). Italy: Civil Code [782](https://www.brocardi.it/codice-civile/libro-secondo/titolo-v/capo-iii/art782.html) and [783](https://www.brocardi.it/codice-civile/libro-secondo/titolo-v/capo-iii/art783.html).
+- The example sums ($300,000 and $75,000 a year, $6,000 a month shared) are recalculated by the test.
+
+**Not used, and must not come back:** "75% of founders regret selling" (no
+primary source); any yearly dollar figure for romance-scam losses; "only
+scammers ask for wire transfers" (the FTC says *insist*); "being asked to
+carry messages" as a finding of Buchanan's study; Jan Pahl's 1989 book as the
+source for who has the power at home (the 1994 paper is); "nothing stored"
+(the answers are kept on her device).
 
 ## Next
 
