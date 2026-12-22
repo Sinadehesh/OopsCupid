@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { trackHomeClick } from "@/lib/track";
+import { priceOf } from "@/lib/pricing";
 import { QUICK_TESTS } from "@/lib/quizzes/tickTests";
 import ContinueCard from "./ContinueCard";
 
@@ -13,8 +14,9 @@ import ContinueCard from "./ContinueCard";
  *
  * Since Dec 8 the first screen leads with the four 12-question quizzes
  * (docs/growth/PANEL.md, second audit): short, the searches women make, and
- * each ends in a $9.99 breakdown. Each tile says what the free result and
- * the breakdown give, in the words of the quiz's own paywall. The long tests
+ * each has a next step. Each tile says what comes after the free result, and
+ * only what that quiz's own page sells: a breakdown on the two serious ones,
+ * the 2-player challenge and The Owner's Manual on the joke ones. The long tests
  * sit in a "Go deeper" row under them; games and 40-second tests are in
  * FunBand, further down.
  *
@@ -39,23 +41,28 @@ const sticker =
 
 /**
  * The four quizzes the homepage leads with: 12 questions, about 2 or 3
- * minutes, a free result and a breakdown. Each line under "The full
- * breakdown adds" is in that quiz's own paywall list (lib/funnel/quizzes).
+ * minutes and a free result. Each line under "The full breakdown adds" is in
+ * that quiz's own paywall list (lib/funnel/quizzes). A joke quiz sells no
+ * breakdown (lib/pricing.ts), so its tile lists what its result page does:
+ * free things, and the price beside the one that isn't.
  */
+const AFTER = "After your free result";
 const FLAGSHIP = [
   {
     href: "/is-my-boyfriend-stupid",
     emoji: "🙄",
     title: "Is my boyfriend dumb, or just playing dumb?",
     meta: "12 real moments · about 2 min",
-    deeper: ["Can't or won't, on all 4 fronts", "Every flagged answer quoted back to you", "A 7-day plan to hand 3 jobs back"],
+    adds: AFTER,
+    deeper: ["Send him the same 12 questions", "See which one you two disagree on first", `Turn it into his Owner's Manual, eight pages to print (${priceOf("ownersManual")})`],
   },
   {
     href: "/is-my-friend-a-pick-me",
     emoji: "💅",
     title: "Is my friend a pick-me?",
     meta: "12 real moments · about 2 min",
-    deeper: ["All 4 verdicts, not just the free one", "Every flagged answer quoted back to you", "A 7-day plan, no callouts or ultimatums"],
+    adds: AFTER,
+    deeper: ["Post your result as a story card", "Send a friend the same 12 questions", "See which one you two disagree on first"],
   },
   {
     href: "/is-he-avoidant",
@@ -150,7 +157,7 @@ export default function HomeHero() {
                   <span className="block text-[13px] font-bold text-[#1A1033]/60 mt-1">{t.meta} · free result</span>
                 </span>
               </span>
-              <span className="block text-[12px] font-black text-[#FF4FA3] mb-1.5">The full breakdown adds</span>
+              <span className="block text-[12px] font-black text-[#FF4FA3] mb-1.5">{t.adds ?? "The full breakdown adds"}</span>
               <span className="block space-y-1 mb-4 flex-1">
                 {t.deeper.map((d) => (
                   <span key={d} className="flex gap-2 text-[15px] font-semibold leading-snug">

@@ -23,8 +23,9 @@ import CheckoutNotice from "@/components/offers/CheckoutNotice";
  * - Everywhere else, the US included, no banner: it loads straight away,
  *   unless the browser sends Global Privacy Control or she has said no in
  *   "Cookie settings" (remembered on the device as oc-consent).
- * - Never on /survey pages: those links carry people's names and private
- *   notes in the address, and Analytics records the address.
+ * - Never on /survey pages or 2-player links (?vs=): those carry people's
+ *   names, notes or quiz answers in the address, and Analytics records the
+ *   address.
  *
  * It runs first thing in the head, so visitors are counted from the first
  * moment, as Google's snippet would.
@@ -32,7 +33,7 @@ import CheckoutNotice from "@/components/offers/CheckoutNotice";
 const GTM_BOOT = String.raw`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 gtag('js',new Date());
-window.ocLoadGtm=function(){if(window.ocGtm||location.pathname.indexOf('/survey')===0)return;window.ocGtm=1;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-56PTMMXV';document.head.appendChild(s);};
+window.ocLoadGtm=function(){if(window.ocGtm||location.pathname.indexOf('/survey')===0||/[?&]vs=/.test(location.search))return;window.ocGtm=1;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-56PTMMXV';document.head.appendChild(s);};
 var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
 window.ocAsk=!tz||/^(Europe|Arctic)\/|^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)$|^Asia\/(Nicosia|Famagusta)$|^Indian\/(Reunion|Mayotte)$|^America\/(Guadeloupe|Martinique|Cayenne|Marigot|St_Barthelemy)$|^(UTC|GMT|Etc\/.+|WET|CET|MET|EET|GB|GB-Eire|Eire|Iceland|Portugal|Poland)$/.test(tz);
 window.ocDefault=!window.ocAsk&&!navigator.globalPrivacyControl;

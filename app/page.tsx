@@ -1,5 +1,5 @@
 import HomeHero, { FunBand, StickyTestBar } from "@/components/home/HomeHero";
-import { ProblemSection, PlanSection, BeforeAfterSection, ChristmasBand, HingeBand } from "@/components/home/StorySections";
+import { ProblemSection, PlanSection, BeforeAfterSection, ChristmasBand, HingeBand, PrivateDoor } from "@/components/home/StorySections";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 import Card from "@/components/ui/Card";
 import { Metadata } from "next";
@@ -210,6 +210,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <PrivateDoor />
           <p className="mt-6 text-gray-600 font-medium">One payment each, never a subscription. 7-day money-back guarantee on everything.</p>
         </div>
       </section>

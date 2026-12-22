@@ -6,6 +6,7 @@ import { planPreviewOf } from "@/lib/funnel/planPreview";
 import { breakdownOf, fill, freeSampleOf, receiptOf, scoreOf, type Answers, type Breakdown, type Score } from "@/lib/funnel/scoring";
 import { EmailModal, emailGiven, emailSkipped, markEmailSkipped } from "@/components/email/EmailPopup";
 import { inUkOrEu } from "@/lib/ukEu";
+import PriceTag from "@/components/offers/PriceTag";
 
 /** Fill {A} {B} {C} {total} from the per-dimension counts (summed). */
 function fillCounts(template: string, breakdown: Breakdown, total: number) {
@@ -36,6 +37,11 @@ const INK = "#1A1033";
 const card = "rounded-2xl border-[2.5px] border-[#1A1033] bg-white shadow-[4px_4px_0_#1A1033]";
 const pressable =
   "border-[2.5px] border-[#1A1033] shadow-[4px_4px_0_#1A1033] active:shadow-[1px_1px_0_#1A1033] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-100";
+
+// Every "pay" button. Pink, the site's main colour, and nothing else on the page is:
+// it used to be the same yellow as the labels and boxes around it (1.17:1 on the cream
+// card). White on this pink only passes contrast from 19px bold, so it never goes smaller.
+const payButton = `flex min-h-[56px] w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-xl bg-[#FF4FA3] px-3 py-3 text-[20px] font-black leading-tight text-white disabled:opacity-70 ${pressable}`;
 
 /** Site settings every part of the funnel needs: currency and where analytics events go. */
 interface FunnelSettings {
@@ -1020,7 +1026,11 @@ function Paywall({
   // "No thanks" asks, once a session, what stopped her (one optional tap), then moves on.
   const [askingWhy, setAskingWhy] = useState(false);
   const decline = () => (askedWhyNot(quiz.id) ? scrollPast() : setAskingWhy(true));
-  const cta = `Show me my breakdown · ${money(quiz.unlock.price)}`;
+  const cta = (
+    <>
+      Show me my breakdown <PriceTag>{money(quiz.unlock.price)}</PriceTag>
+    </>
+  );
 
   return (
     <section ref={ref} className={`${card} bg-[#FFF8EC] p-5`} aria-labelledby="unlock-title">
@@ -1066,7 +1076,7 @@ function Paywall({
         )}
       </div>
 
-      <button ref={ctaRef} type="button" onClick={buy} className={`mt-3 w-full rounded-xl bg-[#FFE68A] px-5 py-3.5 font-black ${pressable}`}>
+      <button ref={ctaRef} type="button" onClick={buy} className={`mt-3 ${payButton}`}>
         {cta}
       </button>
       <p className="mt-2 text-center text-xs opacity-70">
@@ -1103,7 +1113,7 @@ function Paywall({
           </li>
         ))}
       </ol>
-      <button type="button" onClick={buy} className={`mt-5 w-full rounded-xl bg-[#FFE68A] px-5 py-3.5 font-black ${pressable}`}>
+      <button type="button" onClick={buy} className={`mt-5 ${payButton}`}>
         {cta}
       </button>
       {askingWhy ? (
@@ -1670,9 +1680,15 @@ function CheckoutModal({
           onClick={pay}
           disabled={busy}
           aria-busy={busy}
-          className={`mt-3 w-full rounded-xl bg-[#FFE68A] px-5 py-3.5 text-lg font-black disabled:opacity-70 ${pressable}`}
+          className={`mt-3 ${payButton}`}
         >
-          {busy ? "Opening secure checkout…" : `${payLabel} · ${money(total)}`}
+          {busy ? (
+            "Opening secure checkout…"
+          ) : (
+            <>
+              {payLabel} <PriceTag>{money(total)}</PriceTag>
+            </>
+          )}
         </button>
         {note && <p className="mt-3 rounded-lg bg-[#FFF8EC] px-3 py-2 text-sm font-semibold">{note}</p>}
         <p className="mt-2 text-center text-xs opacity-70">One-time payment through Stripe · No subscription</p>

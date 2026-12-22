@@ -306,7 +306,7 @@ export default function PromptWriter() {
               {error}
             </p>
           )}
-          <p className="mt-5 text-[12px] font-semibold text-[#1A1033]/50">Your answers stay on this phone. We use them to write your prompts and don&apos;t keep them.</p>
+          <p className="mt-5 text-[12px] font-semibold text-[#1A1033]/50">We use your answers once, to write your prompts, and don&apos;t keep them.</p>
         </>
       )}
 

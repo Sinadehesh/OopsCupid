@@ -629,3 +629,60 @@ Stripped, or never added: independent advice as a condition for a binding
 prenup (one summary only); the name of the bill behind the 30-day DROP rule
 (not confirmed); Gottman's success rates (his own figures differ); which states
 recognise common law marriage (sources differ).
+
+### Dec 22, 2026 (second): The Owner's Manual, pay buttons and the Private door
+
+Asked for by the owner: get far more visitors to buy, by the end of the month.
+
+Evidence (our counter, Dec 4 to 22): 346 visits, 150 quizzes started, 117
+results seen, 32 paywalls seen, 9 pay buttons seen, 1 checkout opened, no real
+sale. The two which-type quizzes had nothing to buy. The two "dumb" quizzes had
+only an invitation to a 2-player roast, 1.2 to 1.3 screens down. The pay button
+was the same yellow as the labels round it (1.17:1 against the card). The five
+$249 kits had no link outside the footer and no visits.
+
+What was audited: a $4.99 printable joke manual right after the free verdict on
+the four comedy quizzes; pink pay buttons with the price in a small white tag;
+one dark card on the homepage that leads to the free Private checks.
+
+| Expert | Verdict | Why |
+|---|---|---|
+| Levesque | PASS | Bucketed segmentation: 17 results, 17 manuals, the offer named after the bucket she just landed in. The free verdict comes first and stays free. |
+| Wolf | PASS | She feels fond and amused at this point, not worried. The offer keeps that: something to hand him and laugh about, in December. No diagnosis, no "fix him". |
+| Wiebe | PASS | The button finishes "I want to" ("Make Josh's manual"), with the price in it and the refund under it. Every claim about the contents is counted (eight pages, eight vouchers, ten or twelve answers). |
+| Laja | PASS | One field, one button. The pay button is now the only pink thing on the page. Too little traffic for an A/B test, so this is a research-led fix, watched on the counter. |
+| Fogg | PASS | Prompt at the peak: straight after the verdict, with one easy thing to do (type a name) that changes the cover at once. Photo and note wait until after paying. |
+
+**Self-check after the diff:** every line read against the five; all PASS.
+
+Stripped as habit, or as claims we can't stand behind: "perfect gift" (hers to
+decide), a Christmas deadline, a "most popular" label, a second button under
+the preview, an upsell after paying.
+
+### Dec 22, 2026 (third): joke-quiz emails, homepage tiles, privacy lines
+
+**The gate was broken again.** This batch was coded at 17:10 and audited after.
+Nothing had been committed. The first version failed four of the five and was
+rewritten before it went anywhere.
+
+Evidence: the two joke tiles on the homepage and the day-3 and day-10 emails
+still sold a breakdown those quizzes stopped selling on Dec 17. "Your answers
+stay on your phone" had four exceptions, one of them new that morning: the
+manual's checkout sent the quiz answers to us and to Stripe in the return
+address. The others: 2-player links, the Hinge writer and the $4.99 read.
+
+| Expert | First version | Revised | Why |
+|---|---|---|---|
+| Levesque | PASS | PASS | Each bucket's email offers what its result page sells, and pick-me, which sells nothing alone, offers the challenge. |
+| Wolf | VETO | PASS | A broken privacy promise is the fastest way to lose trust. Answers now stay on the phone through checkout, and the three real exceptions are said where they happen. |
+| Wiebe | VETO | PASS | "There's something new to do with your answers" stops being true. "Make his manual" opened the quiz, not the manual. Now the line is plain and the button opens what it names. |
+| Laja | VETO | PASS | The tile listed a paid thing among free ones with no price. The price is now beside it. |
+| Fogg | VETO | PASS | From the email she had to scroll past her old result to find the thing she tapped for. Now it opens on the manual. |
+
+**Self-check after the diff:** every line read against the five; all PASS.
+Tests now hold the privacy lines: no answers in the checkout address, no
+Analytics on a link that carries answers.
+
+Stripped: "something new", "Find out where your answers clash" (the clash is
+partly paid), a second link to the result in the joke emails (the button
+already goes there).

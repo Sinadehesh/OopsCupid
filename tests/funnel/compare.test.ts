@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
   answersFromLetters,
@@ -136,5 +137,15 @@ assert.equal(pmCard.itemsLabel, "Where it showed");
 const tc = tickCard(tick, scoreTick(tick, a), "oopscupid.com/is-he-a-player");
 assert.equal(tc.headline, `3/${tick.items.length} ${scoreTick(tick, a).band === "pattern" ? "CERTIFIED" : "A LITTLE BIT"}`);
 assert.equal(tc.items.length, 3);
+
+// A 2-player link carries answers, so Google Analytics (which records the address) never loads on one, and the sender is told.
+const layout = readFileSync("app/layout.tsx", "utf8");
+const guard = layout.match(/window\.ocLoadGtm=function\(\)\{if\(([^{]*?)\)return;/)?.[1] ?? "";
+const loads = (pathname: string, search: string) => !new Function("window", "location", `return Boolean(${guard})`)({}, { pathname, search });
+const link = new URL(challengePath("is-my-friend-a-pick-me", "ABCABCABCABC", "Jess", "friend"), "https://www.oopscupid.com");
+assert.equal(loads(link.pathname, link.search), false, "a challenge link is private");
+assert.equal(loads("/survey/know", "?x=1"), false, "a survey link is private");
+assert.equal(loads("/is-my-friend-a-pick-me", "?utm_source=tiktok"), true, "an ordinary visit is counted");
+assert.match(readFileSync("components/share/StoryCardBar.tsx", "utf8"), /A challenge link carries your answers/);
 
 console.log("compare: links, diff, roast, entitlement and story cards ok");

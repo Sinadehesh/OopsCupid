@@ -43,6 +43,9 @@ export const FUNNEL_EVENTS = [
   "share_card",
   "challenge_shared",
   "challenge_opened",
+  // The Owner's Manual (Dec 22): a name typed on the offer (the name itself is never sent), a PDF made after paying.
+  "manual_named",
+  "manual_made",
   // "Who's playing?" (components/features/WhoPoll.tsx, Dec 19): self-reported, anonymous.
   "who_woman",
   "who_man",

@@ -4,6 +4,7 @@ import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
 import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { CHRISTMAS_PAGES } from "@/lib/seo/christmas";
 import { priceOf } from "@/lib/pricing";
+import { comedySells } from "@/lib/monetization";
 import { PROMPTS, exampleCount } from "@/lib/prompts/library";
 import { WRITER_QUESTIONS } from "@/lib/prompts/questions";
 
@@ -38,6 +39,16 @@ const HAS_REPORT = new Set([
   "are-your-friends-using-you",
   "friend-group-role",
 ]);
+
+/** The paid extras on one comedy quiz, from the same source as its own FAQ. */
+const comedyExtra = (slug: string): string => {
+  const sells = comedySells(slug);
+  const list = [
+    sells.manual && `The Owner's Manual, eight funny printable pages (${priceOf("ownersManual")})`,
+    sells.compare && `Compare & Roast with a friend (${priceOf("compare")})`,
+  ].filter(Boolean);
+  return list.length ? `Optional: ${list.join("; ")}.` : "";
+};
 
 /** The questions people ask, and the page that answers each one. */
 const ANSWERS: [string, string][] = [
@@ -92,7 +103,7 @@ function build(): string {
   out.push("Key facts:");
   out.push("- Free result on every quiz and checklist. No account and no email are needed to see it.");
   out.push(
-    `- Paid extras are optional one-time payments with no subscription. On the just-for-fun quizzes the only one is the ${priceOf("compare")} Compare & Roast: send the quiz to a friend or partner and see every answer you disagreed on, side by side. Elsewhere: a ${priceOf("tactical")} breakdown on the other 12-question quizzes, a ${priceOf("quickRead")} personal read on the checklists, a ${priceOf("fullReport")} full report on the long tests, ${priceOf("guide")} guides, four-week programmes where week 1 is free, and the ${priceOf("promptPack")} Hinge Prompt Pack.`
+    `- Paid extras are optional one-time payments with no subscription. On the just-for-fun quizzes: the ${priceOf("compare")} Compare & Roast (send the quiz to a friend or partner and see every answer you disagreed on, side by side) and, on four of them, The Owner's Manual (${priceOf("ownersManual")}: eight funny printable pages built from the answers, with a name on the cover). Elsewhere: a ${priceOf("tactical")} breakdown on the other 12-question quizzes, a ${priceOf("quickRead")} personal read on the checklists, a ${priceOf("fullReport")} full report on the long tests, ${priceOf("guide")} guides, four-week programmes where week 1 is free, and the ${priceOf("promptPack")} Hinge Prompt Pack.`
   );
   out.push("- These are self-reflection tools, not diagnoses. A result describes the pattern in the answers given; it cannot diagnose anyone.");
   out.push(`- This file is generated from the site's own quiz data. Last built ${new Date().toISOString().slice(0, 10)}.`);
@@ -113,13 +124,13 @@ function build(): string {
 
   out.push("## Short quizzes (12 questions, 2 to 3 minutes, free result)", "");
   for (const [slug, q] of funnels) {
-    const extra = q.bucket === "pure_comedy" ? `Optional ${priceOf("compare")} Compare & Roast with a friend.` : `Optional ${priceOf("tactical")} breakdown.`;
+    const extra = q.bucket === "pure_comedy" ? comedyExtra(slug) : `Optional ${priceOf("tactical")} breakdown.`;
     out.push(`- [${q.title}](${url(slug)}): ${oneLine(q.introBadge ?? "")}. ${oneLine(q.seo?.metaDescription ?? q.subtitle ?? "")} Based on: ${oneLine(q.basis ?? "")} ${extra}`);
   }
   out.push("");
 
   out.push("## Which-type-are-you quizzes (free, about 1 minute)", "");
-  for (const q of TYPE_QUIZZES) out.push(`- [${q.title}](${url(q.slug)}): ${q.questions.length} questions. ${oneLine(q.seo.description)}`);
+  for (const q of TYPE_QUIZZES) out.push(`- [${q.title}](${url(q.slug)}): ${q.questions.length} questions. ${oneLine(q.seo.description)} ${comedyExtra(q.slug)}`.trim());
   out.push("");
 
   out.push("## 40-second checklists (tap what applies, free result)", "");

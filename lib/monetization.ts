@@ -1,4 +1,5 @@
-import type { MonetizationBucket } from "@/lib/pricing";
+import type { ComedySells, MonetizationBucket } from "@/lib/pricing";
+import { isManualSlug } from "@/lib/manual/catalogue";
 import { FUNNEL_QUIZZES } from "@/lib/funnel/registry";
 import { TICK_TESTS } from "@/lib/quizzes/tickTests";
 import { TYPE_QUIZZES } from "@/lib/quizzes/typeQuizzes";
@@ -51,4 +52,9 @@ export function compareKindOf(slug: string): CompareKind | null {
   if (funnel) return funnel.bucket === "pure_comedy" ? "funnel" : null;
   const tick = TICK_TESTS.find((t) => t.slug === s);
   return tick?.bucket === "pure_comedy" ? "tick" : null;
+}
+
+/** What a comedy quiz's page sells, for its FAQ (pricingFaq in lib/pricing.ts). */
+export function comedySells(slug: string): ComedySells {
+  return { compare: compareKindOf(slug) !== null, manual: isManualSlug(strip(slug)) };
 }

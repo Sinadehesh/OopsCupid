@@ -318,7 +318,7 @@ export const pickMeQuiz: QuizDefinition = {
     },
     {
       q: "Will she know I took this?",
-      a: "No. There's no name field, nothing is sent to her, and your answers stay on your phone. If you share your result, the share card and text show only the verdict and a no-names caption, never your answers or a score about her.",
+      a: "No. There's no name field, nothing is sent to her, and your answers stay on your phone. If you share your result, the share card and text show only the verdict and a no-names caption, never your answers or a score about her. The one exception is a challenge link: it carries your answers, so you and a friend can compare.",
     },
     {
       q: "Can I take the pick me test about myself?",

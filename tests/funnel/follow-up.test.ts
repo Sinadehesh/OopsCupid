@@ -9,6 +9,9 @@ const { FUNNEL_SLUGS, isFunnelSlug } = await import("../../lib/funnel/slugs");
 const { PAID } = await import("../../lib/funnel/paid");
 const { hideQuickTestsOn } = await import("../../components/layout/FooterQuickTests");
 const { FUNNEL_EVENTS } = await import("../../lib/funnelCount");
+const { bucketOf } = await import("../../lib/monetization");
+const { funnelQuiz } = await import("../../lib/funnel/registry");
+const { isManualSlug } = await import("../../lib/manual/catalogue");
 
 const DAY = 24 * 60 * 60 * 1000;
 const now = new Date("2026-12-20T15:00:00Z");
@@ -73,7 +76,17 @@ for (const slug of FUNNEL_SLUGS) {
       assert.ok(body.includes("Via Roma 1, 00100 Roma, Italy"), "postal address (CAN-SPAM)");
       assert.ok(body.includes(opts.unsubscribeUrl), "unsubscribe link");
       assert.ok(body.includes("max 1 a week"), "says why it came");
-      assert.ok(body.replace(/&amp;/g, "&").includes(`/api/email/buy?k=funnel&q=${slug}&t=tok`), "the buy link");
+      const links = body.replace(/&amp;/g, "&");
+      if (bucketOf(slug) === "pure_comedy") {
+        // A joke quiz sells no breakdown: the button opens its manual's page, or her result with the challenge on it.
+        const opens = isManualSlug(slug) ? `owners-manual/${slug}` : slug;
+        assert.ok(!links.includes("/api/email/buy"), `${slug} email ${step}: no buy link to a breakdown it doesn't sell`);
+        assert.ok(!body.includes(funnelQuiz(slug)!.unlock.name) && !/breakdown/i.test(body), `${slug} email ${step}: no breakdown pitch`);
+        assert.ok(links.includes(`https://www.oopscupid.com/${opens}?utm_source=email&utm_medium=follow${step}`), `${slug} email ${step}: opens ${opens}`);
+        assert.ok(!/something new/i.test(body), `${slug} email ${step}: nothing is called new that isn't`);
+      } else {
+        assert.ok(links.includes(`/api/email/buy?k=funnel&q=${slug}&t=tok`), "the buy link");
+      }
       assert.ok(body.includes("7 days"), "the refund");
     }
     // Nothing from the paid breakdown: no plan steps, watch notes or write-up.
@@ -87,6 +100,10 @@ for (const slug of FUNNEL_SLUGS) {
 }
 assert.equal(followUpMail(1, "is-he-avoidant", opts)!.subject, "The rest of your result: Avoidant or Not Interested?");
 assert.match(followUpMail(2, "is-he-a-mamas-boy", opts)!.subject, /A new quiz for you: /);
+assert.equal(followUpMail(1, "is-my-boyfriend-stupid", opts)!.subject, "He didn't come with a manual");
+assert.equal(followUpMail(1, "is-my-girlfriend-dumb", opts)!.subject, "She didn't come with a manual");
+assert.match(followUpMail(1, "is-my-boyfriend-stupid", opts)!.text, /Make his manual · \$4\.99/);
+assert.match(followUpMail(1, "is-my-friend-a-pick-me", opts)!.text, /Send the challenge/);
 
 /* ---------------------------------------------------------------- footer row and rating events */
 

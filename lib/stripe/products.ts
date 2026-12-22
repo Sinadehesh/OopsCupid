@@ -29,6 +29,7 @@ export type Sku =
   | "pass-upgrade"
   | "report-programme"
   | "prompt-pack"
+  | "owners-manual"
   | "private-offsite"
   | "private-dating"
   | "private-dossier"
@@ -64,6 +65,8 @@ export interface StripeProduct {
     kit?: boolean;
     /** Unlocks the Hinge Prompt Pack (/hinge-prompts), recorded as "prompts:pack". */
     promptPack?: boolean;
+    /** Unlocks The Owner's Manual for the one quiz it was bought for (/owners-manual/<quiz>), recorded as "<quiz>:manual". */
+    manual?: boolean;
     /** Unlocks one OopsCupid Private kit (/private/kits/<slug>), recorded as "private/<slug>". */
     privateKit?: PrivateKitSlug;
   };
@@ -192,6 +195,16 @@ export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
     displayPrice: priceOf("promptPack"),
     name: "OopsCupid Hinge Prompt Pack",
     grants: { premiumReport: false, workbook: false, coaching: false, promptPack: true },
+  },
+  // The Owner's Manual (Dec 22, 2026): an eight-page printable joke manual for
+  // the person a comedy quiz was about. Sold from that quiz's result and opened
+  // at /owners-manual/<quiz>. Its text is server only (lib/manual/content).
+  "owners-manual": {
+    sku: "owners-manual",
+    amount: PRICE.ownersManual,
+    displayPrice: priceOf("ownersManual"),
+    name: "OopsCupid: The Owner's Manual (printable)",
+    grants: { premiumReport: false, workbook: false, coaching: false, manual: true },
   },
   // OopsCupid Private (Dec 19, 2026): $249 kits for buyers with more at stake,
   // each sold only on its own page (/private/kits/<slug>, checked in

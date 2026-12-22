@@ -172,8 +172,12 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
       >
         Unlock my read · {STRIPE_PRODUCTS["quick-read"].displayPrice}
       </CheckoutButton>
-      <p className="relative text-center text-xs font-bold text-white/55 mt-3">
-        Apple Pay, Google Pay or card · appears right here in seconds · one-off, no subscription
+      <p className="relative text-center text-xs font-bold text-white/70 mt-3 leading-relaxed">
+        Apple Pay, Google Pay or card · appears right here in seconds · one-off, no subscription. Not useful? Email us
+        within 7 days for a full refund.
+      </p>
+      <p className="relative text-center text-xs font-bold text-white/70 mt-2 leading-relaxed">
+        🤫 An AI writes it from {input.kind === "versus" ? "your guesses, so they're" : "your ticks, so they're"} sent once, without names. We don&apos;t store them.
       </p>
 
       <div className="relative mt-5 pt-5 border-t border-white/10 text-center">

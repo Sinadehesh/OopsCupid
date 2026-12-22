@@ -192,6 +192,9 @@ export default function StoryCardBar({
           </label>
         )}
       </div>
+      {challengeVs && (
+        <p className="mt-2 text-[13px] font-semibold leading-snug text-[#1A1033]/70">A challenge link carries your answers, so you two can compare them.</p>
+      )}
       {note && (
         <p role="status" className="mt-2 text-sm font-black text-[#1A1033]">
           {note}

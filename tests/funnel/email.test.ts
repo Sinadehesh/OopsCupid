@@ -53,14 +53,23 @@ function render(input: Parameters<typeof buildResultMail>[0], where: string) {
   return mail;
 }
 
-// 12-question quizzes: the tactical breakdown, straight to its checkout; a joke quiz sells nothing by email.
+/** A joke quiz's email offers its Owner's Manual for the exact result she got, or nothing. */
+const { isManualSlug, manualModel } = await import("../../lib/manual/catalogue");
+function jokeOffer(m: NonNullable<ReturnType<typeof buildResultMail>>, slug: string, result: string) {
+  if (!isManualSlug(slug)) return assert.equal(m.offer, undefined, `${slug}: a comedy quiz with no manual sells nothing by email`);
+  assert.equal(m.offer?.buyPath, `/api/email/buy?k=manual&q=${slug}&r=${result}`, `${slug}/${result}: the manual for this result`);
+  assert.equal(m.offer?.pitch, manualModel(slug, result)!.sub);
+  assert.equal(m.offer?.price, "$4.99");
+}
+
+// 12-question quizzes: the tactical breakdown, straight to its checkout; a joke quiz never pitches the breakdown.
 const { PRICE, money } = await import("../../lib/pricing");
 for (const [slug, quiz] of Object.entries(FUNNEL_QUIZZES)) {
   for (const result of quiz.results) {
     const m = render({ quiz: slug, result: result.id }, `${slug}/${result.id}`);
     assert.equal(m.title, result.title);
     if (quiz.bucket === "pure_comedy") {
-      assert.equal(m.offer, undefined, `${slug}: a comedy quiz's email has no breakdown pitch`);
+      jokeOffer(m, slug, result.id);
       continue;
     }
     assert.equal(m.offer?.buyPath, `/api/email/buy?k=funnel&q=${slug}`);
@@ -90,7 +99,8 @@ for (const quiz of TYPE_QUIZZES) {
   for (const key of Object.keys(quiz.types)) {
     const m = render({ kind: "type", quiz: quiz.slug, result: key }, `${quiz.slug}/${key}`);
     assert.equal(m.points?.length, 3);
-    if (quiz.bucket !== "clinical_diagnostic") assert.equal(m.offer, undefined, `${quiz.slug}: a fun type quiz sells no report`);
+    if (quiz.bucket === "pure_comedy") jokeOffer(m, quiz.slug, key);
+    else if (quiz.bucket !== "clinical_diagnostic") assert.equal(m.offer, undefined, `${quiz.slug}: a relatable type quiz sells no report`);
     else assert.equal(m.offer?.buyPath, `/api/email/buy?k=report&q=${quiz.own.href.replace(/^\//, "")}`);
   }
   assert.equal(buildResultMail({ kind: "type", quiz: quiz.slug, result: "constructor" }), null, "no prototype keys");

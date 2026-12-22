@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl">
       <h1 className="text-4xl font-bold mb-4 text-foreground">Privacy Policy</h1>
-      <p className="text-sm text-muted-foreground mb-10">Last updated: December 9, 2026</p>
+      <p className="text-sm text-muted-foreground mb-10">Last updated: December 22, 2026</p>
 
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
 
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
               address with the name of the quiz. We don&apos;t store your answers with it. Giving it also adds you to our list
               for new quizzes and the occasional offer, as the form says under the button; in the UK and EU you join the list
               only if you tick its box. List emails come at most once a week, and every one has an unsubscribe link that works
-              with one tap. The first two are about the quiz you took: what its full breakdown adds, then a new quiz that
+              with one tap. The first two are about the quiz you took: what you can do next with your result, then a new quiz that
               fits it. We note the date each one went, so none comes twice. Emails are sent through Resend (Resend, Inc., USA), which processes your address only to deliver
               them.
             </li>
@@ -86,6 +86,16 @@ export default function PrivacyPage() {
           <p>We may share your information only in the following limited circumstances:</p>
           <ul>
             <li><strong>Service providers:</strong> Trusted third-party vendors who help us operate the Service (e.g., hosting, analytics), under strict confidentiality agreements.</li>
+            <li>
+              <strong>AI services:</strong> some paid reads, reports and workbook reviews are written with the help of an AI
+              service. It is sent only the answers or entries needed to write yours, never your email address or payment
+              details.
+            </li>
+            <li>
+              <strong>Links you send:</strong> a 2-player quiz link carries your answers (and your first name, if you sign it) so
+              the two of you can compare. Whoever has the link can see them, and if one of you buys Compare &amp; Roast, Stripe
+              gets the link too, so it can bring you back to your result.
+            </li>
             <li><strong>Legal obligations:</strong> When required by law or in response to valid legal processes.</li>
             <li><strong>Business transfers:</strong> In connection with a merger, acquisition, or sale of assets, your data may be transferred with prior notice to you.</li>
             <li><strong>With your consent:</strong> For any other purpose with your explicit consent.</li>
@@ -147,8 +157,8 @@ export default function PrivacyPage() {
             the quizzes you&apos;ve finished. It stays on your device and never reaches us.
           </p>
           <p>
-            Google Analytics never runs on private survey or quiz links that carry names, and your individual answers are never sent
-            to it. We don&apos;t use advertising cookies. You can change your choice at any time with{" "}
+            Google Analytics never runs on private survey or quiz links that carry names or answers, and your individual answers
+            are never sent to it. We don&apos;t use advertising cookies. You can change your choice at any time with{" "}
             <strong>Cookie settings</strong> at the bottom of every page.
           </p>
         </section>

@@ -3,6 +3,7 @@ import { getStripe, siteUrl } from "@/lib/stripe/server";
 import { CURRENCY, STRIPE_PRODUCTS, type Sku } from "@/lib/stripe/products";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { bucketOf } from "@/lib/monetization";
+import { isManualSlug, manualPath, manualReturn } from "@/lib/manual/catalogue";
 import { longTest } from "@/lib/email/content";
 import { readEmailToken } from "@/lib/email/token";
 
@@ -13,8 +14,10 @@ export const dynamic = "force-dynamic";
  *
  *   /api/email/buy?k=funnel&q=is-he-a-mamas-boy  → that quiz's tactical breakdown (not on a comedy quiz)
  *   /api/email/buy?k=report&q=is-he-cheating     → the full report
+ *   /api/email/buy?k=manual&q=<quiz>&r=<result>  → that result's page of The Owner's Manual, to
+ *                                                  type the name first (no Stripe session here)
  *
- * Only these two products, only on pages that sell them (the same pairing
+ * Only these products, only on pages that sell them (the same pairing
  * rules as /api/checkout), and the price comes from STRIPE_PRODUCTS. A Stripe
  * session expires, so it is made when she taps, not when the email is sent.
  * `t` is a signed token for her address (lib/email/token.ts), used only to
@@ -29,6 +32,13 @@ export async function GET(req: NextRequest) {
   const kind = q.get("k");
   const slug = (q.get("q") ?? "").replace(/^\/+/, "");
   const origin = siteUrl();
+
+  if (kind === "manual" && isManualSlug(slug)) {
+    const to = manualPath(slug, q.get("r") ?? "");
+    // An unknown result goes to the quiz itself.
+    const path = manualReturn(to)?.type ? `${to}&` : `/${slug}?`;
+    return NextResponse.redirect(new URL(`${path}utm_source=email&utm_medium=result_buy`, origin), 303);
+  }
 
   // A joke quiz no longer sells the breakdown (lib/pricing.ts): a buy link in an
   // email sent before Dec 17 takes her back to the quiz, where Compare & Roast is.

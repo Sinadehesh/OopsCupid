@@ -66,7 +66,7 @@ export default function CookieBanner() {
     return () => window.removeEventListener("oc-cookie-settings", reopen);
   }, []);
 
-  // A visit that started on a private /survey link never loaded Analytics.
+  // A visit that started on a private /survey or 2-player link never loaded Analytics.
   // Once she moves on to a normal page, it can, if it would have anyway.
   useEffect(() => {
     const choice = saved();

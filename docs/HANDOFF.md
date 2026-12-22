@@ -54,17 +54,20 @@ Everything below is live on oopscupid.com (Vercel deploys `main`).
 
 ## How the money path works now
 
-All prices live in `lib/stripe/products.ts`. Most are inline amounts sent
-to Stripe at checkout, so no Stripe dashboard change is needed when a price
-changes. The browser only ever sends a SKU.
+All prices live in `lib/pricing.ts` (the catalogue in `lib/stripe/products.ts`
+reads them). Most are inline amounts sent to Stripe at checkout, so no Stripe
+dashboard change is needed when a price changes. The browser only ever sends
+a SKU.
 
 | SKU | Price | Unlocks |
 |---|---|---|
-| `breakdown` | $9.99 | The funnel quiz breakdown, for the page it was bought on ($4.99 until Dec 4) |
-| `scripts` | $8.99 | That funnel quiz's script pack |
-| `breakdown-scripts` | $18.98 | Both, when the add-on is ticked at checkout |
+| `breakdown` | $6.99 | The funnel quiz breakdown, for the page it was bought on (relatable quizzes only: avoidant, mama's boy) |
+| `scripts` | $3.99 | That funnel quiz's script pack |
+| `breakdown-scripts` | $10.98 | Both, when the add-on is ticked at checkout |
+| `compare` | $2.99 | Compare & Roast, for the 2-player quiz it was bought on |
+| `owners-manual` | $4.99 | The Owner's Manual (Dec 22): eight printable pages, for every result of the comedy quiz it was bought on |
 | `report-programme` | $29.99 | Every report + one programme (the one matched to the quiz, or to her attachment style); the second option on the in-depth report paywalls |
-| `quick-read` | $8.99 | The written read on a tap test |
+| `quick-read` | $4.99 | The written read on a tap test |
 | `guide` | $1.99 | One guide |
 | `premium-report` | $19.99 | Every report, read and guide on the site |
 | `first-date-kit` | $7 | `/kits/first-date-kit` |
@@ -87,6 +90,8 @@ recorded in the cookie's `reads` list:
 |---|---|
 | Funnel breakdown | `<slug>:breakdown` |
 | Funnel script pack | `<slug>:scripts` |
+| Compare & Roast | `<slug>:compare` |
+| The Owner's Manual | `<slug>:manual` (check with `ownsManual`) |
 | Single programme | `programmes/<slug>` |
 | First Date Field Kit | `kits/first-date-kit` |
 | Hinge Prompt Pack | `prompts:pack` |
@@ -107,7 +112,7 @@ a client component.
 
 ## Checks to run before every push
 
-- `npm run test:funnel`: 18 test files. Must pass.
+- `npm run test:funnel`: 19 test files. Must pass.
 - `npx tsc --noEmit -p .`: there are **5 pre-existing errors**, in
   GuideCards and WorkbookAutosave (down from 13 on Dec 3: the unused
   ManipulationQuizWidget was deleted and ManipulationQuizEngine fixed).
@@ -396,9 +401,11 @@ therapist friend?", "Is my FWB catching feelings?".
   postal address, and will live in Promotions; that's normal.
 - The buy button in every email: /api/email/buy?k=funnel|report&q=<slug>&t=
   <signed buy token> makes a Stripe Checkout Session when tapped (breakdown
-  $9.99 on funnel quizzes, the $19.99 report elsewhere) with her email filled
-  in, and 303s to Stripe. Same metadata as /api/checkout plus source=email.
-  Anything wrong goes back to the quiz page.
+  $6.99 on the relatable funnel quizzes, the $19.99 report on clinical ones)
+  with her email filled in, and 303s to Stripe. Same metadata as /api/checkout
+  plus source=email. Anything wrong goes back to the quiz page. For the four
+  quizzes with an Owner's Manual it is k=manual&q=<quiz>&r=<result>: no Stripe
+  session, it opens that manual's page, where the name is typed first.
 - Original funnel note: switched on by /api/email/status when the key exists. It opens 0.7 s after a result she
   has just finished appears, over the result, with one field and one button and
   an always-visible "No thanks, just show my result". Not again on this device
@@ -420,8 +427,10 @@ therapist friend?", "Is my FWB catching feelings?".
   MAIL_POSTAL_ADDRESS in Vercel): lib/email/followUp.ts, sent by
   /api/cron/follow-up daily at 15:00 UTC (vercel.json, CRON_SECRET). Two
   emails after a funnel quiz, to people on the list who haven't bought:
-  day 3 what the breakdown adds + price + refund, day 10 a new quiz that
-  fits (FOLLOW_NEXT; the girlfriend quiz has none, so only day 3). Never
+  day 3 what the breakdown adds + price + refund (a joke quiz: its Owner's
+  Manual, or the 2-player challenge on the pick-me quiz, never a breakdown),
+  day 10 a new quiz that fits (FOLLOW_NEXT; the girlfriend quiz has none, so
+  only day 3). Never
   two within 7 days (the pop-up promises max 1 a week); skipped if it
   would land weeks late. Each carries the postal address, a one-tap
   unsubscribe and List-Unsubscribe headers. Lead.quizAt (set by
@@ -490,8 +499,8 @@ Full write-up: `docs/growth/CRO-PLAN.md`. Prices and SKUs:
   clinical_diagnostic), required by the types. A new quiz won't compile
   without one. After adding a quiz, run `UPDATE_BUCKETS=1 npm run test:funnel`
   to regenerate `lib/bucketMap.ts` (analytics uses it in the browser).
-- **What a result sells follows the bucket.** Comedy: only the $2.99 Compare &
-  Roast. Relatable: the $6.99 breakdown (12-question) or the $4.99 read
+- **What a result sells follows the bucket.** Comedy: the $4.99 Owner's Manual
+  (four quizzes, Dec 22) and the $2.99 Compare & Roast. Relatable: the $6.99 breakdown (12-question) or the $4.99 read
   (checklists). Clinical: the $19.99 report, programmes and the Pass, as before.
 - **Compare & Roast** works with no database: the answers travel in the link.
   Paid wording is in `lib/compare/roast.ts` (server only). The entitlement is
@@ -527,6 +536,33 @@ Full write-up: `docs/growth/PROMPTS.md`. Panel audits: `docs/growth/PANEL.md`.
 - **Posts:** three in `/kit` (`lib/share/hingeKit.ts`); short links `/prompts`,
   `/roast`, `/2truths`.
 - **Tests:** `tests/funnel/prompts.test.ts`.
+
+## The Owner's Manual (Dec 22)
+
+Panel audits: `docs/growth/PANEL.md`. The counter showed why nobody bought:
+the which-type quizzes had nothing to buy at all, and the "dumb" quizzes only
+a 2-player roast more than a screen down.
+
+- **What:** $4.99. A joke product manual about the person the quiz was about,
+  with their name on the cover: eight printable pages (quick start, warning
+  lights, troubleshooting, her answers as a test report, care schedule,
+  vouchers, warranty). A PDF, for Letter or A4.
+- **Where:** right after the free verdict on `golden-retriever-or-black-cat-boyfriend`,
+  `what-kind-of-girlfriend-am-i`, `is-my-boyfriend-stupid` and
+  `is-my-girlfriend-dumb`. 17 manuals, one per result. It opens at
+  `/owners-manual/<quiz>?type=<result>` (noindex).
+- **Code:** `lib/manual/` (catalogue and prices are public, `content/*` is
+  server only and sent by `/api/manual` after the cookie check),
+  `components/manual/`. The PDF is drawn on her device: no server cost.
+- **Privacy, tested:** name, photo, note and answers never reach us or Stripe.
+  They sit in localStorage `oc:manual:<quiz>`; checkout gets only the quiz and
+  the result. Her own private link carries the answers after a `#`, which
+  browsers don't send.
+- **Counter:** `manual_named` (a name was typed, never the name),
+  `manual_made` (a PDF was made). `paywall_view`, `paywall_cta_seen` and
+  `checkout_click` work as on the other quizzes.
+- **Adding one:** a slug in `MANUAL_LINES` and its content file;
+  `tests/funnel/manual.test.ts` checks the length and tone rules.
 
 ## "Who's playing?" poll (Dec 19)
 

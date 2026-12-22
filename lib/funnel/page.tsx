@@ -8,6 +8,9 @@ import { funnelQuiz } from "./registry";
 import { planPreviewFor, scriptPreviewFor } from "./paid";
 import { isFunnelSlug } from "./slugs";
 import { pricingFaq } from "@/lib/pricing";
+import { comedySells } from "@/lib/monetization";
+import { isManualSlug } from "@/lib/manual/catalogue";
+import { manualPreviewsFor } from "@/lib/manual/content";
 import type { FaqItem } from "./types";
 
 const baseUrl = "https://www.oopscupid.com";
@@ -46,7 +49,7 @@ export function FunnelPage({ slug }: { slug: string }) {
   };
   const cluster = tick ? clusterForQuick(slug, tick.full.href) : null;
   // The price question always comes from the quiz's bucket (lib/pricing.ts), so it says what the page sells.
-  const faq: FaqItem[] = [...(quiz.faq ?? []), pricingFaq(quiz.bucket)];
+  const faq: FaqItem[] = [...(quiz.faq ?? []), pricingFaq(quiz.bucket, comedySells(slug))];
   return (
     <main className="min-h-screen bg-[#FAFAF7]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -54,6 +57,7 @@ export function FunnelPage({ slug }: { slug: string }) {
         slug={slug}
         preview={isFunnelSlug(slug) ? scriptPreviewFor(slug) : undefined}
         planPreview={isFunnelSlug(slug) ? planPreviewFor(slug) : undefined}
+        manuals={isManualSlug(slug) ? manualPreviewsFor(slug) : undefined}
       />
       <section className="bg-[#FFF4FA] border-t-[2.5px] border-[#1A1033]/10 print:hidden">
         <div className="max-w-2xl mx-auto px-5 py-12 text-[#1A1033]">

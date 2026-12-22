@@ -9,7 +9,8 @@
  *
  * Every quiz carries a `bucket` (see MonetizationBucket). The bucket decides
  * what its result page sells, so a joke quiz never ends in a therapy pitch:
- *   pure_comedy          the $2.99 Compare & Roast (2-player), nothing serious
+ *   pure_comedy          the $4.99 Owner's Manual (a printable joke gift) and the
+ *                        $2.99 Compare & Roast (2-player), nothing serious
  *   relatable_pain       a tactical deep-dive: the $6.99 breakdown or $4.99 read
  *   clinical_diagnostic  the $19.99 full report, programmes and the Pattern Pass
  */
@@ -48,6 +49,8 @@ export const PRICE = {
   guide: 199,
   /** The Hinge Prompt Pack (/hinge-prompts): every answer, opener and bio built from hers. */
   promptPack: 699,
+  /** pure_comedy: The Owner's Manual (Dec 22, 2026), an 8-page printable about him, her or you. */
+  ownersManual: 499,
   /** OopsCupid Private (Dec 19, 2026): each $249 kit under /private/kits (one price for the line). */
   privateKit: 24900,
 } as const;
@@ -93,10 +96,31 @@ export const BUCKET_OFFER: Record<
   },
 };
 
-/** The pricing question for a quiz's FAQ, always matching what its page sells. */
-export function pricingFaq(bucket: MonetizationBucket): { q: string; a: string } {
+/** What a comedy quiz's page sells, in plain words. A page may sell both, one or neither. */
+export interface ComedySells {
+  compare?: boolean;
+  manual?: boolean;
+}
+const MANUAL_FAQ = `the Owner's Manual, eight funny printable pages built from your answers, for ${priceOf("ownersManual")}`;
+const COMPARE_FAQ = `the 2-player Compare & Roast: send the quiz to them, and once they've played, ${priceOf("compare")} shows every answer you disagreed on, roasted, as a story card`;
+
+/**
+ * The pricing question for a quiz's FAQ, always matching what its page sells.
+ * Comedy pages differ, so they say what they sell (lib/monetization.ts
+ * comedySells): until Dec 22, 2026 every one of them promised a 2-player
+ * roast, including the which-type quizzes that never sold it.
+ */
+export function pricingFaq(bucket: MonetizationBucket, sells: ComedySells = { compare: true }): { q: string; a: string } {
   const o = BUCKET_OFFER[bucket];
-  return { q: o.faqQ, a: o.faqA };
+  if (bucket !== "pure_comedy") return { q: o.faqQ, a: o.faqA };
+  if (sells.compare && sells.manual) {
+    return { q: o.faqQ, a: `Yes. Your result and your receipt card are free. There are two paid extras, and you need neither: ${MANUAL_FAQ}, and ${COMPARE_FAQ}. One payment each, no subscription, 7-day refund.` };
+  }
+  if (sells.manual) {
+    return { q: o.faqQ, a: `Yes. Your result is free, all of it. The only paid extra is ${MANUAL_FAQ}. One payment, no subscription, 7-day refund.` };
+  }
+  if (sells.compare) return { q: o.faqQ, a: o.faqA };
+  return { q: o.faqQ, a: "Yes, all of it. There's nothing to pay for on this quiz." };
 }
 
 /** The price a bucket's result page shows first (for analytics' price_shown). */

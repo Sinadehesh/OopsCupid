@@ -6,6 +6,9 @@ import WhyPoll from "@/components/features/WhyPoll";
 import WhoPoll from "@/components/features/WhoPoll";
 import StoryCardBar from "@/components/share/StoryCardBar";
 import ComparePanel, { CompareInvite } from "@/components/compare/ComparePanel";
+import ManualOffer from "@/components/manual/ManualOffer";
+import { isManualSlug } from "@/lib/manual/catalogue";
+import type { ManualPreview } from "@/lib/manual/types";
 import { answersFromLetters, funnelRows, lettersOf, readChallenge, type Challenge, type CompareRow } from "@/lib/compare";
 import { funnelCard, quizShortName } from "@/lib/share/receipt";
 import { croEvent, croOnce } from "@/lib/analytics";
@@ -39,15 +42,28 @@ const SITE = "https://www.oopscupid.com";
  * - Answers are saved in localStorage by the engine, so the result is still
  *   there when Stripe sends her back through /unlocked.
  * - What the result sells follows the quiz's bucket (lib/pricing.ts):
- *   pure_comedy     the story card, a challenge link and the $2.99 Compare & Roast,
- *                   never the breakdown, the scripts or a programme
+ *   pure_comedy     the story card, The Owner's Manual where the quiz has one, a
+ *                   challenge link and the $2.99 Compare & Roast, never the
+ *                   breakdown, the scripts or a programme
  *   relatable_pain  the story card, then the tactical breakdown and scripts
  */
-export default function FunnelQuiz({ slug, preview, planPreview }: { slug: string; preview?: ScriptPreviewData; planPreview?: PlanPreviewData }) {
+export default function FunnelQuiz({
+  slug,
+  preview,
+  planPreview,
+  manuals,
+}: {
+  slug: string;
+  preview?: ScriptPreviewData;
+  planPreview?: PlanPreviewData;
+  /** The look inside each result's Owner's Manual, where this quiz sells one. */
+  manuals?: Record<string, ManualPreview>;
+}) {
   const quiz = funnelQuiz(slug)!;
   const comedy = quiz.bucket === "pure_comedy";
   const [owned, setOwned] = useState<string[]>([]);
   const [ownsCompare, setOwnsCompare] = useState(false);
+  const [ownsManual, setOwnsManual] = useState(false);
   // A challenge link: someone else's answers in ?vs= (lib/compare). Comedy quizzes only.
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const questionIds = useMemo(() => quiz.questions.map((q) => q.id), [quiz]);
@@ -103,6 +119,7 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
         if (cancelled || !d) return;
         const reads: string[] = Array.isArray(d.reads) ? d.reads : [];
         if (reads.includes(`${slug}:compare`)) setOwnsCompare(true);
+        if (reads.includes(`${slug}:manual`)) setOwnsManual(true);
         const ids: string[] = [];
         // The $19.99 report unlocks every report on the site, this one included, and a
         // Quick Read bought here before this page became a funnel quiz still counts.
@@ -224,11 +241,24 @@ export default function FunnelQuiz({ slug, preview, planPreview }: { slug: strin
     [challenge, questionIds, quiz, slug, ownsCompare]
   );
 
-  // Comedy: Compare & Roast in place of the breakdown paywall (a breakdown bought before Dec 17 still opens).
+  // Comedy: what fits the joke, in place of the breakdown paywall (a breakdown bought before Dec 17 still opens).
+  // Someone who came from a challenge sees that first. Everyone else gets the manual for her result, then the challenge.
   const renderOffer = useCallback(
-    ({ answers }: ResultContext) =>
-      compareFor(answers) ?? <CompareInvite slug={slug} quizName={quizShortName(quiz)} vs={lettersOf(questionIds, answers)} />,
-    [compareFor, slug, quiz, questionIds]
+    ({ answers, result }: ResultContext) => {
+      const letters = lettersOf(questionIds, answers);
+      const manual = manuals?.[result.id];
+      return (
+        compareFor(answers) ?? (
+          <>
+            {manual && isManualSlug(slug) && (
+              <ManualOffer key={result.id} slug={slug} type={result.id} letters={letters.toLowerCase()} preview={manual} owned={ownsManual} />
+            )}
+            <CompareInvite slug={slug} quizName={quizShortName(quiz)} vs={letters} />
+          </>
+        )
+      );
+    },
+    [compareFor, slug, quiz, questionIds, manuals, ownsManual]
   );
 
   return (

@@ -16,6 +16,10 @@ import ProgramOffer from "@/components/program/ProgramOffer";
 import MoreQuickTests from "./MoreQuickTests";
 import NextUp from "./NextUp";
 import WhoPoll from "@/components/features/WhoPoll";
+import ManualOffer from "@/components/manual/ManualOffer";
+import { isManualSlug } from "@/lib/manual/catalogue";
+import { letterOf } from "@/lib/manual/report";
+import type { ManualPreview } from "@/lib/manual/types";
 import { CANDY, sticker, stickerStatic, display } from "@/lib/ui/sticker";
 
 /**
@@ -23,16 +27,18 @@ import { CANDY, sticker, stickerStatic, display } from "@/lib/ui/sticker";
  * type, and the result is a type worth posting. The breakdown under it is
  * the bit people screenshot ("62% Detective, 25% Overthinker").
  */
-export default function TypeQuiz({ slug }: { slug: string }) {
+export default function TypeQuiz({ slug, manuals }: { slug: string; /** The look inside each result's Owner's Manual, where this quiz sells one. */ manuals?: Record<string, ManualPreview> }) {
   const quiz = typeQuiz(slug)!;
   const [picks, setPicks] = useState<string[]>([]);
+  // The same answers as option letters: two options can count for the same type, and the manual quotes the one she tapped.
+  const [letters, setLetters] = useState("");
   const [tapped, setTapped] = useState<string | null>(null);
   const next = nextQuickTest(slug);
   const total = quiz.questions.length;
   const i = picks.length;
   const done = i >= total;
 
-  const answer = (t: string, key: string) => {
+  const answer = (t: string, key: string, option: number) => {
     if (tapped) return;
     if (i === 0) trackQuizStart(slug);
     setTapped(key);
@@ -40,6 +46,7 @@ export default function TypeQuiz({ slug }: { slug: string }) {
     setTimeout(() => {
       const nextPicks = [...picks, t];
       setPicks(nextPicks);
+      setLetters((l) => l + letterOf(option));
       setTapped(null);
       if (nextPicks.length >= total) {
         const s = scoreType(quiz, nextPicks);
@@ -50,9 +57,13 @@ export default function TypeQuiz({ slug }: { slug: string }) {
     }, 220);
   };
 
-  const back = () => setPicks((p) => p.slice(0, -1));
+  const back = () => {
+    setPicks((p) => p.slice(0, -1));
+    setLetters((l) => l.slice(0, -1));
+  };
   const restart = () => {
     setPicks([]);
+    setLetters("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -75,6 +86,10 @@ export default function TypeQuiz({ slug }: { slug: string }) {
           </div>
 
           <ResultEmail subject={{ kind: "type", quiz: slug, result: s.top }} className="-mt-1 mb-6 text-[#1A1033]" />
+
+          {manuals?.[s.top] && isManualSlug(slug) && (
+            <ManualOffer key={s.top} slug={slug} type={s.top} letters={letters} preview={manuals[s.top]} className="mb-6" />
+          )}
 
           {/* The breakdown: everyone is a bit of everything. */}
           <div className={`rounded-[24px] bg-white p-5 mb-6 ${stickerStatic}`}>
@@ -181,7 +196,7 @@ export default function TypeQuiz({ slug }: { slug: string }) {
             return (
               <button
                 key={key}
-                onClick={() => answer(opt.t, key)}
+                onClick={() => answer(opt.t, key, k)}
                 disabled={Boolean(tapped)}
                 className={`min-h-[58px] rounded-2xl px-4 py-3 text-left flex items-center gap-3 text-[#1A1033] font-black text-[16px] leading-snug ${isTapped ? "bg-[#FF4FA3] text-white scale-[0.98]" : "bg-white"} ${tapped ? stickerStatic : sticker}`}
               >

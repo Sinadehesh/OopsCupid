@@ -8,9 +8,12 @@ import ChoiceGame from "@/components/tick/ChoiceGame";
 import { choiceGame } from "@/lib/quizzes/choiceGames";
 import { typeQuiz, type TypeQuiz as TypeQuizData } from "@/lib/quizzes/typeQuizzes";
 import TypeQuiz from "@/components/tick/TypeQuiz";
+import { isManualSlug } from "@/lib/manual/catalogue";
+import { manualPreviewsFor } from "@/lib/manual/content";
 import ClusterLinks from "@/components/seo/ClusterLinks";
 import { clusterForQuick } from "@/lib/seo/cluster";
 import { pricingFaq } from "@/lib/pricing";
+import { comedySells } from "@/lib/monetization";
 
 const baseUrl = "https://www.oopscupid.com";
 
@@ -75,7 +78,7 @@ function TickAbout({ t }: { t: TickTest }) {
         ? "No. It's just for fun, with one genuinely useful point about what the signs you picked have in common."
         : "No. It counts what you recognise and explains the pattern those signs usually belong to. It can't diagnose anyone, but it's a clear starting point for an honest conversation.",
     },
-    pricingFaq(t.bucket),
+    pricingFaq(t.bucket, comedySells(t.slug)),
   ];
   return (
     <section className="bg-[#FFF4FA] border-t-[2.5px] border-[#1A1033]/10">
@@ -188,7 +191,7 @@ export function TypePage({ slug }: { slug: string }) {
   return (
     <main className="min-h-screen bg-[#FFF4FA]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <TypeQuiz slug={slug} />
+      <TypeQuiz slug={slug} manuals={isManualSlug(slug) ? manualPreviewsFor(slug) : undefined} />
       <TypeAbout x={x} />
     </main>
   );
@@ -206,7 +209,7 @@ function TypeAbout({ x }: { x: TypeQuizData }) {
       q: "Is it scientific?",
       a: `It's for fun, not a diagnosis. Each type explains one real idea from relationship psychology, and if you want a properly scored answer, the free full test linked from your result goes much deeper.${x.note ? ` ${x.note}` : ""}`,
     },
-    pricingFaq(x.bucket),
+    pricingFaq(x.bucket, comedySells(x.slug)),
   ];
   return (
     <section className="bg-white border-t-[2.5px] border-[#1A1033]/10">

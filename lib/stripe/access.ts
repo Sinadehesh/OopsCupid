@@ -3,6 +3,7 @@ import type { Sku } from "./products";
 import { STRIPE_PRODUCTS } from "./products";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { compareKindOf } from "@/lib/monetization";
+import { manualReturn } from "@/lib/manual/catalogue";
 
 /**
  * ENTITLEMENTS
@@ -91,6 +92,10 @@ export function mintAccessToken(
   }
   // Compare & Roast: "<slug>:compare", only for a comedy page that sells it.
   if (grants.compare && readSlug && compareKindOf(readSlug)) reads.add(`${readSlug}:compare`);
+  // The Owner's Manual: "<quiz>:manual", only when bought on that manual's page.
+  // It opens every result of that quiz, so a second try at it isn't a second sale.
+  const manual = grants.manual && readSlug ? manualReturn(readSlug) : null;
+  if (manual) reads.add(`${manual.slug}:manual`);
   const claims: Entitlements = {
     sid: sessionId,
     sku,
@@ -158,6 +163,11 @@ export function canRead(claims: Entitlements | null, slug: string): boolean {
 /** Can this visitor see the whole Hinge Prompt Pack (/api/prompts)? */
 export function ownsPromptPack(claims: Entitlements | null): boolean {
   return Boolean(claims?.reads?.includes(PROMPT_PACK_READ));
+}
+
+/** Can this visitor open The Owner's Manual for this quiz (/api/manual)? */
+export function ownsManual(claims: Entitlements | null, slug: string): boolean {
+  return Boolean(claims?.reads?.includes(`${slug}:manual`));
 }
 
 /**

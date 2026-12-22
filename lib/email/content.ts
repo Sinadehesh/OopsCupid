@@ -4,6 +4,8 @@ import { tickTestBySlug, type TickBand } from "@/lib/quizzes/tickTests";
 import { typeQuiz } from "@/lib/quizzes/typeQuizzes";
 import { quizRegistry } from "@/lib/quizzes/registry";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import { isManualSlug, makeManualLabel, manualBullets, manualModel } from "@/lib/manual/catalogue";
+import { priceOf } from "@/lib/pricing";
 
 /**
  * What goes in a result email, for every kind of test on the site.
@@ -15,8 +17,9 @@ import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
  * only lets through a short plain name (no links, no @, no markup).
  *
  * The offer follows the quiz's bucket (lib/pricing.ts), exactly as the result
- * page does: a joke quiz's email sells nothing, a relatable one only its
- * tactical breakdown, and only a clinical one the full report.
+ * page does: a joke quiz's email offers its Owner's Manual or nothing, a
+ * relatable one only its tactical breakdown, and only a clinical one the full
+ * report.
  */
 export type EmailKind = "funnel" | "tick" | "type" | "test";
 
@@ -91,6 +94,25 @@ export function reportOffer(testSlug: string, opts: { pitch?: string; bullets?: 
   };
 }
 
+/** The Owner's Manual for this result, on the comedy quizzes that have one. */
+export function manualOffer(slug: string, type: string): MailOffer | undefined {
+  if (!isManualSlug(slug)) return undefined;
+  const model = manualModel(slug, type);
+  if (!model) return undefined;
+  const price = priceOf("ownersManual");
+  return {
+    kicker: model.headline,
+    name: "The Owner's Manual",
+    price,
+    pitch: model.sub,
+    bullets: manualBullets(slug),
+    button: `${makeManualLabel(slug)} · ${price}`,
+    // To the manual's own page, not straight to checkout: the name for the cover is typed there.
+    buyPath: `/api/email/buy?k=manual&q=${encodeURIComponent(slug)}&r=${encodeURIComponent(type)}`,
+    fine: "It's made from your answers, so open it on the phone you took the quiz on (anywhere else, take the quiz again first). One payment, no subscription. Not funny? Full refund within 7 days, no questions asked.",
+  };
+}
+
 /** A long test's result name, or null. Short plain words only: this text comes from the browser. */
 export function cleanTitle(v: unknown): string | null {
   if (typeof v !== "string") return null;
@@ -126,7 +148,7 @@ export function buildResultMail(input: { kind?: unknown; quiz?: unknown; result?
       blurb: result.blurb,
       summary: result.summary,
       subject: `Your result: ${result.title}`,
-      offer: quiz.bucket === "pure_comedy" ? undefined : {
+      offer: quiz.bucket === "pure_comedy" ? manualOffer(slug, result.id) : {
         kicker: "Want the full picture?",
         name: quiz.unlock.name,
         price: money(quiz.unlock.price),
@@ -189,7 +211,7 @@ export function buildResultMail(input: { kind?: unknown; quiz?: unknown; result?
             pitch: `This was the 1-minute version. The full ${full.questionCount ? `${full.questionCount}-question ` : ""}test goes deeper, and its full report explains every part of what it finds.`,
             taken: false,
           })
-        : undefined,
+        : manualOffer(slug, key),
     };
   }
 

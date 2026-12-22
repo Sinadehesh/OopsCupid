@@ -8,6 +8,7 @@ import { programBySlug } from "@/lib/programs/registry";
 import { programMetaForQuiz } from "@/lib/programs/meta";
 import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
 import { privateReturnOk } from "@/lib/private/catalogue";
+import { manualReturn } from "@/lib/manual/catalogue";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,10 @@ export async function POST(req: NextRequest) {
     }
     // A $249 Private kit is sold only on its own page, so the buyer lands on it.
     if (product.grants.privateKit && !privateReturnOk(product.grants.privateKit, safeReturn)) {
+      return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+    }
+    // The Owner's Manual opens on its own page, /owners-manual/<quiz>?type=<result>.
+    if (product.grants.manual && !manualReturn(safeReturn.split("#")[0])?.type) {
       return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
     }
     if (product.grants.compare) {

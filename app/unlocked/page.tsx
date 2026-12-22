@@ -22,6 +22,8 @@ function UnlockedInner() {
   // Report + programme: both links are shown and nothing auto-redirects, so
   // the buyer can't lose the way to the programme they just paid for.
   const [bundle, setBundle] = useState<{ report: string; programme: string } | null>(null);
+  // Where "Continue now" goes: what was bought, whichever link brought her here.
+  const [dest, setDest] = useState(next);
 
   useEffect(() => {
     if (!sessionId) {
@@ -55,8 +57,12 @@ function UnlockedInner() {
           if (typeof data.programme === "string" && /^[a-z0-9-]+$/.test(data.programme)) {
             setBundle({ report: data.returnTo || next, programme: `/workbook/${data.programme}` });
           } else {
+            // An Owner's Manual's private link has her quiz answers after the #: pass them on.
+            const answers = /^#a=[a-z]{1,40}$/.test(window.location.hash) ? window.location.hash : "";
+            const to = `${data.returnTo || next}${answers}`;
+            setDest(to);
             // Give the confirmation a beat to register, then continue.
-            setTimeout(() => router.replace(data.returnTo || next), 2200);
+            setTimeout(() => router.replace(to), 2200);
           }
         } else {
           setState(data?.refunded ? "refunded" : "failed");
@@ -110,10 +116,10 @@ function UnlockedInner() {
               <>
                 <p className="text-[#5E7183] font-medium text-lg mb-8">
                   Your receipt is on its way by email. Keep it: if you ever switch phone, oopscupid.com/restore
-                gets your purchase back with that email. Taking you to your report now…
+                gets your purchase back with that email. Opening what you bought now…
                 </p>
                 <Link
-                  href={next}
+                  href={dest}
                   className="inline-flex items-center gap-2 font-bold text-[#E07850] hover:text-[#EC8A66]"
                 >
                   Continue now <ArrowRight className="w-4 h-4" />
@@ -127,7 +133,7 @@ function UnlockedInner() {
           <>
             <h1 className="text-3xl font-bold text-[#3A556C] mb-4">This payment was refunded</h1>
             <p className="text-[#5E7183] font-medium mb-8">
-              Because the money went back to you, this link no longer unlocks the report. If that&apos;s a
+              Because the money went back to you, this link no longer opens what it paid for. If that&apos;s a
               mistake, reply to your Stripe receipt and we&apos;ll sort it out.
             </p>
             <Link

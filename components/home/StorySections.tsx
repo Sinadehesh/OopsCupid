@@ -220,6 +220,36 @@ export function HingeBand() {
   );
 }
 
+/**
+ * The way in to OopsCupid Private (Dec 22): until now the footer held the only
+ * link to the site's five $249 kits, and nobody had visited them. It sits with
+ * the other things to buy, in that line's own quieter look, and leads to the
+ * free checks, not to a price.
+ */
+export function PrivateDoor() {
+  return (
+    <Link
+      href="/private"
+      onClick={() => trackHomeClick("private-door")}
+      className="group mt-6 block rounded-3xl border-[2.5px] border-[#1A1033] bg-[#1B2233] p-7 text-white shadow-[4px_4px_0_#1A1033] transition-transform hover:-translate-y-1 md:p-9"
+    >
+      <span className="block text-[13px] font-semibold uppercase tracking-[0.16em] text-white/75">OopsCupid Private</span>
+      <span className="mt-2 block max-w-2xl text-[27px] leading-[1.15] md:text-[34px]" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>
+        For the relationship questions money makes harder
+      </span>
+      <span className="mt-3 block max-w-2xl text-[17px] font-medium leading-relaxed text-white/85">
+        You sold the company. You&apos;re marrying again. You&apos;re dating with money, thinking about separating, or you have far more than your partner does. Five free checks, about three minutes each, and nothing you answer leaves your device.
+      </span>
+      <span className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <span className="inline-flex items-center gap-2 text-[17px] font-extrabold">
+          Find my check <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+        </span>
+        <span className="text-[15px] font-medium text-white/75">Kits to go with them: {priceOf("privateKit")} each, if you want one.</span>
+      </span>
+    </Link>
+  );
+}
+
 export function ChristmasBand() {
   const [days, setDays] = useState<number | null>(null);
   useEffect(() => {
