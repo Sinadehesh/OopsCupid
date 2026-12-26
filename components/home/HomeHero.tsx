@@ -54,7 +54,7 @@ const FLAGSHIP = [
     title: "Is my boyfriend dumb, or just playing dumb?",
     meta: "12 real moments · about 2 min",
     adds: AFTER,
-    deeper: ["Send him the same 12 questions", "See which one you two disagree on first", `Turn it into his Owner's Manual, eight pages to print (${priceOf("ownersManual")})`],
+    deeper: [`His printable Owner’s Manual · ${priceOf("ownersManual")}`, "Send him the same 12 questions for free", `Compare & Roast after you both play · ${priceOf("compare")}`],
   },
   {
     href: "/is-my-friend-a-pick-me",
@@ -62,7 +62,7 @@ const FLAGSHIP = [
     title: "Is my friend a pick-me?",
     meta: "12 real moments · about 2 min",
     adds: AFTER,
-    deeper: ["Post your result as a story card", "Send a friend the same 12 questions", "See which one you two disagree on first"],
+    deeper: ["Post your result as a story card", "Send a friend the same 12 questions", `Compare & Roast after you both play · ${priceOf("compare")}`],
   },
   {
     href: "/is-he-avoidant",
@@ -131,8 +131,7 @@ export default function HomeHero() {
           <span className="inline-block oc-wiggle">👀</span>
         </h1>
         <p className="text-center text-[16px] md:text-[19px] font-bold text-[#1A1033]/75 mb-8 max-w-2xl mx-auto">
-          Stop replaying it in your head. Pick the question you can&apos;t stop thinking about and get a clear read,
-          free and on screen. Want the full picture and a plan? The breakdown is there.
+          Pick your question and get your result free. Want more? Turn it into a printable gift for {priceOf("ownersManual")} or get a seven-day plan for {priceOf("tactical")}.
         </p>
 
         <div id="home-tests" className="grid gap-4 md:grid-cols-2">
@@ -157,7 +156,7 @@ export default function HomeHero() {
                   <span className="block text-[13px] font-bold text-[#1A1033]/60 mt-1">{t.meta} · free result</span>
                 </span>
               </span>
-              <span className="block text-[12px] font-black text-[#FF4FA3] mb-1.5">{t.adds ?? "The full breakdown adds"}</span>
+              <span className="block text-[12px] font-black text-[#FF4FA3] mb-1.5">{t.adds ?? `Full breakdown · ${priceOf("tactical")}`}</span>
               <span className="block space-y-1 mb-4 flex-1">
                 {t.deeper.map((d) => (
                   <span key={d} className="flex gap-2 text-[15px] font-semibold leading-snug">

@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React, { useEffect } from "react";
 import { ShieldCheck, Lock, Sparkles, Navigation, Users, Zap, Eye, Heart, Flame, Brain, Star, TrendingUp, AlertTriangle, CheckCircle, ArrowDown } from "lucide-react";
 import Link from "next/link";
@@ -285,6 +286,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
               You Are<br />
               <span className="text-white drop-shadow">{profile.primaryArchetype}</span>
             </h1>
+            <ReportLink href="/friend-group-role/premium" />
             <p className="text-lg font-bold text-[#0D2C54]/80 mb-5">{archData.subtitle}</p>
             {profile.secondaryArchetype && (
               <div className="inline-block bg-white/25 border border-white/40 px-5 py-2 rounded-full">

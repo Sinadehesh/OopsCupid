@@ -686,3 +686,42 @@ Analytics on a link that carries answers.
 Stripped: "something new", "Find out where your answers clash" (the clash is
 partly paid), a second link to the result in the joke emails (the button
 already goes there).
+
+### Dec 26, 2026 · Product visibility on quiz results
+
+The Dec 22 snapshot had 117 result views and nine recorded button views.
+Tracking began partway through the period. On the live boyfriend quiz at
+1363 × 936 the manual button started at y=1640. The automatic email form
+covered the result. These are visibility problems. Purchase intent is unknown.
+
+Pre-change review using the five checklists in this file
+
+- **Levesque, bucketed segmentation · PASS.** Keep the free verdict first.
+  Use the quiz's own manual, comparison, plan, read or report. Preserve the
+  second player's path and only collect email on request.
+- **Wolf, Emotional Targeting · PASS.** Show the gift cover on playful results,
+  a practical next step on serious ones. Keep safety information first.
+- **Wiebe, conversion copywriting · PASS.** Name the product and price by the
+  action. Distinguish sending a free challenge from buying a comparison.
+- **Laja, ResearchXL · PASS.** Bring the primary action ahead of sharing,
+  surveys and long previews. Check small phones and desktop. Distinguish
+  real checkout button exposure from browsing the product list.
+- **Fogg, B=MAP · PASS.** A compact offer at the verdict, optional naming
+  and a product menu usable without finishing a quiz. No forced dismissal
+  or additional steps to get the free result.
+
+**Post-change review · all five PASS.** The product follows the quiz and
+appears after the free verdict. The gift cover and practical plan give
+different results different next steps. Prices use the checkout catalogue.
+Sharing, name entry and email stay optional. Private safety messages and
+quick exit keep priority. The Products menu reaches all 11 standalone offers.
+
+In a local production build, all 19 outcomes of the five 12-question
+quizzes and six shorter quiz examples showed their primary button at
+320 × 568, 360 × 640, 390 × 844 and 1363 × 936. For some comedy results
+the action is a free invitation. The purchase button belongs to player two.
+A separate play-through verified the manual, a returning owner, a second
+player, the breakdown preview, a full report shortcut and the menu.
+The button counter requires at least half the purchase button on screen.
+Compare new results and clicks by quiz from this change onward, since
+more kinds of buttons now count. Menu opens and selections are separate.

@@ -17,6 +17,7 @@ import MoreQuickTests from "./MoreQuickTests";
 import NextUp from "./NextUp";
 import WhoPoll from "@/components/features/WhoPoll";
 import ManualOffer from "@/components/manual/ManualOffer";
+import { priceOf } from "@/lib/pricing";
 import { isManualSlug } from "@/lib/manual/catalogue";
 import { letterOf } from "@/lib/manual/report";
 import type { ManualPreview } from "@/lib/manual/types";
@@ -72,24 +73,29 @@ export default function TypeQuiz({ slug, manuals }: { slug: string; /** The look
     const type = quiz.types[s.top];
     return (
       <div className="bg-[#FFF4FA] min-h-screen overflow-x-hidden">
-        <div className="max-w-2xl mx-auto px-4 py-8 md:py-12">
-          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-6 pb-14 md:p-8 md:pb-16 mb-6 text-center ${stickerStatic}`}>
+        <div className="max-w-2xl mx-auto px-4 py-4 md:py-6">
+          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-4 sm:p-6 mb-4 text-center ${stickerStatic}`}>
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-around">
               {[type.emoji, "✨", "💖", "✨", type.emoji].map((e, k) => (
                 <span key={k} className="oc-burst text-2xl" style={{ animationDelay: `${k * 120}ms` }}>{e}</span>
               ))}
             </div>
-            <div className="text-7xl mb-2" aria-hidden="true">{type.emoji}</div>
+            <div className="text-3xl mb-1" aria-hidden="true">{type.emoji}</div>
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white/85 mb-1">{quiz.resultLabel}</p>
-            <h1 className="text-[34px] md:text-5xl leading-[1.02] mb-3" style={display}>{type.title}</h1>
-            <p className="text-[18px] font-bold text-white/95 leading-snug">{type.line}</p>
+            <h1 className="text-[26px] md:text-4xl leading-[1.02] mb-2" style={display}>{type.title}</h1>
+            <p className="text-[15px] sm:text-lg font-bold text-white leading-snug">{type.line}</p>
           </div>
-
-          <ResultEmail subject={{ kind: "type", quiz: slug, result: s.top }} className="-mt-1 mb-6 text-[#1A1033]" />
 
           {manuals?.[s.top] && isManualSlug(slug) && (
             <ManualOffer key={s.top} slug={slug} type={s.top} letters={letters} preview={manuals[s.top]} className="mb-6" />
           )}
+
+          {/* What a result sells follows the quiz's bucket (lib/pricing.ts): no self-help pitch after a joke quiz. */}
+          {quiz.bucket !== "pure_comedy" && <GuideCards guides={guidesFor(slug)} title="Go deeper" />}
+
+          {quiz.bucket === "clinical_diagnostic" && <UnlockAllCard from={`result-${slug}`} />}
+
+          <ResultEmail subject={{ kind: "type", quiz: slug, result: s.top }} className="-mt-1 mb-6 text-[#1A1033]" />
 
           {/* The breakdown: everyone is a bit of everything. */}
           <div className={`rounded-[24px] bg-white p-5 mb-6 ${stickerStatic}`}>
@@ -136,11 +142,6 @@ export default function TypeQuiz({ slug, manuals }: { slug: string; /** The look
             <ArrowRight className="w-6 h-6 shrink-0" strokeWidth={3} />
           </Link>
 
-          {/* What a result sells follows the quiz's bucket (lib/pricing.ts): no self-help pitch after a joke quiz. */}
-          {quiz.bucket !== "pure_comedy" && <GuideCards guides={guidesFor(slug)} title="Go deeper" />}
-
-          {quiz.bucket === "clinical_diagnostic" && <UnlockAllCard from={`result-${slug}`} />}
-
           {quiz.bucket === "clinical_diagnostic" && quiz.program && <ProgramOffer quizPath={quiz.program} className="!px-0 !py-4" />}
 
           <WhoPoll quiz={slug} />
@@ -168,6 +169,9 @@ export default function TypeQuiz({ slug, manuals }: { slug: string; /** The look
             {quiz.kicker}
           </span>
           <h1 className="text-[34px] md:text-5xl leading-[1.02] text-[#1A1033]" style={display}>{quiz.title}</h1>
+          {i === 0 && isManualSlug(slug) && (
+            <p className="mt-2 text-sm font-black text-[#981352]">Free result · Optional printable Owner’s Manual {priceOf("ownersManual")}</p>
+          )}
           {i === 0 && <p className="mt-2 text-[15px] font-bold text-[#1A1033]/70">{quiz.intro}</p>}
         </div>
 

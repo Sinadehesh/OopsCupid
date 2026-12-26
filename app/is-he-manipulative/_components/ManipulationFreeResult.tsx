@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React, { useEffect } from "react";
 import { AlertTriangle, Coins, MessageCircle, Users } from "lucide-react";
 import PremiumCheckout from "@/components/report/PremiumCheckout";
@@ -51,6 +52,7 @@ export default function ManipulationFreeResult({ rawAnswers, onUnlock, isGenerat
           <h4 className="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">Your result</h4>
           <p className="text-6xl font-black text-slate-900 mb-2">{s.overall}<span className="text-2xl text-slate-400">/100</span></p>
           <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight" style={{ color: band.colour }}>{band.label}</h2>
+          {s.safety.length === 0 && <ReportLink />}
           <p className="text-lg md:text-xl font-medium leading-relaxed text-slate-600 max-w-3xl mx-auto">{band.text}</p>
           <ResultEmail subject={{ kind: "test", quiz: "is-he-manipulative", title: band.label }} className="mt-6 text-slate-900" />
         </div>

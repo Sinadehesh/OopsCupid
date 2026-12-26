@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { Lock, Sparkles, Loader2, MessageCircle, Eye, Footprints, LifeBuoy, Copy, Check } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Sparkles, Loader2, MessageCircle, Eye, Footprints, LifeBuoy, Copy, Check } from "lucide-react";
+import { trackPaywallView } from "@/lib/track";
+import { PRICE } from "@/lib/pricing";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
@@ -65,6 +67,18 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
       off = true;
     };
   }, [input.slug]);
+
+  const offer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (access !== "locked" || !offer.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      trackPaywallView(input.slug, "quick-read", PRICE.quickRead);
+      observer.disconnect();
+    });
+    observer.observe(offer.current);
+    return () => observer.disconnect();
+  }, [access, input.slug]);
 
   const write = useCallback(async () => {
     setState("writing");
@@ -131,54 +145,37 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
         ];
 
   return (
-    <div className="relative rounded-[26px] bg-[#1A1033] text-white p-6 md:p-8 mb-8 overflow-hidden border-[2.5px] border-[#1A1033] shadow-[5px_5px_0_#FF4FA3]">
+    <div ref={offer} className="relative rounded-[26px] bg-[#1A1033] text-white p-4 sm:p-6 mb-6 overflow-hidden border-[2.5px] border-[#1A1033] shadow-[5px_5px_0_#FF4FA3]">
       <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#EC8A66]/25 blur-3xl" />
       <p className="relative text-[11px] font-black uppercase tracking-[0.2em] text-[#F5DD90] mb-2 flex items-center gap-1.5">
         <Sparkles className="w-3.5 h-3.5" /> Your personal read
       </p>
-      <h2 className="relative text-2xl md:text-3xl font-black leading-snug mb-4">
-        {input.kind === "versus" ? "See what your guesses really mean." : "Find out what your answers mean for you."}
+      <h2 className="relative text-xl sm:text-2xl font-black leading-tight mb-3">
+        {input.kind === "versus" ? "See what your guesses really mean." : "Get a personal read and a message you can send."}
       </h2>
 
-      {/* A glimpse of the shape of it, blurred, because it is not written yet. */}
-      <div className="relative rounded-2xl bg-white/5 border border-white/10 p-4 mb-5" aria-hidden="true">
-        <div className="space-y-2 blur-[3px] select-none">
-          <div className="h-3 rounded bg-white/40 w-11/12" />
-          <div className="h-3 rounded bg-white/30 w-10/12" />
-          <div className="h-3 rounded bg-white/30 w-8/12" />
-          <div className="h-3 rounded bg-[#EC8A66]/60 w-9/12 mt-3" />
-          <div className="h-3 rounded bg-white/30 w-7/12" />
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex items-center gap-1.5 bg-[#0E1621]/90 px-3 py-1.5 rounded-full text-xs font-black">
-            <Lock className="w-3.5 h-3.5" /> Written for you when you unlock
-          </span>
-        </div>
-      </div>
+      <CheckoutButton
+        sku="quick-read"
+        returnTo={bought}
+        beforeCheckout={() => savePending(input.slug, pending)}
+        className="relative w-full min-h-[54px] bg-[#FF87BF] text-[#1A1033] font-black text-lg rounded-2xl flex items-center justify-center gap-2 border-[2.5px] border-white shadow-[4px_4px_0_#ffffff] active:shadow-[1px_1px_0_#ffffff] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-100 disabled:opacity-70"
+      >
+        Unlock my read · {STRIPE_PRODUCTS["quick-read"].displayPrice}
+      </CheckoutButton>
+      <p className="relative text-center text-xs font-bold text-white/70 mt-3 leading-relaxed">
+        One payment · No subscription · 7-day refund
+      </p>
+      <p className="relative text-center text-xs font-bold text-white/70 mt-2 leading-relaxed">
+        🤫 An AI writes it from {input.kind === "versus" ? "your guesses, so they're" : "your ticks, so they're"} sent once, without names. We don&apos;t store them.
+      </p>
 
-      <ul className="relative space-y-2 mb-6">
+      <ul className="relative space-y-2 mt-4">
         {teaser.map((t) => (
           <li key={t} className="flex gap-2.5 font-semibold text-white/90">
             <Check className="w-5 h-5 text-[#EC8A66] shrink-0 mt-0.5" /> {t}
           </li>
         ))}
       </ul>
-
-      <CheckoutButton
-        sku="quick-read"
-        returnTo={bought}
-        beforeCheckout={() => savePending(input.slug, pending)}
-        className="relative w-full min-h-[62px] bg-[#FF4FA3] text-white font-black text-xl rounded-2xl flex items-center justify-center gap-2 border-[2.5px] border-white shadow-[4px_4px_0_#ffffff] active:shadow-[1px_1px_0_#ffffff] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-100 disabled:opacity-70"
-      >
-        Unlock my read · {STRIPE_PRODUCTS["quick-read"].displayPrice}
-      </CheckoutButton>
-      <p className="relative text-center text-xs font-bold text-white/70 mt-3 leading-relaxed">
-        Apple Pay, Google Pay or card · appears right here in seconds · one-off, no subscription. Not useful? Email us
-        within 7 days for a full refund.
-      </p>
-      <p className="relative text-center text-xs font-bold text-white/70 mt-2 leading-relaxed">
-        🤫 An AI writes it from {input.kind === "versus" ? "your guesses, so they're" : "your ticks, so they're"} sent once, without names. We don&apos;t store them.
-      </p>
 
       <div className="relative mt-5 pt-5 border-t border-white/10 text-center">
         <CheckoutButton

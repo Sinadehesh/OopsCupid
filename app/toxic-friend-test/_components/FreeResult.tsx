@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React, { useState } from "react";
 import ServerDossier from "@/components/report/premium/ServerDossier";
 import { MessageSquare, ShieldCheck } from "lucide-react";
@@ -57,18 +58,6 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
   return (
     <div className="w-full max-w-3xl mx-auto space-y-8 animate-in fade-in duration-700">
 
-      {/* Free distribution: the /api/og card previews the verdict, so a
-          posted link advertises the quiz by itself. */}
-      <div className="flex justify-center">
-        <ResultShare
-          quiz="Toxic Friend Test"
-          quizPath="/toxic-friend-test"
-          title={data.archetype}
-          score={Math.round(data.riskScore ?? 0)}
-          scoreLabel="Toxicity Index"
-        />
-      </div>
-
       {/* Overview Card */}
       <div className="bg-white rounded-[24px] shadow-[0_12px_40px_rgba(13,44,84,0.06)] border border-[#0D2C54]/10 p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
         <div className="relative flex items-center justify-center w-32 h-32 shrink-0">
@@ -95,6 +84,7 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
         <div className="text-center md:text-left w-full">
           <span className="text-xs font-extrabold uppercase tracking-widest text-slate-400 block mb-2">Dominant Pattern</span>
           <h2 className="text-2xl md:text-3xl font-extrabold text-[#0D2C54] mb-3">{data.archetype}</h2>
+          <ReportLink />
           <p className="text-slate-600 font-medium leading-relaxed mb-4">{data.description}</p>
           <ResultEmail subject={{ kind: "test", quiz: "toxic-friend-test", title: data.archetype }} className="mb-4 text-[#0D2C54]" />
           
@@ -144,7 +134,7 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
         </div>
 
         <div className="w-full md:w-auto z-10 shrink-0">
-          <CheckoutButton
+          <CheckoutButton reportAction
             sku="premium-report"
             returnTo="/toxic-friend-test/premium"
             className="w-full bg-[#ffbc42] hover:bg-[#e5a93c] hover:scale-105 text-black font-extrabold text-lg py-5 px-8 rounded-2xl transition-all shadow-[0_0_20px_rgba(255,188,66,0.3)] inline-flex items-center justify-center gap-2 disabled:opacity-70"
@@ -154,6 +144,17 @@ export default function FreeResult({ data, rawAnswers }: { data: any, rawAnswers
         </div>
       </div>
 
+      {/* Free distribution: the /api/og card previews the verdict, so a
+          posted link advertises the quiz by itself. */}
+      <div className="flex justify-center">
+        <ResultShare
+          quiz="Toxic Friend Test"
+          quizPath="/toxic-friend-test"
+          title={data.archetype}
+          score={Math.round(data.riskScore ?? 0)}
+          scoreLabel="Toxicity Index"
+        />
+      </div>
       <ProgramOffer quizPath="/toxic-friend-test" className="!px-0" />
 
     </div>

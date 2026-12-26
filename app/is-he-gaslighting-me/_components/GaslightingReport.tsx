@@ -1,5 +1,6 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
+import ReportLink from "@/components/report/ReportLink";
+import React from "react";
 import { CloudFog, ShieldAlert, Activity, BrainCircuit, Lock, Zap, ArrowRight, Sparkles, Star } from "lucide-react";
 import ServerDossier from "@/components/report/premium/ServerDossier";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
@@ -9,16 +10,6 @@ import { ResultEmail } from "@/components/email/EmailPopup";
 
 export default function GaslightingReport({ result }: { result: any }) {
   const { granted: isPremiumUnlocked } = usePremiumAccess();
-  const paywallRef = useRef<HTMLDivElement>(null);
-
-  // Auto-scroll to paywall when it mounts
-  useEffect(() => {
-    if (!isPremiumUnlocked && paywallRef.current) {
-      setTimeout(() => {
-        paywallRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 600);
-    }
-  }, [isPremiumUnlocked]);
 
   return (
     <div className="max-w-4xl mx-auto w-full animate-in fade-in slide-in-from-bottom-8 duration-700">
@@ -33,6 +24,7 @@ export default function GaslightingReport({ result }: { result: any }) {
           </div>
           <h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Stop Doubting Yourself.</h2>
           <h3 className="text-2xl md:text-3xl font-bold text-indigo-300 mb-6">{result.levelData.title}</h3>
+          {!isPremiumUnlocked && <ReportLink />}
           <ResultEmail subject={{ kind: "test", quiz: "is-he-gaslighting-me", title: result.levelData.title }} className="-mt-2 mb-6 text-white" />
           <p className="text-xl md:text-2xl italic text-indigo-200 font-medium mb-8 leading-snug">
             &quot;{result.levelData.subtitle.split("|")[1]?.trim() || result.levelData.subtitle}&quot;
@@ -108,7 +100,7 @@ export default function GaslightingReport({ result }: { result: any }) {
       {isPremiumUnlocked ? (
         <ServerDossier report="gaslighting" raw={result} />
       ) : (
-        <div ref={paywallRef} className="scroll-mt-8">
+        <div className="scroll-mt-8">
 
           {/* Transition strip */}
           <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 rounded-3xl p-6 mb-6 text-center shadow-lg">
@@ -198,7 +190,7 @@ export default function GaslightingReport({ result }: { result: any }) {
               </div>
 
               {/* CTA Button */}
-              <CheckoutButton
+              <CheckoutButton reportAction
                 sku="premium-report"
                 returnTo="/is-he-gaslighting-me/premium"
                 className="group w-full py-6 rounded-2xl font-black text-xl md:text-2xl text-white

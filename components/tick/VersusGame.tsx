@@ -147,6 +147,11 @@ export default function VersusGame({ slug }: { slug: string }) {
         {winnerName ? `${winnerName} is the one in your corner.` : "It's closer than you think."}
       </h1>
 
+      {!comedy && <QuickRead
+        input={{ kind: "versus", slug, picks, names: { a, b }, count: game.cards.length }}
+        pending={{ names, picks }}
+      />}
+
       <div className="grid grid-cols-2 gap-3 mb-6">
         {([["a", a, r.a], ["b", b, r.b]] as const).map(([k, name, p]) => (
           <div key={k} className={`rounded-[24px] p-5 text-center ${stickerStatic} ${r.winner === k ? "bg-gradient-to-br from-[#FF4FA3] to-[#FF9A4D] text-white rotate-[-2deg]" : "bg-white text-[#1A1033] rotate-[2deg]"}`}>
@@ -187,11 +192,6 @@ export default function VersusGame({ slug }: { slug: string }) {
 
       {/* What a result sells follows the game's bucket (lib/pricing.ts): a comedy game pitches nothing serious. */}
       {!comedy && <GuideCards guides={guidesFor(slug)} title="Read about this" />}
-
-      {!comedy && <QuickRead
-        input={{ kind: "versus", slug, picks, names: { a, b }, count: game.cards.length }}
-        pending={{ names, picks }}
-      />}
 
       <Link
         href={`/${next.slug}`}

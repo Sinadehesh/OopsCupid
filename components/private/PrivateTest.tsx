@@ -287,6 +287,11 @@ function Result({
       <h2 style={serif} className="text-[32px] md:text-[44px] leading-[1.1] text-[#1B2233] mt-2">
         {band.title}
       </h2>
+      {!safety && (
+        <a href="#kit" className="mt-4 inline-block rounded-lg border border-[#1B2233] bg-white px-4 py-3 text-[15px] font-semibold text-[#1B2233] hover:underline print:hidden">
+          See {kit.title} · {kit.price} ↓
+        </a>
+      )}
       <p className="text-[18px] text-[#3A4152] leading-relaxed mt-4">{band.summary}</p>
 
       <section className={`${card} p-5 md:p-6 mt-8`} aria-label="Your areas">

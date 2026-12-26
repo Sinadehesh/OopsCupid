@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, LogIn, LogOut, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
+import ProductMenu from "@/components/offers/ProductMenu";
 import QuickExit from "@/components/private/QuickExit";
 import { isDiscreetPath } from "@/lib/private/discreet";
 import { shopUrl } from "@/lib/shop";
@@ -59,7 +60,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b-[2.5px] border-[#1A1033] bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1500px] items-center justify-between px-6 py-3 md:px-10 md:py-4 lg:px-14">
+      <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-1 px-2 py-2 min-[365px]:px-4 sm:px-6 sm:py-3 xl:px-10">
 
         {/* Left: Logo & Wordmark */}
         <Link
@@ -72,7 +73,7 @@ export default function Header() {
             alt="OopsCupid Logo"
             width={32}
             height={32}
-            className="mr-1 rounded-sm object-contain transition-transform duration-200 group-hover:scale-105"
+            className="hidden min-[350px]:block mr-1 rounded-sm object-contain transition-transform duration-200 group-hover:scale-105"
           />
           <span
             className="text-[23px] font-black tracking-[-0.04em] text-[#1A1033] transition-colors duration-200"
@@ -93,7 +94,7 @@ export default function Header() {
         </Link>
 
         {/* Center/Right: Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden xl:flex items-center gap-1">
           <nav aria-label="Main navigation" className="flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href || pathname?.startsWith(link.href + "/");
@@ -185,11 +186,13 @@ export default function Header() {
           </div>
         </div>
 
+        <ProductMenu onOpen={() => { setMobileOpen(false); setDropdownOpen(false); }} />
+
         {/* Mobile, right side: auth + hamburger */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex xl:hidden items-center gap-1">
           {status !== "loading" && (
             session ? (
-              <Link href="/workbook" className="flex items-center">
+              <Link href="/workbook" className="hidden min-[380px]:flex items-center">
                 {session.user?.image ? (
                   <Image
                     src={session.user.image}
@@ -210,7 +213,7 @@ export default function Header() {
               // Sign in stays in the menu.
               <Link
                 href="/quizzes"
-                className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 bg-[#FF4FA3] text-white text-[13px] font-black border-2 border-[#1A1033] shadow-[2px_2px_0_#1A1033] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
+                className="hidden min-[450px]:flex items-center gap-1.5 rounded-full px-3.5 py-1.5 bg-[#FF4FA3] text-white text-[13px] font-black border-2 border-[#1A1033] shadow-[2px_2px_0_#1A1033] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all"
               >
                 Free tests
               </Link>
@@ -230,7 +233,7 @@ export default function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="flex flex-col border-t border-[rgba(51,75,99,0.08)] bg-[#F9F4F4] px-6 pb-6 pt-4 md:hidden"
+          className="flex flex-col border-t border-[rgba(51,75,99,0.08)] bg-[#F9F4F4] px-6 pb-6 pt-4 xl:hidden"
         >
           {navLinks.map((link) => (
             <Link

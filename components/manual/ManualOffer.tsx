@@ -49,7 +49,6 @@ export default function ManualOffer({
   const [checked, setChecked] = useState(false);
   const has = owned ?? checked;
   const card = useRef<HTMLElement>(null);
-  const cta = useRef<HTMLDivElement>(null);
   const named = useRef(false);
 
   useEffect(() => {
@@ -77,32 +76,20 @@ export default function ManualOffer({
 
   // Counted when it is really on screen: the card on its first pixel, the button at half.
   useEffect(() => {
-    if (has || !card.current || !cta.current || typeof IntersectionObserver === "undefined") return;
+    if (has || !card.current || typeof IntersectionObserver === "undefined") return;
     const seen = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       trackPaywallView(slug, type, PRICE.ownersManual);
       seen.disconnect();
     });
-    const reached = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        countStep("paywall_cta_seen", slug);
-        reached.disconnect();
-      },
-      { threshold: 0.5 }
-    );
     seen.observe(card.current);
-    reached.observe(cta.current);
-    return () => {
-      seen.disconnect();
-      reached.disconnect();
-    };
+    return () => seen.disconnect();
   }, [has, slug, type]);
 
   const typed = cleanManualName(name).trim();
   const shown = typed || fallbackName(he);
   const look = fillAll(preview, name, he);
-  const whose = typed ? `${typed}’s` : self ? "my" : his;
+  const whose = self ? "my" : his;
   const saysHead = `When ${he} says`;
 
   const onName = (raw: string) => {
@@ -120,16 +107,19 @@ export default function ManualOffer({
       ref={card}
       aria-labelledby="manual-offer"
       data-testid="manual-offer"
-      className={`rounded-[28px] bg-white p-5 md:p-7 text-[#1A1033] print:hidden ${stickerStatic} ${className}`}
+      className={`rounded-[22px] bg-white p-3 min-[360px]:p-4 sm:p-5 text-[#1A1033] print:hidden ${stickerStatic} ${className}`}
     >
-      <p className="text-[12px] font-black uppercase tracking-[0.14em]">📖 The Owner&apos;s Manual</p>
-      <h2 id="manual-offer" className="mt-2 text-[29px] md:text-[36px] leading-[1.05]" style={display}>
-        {has ? `${typed ? `${typed}’s` : self ? "Your" : he === "he" ? "His" : "Her"} manual is waiting.` : model.headline}
-      </h2>
-      <p className="mt-3 text-[16px] font-semibold leading-snug">{has ? "It's yours already, for every result of this quiz." : model.sub}</p>
-
-      <div className="mx-auto mt-5 w-[62%] max-w-[250px] -rotate-2 overflow-hidden rounded-md border-[2.5px] border-[#1A1033] shadow-[6px_6px_0_#1A1033]">
-        <CoverCanvas data={{ name: shown, model, tagline: look.tagline, credit: manualCredit(slug, type) }} />
+      <div className="flex items-center gap-4">
+        <div className="w-[66px] sm:w-24 shrink-0 -rotate-3 overflow-hidden rounded border-2 border-[#1A1033] shadow-[3px_3px_0_#1A1033]">
+          <CoverCanvas data={{ name: shown, model, tagline: look.tagline, credit: manualCredit(slug, type) }} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-[11px] font-black uppercase tracking-wider text-[#981352]">The Owner&apos;s Manual</p>
+          <h2 id="manual-offer" className="mt-1 text-[17px] min-[360px]:text-[19px] sm:text-[23px] leading-[1.08]" style={display}>
+            {has ? "Your manual is ready" : model.headline}
+          </h2>
+          <p className="mt-1.5 text-sm font-bold leading-tight">8 pages of personalised jokes and vouchers to print.</p>
+        </div>
       </div>
 
       {has ? (
@@ -142,7 +132,29 @@ export default function ManualOffer({
         </Link>
       ) : (
         <>
-          <label className="mt-7 block text-[15px] font-black" htmlFor="manual-name">
+          <div className="mt-3">
+            <CheckoutButton
+              sku="owners-manual"
+              // Her answers stay in the draft on this device: this address goes to Stripe.
+              returnTo={manualPath(slug, type)}
+              beforeCheckout={keep}
+              compact
+              className="flex min-h-[58px] w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-2xl border-[2.5px] border-[#1A1033] bg-[#BF1469] px-2 py-2.5 text-[17px] sm:text-xl font-black leading-tight text-white shadow-[4px_4px_0_#1A1033] transition-all active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#1A1033] disabled:opacity-70"
+            >
+              Make {whose} manual <PriceTag>{priceOf("ownersManual")}</PriceTag>
+            </CheckoutButton>
+          </div>
+          <p className="mt-3 text-center text-[13px] font-semibold leading-snug text-[#1A1033]/75">
+            Instant PDF · One payment · 7-day refund
+          </p>
+        </>
+      )}
+
+      {!has && (
+        <details className="mt-3">
+          <summary className="cursor-pointer rounded text-sm font-black underline underline-offset-4">Look inside and add a name (optional)</summary>
+          <p className="mt-3 text-[15px] font-semibold leading-snug">{model.sub}</p>
+          <label className="mt-3 block text-[15px] font-black" htmlFor="manual-name">
             {self ? "Your first name" : he === "he" ? "His first name" : "Her first name"}
           </label>
           <input
@@ -157,29 +169,11 @@ export default function ManualOffer({
             placeholder={self ? "Mia" : he === "he" ? "Josh" : "Mia"}
             className="mt-1.5 h-14 w-full rounded-2xl border-[2.5px] border-[#1A1033] bg-[#FFF4FA] px-4 text-[20px] font-black outline-none placeholder:text-[#1A1033]/35 focus:bg-white focus:ring-4 focus:ring-[#FF4FA3]/35"
           />
-          <p className="mt-1.5 text-[13px] font-semibold text-[#1A1033]/70">It goes on the cover. It stays on your device; we never see it.</p>
+          <p className="mt-1.5 text-[13px] font-semibold text-[#1A1033]/70">It goes on the cover. It stays on your device.</p>
 
-          <div ref={cta} className="mt-4">
-            <CheckoutButton
-              sku="owners-manual"
-              // Her answers stay in the draft on this device: this address goes to Stripe.
-              returnTo={manualPath(slug, type)}
-              beforeCheckout={keep}
-              compact
-              className="flex min-h-[58px] w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-2xl border-[2.5px] border-[#1A1033] bg-[#FF4FA3] px-4 py-3 text-[20px] font-black leading-tight text-white shadow-[4px_4px_0_#1A1033] transition-all active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#1A1033] disabled:opacity-70"
-            >
-              Make {whose} manual <PriceTag>{priceOf("ownersManual")}</PriceTag>
-            </CheckoutButton>
+          <div className="mx-auto my-5 max-w-[190px] overflow-hidden rounded border-2 border-[#1A1033]">
+            <CoverCanvas data={{ name: shown, model, tagline: look.tagline, credit: manualCredit(slug, type) }} />
           </div>
-          <p className="mt-3 text-center text-[13px] font-semibold leading-snug text-[#1A1033]/75">
-            It opens straight after you pay, ready to print or send as a PDF. Not funny? Email us within 7 days and get your money back.
-          </p>
-        </>
-      )}
-
-      {!has && (
-        <div className="mt-6 border-t-[2.5px] border-dashed border-[#1A1033]/25 pt-5">
-          <h3 className="text-[19px] leading-tight" style={display}>A look inside</h3>
           <dl className="mt-3 overflow-hidden rounded-2xl border-[2.5px] border-[#1A1033]">
             {look.lights.map((l, i) => (
               <div key={l.says} className="px-4 py-3" style={{ background: i % 2 ? "#fff" : `${model.tint}55` }}>
@@ -205,7 +199,7 @@ export default function ManualOffer({
             <b className="font-black">Also in there:</b> a labelled Fig. 1 with room for {self ? "your" : his} photo, {line.kind === "type" ? "your ten" : "your twelve"} answers written up as a report, a quick start,
             troubleshooting, a care schedule, a warranty to sign and a page for your own note.
           </p>
-        </div>
+        </details>
       )}
     </section>
   );

@@ -7,6 +7,7 @@ import WhoPoll from "@/components/features/WhoPoll";
 import StoryCardBar from "@/components/share/StoryCardBar";
 import ComparePanel, { CompareInvite } from "@/components/compare/ComparePanel";
 import ManualOffer from "@/components/manual/ManualOffer";
+import { priceOf } from "@/lib/pricing";
 import { isManualSlug } from "@/lib/manual/catalogue";
 import type { ManualPreview } from "@/lib/manual/types";
 import { answersFromLetters, funnelRows, lettersOf, readChallenge, type Challenge, type CompareRow } from "@/lib/compare";
@@ -45,7 +46,7 @@ const SITE = "https://www.oopscupid.com";
  *   pure_comedy     the story card, The Owner's Manual where the quiz has one, a
  *                   challenge link and the $2.99 Compare & Roast, never the
  *                   breakdown, the scripts or a programme
- *   relatable_pain  the story card, then the tactical breakdown and scripts
+ *   relatable_pain  the tactical breakdown and scripts, then sharing
  */
 export default function FunnelQuiz({
   slug,
@@ -202,8 +203,8 @@ export default function FunnelQuiz({
 
   const ownsBreakdown = owned.includes(quiz.unlock.id);
 
-  // The story card and the challenge buttons, above the fold on every result here.
-  const renderTop = useCallback(
+  // The story card and the challenge buttons, after the verdict and the matching offer.
+  const renderSharing = useCallback(
     ({ answers, result }: ResultContext) => (
       <StoryCardBar
         card={funnelCard(quiz, answers, result, `oopscupid.com/${slug}`)}
@@ -269,6 +270,14 @@ export default function FunnelQuiz({
       contentPending={pending}
       scriptPreview={preview}
       planPreview={planPreview}
+      introOffer={
+        ownsBreakdown ? undefined
+          : manuals && isManualSlug(slug) && !challenge
+            ? `Optional gift · Print an Owner’s Manual for ${priceOf("ownersManual")}`
+            : comedy
+              ? `Optional · Compare & Roast for ${priceOf("compare")} after you both play`
+              : `Optional · Your breakdown and 7-day plan for ${priceOf("tactical")}`
+      }
       notice={
         challenge
           ? `⚔️ ${challenge.name || "Someone"} sent you this. Answer it yourself, then see every answer you two disagreed on.`
@@ -283,7 +292,7 @@ export default function FunnelQuiz({
       shareUrl={`${SITE}/${slug}`}
       guarantee="Not useful? Email us within 7 days for a full refund, no questions asked."
       showFaq={false}
-      renderTop={renderTop}
+      renderSharing={renderSharing}
       renderOffer={comedy && !ownsBreakdown ? renderOffer : undefined}
       afterResult={
         <>

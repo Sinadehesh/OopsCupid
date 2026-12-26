@@ -10,17 +10,19 @@ export const FUNNEL_EVENTS = [
   "quiz_halfway",
   "quiz_complete",
   "email_submit",
-  // The email pop-up over a fresh result: shown, and "No thanks" / closed without sending.
+  // Result email form requested, then closed without sending.
   "email_prompt",
   "email_skip",
   "result_view",
   "paywall_view",
-  // The paywall's main button at least half in view (components/funnel/QuizEngine.tsx).
+  // At least half of the primary purchase button in view. Catalogue links are counted separately.
   "paywall_cta_seen",
   "checkout_open",
   "checkout_click",
   "purchase",
   "share",
+  "products_open",
+  "product_select",
   "home_click",
   // "What brought you here today?" (components/features/WhyPoll.tsx)
   "why_fun",

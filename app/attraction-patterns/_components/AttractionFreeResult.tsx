@@ -1,5 +1,6 @@
 "use client";
 
+import ReportLink from "@/components/report/ReportLink";
 import React, { useState } from "react";
 import { Lock, FileText, ShieldCheck, AlertTriangle, Heart, Brain, Zap, CheckCircle2, Eye, ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -35,6 +36,7 @@ export default function AttractionFreeResult({ profile, isGenerating = false }: 
               "{topTrait}"
             </span>
           </h2>
+          <ReportLink withKit={bumpAccepted} />
           <p className="text-lg md:text-xl font-medium leading-relaxed text-slate-300 max-w-2xl mx-auto px-2">
             You don't pick toxic men by accident. Your brain is playing a trick on you. It makes you feel like <span className="text-white font-bold">nice guys are boring</span>, and <span className="text-rose-400 font-bold">bad guys are true love</span>.
           </p>
@@ -138,7 +140,7 @@ export default function AttractionFreeResult({ profile, isGenerating = false }: 
                 </button>
 
                 {/* Main CTA */}
-                <CheckoutButton
+                <CheckoutButton reportAction
                   sku={bumpAccepted ? "report-first-date" : "premium-report"}
                   returnTo="/attraction-patterns/premium"
                   className="w-full h-16 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-xl font-black text-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 disabled:opacity-80 disabled:cursor-not-allowed"

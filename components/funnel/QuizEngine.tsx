@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import type { CheckoutItem, ExtraSection, FaqItem, Playbook, PlanPreviewData, QuizDefinition, QuizOption, QuizResult, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { planPreviewOf } from "@/lib/funnel/planPreview";
 import { breakdownOf, fill, freeSampleOf, receiptOf, scoreOf, type Answers, type Breakdown, type Score } from "@/lib/funnel/scoring";
-import { EmailModal, emailGiven, emailSkipped, markEmailSkipped } from "@/components/email/EmailPopup";
+import { EmailModal } from "@/components/email/EmailPopup";
 import { inUkOrEu } from "@/lib/ukEu";
 import PriceTag from "@/components/offers/PriceTag";
 
@@ -19,7 +19,7 @@ const midSentence = (name: string) => name.replace(/^The /, "the ");
 
 /**
  * QuizEngine — renders any QuizDefinition:
- * intro → 12 questions → "analysing" beat → free result (+ share image) → breakdown paywall →
+ * intro → 12 questions → "analysing" beat → free verdict → matching offer →
  * checkout modal with an opt-in order bump → unlocked breakdown, 7-day plan and scripts.
  *
  * Payments are not wired here. Pass `onCheckout(items, total)` to open Stripe / Lemon Squeezy /
@@ -38,10 +38,8 @@ const card = "rounded-2xl border-[2.5px] border-[#1A1033] bg-white shadow-[4px_4
 const pressable =
   "border-[2.5px] border-[#1A1033] shadow-[4px_4px_0_#1A1033] active:shadow-[1px_1px_0_#1A1033] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-100";
 
-// Every "pay" button. Pink, the site's main colour, and nothing else on the page is:
-// it used to be the same yellow as the labels and boxes around it (1.17:1 on the cream
-// card). White on this pink only passes contrast from 19px bold, so it never goes smaller.
-const payButton = `flex min-h-[56px] w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-xl bg-[#FF4FA3] px-3 py-3 text-[20px] font-black leading-tight text-white disabled:opacity-70 ${pressable}`;
+// Use a darker pink so the compact mobile button has clear white text.
+const payButton = `flex min-h-[56px] w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-xl bg-[#BF1469] px-2 py-3 text-[16px] sm:text-[20px] font-black leading-tight text-white disabled:opacity-70 ${pressable}`;
 
 /** Site settings every part of the funnel needs: currency and where analytics events go. */
 interface FunnelSettings {
@@ -153,8 +151,6 @@ export interface QuizEngineProps {
   /** Refund promise shown under the buy button. Only pass it if you will honour it. */
   guarantee?: string;
   /**
-   * Turns on the email pop-up: it opens over a freshly finished result (skippable, never
-   * gates it), and a small "Email me my result" link stays in the result card.
    * newsletter = she joins the list (outside the UK/EU that is what the pop-up offers;
    * inside, it is her own unticked box). Store only the email + result id, not answers.
    */
@@ -177,10 +173,11 @@ export interface QuizEngineProps {
   planPreview?: PlanPreviewData;
   /** A short line shown on the intro, e.g. that she already has access here. */
   notice?: string;
+  introOffer?: string;
   /** Host content shown after the result and paywall, e.g. the matching programme offer. */
   afterResult?: React.ReactNode;
-  /** Shown inside the result card, right under the verdict (above the fold): the story card and challenge buttons. Replaces the older share buttons. */
-  renderTop?: (ctx: ResultContext) => React.ReactNode;
+  /** Story card and challenge buttons in the free result details. */
+  renderSharing?: (ctx: ResultContext) => React.ReactNode;
   /** Replaces the paywall and script upsell (a comedy quiz sells Compare & Roast, never the breakdown). */
   renderOffer?: (ctx: ResultContext) => React.ReactNode;
 }
@@ -211,8 +208,9 @@ export default function QuizEngine({
   scriptPreview,
   planPreview,
   notice,
+  introOffer,
   afterResult,
-  renderTop,
+  renderSharing,
   renderOffer,
 }: QuizEngineProps) {
   const symbol = currency?.symbol ?? "$";
@@ -235,8 +233,9 @@ export default function QuizEngine({
         scriptPreview={scriptPreview}
         planPreview={planPreview}
         notice={notice}
+        introOffer={introOffer}
         afterResult={afterResult}
-        renderTop={renderTop}
+        renderSharing={renderSharing}
         renderOffer={renderOffer}
       />
     </Settings.Provider>
@@ -258,8 +257,9 @@ function Engine({
   scriptPreview,
   planPreview,
   notice,
+  introOffer,
   afterResult,
-  renderTop,
+  renderSharing,
   renderOffer,
 }: QuizEngineProps) {
   const track = useTrack();
@@ -275,27 +275,14 @@ function Engine({
   const [seed, setSeed] = useState(1);
   const [index, setIndex] = useState(0);
   const [checkoutOpen, setCheckoutOpen] = useState<false | "unlock" | "scripts">(false);
-  // The email pop-up opens once, when a result she has just finished appears (not when
-  // an old result is restored, e.g. coming back from Stripe).
-  const [justFinished, setJustFinished] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
-
-  useEffect(() => {
-    if (stage !== "result" || !justFinished || !onEmailCapture) return;
-    if (emailGiven() || emailSkipped()) return;
-    // A short beat so the result appears first and shows behind the pop-up.
-    const t = setTimeout(() => setEmailOpen(true), 700);
-    return () => clearTimeout(t);
-  }, [stage, justFinished, onEmailCapture]);
 
   const openEmail = () => setEmailOpen(true);
   const closeEmail = (sent: boolean) => {
     setEmailOpen(false);
-    setJustFinished(false);
     if (sent) setEmailSent(true);
     else {
-      markEmailSkipped();
       track("email_skip", { quiz_id: quiz.id });
     }
   };
@@ -336,7 +323,6 @@ function Engine({
       if (index + 1 === Math.ceil(quiz.questions.length / 2)) track("quiz_progress", { quiz_id: quiz.id, step: index + 1 });
     } else {
       setStage("analysing");
-      setJustFinished(true);
       track("quiz_complete", { quiz_id: quiz.id, questions: quiz.questions.length });
     }
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
@@ -349,7 +335,6 @@ function Engine({
 
   const retake = () => {
     save(storageKey, null);
-    setJustFinished(false);
     setAnswers({});
     setIndex(0);
     setStage("intro");
@@ -357,8 +342,8 @@ function Engine({
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl px-4 py-8 text-[#1A1033] print:max-w-none print:py-0" style={{ color: INK }}>
-      {stage === "intro" && <Intro quiz={quiz} notice={notice} onStart={start} />}
+    <div className="mx-auto w-full max-w-xl px-4 py-4 sm:py-6 text-[#1A1033] print:max-w-none print:py-0" style={{ color: INK }}>
+      {stage === "intro" && <Intro quiz={quiz} notice={notice} introOffer={introOffer} onStart={start} />}
       {stage === "questions" && (
         <Question quiz={quiz} index={index} seed={seed} answers={answers} onChoose={choose} onBack={back} />
       )}
@@ -381,7 +366,7 @@ function Engine({
           onBuy={() => setCheckoutOpen("unlock")}
           onBuyScripts={() => setCheckoutOpen("scripts")}
           onRetake={retake}
-          renderTop={renderTop}
+          renderSharing={renderSharing}
           renderOffer={renderOffer}
         />
       )}
@@ -480,7 +465,7 @@ function AccuracyRating({ quizId, resultId }: { quizId: string; resultId: string
 
 /* ---------------------------------------------------------------- intro */
 
-function Intro({ quiz, notice, onStart }: { quiz: QuizDefinition; notice?: string; onStart: () => void }) {
+function Intro({ quiz, notice, introOffer, onStart }: { quiz: QuizDefinition; notice?: string; introOffer?: string; onStart: () => void }) {
   return (
     <section className={`${card} bg-[#FFF8EC] p-6 sm:p-8`}>
       {notice && <p className="mb-4 rounded-lg border-2 border-[#1A1033] bg-[#BFE8C6] px-3 py-2 text-sm font-black">{notice}</p>}
@@ -496,6 +481,7 @@ function Intro({ quiz, notice, onStart }: { quiz: QuizDefinition; notice?: strin
         {quiz.startLabel ?? "Start the quiz →"}
       </button>
       <p className="mt-2 text-center text-xs font-semibold opacity-60">No sign-up. Your answers stay on your phone.</p>
+      {introOffer && <p className="mt-3 text-center text-sm font-bold">{introOffer}</p>}
       <p className="mt-5 text-xs leading-relaxed opacity-60">{quiz.basis}</p>
       <p className="mt-2 text-xs leading-relaxed opacity-60">For fun and self-reflection. Not a diagnosis of anyone.</p>
     </section>
@@ -621,7 +607,7 @@ function Result({
   onBuy,
   onBuyScripts,
   onRetake,
-  renderTop,
+  renderSharing,
   renderOffer,
 }: {
   quiz: QuizDefinition;
@@ -635,13 +621,13 @@ function Result({
   contentPending: boolean;
   shareUrl?: string;
   guarantee?: string;
-  /** Opens the email pop-up again (for anyone who skipped it). */
+  /** Opens the email form on request. */
   onEmail?: () => void;
   emailSent: boolean;
   onBuy: () => void;
   onBuyScripts: () => void;
   onRetake: () => void;
-  renderTop?: (ctx: ResultContext) => React.ReactNode;
+  renderSharing?: (ctx: ResultContext) => React.ReactNode;
   renderOffer?: (ctx: ResultContext) => React.ReactNode;
 }) {
   const track = useTrack();
@@ -660,43 +646,17 @@ function Result({
   const shareText = buildShareText(quiz, result, score, url);
 
   return (
-    <div className="space-y-7">
-      {/* Free, shareable result */}
+    <div className="space-y-4 sm:space-y-5">
+      {/* A complete free verdict before the optional next step. */}
       <section className={`${card} overflow-hidden`} aria-labelledby="result-title">
-        <div className="border-b-[2.5px] border-[#1A1033] bg-[#FFE68A] px-5 py-3">
+        <div className="border-b-[2.5px] border-[#1A1033] bg-[#FFE68A] px-3 py-2 sm:px-5 sm:py-3">
           <p className="text-[11px] font-black uppercase tracking-wider">{aboutFriend ? "Her result" : "Your result"} · {score.scoreLine}</p>
         </div>
-        <div className="p-6">
-          <p className="inline-block -rotate-2 rounded-md border-2 border-[#1A1033] bg-[#FFF8EC] px-2 py-0.5 text-xs font-black uppercase tracking-wider">
-            {result.label}
-          </p>
-          <h2 id="result-title" className="mt-3 text-[2rem] font-black leading-[1.05] tracking-tight">
+        <div className="p-3 sm:p-5">
+          <h2 id="result-title" className="text-[1.4rem] min-[375px]:text-[1.65rem] sm:text-[2rem] font-black leading-[1.05] tracking-tight">
             {result.title}
           </h2>
-          <div className="mt-4 h-3 overflow-hidden rounded-full border-2 border-[#1A1033] bg-[#FFF8EC]" aria-hidden="true">
-            <div className="h-full bg-[#1A1033]" style={{ width: `${Math.round(score.bar * 100)}%` }} />
-          </div>
-          {renderTop && <div className="mt-5">{renderTop({ answers, result, score })}</div>}
-          <p className="mt-5 text-[1.15rem] font-semibold leading-snug">“{result.blurb}”</p>
-          <p className="mt-3 opacity-75">{result.summary}</p>
-          {receipt && (
-            <p className="mt-4 rounded-xl border-2 border-[#1A1033] bg-[#FFF8EC] px-3 py-2 text-[0.95rem]">
-              <strong>🧾 {result.receiptIntro ?? "Your biggest tell"}:</strong> you picked “{receipt.text}”
-            </p>
-          )}
-          <AccuracyRating quizId={quiz.id} resultId={result.id} />
-          {!renderTop && <ShareButtons quiz={quiz} result={result} score={score} url={url} text={shareText} />}
-          {emailSent ? (
-            <p role="status" className="mt-4 text-center text-sm font-black print:hidden">
-              📩 Sent to your inbox ✓
-            </p>
-          ) : (
-            onEmail && (
-              <button type="button" onClick={onEmail} className="mt-4 block w-full text-center text-sm font-black underline underline-offset-4 print:hidden">
-                📩 Email me my result
-              </button>
-            )
-          )}
+          <p className="mt-1.5 text-sm min-[375px]:text-[15px] sm:text-[17px] font-semibold leading-tight min-[375px]:leading-snug">“{result.blurb}”</p>
         </div>
       </section>
 
@@ -715,6 +675,32 @@ function Result({
       ) : (
         <Paywall quiz={quiz} result={result} breakdown={breakdown} plan={plans?.[result.id]} guarantee={guarantee} onBuy={onBuy} />
       )}
+
+      <section id="free-result-details" className={`${card} scroll-mt-24 p-5`} aria-label="More about your result">
+        <p className="mb-3 inline-block -rotate-2 rounded-md border-2 border-[#1A1033] bg-[#FFF8EC] px-2 py-0.5 text-xs font-black uppercase tracking-wider">
+          {result.label}
+        </p>
+        <p className="opacity-85">{result.summary}</p>
+        {receipt && (
+          <p className="mt-4 rounded-xl border-2 border-[#1A1033] bg-[#FFF8EC] px-3 py-2 text-[0.95rem]">
+            <strong>🧾 {result.receiptIntro ?? "Your biggest tell"}:</strong> you picked “{receipt.text}”
+          </p>
+        )}
+        {renderSharing && <div className="mt-5">{renderSharing({ answers, result, score })}</div>}
+        <AccuracyRating quizId={quiz.id} resultId={result.id} />
+        {!renderSharing && <ShareButtons quiz={quiz} result={result} score={score} url={url} text={shareText} />}
+        {emailSent ? (
+          <p role="status" className="mt-4 text-center text-sm font-black print:hidden">
+            📩 Sent to your inbox ✓
+          </p>
+        ) : (
+          onEmail && (
+            <button type="button" onClick={onEmail} className="mt-4 block w-full text-center text-sm font-black underline underline-offset-4 print:hidden">
+              📩 Email me my result
+            </button>
+          )
+        )}
+      </section>
 
       {!renderOffer && pack && hasScripts && <ScriptPackView pack={pack} />}
       {!renderOffer && !pack && hasScripts && contentPending && (
@@ -1006,7 +992,7 @@ function Paywall({
     if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.5) {
           track("paywall_cta_seen", { quiz_id: quiz.id, result_id: result.id });
           io.disconnect();
         }
@@ -1022,59 +1008,24 @@ function Paywall({
     trackBeginCheckout([{ item_id: quiz.unlock.id, item_name: quiz.unlock.name, price: quiz.unlock.price }]);
     onBuy();
   };
-  const scrollPast = () => document.getElementById("after-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollPast = () => document.getElementById("free-result-details")?.scrollIntoView({ behavior: "smooth", block: "start" });
   // "No thanks" asks, once a session, what stopped her (one optional tap), then moves on.
   const [askingWhy, setAskingWhy] = useState(false);
   const decline = () => (askedWhyNot(quiz.id) ? scrollPast() : setAskingWhy(true));
   const cta = (
     <>
-      Show me my breakdown <PriceTag>{money(quiz.unlock.price)}</PriceTag>
+      Get my plan <PriceTag>{money(quiz.unlock.price)}</PriceTag>
     </>
   );
 
   return (
-    <section ref={ref} className={`${card} bg-[#FFF8EC] p-5`} aria-labelledby="unlock-title">
+    <section ref={ref} className={`${card} bg-[#FFF8EC] p-3 sm:p-5`} aria-labelledby="unlock-title">
       <p className="text-[11px] font-black uppercase tracking-wider opacity-70">
         🔒 {quiz.unlock.name} · {money(quiz.unlock.price)}
       </p>
       <h3 id="unlock-title" className="mt-1 text-[1.05rem] font-black leading-snug">
-        {result.paywallHeadline ? fillCounts(result.paywallHeadline, breakdown, quiz.questions.length) : result.teaser}
+        Your answers explained, plus a 7-day plan.
       </h3>
-
-      {/* One real verdict free; every other area shows her own count, its verdict locked */}
-      <div className="mt-3 space-y-2" aria-label="Preview of your scorecard">
-        {sample && (
-          <div className="rounded-xl border-2 border-[#1A1033] bg-[#FFE68A] px-3 py-2">
-            <div className="flex items-center justify-between gap-2 text-sm font-black">
-              <span>{sample.dimension.name}</span>
-              <span className="shrink-0 rounded-md border-2 border-[#1A1033] bg-white px-1.5 py-0.5 text-[10px] uppercase tracking-wider">Free preview</span>
-            </div>
-            <div className="mt-1.5 flex h-2 overflow-hidden rounded-full border-2 border-[#1A1033]" aria-hidden="true">
-              <div className="bg-[#1A1033]" style={{ width: `${(sample.counts.A / sample.total) * 100}%` }} />
-              <div className="bg-[#FF9DB5]" style={{ width: `${(sample.counts.B / sample.total) * 100}%` }} />
-              <div className="bg-[#BFE8C6]" style={{ width: `${(sample.counts.C / sample.total) * 100}%` }} />
-            </div>
-            <p className="mt-1.5 text-sm font-semibold">
-              <span className="font-black">{quiz.patternNames[sample.dominant]}:</span> {sample.verdict}
-            </p>
-          </div>
-        )}
-        {locked.length > 0 && (
-          <div className="rounded-xl border-2 border-[#1A1033] bg-white px-3 py-2">
-            <p className="text-[10px] font-black uppercase tracking-wider opacity-70">🔒 Locked · your answers that raised a flag</p>
-            <ul className="mt-1 space-y-1 text-sm">
-              {locked.map((b) => (
-                <li key={b.dimension.id} className="flex items-baseline justify-between gap-3">
-                  <span className="font-black">{b.dimension.name}</span>
-                  <span className="shrink-0 font-semibold">
-                    {b.flagged.length > 0 ? "🚩" : "✅"} {b.flagged.length} of {b.total}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
 
       <button ref={ctaRef} type="button" onClick={buy} className={`mt-3 ${payButton}`}>
         {cta}
@@ -1083,39 +1034,80 @@ function Paywall({
         {guarantee ? `${guarantee} ` : ""}One-time payment, no subscription, no account.
       </p>
 
-      {plan && (
-        <div className="mt-6">
-          <p className="text-[11px] font-black uppercase tracking-wider">Inside: your 7-day plan</p>
-          <div className="mt-2 rounded-xl border-2 border-[#1A1033] bg-white p-3">
-            <p className="font-black">{plan.name}</p>
-            <p className="mt-2 text-[11px] font-black uppercase tracking-wider opacity-70">Day 1 · {plan.first.title}</p>
-            <p className="mt-1 text-[0.95rem]">{plan.first.action}</p>
-            <ol className="mt-3 space-y-1 border-t-2 border-dashed border-[#1A1033]/30 pt-3 text-sm" aria-label="Days 2 to 7, in the breakdown">
-              {plan.later.map((title, i) => (
-                <li key={title} className="flex items-center justify-between gap-2">
-                  <span>
-                    <span className="font-black">Day {i + 2}</span> · {title}
-                  </span>
-                  <span aria-hidden="true">🔒</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+      <details className="mt-4">
+        <summary className="cursor-pointer text-sm font-black underline underline-offset-4">Preview the scorecard and plan</summary>
+        <p className="mt-3 font-bold">
+          {result.paywallHeadline ? fillCounts(result.paywallHeadline, breakdown, quiz.questions.length) : result.teaser}
+        </p>
+        {/* One real verdict free; every other area shows her own count, its verdict locked */}
+        <div className="mt-3 space-y-2" aria-label="Preview of your scorecard">
+          {sample && (
+            <div className="rounded-xl border-2 border-[#1A1033] bg-[#FFE68A] px-3 py-2">
+              <div className="flex items-center justify-between gap-2 text-sm font-black">
+                <span>{sample.dimension.name}</span>
+                <span className="shrink-0 rounded-md border-2 border-[#1A1033] bg-white px-1.5 py-0.5 text-[10px] uppercase tracking-wider">Free preview</span>
+              </div>
+              <div className="mt-1.5 flex h-2 overflow-hidden rounded-full border-2 border-[#1A1033]" aria-hidden="true">
+                <div className="bg-[#1A1033]" style={{ width: `${(sample.counts.A / sample.total) * 100}%` }} />
+                <div className="bg-[#FF9DB5]" style={{ width: `${(sample.counts.B / sample.total) * 100}%` }} />
+                <div className="bg-[#BFE8C6]" style={{ width: `${(sample.counts.C / sample.total) * 100}%` }} />
+              </div>
+              <p className="mt-1.5 text-sm font-semibold">
+                <span className="font-black">{quiz.patternNames[sample.dominant]}:</span> {sample.verdict}
+              </p>
+            </div>
+          )}
+          {locked.length > 0 && (
+            <div className="rounded-xl border-2 border-[#1A1033] bg-white px-3 py-2">
+              <p className="text-[10px] font-black uppercase tracking-wider opacity-70">🔒 Locked · your answers that raised a flag</p>
+              <ul className="mt-1 space-y-1 text-sm">
+                {locked.map((b) => (
+                  <li key={b.dimension.id} className="flex items-baseline justify-between gap-3">
+                    <span className="font-black">{b.dimension.name}</span>
+                    <span className="shrink-0 font-semibold">
+                      {b.flagged.length > 0 ? "🚩" : "✅"} {b.flagged.length} of {b.total}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-      )}
 
-      <p className="mt-6 text-[11px] font-black uppercase tracking-wider">What&apos;s inside</p>
-      <ol className="mt-2 space-y-2 text-[0.95rem]">
-        {quiz.unlock.bullets.map((b, i) => (
-          <li key={b} className="flex gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-[#1A1033] bg-white text-xs font-black">{i + 1}</span>
-            <span>{b}</span>
-          </li>
-        ))}
-      </ol>
-      <button type="button" onClick={buy} className={`mt-5 ${payButton}`}>
-        {cta}
-      </button>
+        {plan && (
+          <div className="mt-6">
+            <p className="text-[11px] font-black uppercase tracking-wider">Inside: your 7-day plan</p>
+            <div className="mt-2 rounded-xl border-2 border-[#1A1033] bg-white p-3">
+              <p className="font-black">{plan.name}</p>
+              <p className="mt-2 text-[11px] font-black uppercase tracking-wider opacity-70">Day 1 · {plan.first.title}</p>
+              <p className="mt-1 text-[0.95rem]">{plan.first.action}</p>
+              <ol className="mt-3 space-y-1 border-t-2 border-dashed border-[#1A1033]/30 pt-3 text-sm" aria-label="Days 2 to 7, in the breakdown">
+                {plan.later.map((title, i) => (
+                  <li key={title} className="flex items-center justify-between gap-2">
+                    <span>
+                      <span className="font-black">Day {i + 2}</span> · {title}
+                    </span>
+                    <span aria-hidden="true">🔒</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        )}
+
+        <p className="mt-6 text-[11px] font-black uppercase tracking-wider">What&apos;s inside</p>
+        <ol className="mt-2 space-y-2 text-[0.95rem]">
+          {quiz.unlock.bullets.map((b, i) => (
+            <li key={b} className="flex gap-2">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-[#1A1033] bg-white text-xs font-black">{i + 1}</span>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ol>
+        <button type="button" onClick={buy} className={`mt-5 ${payButton}`}>
+          {cta}
+        </button>
+      </details>
       {askingWhy ? (
         <WhyNot quizId={quiz.id} onDone={scrollPast} />
       ) : (

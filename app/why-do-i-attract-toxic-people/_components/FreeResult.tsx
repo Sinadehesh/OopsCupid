@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React from "react";
 import { Lock, Database, EyeOff, UserX, FlaskConical, ShieldCheck, ArrowRight, AlertOctagon } from "lucide-react";
 import PremiumCheckout from "@/components/report/PremiumCheckout";
@@ -11,18 +12,6 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#f8fafc] py-12 md:py-20 border-t border-slate-200">
-    {/* Free distribution: the /api/og card previews the verdict,
-        so a posted link advertises the quiz by itself. */}
-    <div className="flex justify-center mb-6">
-      <ResultShare
-        quiz="Why Do I Attract Toxic People?"
-        quizPath="/why-do-i-attract-toxic-people"
-        title={data.tier}
-        score={Math.round(((data.totalScore - 50) / 200) * 100)}
-        scoreLabel="Pattern Index"
-      />
-    </div>
-
       <div className="max-w-4xl mx-auto px-6 animate-in fade-in slide-in-from-bottom-8 duration-1000">
         
         <div className="text-center mb-12">
@@ -30,6 +19,7 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
           <h2 className="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight text-slate-900">
             You are "<span className="text-rose-600">{topTrait}</span>"
           </h2>
+          <ReportLink />
           <p className="text-xl font-medium leading-relaxed text-slate-600 max-w-3xl mx-auto">
             Based on your 24 data points, we have mapped your primary attraction archetype. You possess a rare, high-tier level of empathy. You naturally see the potential in people, you give without keeping score, and you have an incredible capacity to love through difficult times.
           </p>
@@ -136,7 +126,18 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
                 },
               ]}
             />
-            
+
+            {/* Free distribution: the /api/og card previews the verdict,
+                so a posted link advertises the quiz by itself. */}
+            <div className="flex justify-center my-6">
+              <ResultShare
+                quiz="Why Do I Attract Toxic People?"
+                quizPath="/why-do-i-attract-toxic-people"
+                title={data.tier}
+                score={Math.round(((data.totalScore - 50) / 200) * 100)}
+                scoreLabel="Pattern Index"
+              />
+            </div>
             {/* A line here promised a "Narcissist Disarmament Playbook"
                 upsell on the next page. No such product exists. */}
             <ProgramOffer quizPath="/why-do-i-attract-toxic-people" className="!px-0 !pb-0" />

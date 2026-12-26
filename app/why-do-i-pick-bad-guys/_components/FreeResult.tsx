@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React, { useState } from "react";
 import ServerDossier from "@/components/report/premium/ServerDossier";
 import { Target, Lock, ArrowRight } from "lucide-react";
@@ -19,23 +20,12 @@ export default function FreeResult({ data }: { data: any }) {
   return (
     <div className="max-w-3xl mx-auto py-12 px-6 animate-in fade-in duration-700">
       
-      {/* Share is the only free distribution this site has: the card at
-          /api/og previews the archetype, so a posted link is an ad. */}
-      <div className="flex justify-center md:justify-end mb-6">
-        <ResultShare
-          quiz="Why Do I Pick Bad Guys?"
-          quizPath="/why-do-i-pick-bad-guys"
-          title={data.tier}
-          score={Math.round(((data.totalScore - 50) / 200) * 100)}
-          scoreLabel="Pattern Index"
-        />
-      </div>
-
       <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-2xl border-t-8 border-rose-500 text-center relative overflow-hidden mb-12">
         <div className="absolute top-0 right-0 w-40 h-40 bg-rose-50 rounded-bl-full -z-0"></div>
         <div className="relative z-10">
           <p className="text-sm font-extrabold uppercase tracking-widest text-slate-400 mb-2">Your Diagnostic Tier</p>
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-8">{data.tier}</h2>
+          <ReportLink />
           <ResultEmail subject={{ kind: "test", quiz: "why-do-i-pick-bad-guys", title: data.tier }} className="-mt-4 mb-8 text-slate-900" />
           
           <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6 mb-8 text-left">
@@ -67,10 +57,21 @@ export default function FreeResult({ data }: { data: any }) {
             Unlock your full 10-point psychological breakdown. We will expose exactly why you attract bad guys, and give you the copy-paste scripts to cut them off safely.
           </p>
           
-          <CheckoutButton sku="premium-report" returnTo="/why-do-i-pick-bad-guys/premium" className="w-full bg-[#ffbc42] text-black font-extrabold text-xl py-5 rounded-2xl shadow-[0_0_30px_rgba(255,188,66,0.3)] hover:bg-[#e5a93c] hover:scale-105 transition-all inline-flex items-center justify-center gap-2 disabled:opacity-70">Unlock My Full Diagnosis</CheckoutButton>
+          <CheckoutButton reportAction sku="premium-report" returnTo="/why-do-i-pick-bad-guys/premium" className="w-full bg-[#ffbc42] text-black font-extrabold text-xl py-5 rounded-2xl shadow-[0_0_30px_rgba(255,188,66,0.3)] hover:bg-[#e5a93c] hover:scale-105 transition-all inline-flex items-center justify-center gap-2 disabled:opacity-70">Unlock My Full Diagnosis</CheckoutButton>
         </div>
       </div>
 
+      {/* Share is the only free distribution this site has: the card at
+          /api/og previews the archetype, so a posted link is an ad. */}
+      <div className="flex justify-center md:justify-end mb-6">
+        <ResultShare
+          quiz="Why Do I Pick Bad Guys?"
+          quizPath="/why-do-i-pick-bad-guys"
+          title={data.tier}
+          score={Math.round(((data.totalScore - 50) / 200) * 100)}
+          scoreLabel="Pattern Index"
+        />
+      </div>
       <ProgramOffer quizPath="/why-do-i-pick-bad-guys" className="!px-0" />
     </div>
   );

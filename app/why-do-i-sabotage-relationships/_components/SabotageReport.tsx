@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React, { useState } from "react";
 import { Bomb, ShieldAlert, Activity, HeartCrack, Lock, Zap, ArrowRight, Sparkles, Brain, Star } from "lucide-react";
 import Link from "next/link";
@@ -26,6 +27,7 @@ export default function SabotageReport({ result }: { result: any }) {
           <h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
             Your Archetype: <span className="text-rose-400">{result.archetype}</span>
           </h2>
+          {!isPremiumUnlocked && <ReportLink />}
           <p className="text-xl md:text-2xl text-slate-300 font-medium mb-8">&quot;{result.levelData.subtitle}&quot;</p>
           <p className="text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed bg-white/5 p-6 rounded-2xl border border-white/10">
             {result.levelData.advice}
@@ -223,7 +225,7 @@ export default function SabotageReport({ result }: { result: any }) {
                 </div>
 
                 {/* CTA Button */}
-                <CheckoutButton sku="premium-report" returnTo="/why-do-i-sabotage-relationships" className="group relative w-full py-5 rounded-2xl font-black text-xl text-white overflow-hidden
+                <CheckoutButton reportAction sku="premium-report" returnTo="/why-do-i-sabotage-relationships" className="group relative w-full py-5 rounded-2xl font-black text-xl text-white overflow-hidden
                     bg-gradient-to-r from-[#086788] to-[#06aed5]
                     hover:from-[#06aed5] hover:to-[#086788]
                     transition-all duration-300 shadow-lg shadow-[#06aed5]/20

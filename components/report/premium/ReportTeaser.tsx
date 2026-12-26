@@ -1,5 +1,6 @@
 "use client";
 
+import ReportLink from "@/components/report/ReportLink";
 import React, { useEffect } from "react";
 import { Activity, Check, Loader2, Lock, Sparkles } from "lucide-react";
 import RiskGauge from "@/components/report/charts/RiskGauge";
@@ -83,6 +84,7 @@ function Summary({ t, quizPath }: { t: DossierTeaser; quizPath: string }) {
           >
             <Activity className="w-4 h-4" /> {t.band.label}
           </div>
+          <ReportLink />
           <p className="max-w-2xl mx-auto text-white/75 text-base md:text-lg leading-relaxed font-medium">{t.band.verdict}</p>
           {t.archetype && (
             <div className="mt-8 max-w-2xl mx-auto rounded-3xl bg-white/[0.06] border border-white/10 p-6 text-left">
@@ -129,7 +131,7 @@ function Summary({ t, quizPath }: { t: DossierTeaser; quizPath: string }) {
               </li>
             ))}
           </ol>
-          <CheckoutButton
+          <CheckoutButton reportAction
             sku="premium-report"
             returnTo={`${quizPath}/premium`}
             className="w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl shadow-md disabled:opacity-70"
