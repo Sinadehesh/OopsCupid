@@ -771,3 +771,22 @@ new solo offers were visible at 320, 360, 390 and 1363 pixels in the
 tested runs. Replay and free previews are still available. Simulated
 checkout tests covered amount, cancellation, verification, restoring a
 purchase and rejecting refunded sessions.
+
+### 28 December 2026 · A feed Pinterest reads by itself (/pins.xml)
+
+No page, price or line of copy changes. The feed hands Pinterest the pins
+that already exist (their pictures, titles and descriptions were audited
+when they were written), three new ones a day.
+
+- **Levesque, segmentation · PASS.** Every pin still opens its own quiz, so
+  she sorts herself by the question she tapped.
+- **Wolf, Emotional Targeting · PASS.** The feed leads with the quizzes
+  people from Pinterest already stay on, not with what is newest for us.
+- **Wiebe, conversion copywriting · PASS.** The pin's title and the page's
+  headline ask the same question. Nothing is reworded on the way.
+- **Laja, ResearchXL · PASS.** Each pin carries its own utm_content, so the
+  numbers show which ones bring visitors who stay.
+- **Fogg, B=MAP · PASS.** One tap from the pin to the first question. For
+  the owner: connect once instead of uploading a file every two weeks.
+
+**Post-change review.** All five pass. No habit-only additions.
