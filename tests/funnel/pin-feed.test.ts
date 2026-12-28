@@ -31,6 +31,6 @@ assert.ok(pinsOut(at(400)).length > 0, "the feed is never empty after the last p
 const feed = pinFeed(at(6));
 assert.equal(feed.match(/<item>/g)?.length, pinsOut(at(6)).length);
 assert.ok(!/&(?!amp;|lt;|gt;|quot;|apos;)/.test(feed), "every ampersand is escaped");
-assert.ok(feed.includes("<enclosure url=\"https://www.oopscupid.com/pins/"), "every pin has its picture");
+assert.equal(feed.match(/\/pins\/[a-z0-9-]+\.png/g)?.length, pinsOut(at(6)).length, "every pin has its picture, and only once");
 
 console.log(`pin-feed.test: ok (${plan.length} pins, ${Math.ceil(plan.length / PER_DAY)} days)`);

@@ -73,6 +73,7 @@ export function pinsOut(now: Date): FeedPin[] {
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
+/** One picture tag per entry: Pinterest makes a pin of every picture it finds, so a second tag would pin it twice. */
 export function pinFeed(now: Date): string {
   const items = pinsOut(now).map((p) => `    <item>
       <title>${xml(p.title)}</title>
@@ -81,10 +82,9 @@ export function pinFeed(now: Date): string {
       <guid isPermaLink="false">${xml(p.guid)}</guid>
       <pubDate>${p.out.toUTCString()}</pubDate>
       <enclosure url="${xml(p.image)}" length="0" type="image/png" />
-      <media:content url="${xml(p.image)}" medium="image" type="image/png" />
     </item>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>OopsCupid: free relationship quizzes</title>
     <link>${SITE}</link>
