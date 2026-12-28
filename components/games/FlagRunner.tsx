@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw, Lock } from "lucide-react";
@@ -319,8 +320,8 @@ export default function FlagRunner() {
     const guides = GUIDE_META.filter((g) => level.guides.includes(g.slug));
     const nextLevel = LEVELS[levelIdx + 1];
     return (
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className={`relative overflow-hidden rounded-[28px] text-white p-6 md:p-8 mb-8 text-center ${stickerStatic} ${won ? "bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D]" : "bg-[#1A1033]"}`}>
+      <div className="max-w-2xl mx-auto px-3 py-3 md:px-4 md:py-8">
+        <div className={`relative overflow-hidden rounded-[28px] text-white p-3 md:p-8 mb-3 md:mb-8 text-center ${stickerStatic} ${won ? "bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D]" : "bg-[#1A1033]"}`}>
           {won && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-around">
               {[end.emoji, "✨", level.emoji, "✨", end.emoji].map((e, k) => (
@@ -329,23 +330,28 @@ export default function FlagRunner() {
             </div>
           )}
           <p className="text-[12px] font-black uppercase tracking-[0.2em] text-white/80 mb-2">Level {levelIdx + 1} · {level.name}</p>
-          <p className="text-6xl mb-2" aria-hidden="true">{ending === "breakup" ? level.boss.emoji : end.emoji}</p>
-          <h1 className="text-[38px] md:text-5xl leading-none mb-2" style={display}>{ending === "breakup" ? `${level.boss.name} wins` : end.title}</h1>
-          {won && <p className="text-4xl mb-2" aria-label={`${end.stars} stars`}>{"⭐".repeat(end.stars)}{"☆".repeat(3 - end.stars)}</p>}
-          <p className="text-[17px] font-bold text-white/95 mb-1">{ending === "breakup" ? "💔 " : ""}{end.line}</p>
+          <p className="text-2xl md:text-6xl mb-1" aria-hidden="true">{ending === "breakup" ? level.boss.emoji : end.emoji}</p>
+          <h1 className="text-[26px] md:text-5xl leading-none mb-2" style={display}>{ending === "breakup" ? `${level.boss.name} wins` : end.title}</h1>
+          {won && <p className="text-lg md:text-4xl mb-1" aria-label={`${end.stars} stars`}>{"⭐".repeat(end.stars)}{"☆".repeat(3 - end.stars)}</p>}
+          <p className="text-sm leading-tight md:text-[17px] font-bold text-white/95 mb-1">{ending === "breakup" ? "💔 " : ""}{end.line}</p>
           <p className="text-[14px] font-black text-white/80">💚 {greens} green · 🚩 {reds} red · 🤢 {ick} ick</p>
-          <div className="grid gap-2 mt-5">
+          <div className="grid gap-2 mt-2 md:mt-5">
             {won && nextLevel && (
-              <button type="button" onClick={() => openLevel(levelIdx + 1)} className={`w-full min-h-[56px] rounded-2xl bg-white text-[#1A1033] font-black text-lg flex items-center justify-center gap-2 ${sticker}`}>
+              <button type="button" onClick={() => openLevel(levelIdx + 1)} className={`w-full min-h-12 rounded-2xl bg-white text-[#1A1033] font-black text-lg flex items-center justify-center gap-2 ${sticker}`}>
                 Next: {nextLevel.emoji} {nextLevel.name} <ArrowRight className="w-5 h-5" strokeWidth={3} />
               </button>
             )}
-            <button type="button" onClick={start} className={`w-full min-h-[52px] rounded-2xl font-black text-lg flex items-center justify-center gap-2 ${sticker} ${won && nextLevel ? "bg-transparent text-white !border-white !shadow-none" : "bg-white text-[#1A1033]"}`}>
+            <button type="button" onClick={start} className={`w-full min-h-12 rounded-2xl font-black text-lg flex items-center justify-center gap-2 ${sticker} ${won && nextLevel ? "bg-transparent text-white !border-white !shadow-none" : "bg-white text-[#1A1033]"}`}>
               <RotateCcw className="w-5 h-5" /> {ending === "love" ? "Play again" : ending === "breakup" ? "Try again" : "Go for true love 💘"}
             </button>
           </div>
         </div>
 
+        {level.support && (
+          <p className={`rounded-2xl bg-[#FFE68A] p-3 mb-3 text-sm font-bold text-[#1A1033] ${stickerStatic}`}>💛 {level.support}</p>
+        )}
+
+        <ReplyOffer slug={SLUG} />
         <section className="mb-8">
           <h2 className="text-[15px] text-[#1A1033] mb-3" style={display}>🧠 {mistakes.length ? "The red flags that got you" : "Flawless. Here's why each one was green"}</h2>
           <div className="space-y-3">
@@ -362,10 +368,6 @@ export default function FlagRunner() {
             })}
           </div>
         </section>
-
-        {level.support && (
-          <p className={`rounded-2xl bg-[#FFE68A] p-4 mb-8 text-[15px] font-bold text-[#1A1033] ${stickerStatic}`}>💛 {level.support}</p>
-        )}
 
         <GuideCards guides={guides} title="Level up for real" />
 

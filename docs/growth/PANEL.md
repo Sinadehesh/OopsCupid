@@ -725,3 +725,49 @@ player, the breakdown preview, a full report shortcut and the menu.
 The button counter requires at least half the purchase button on screen.
 Compare new results and clicks by quiz from this change onward, since
 more kinds of buttons now count. Menu opens and selections are separate.
+
+### Dec 28, 2026 · A solo product on the remaining comedy results
+
+The owner identified the Dec 27 checkout tap as a test. Of 11 recorded
+results on Dec 27 and 28 so far, seven recorded a purchase button view.
+All four remaining results offered a free challenge to the first player.
+Pinterest accounted for five of the seven recorded exposures.
+
+Pre-change review
+
+- **Levesque, segmentation · PASS.** Keep the four working manual offers.
+  Match each remaining comedy quiz to a texting situation. Preserve the
+  second player's comparison and the whole free result.
+- **Wolf, Emotional Targeting · PASS.** A friend making a dig in front of
+  a date and a crush texting at midnight need different replies. Let
+  the reader choose a tone. Never frame a joke as a diagnosis.
+- **Wiebe, conversion copywriting · PASS.** Show an actual line, the count
+  of replies and a single payment at the existing comedy price point.
+  Keep all prices in the catalogue. Link pins directly to their quizzes.
+- **Laja, ResearchXL · PASS.** Check compact widths, the payment handoff,
+  and access after purchase. Track the first visible result purchase button
+  once per browser session and exclude marked tests from the site's counter.
+- **Fogg, B=MAP · PASS.** No second player required. Each text can be
+  copied from the reader. Retain the free challenge as a secondary action.
+
+### 28 December 2026 · When the deck is unavailable
+
+- **Levesque · PASS.** Keep the free result and all challenge links. Pick a
+  single existing guide by quiz topic on pages without a manual.
+- **Wolf · PASS.** Make the guide optional. Keep the friendly tone and the
+  safety text. Make no judgement about the player.
+- **Wiebe · PASS.** Use the guide's real title, hook and existing price, with
+  a preview link. Keep the pin and the page consistent.
+- **Laja · PASS.** Measure a visible primary button and test the route
+  through Stripe to the matching guide. No offer for missing paid content.
+- **Fogg · PASS.** One tap from a result to checkout. Existing owners can go
+  directly to their guide.
+
+**Post-change review.** Levesque and Wolf pass. The result appears before
+the offer, an incoming challenge keeps its comparison, and the safety
+notes stay on screen. Wiebe passes. The introduction, FAQ, result, price
+and pin describe the same available product. Laja and Fogg pass. All 22
+new solo offers were visible at 320, 360, 390 and 1363 pixels in the
+tested runs. Replay and free previews are still available. Simulated
+checkout tests covered amount, cancellation, verification, restoring a
+purchase and rejecting refunded sessions.

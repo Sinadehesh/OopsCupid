@@ -1,5 +1,7 @@
 "use client";
 
+import { soloLabel } from "@/lib/replies/solo";
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, RotateCcw, LifeBuoy } from "lucide-react";
@@ -45,7 +47,7 @@ import { croEvent, croOnce } from "@/lib/analytics";
  * cannot support.
  *
  * What the result sells follows the test's bucket (lib/pricing.ts):
- *   pure_comedy          story card + challenge link + the $2.99 Compare & Roast, nothing serious
+ *   pure_comedy          solo offer + challenge link + the $2.99 Compare & Roast
  *   relatable_pain       story card, then the personal read (QuickRead) and guides
  *   clinical_diagnostic  the personal read, the full report and the programme, as before
  */
@@ -193,6 +195,13 @@ export default function TickPicker({ slug }: { slug: string }) {
             <p className="text-[15px] sm:text-base font-bold leading-snug text-white">{result.verdict}</p>
           </div>
 
+          {result.support && (
+            <div className={`rounded-2xl bg-[#FFE68A] p-5 mb-8 flex gap-3.5 ${stickerStatic}`}>
+              <LifeBuoy className="w-5 h-5 text-[#1A1033] shrink-0 mt-0.5" />
+              <p className="text-[#1A1033] font-bold leading-relaxed">{result.support}</p>
+            </div>
+          )}
+
           {comedy && (
             <div className="mb-8">
               {challenge ? (
@@ -206,15 +215,11 @@ export default function TickPicker({ slug }: { slug: string }) {
                   owned={ownsCompare}
                 />
               ) : (
-                <CompareInvite slug={slug} quizName={test.short} vs={maskOf(itemIds, selected)} />
+                <>
+                  <ReplyOffer slug={slug} />
+                  <CompareInvite slug={slug} quizName={test.short} vs={maskOf(itemIds, selected)} />
+                </>
               )}
-            </div>
-          )}
-
-          {result.support && (
-            <div className={`rounded-2xl bg-[#FFE68A] p-5 mb-8 flex gap-3.5 ${stickerStatic}`}>
-              <LifeBuoy className="w-5 h-5 text-[#1A1033] shrink-0 mt-0.5" />
-              <p className="text-[#1A1033] font-bold leading-relaxed">{result.support}</p>
             </div>
           )}
 
@@ -351,7 +356,7 @@ export default function TickPicker({ slug }: { slug: string }) {
           </span>
           <h1 className="text-[34px] md:text-6xl leading-[1.02] text-[#1A1033] mb-3" style={display}>{test.question}</h1>
           <p className="mb-2 text-sm font-black text-[#981352]">
-            Free result · Optional {comedy ? `Compare & Roast for two ${priceOf("compare")}` : `personal read ${priceOf("quickRead")}`}
+            Free result · Optional {comedy ? `${soloLabel} · Compare & Roast for two ${priceOf("compare")}` : `personal read ${priceOf("quickRead")}`}
           </p>
           <p className="text-base md:text-lg text-[#1A1033]/70 font-semibold leading-relaxed max-w-xl mx-auto">{game?.how ?? test.intro}</p>
         </div>

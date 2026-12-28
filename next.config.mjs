@@ -7,6 +7,8 @@
 const isPagesBuild = process.env.GITHUB_PAGES === "true";
 
 const nextConfig = {
+  // Expose availability only. The deck itself stays on the server.
+  env: { NEXT_PUBLIC_DECK_ENABLED: process.env.REPLY_DECK_V1 ? "1" : "0" },
   typescript: {
     ignoreBuildErrors: true,
   },

@@ -17,6 +17,7 @@ import { currentVia } from "@/lib/creators";
 export default function CheckoutButton({
   sku,
   reportAction = false,
+  primaryOffer = false,
   children,
   className = "",
   email,
@@ -29,6 +30,8 @@ export default function CheckoutButton({
   sku: Sku;
   /** Target for the price shortcut in a long report. */
   reportAction?: boolean;
+  /** Main offer on a quiz result, including a single matched guide. */
+  primaryOffer?: boolean;
   children: React.ReactNode;
   className?: string;
   /** Prefills Stripe Checkout when the quiz already captured an email. */
@@ -52,7 +55,7 @@ export default function CheckoutButton({
   // Count actual primary buttons, never catalogue links, secondary bundles or free invites.
   // The funnel breakdown uses its own button and observer in QuizEngine.
   const button = useRef<HTMLButtonElement>(null);
-  const primary = reportAction || sku === "owners-manual" || sku === "compare" || sku === "quick-read";
+  const primary = primaryOffer || reportAction || sku === "reply-deck" || sku === "owners-manual" || sku === "compare" || sku === "quick-read";
   useEffect(() => {
     const el = button.current;
     if (!primary || !el || typeof IntersectionObserver === "undefined") return;
@@ -97,14 +100,17 @@ export default function CheckoutButton({
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.url) {
+        countStep("checkout_failed", window.location.pathname);
         const message = data?.error ?? "Checkout is unavailable right now.";
         setError(message);
         onUnavailable?.(message);
         return;
       }
 
+      countStep("checkout_ready", window.location.pathname);
       window.location.href = data.url;
     } catch {
+      countStep("checkout_failed", window.location.pathname);
       const message = "Could not reach checkout. Please try again.";
       setError(message);
       onUnavailable?.(message);

@@ -1,8 +1,10 @@
+import { deckEnabled } from "@/lib/replies/solo";
 import type { PriceKey } from "@/lib/pricing";
 
 // Public links to each standalone offer. Bundles and add-ons appear in the relevant checkout.
 export const products: { name: string; detail: string; price: PriceKey; href: string }[] = [
   { name: "The Owner’s Manual", detail: "Take the boyfriend quiz for a printable joke gift.", price: "ownersManual", href: "/golden-retriever-or-black-cat-boyfriend" },
+  ...(deckEnabled ? [{ name: "The Reply Deck", detail: "Try six texts free. Get 72 replies for friends, dates and exes.", price: "replyDeck" as const, href: "/reply-deck" }] : []),
   { name: "Compare & Roast", detail: "Play the same quiz with a friend. Compare your answers.", price: "compare", href: "/is-my-friend-a-pick-me" },
   { name: "Relationship guides", detail: "Pick a topic. Read a guide in ten minutes.", price: "guide", href: "/guides" },
   { name: "Personal read", detail: "Take a quick test for a written read of your answers.", price: "quickRead", href: "/am-i-avoidant" },

@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw, Lock } from "lucide-react";
@@ -205,6 +206,7 @@ export default function HeartWars() {
   const finish = useCallback(
     (won: boolean) => {
       setPhase(won ? "won" : "lost");
+      window.scrollTo({ top: 0 });
       trackQuizComplete(`${SLUG}:${level.id}`, Math.round(elapsed.current));
       trackResultView(`${SLUG}:${level.id}`, won ? "won" : "lost");
       if (won && custom) {
@@ -396,8 +398,8 @@ export default function HeartWars() {
     const won = phase === "won";
     const next = custom ? undefined : LEVELS[levelIdx + 1];
     return (
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className={`relative overflow-hidden rounded-[28px] text-white p-6 md:p-8 mb-8 text-center ${stickerStatic} ${won ? "bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D]" : "bg-[#1A1033]"}`}>
+      <div className="max-w-2xl mx-auto px-3 py-3 md:px-4 md:py-8">
+        <div className={`relative overflow-hidden rounded-[28px] text-white p-3 md:p-8 mb-3 md:mb-8 text-center ${stickerStatic} ${won ? "bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D]" : "bg-[#1A1033]"}`}>
           {won && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-around">
               {["💗", "🏰", "✨", "🏰", "💗"].map((e, k) => (
@@ -406,16 +408,16 @@ export default function HeartWars() {
             </div>
           )}
           <p className="text-[12px] font-black uppercase tracking-[0.2em] text-white/80 mb-2">{custom ? "📅 Today's battle" : `Level ${levelIdx + 1} · ${level.name}`}</p>
-          <p className="text-6xl mb-2" aria-hidden="true">{won ? "🏆" : level.boss.emoji}</p>
-          <h1 className="text-[38px] md:text-5xl leading-none mb-3" style={display}>{won ? `${level.boss.name} defeated!` : `${level.boss.name} took over`}</h1>
-          <p className="text-[17px] font-bold text-white/95">{won ? `Every tower is yours, in ${Math.round(elapsed.current)} seconds.` : "Your hearts ran out. Regroup and go again."}</p>
-          <div className="grid gap-2 mt-5">
+          <p className="text-2xl md:text-6xl mb-1" aria-hidden="true">{won ? "🏆" : level.boss.emoji}</p>
+          <h1 className="text-[26px] md:text-5xl leading-none mb-3" style={display}>{won ? `${level.boss.name} defeated!` : `${level.boss.name} took over`}</h1>
+          <p className="text-sm leading-tight md:text-[17px] font-bold text-white/95">{won ? `Every tower is yours, in ${Math.round(elapsed.current)} seconds.` : "Your hearts ran out. Regroup and go again."}</p>
+          <div className="grid gap-2 mt-2 md:mt-5">
             {won && next && (
-              <button type="button" onClick={() => startLevel(levelIdx + 1)} className={`w-full min-h-[56px] rounded-2xl bg-white text-[#1A1033] font-black text-lg flex items-center justify-center gap-2 ${sticker}`}>
+              <button type="button" onClick={() => startLevel(levelIdx + 1)} className={`w-full min-h-12 rounded-2xl bg-white text-[#1A1033] font-black text-lg flex items-center justify-center gap-2 ${sticker}`}>
                 Next: {next.boss.emoji} {next.name} <ArrowRight className="w-5 h-5" strokeWidth={3} />
               </button>
             )}
-            <button type="button" onClick={() => (custom ? startDaily() : startLevel(levelIdx))} className={`w-full min-h-[52px] rounded-2xl font-black text-lg flex items-center justify-center gap-2 ${sticker} ${won && next ? "bg-transparent text-white !border-white !shadow-none" : "bg-white text-[#1A1033]"}`}>
+            <button type="button" onClick={() => (custom ? startDaily() : startLevel(levelIdx))} className={`w-full min-h-12 rounded-2xl font-black text-lg flex items-center justify-center gap-2 ${sticker} ${won && next ? "bg-transparent text-white !border-white !shadow-none" : "bg-white text-[#1A1033]"}`}>
               <RotateCcw className="w-5 h-5" /> {won ? "Play again" : "Try again"}
             </button>
           </div>
@@ -425,6 +427,7 @@ export default function HeartWars() {
         {custom && phase === "won" && (
           <p className={`rounded-2xl bg-[#B8F2D8] p-4 mb-8 text-center text-[16px] font-black text-[#1A1033] ${stickerStatic}`}>📅 Today&apos;s battle won · 🔥 {daily.streak}-day streak</p>
         )}
+        <ReplyOffer slug={SLUG} />
         <ResultShare
           quiz="Heart Wars"
           quizPath={`/${SLUG}`}

@@ -3,6 +3,7 @@ import type { Sku } from "./products";
 import { STRIPE_PRODUCTS } from "./products";
 import { isFunnelSlug } from "@/lib/funnel/slugs";
 import { compareKindOf } from "@/lib/monetization";
+import { DECK_READ } from "@/lib/replies/catalogue";
 import { manualReturn } from "@/lib/manual/catalogue";
 
 /**
@@ -69,7 +70,7 @@ export function mintAccessToken(
   const reads = new Set(existing?.reads ?? []);
   // A $1.99 guide may only unlock a guide, and an $8.99 read only a test's
   // read: the product decides what the path it was bought from can open.
-  if (grants.read && readSlug) {
+  if (grants.read && readSlug && readSlug !== DECK_READ) {
     const isGuide = readSlug.startsWith("guides/");
     if ((sku === "guide") === isGuide) reads.add(readSlug);
   }
@@ -81,6 +82,7 @@ export function mintAccessToken(
   const programme = readSlug?.match(/^workbook\/([a-z0-9-]+)/)?.[1];
   if (grants.programme && programme) reads.add(`programmes/${programme}`);
   if (grants.kit) reads.add(`kits/first-date-kit`);
+  if (grants.replyDeck && readSlug === "reply-deck") reads.add(DECK_READ);
   // The Hinge Prompt Pack: one entitlement, whatever answers she writes from.
   if (grants.promptPack) reads.add(PROMPT_PACK_READ);
   // An OopsCupid Private kit: "private/<kit>", only when it was bought on that

@@ -1,5 +1,7 @@
 "use client";
 
+import { soloLabel } from "@/lib/replies/solo";
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
@@ -86,6 +88,7 @@ export default function TypeQuiz({ slug, manuals }: { slug: string; /** The look
             <p className="text-[15px] sm:text-lg font-bold text-white leading-snug">{type.line}</p>
           </div>
 
+          {quiz.bucket === "pure_comedy" && !isManualSlug(slug) && <ReplyOffer slug={slug} />}
           {manuals?.[s.top] && isManualSlug(slug) && (
             <ManualOffer key={s.top} slug={slug} type={s.top} letters={letters} preview={manuals[s.top]} className="mb-6" />
           )}
@@ -169,6 +172,9 @@ export default function TypeQuiz({ slug, manuals }: { slug: string; /** The look
             {quiz.kicker}
           </span>
           <h1 className="text-[34px] md:text-5xl leading-[1.02] text-[#1A1033]" style={display}>{quiz.title}</h1>
+          {i === 0 && quiz.bucket === "pure_comedy" && !isManualSlug(slug) && (
+            <p className="mt-2 text-sm font-black text-[#981352]">Free result · Optional {soloLabel}</p>
+          )}
           {i === 0 && isManualSlug(slug) && (
             <p className="mt-2 text-sm font-black text-[#981352]">Free result · Optional printable Owner’s Manual {priceOf("ownersManual")}</p>
           )}

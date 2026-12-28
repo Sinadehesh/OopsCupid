@@ -2,6 +2,7 @@ import React from "react";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import type { SoloPin } from "./soloPins";
 import type { Deck, KitEntry, Slide } from "./kit";
 
 /**
@@ -244,6 +245,33 @@ function SlideArt({ k, s, feed }: { k: Deck; s: Slide; feed: boolean }) {
         </div>
       </div>
     </Frame>
+  );
+}
+
+/** Campaign pins use the same local fonts and 2:3 canvas as the rest of the kit. */
+export async function soloImage({ hook, prompt, answer, gift, badge, colour, offer, ps }: SoloPin) {
+  const frame = `5px solid ${INK}`;
+  const shadow = `9px 9px 0 ${INK}`;
+  return new ImageResponse(
+    <div style={{ display: "flex", flexDirection: "column", background: colour, width: 1000, height: 1500, padding: "68px 60px", color: INK, fontFamily: "Nunito", fontWeight: 900 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ display: "flex", fontSize: 41, letterSpacing: -2 }}>OopsCupid</div>
+        <div style={{ display: "flex", fontSize: 30, background: "#fff", border: frame, borderRadius: 90, padding: "12px 30px", boxShadow: shadow, transform: "rotate(-3deg)" }}>{badge}</div>
+      </div>
+      <div style={{ display: "flex", fontSize: hook.length > 39 ? 86 : 99, lineHeight: 1.02, letterSpacing: -3, marginTop: 62, width: 878 }}>{hook}</div>
+      <div style={{ display: "flex", flexDirection: "column", marginTop: 60 }}>
+        <div style={{ display: "flex", alignSelf: "flex-start", background: "#fff", fontSize: 46, lineHeight: 1.12, border: frame, borderRadius: "40px 40px 40px 8px", padding: "28px 36px", maxWidth: 760, boxShadow: shadow }}>{prompt}</div>
+        <div style={{ display: "flex", alignSelf: "flex-end", fontSize: 28, letterSpacing: 2, margin: "38px 6px 12px" }}>{gift ? "OUR GUESS" : "ONE WAY TO REPLY"}</div>
+        <div style={{ display: "flex", alignSelf: "flex-end", background: INK, color: "#fff", fontSize: 49, lineHeight: 1.16, borderRadius: "40px 40px 8px 40px", padding: "32px 38px", width: 790 }}>{answer}</div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", alignItems: "center" }}>
+        <div style={{ display: "flex", fontSize: 34, marginBottom: 20 }}>{ps.process}</div>
+        <div style={{ display: "flex", fontSize: 52, border: frame, borderRadius: 80, padding: "21px 62px", boxShadow: shadow, backgroundColor: "#BF1469", color: "#fff" }}>Take the free quiz →</div>
+        <div style={{ display: "flex", marginTop: 34, fontWeight: 800, fontSize: offer.length > 49 ? 27 : 32, textAlign: "center" }}>{offer}</div>
+        <div style={{ display: "flex", marginTop: 10, fontSize: 28 }}>{ps.place}</div>
+      </div>
+    </div>,
+    { width: 1000, height: 1500, fonts: await fonts(), headers: HEADERS }
   );
 }
 

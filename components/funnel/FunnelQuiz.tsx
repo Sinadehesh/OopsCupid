@@ -16,6 +16,8 @@ import { croEvent, croOnce } from "@/lib/analytics";
 import { funnelQuiz, skuFor } from "@/lib/funnel/registry";
 import type { Playbook, PlanPreviewData, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { currentVia } from "@/lib/creators";
+import { soloLabel } from "@/lib/replies/solo";
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import { countStep } from "@/lib/funnelCount";
 import {
   trackCheckoutClick,
@@ -159,6 +161,7 @@ export default function FunnelQuiz({
           body: JSON.stringify({ sku, returnTo: path, via: currentVia() }),
         });
       } catch {
+        countStep("checkout_failed", slug);
         throw new Error("Couldn't reach checkout. Check your connection and try again.");
       }
       // The static export (GitHub Pages / the Android app) has no API routes: hosts answer
@@ -169,7 +172,11 @@ export default function FunnelQuiz({
         return;
       }
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data?.url) throw new Error(data?.error ?? "Checkout is unavailable right now. Please try again.");
+      if (!res.ok || !data?.url) {
+        countStep("checkout_failed", slug);
+        throw new Error(data?.error ?? "Checkout is unavailable right now. Please try again.");
+      }
+      countStep("checkout_ready", slug);
       window.location.href = data.url;
       // Keep the button busy while the browser leaves for Stripe; give up after a few seconds.
       await new Promise((r) => setTimeout(r, 5000));
@@ -243,7 +250,7 @@ export default function FunnelQuiz({
   );
 
   // Comedy: what fits the joke, in place of the breakdown paywall (a breakdown bought before Dec 17 still opens).
-  // Someone who came from a challenge sees that first. Everyone else gets the manual for her result, then the challenge.
+  // Someone who came from a challenge sees that first. Everyone else gets a solo purchase option, then the challenge.
   const renderOffer = useCallback(
     ({ answers, result }: ResultContext) => {
       const letters = lettersOf(questionIds, answers);
@@ -254,6 +261,7 @@ export default function FunnelQuiz({
             {manual && isManualSlug(slug) && (
               <ManualOffer key={result.id} slug={slug} type={result.id} letters={letters.toLowerCase()} preview={manual} owned={ownsManual} />
             )}
+            {!isManualSlug(slug) && <ReplyOffer slug={slug} />}
             <CompareInvite slug={slug} quizName={quizShortName(quiz)} vs={letters} />
           </>
         )
@@ -274,9 +282,11 @@ export default function FunnelQuiz({
         ownsBreakdown ? undefined
           : manuals && isManualSlug(slug) && !challenge
             ? `Optional gift · Print an Owner’s Manual for ${priceOf("ownersManual")}`
-            : comedy
-              ? `Optional · Compare & Roast for ${priceOf("compare")} after you both play`
-              : `Optional · Your breakdown and 7-day plan for ${priceOf("tactical")}`
+            : comedy && !challenge
+              ? `Optional · ${soloLabel}`
+              : comedy
+                ? `Optional · Compare & Roast for ${priceOf("compare")} after you both play`
+                : `Optional · Your breakdown and 7-day plan for ${priceOf("tactical")}`
       }
       notice={
         challenge

@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw } from "lucide-react";
@@ -144,6 +145,7 @@ export default function LoveTower() {
       // Missed completely: the relationship falls apart.
       setChop({ x, w: mover.w, n: Date.now() });
       setPhase("over");
+      window.scrollTo({ top: 0 });
       const h = blocks.length - 1;
       trackQuizComplete(SLUG, h);
       trackResultView(SLUG, `height-${h}`);
@@ -208,7 +210,7 @@ export default function LoveTower() {
 
   return (
     <div className="max-w-md mx-auto px-3 py-6">
-      <div className="text-center mb-4">
+      <div className={phase === "over" ? "hidden" : "text-center mb-4"}>
         <span className={`inline-block -rotate-2 rounded-full bg-white px-3 py-1 text-[12px] font-black text-[#1A1033] mb-2 ${stickerStatic} !shadow-[2px_2px_0_#1A1033]`}>
           🏗️ stacking game · tap to drop
         </span>
@@ -216,7 +218,7 @@ export default function LoveTower() {
         <p className="text-[15px] font-bold text-[#1A1033]/70 mt-2">How far can your relationship get before it all falls down?</p>
       </div>
 
-      <DailyBanner goal={dailyGoal("tower")} done={daily.done} streak={daily.streak} ready={daily.ready} />
+      {phase !== "over" && <DailyBanner goal={dailyGoal("tower")} done={daily.done} streak={daily.streak} ready={daily.ready} />}
       <DailyDone show={dailyDone} streak={dailyStreak} onClose={() => setDailyDone(null)} />
 
       <div className="flex justify-between text-[13px] font-black text-[#1A1033] mb-2 px-1">
@@ -227,8 +229,8 @@ export default function LoveTower() {
       <div
         ref={box}
         onPointerDown={() => (phase === "play" ? drop() : undefined)}
-        className={`relative w-full overflow-hidden rounded-[26px] ${stickerStatic} touch-none select-none`}
-        style={{ height: stageH, background: "linear-gradient(#C9B6FF, #FFD1E8 60%, #FFF4FA)" }}
+        className={phase === "over" ? "relative w-full h-0 overflow-hidden" : `relative w-full overflow-hidden rounded-[26px] ${stickerStatic} touch-none select-none`}
+        style={{ height: phase === "over" ? 0 : stageH, background: "linear-gradient(#C9B6FF, #FFD1E8 60%, #FFF4FA)" }}
       >
         {/* The milestone she's on. */}
         {phase !== "start" && (
@@ -286,21 +288,24 @@ export default function LoveTower() {
             </button>
           </div>
         )}
+      </div>
 
-        {phase === "over" && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center bg-[#1A1033]/90">
-            <p className="text-6xl mb-2 oc-pop" aria-hidden="true">💔</p>
+      {phase === "over" && (
+        <>
+          <div className={`rounded-[22px] p-3 text-center bg-[#1A1033] mb-3 ${stickerStatic}`}>
+            <p className="text-3xl mb-1 oc-pop" aria-hidden="true">💔</p>
             <p className="text-[13px] font-black uppercase tracking-[0.18em] text-white/80">It all fell apart at</p>
-            <p className="text-[30px] leading-tight text-white mb-1" style={display}>{milestone(blocks.length)}</p>
-            <p className="text-[15px] font-bold text-white/85 mb-5">You made it to <b>{reached}</b>, {height} high.{height >= best && height > 0 ? " New best! 🏆" : ""}</p>
+            <p className="text-[26px] leading-tight text-white mb-1" style={display}>{milestone(blocks.length)}</p>
+            <p className="text-[15px] font-bold text-white/85 mb-3">You made it to <b>{reached}</b>, {height} high.{height >= best && height > 0 ? " New best! 🏆" : ""}</p>
             <button type="button" onClick={start} className={`w-full min-h-[56px] rounded-2xl bg-white text-[#1A1033] font-black text-lg flex items-center justify-center gap-2 ${sticker}`}>
               <RotateCcw className="w-5 h-5" /> Try again
             </button>
           </div>
-        )}
-      </div>
+          <ReplyOffer slug={SLUG} />
+        </>
+      )}
 
-      <p className="text-center text-[12px] font-bold text-[#1A1033]/50 mt-3">Tap the tower (or press space) to drop.</p>
+      {phase !== "over" && <p className="text-center text-[12px] font-bold text-[#1A1033]/50 mt-3">Tap the tower (or press space) to drop.</p>}
 
       {phase === "over" && (
         <div className="mt-8">

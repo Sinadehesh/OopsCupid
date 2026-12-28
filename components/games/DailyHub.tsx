@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Share2, Check } from "lucide-react";
@@ -83,12 +84,13 @@ function DailyFlags() {
   if (marks) {
     const score = marks.filter((m) => m === "g").length;
     return (
-      <div className={`rounded-[26px] bg-white p-6 text-center mb-6 ${stickerStatic}`}>
+      <div className={`rounded-[26px] bg-white p-2 sm:p-5 text-center mb-6 ${stickerStatic}`}>
         <p className="text-[12px] font-black uppercase tracking-[0.18em] text-[#1A1033]/60">Daily 5 · #{dailyNumber()}</p>
-        <p className="text-[44px] tracking-[0.15em] my-2" aria-label={`${score} of ${marks.length}`}>
+        <p className="text-[30px] sm:text-[40px] tracking-wider my-1" aria-label={`${score} of ${marks.length}`}>
           {marks.map((m) => (m === "g" ? "💚" : m === "r" ? "🚩" : "⏰")).join("")}
         </p>
-        <p className="text-[24px] text-[#1A1033]" style={display}>{score}/{marks.length} · 🔥 {daily.streak}-day streak</p>
+        <p className="text-[20px] sm:text-[24px] text-[#1A1033]" style={display}>{score}/{marks.length} · 🔥 {daily.streak}-day streak</p>
+        <div className="mt-2"><ReplyOffer slug="daily" /></div>
         <p className="text-[14px] font-bold text-[#1A1033]/60 mt-1">New flags in {untilTomorrow()}</p>
         <button type="button" onClick={share} className={`mt-4 w-full min-h-[56px] rounded-2xl bg-[#FF4FA3] text-white font-black text-lg flex items-center justify-center gap-2 ${sticker}`}>
           {copied ? <><Check className="w-5 h-5" /> Copied, paste it anywhere</> : <><Share2 className="w-5 h-5" /> Share my row</>}
@@ -176,13 +178,13 @@ function DailyHubInner() {
   const badge = badgeFor(bestStreak);
 
   return (
-    <div className="max-w-md mx-auto px-4 py-8">
-      <div className="text-center mb-6">
+    <div className="max-w-md mx-auto px-3 py-3 sm:px-4 sm:py-8">
+      <div className="text-center mb-3 sm:mb-6">
         <span className={`inline-block -rotate-2 rounded-full bg-white px-3 py-1 text-[12px] font-black text-[#1A1033] mb-3 ${stickerStatic} !shadow-[2px_2px_0_#1A1033]`}>
           📅 Daily #{dailyNumber()} · resets in {left}
         </span>
-        <h1 className="text-[40px] leading-none text-[#1A1033]" style={display}>Today&apos;s challenges</h1>
-        <p className="text-[15px] font-bold text-[#1A1033]/70 mt-2">
+        <h1 className="text-[26px] sm:text-[40px] leading-none text-[#1A1033]" style={display}>Today&apos;s challenges</h1>
+        <p className="text-sm leading-tight font-bold text-[#1A1033]/70 mt-1">
           {saves ? `${doneCount} of ${DAILY_GAMES.length} done today.` : ""} Do one every day to keep your streak alive 🔥
         </p>
         {badge && <p className="mt-2 inline-block rounded-full bg-[#FFE68A] border-2 border-[#1A1033] px-3 py-1 text-[13px] font-black text-[#1A1033]">{badge.emoji} {badge.name}</p>}

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { deckEnabled } from "@/lib/replies/solo";
 import { products } from "@/lib/productMenu";
 import { PRICE } from "@/lib/pricing";
 import { kitBySlug } from "@/lib/kits";
@@ -12,6 +13,8 @@ import { FUNNEL_EVENTS } from "@/lib/funnelCount";
 // Each standalone product gets a distinct route to its own offer. The three
 // combinations below are only available once a base product has been selected.
 const addOns = new Set(["tacticalScripts", "reportProgramme", "reportFirstDate"]);
+assert.equal(products.some(p => p.price === "replyDeck"), deckEnabled);
+if (!deckEnabled) addOns.add("replyDeck");
 assert.deepEqual(products.map(p => p.price).sort(), Object.keys(PRICE).filter(k => !addOns.has(k)).sort());
 assert.equal(new Set(products.map(p => p.href)).size, products.length);
 for (const { href, price } of products) {
