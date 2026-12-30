@@ -790,3 +790,88 @@ when they were written), three new ones a day.
   the owner: connect once instead of uploading a file every two weeks.
 
 **Post-change review.** All five pass. No habit-only additions.
+
+### Dec 30, 2026 · A free check with nothing to buy: "You read people for a living. Why not him?"
+
+The owner chose this on Dec 30 ("Yes, free test first"): a free 3-minute
+test for women of about 35 to 45 with their own money, and something to buy
+only after about 100 women have finished it. It is the sixth check at
+`/private`, the first without a kit.
+
+**Evidence.** The owner's research on these women (Dec 29; digest in the
+project's files), checked before use. Her words: "I read people for a
+living. Why does it take me four months to read him?", "He's kind and he's
+on time. Why am I bored?", and being "too independent". No page answered
+any of the three. Counter and Analytics: `/private` had no visit from
+Dec 1 to 29, so this page has to work for someone who comes from a story
+film on a phone. Every study named on the page was looked up again on
+Dec 30 (sources at the end of `docs/growth/PRIVATE-LINE.md`).
+
+**First proposal.** 15 questions, one per screen, in the Private look: who
+he is (not scored), then five areas (what he does against what he could
+be, time, calm against spark, letting him help, asking straight out).
+Three results, areas weakest first, two tips, an exercise for tonight. No
+price, no kit, no email.
+
+**Round 1**
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | VETO | Bucketed segmentation: three results are fine, but without a kit all three ended in the same place. And the product comes later, so this is the moment for the Deep Dive Survey: ask what she wants before building it. |
+| Wolf | VETO | Emotional Targeting: she arrives a little ashamed that a good judge of people was wrong. The lowest result said "You've stopped using your own eyes", which confirms it. And a woman who is afraid of him must not be told to read him better. |
+| Wiebe | VETO | The headline is hers and stays. "Five areas of relational discernment" under it was ours. The button "Share" didn't say with whom or what they get. |
+| Laja | VETO | Claims: "studies show" with no numbers. Clutter: tips, exercise, reading list, sharing, survey and next quizzes were six blocks of equal weight. |
+| Fogg | VETO | The exercise asked for four weeks of notes at eleven at night. And from a film she has to type the address: `/private/reading-him-check` is too long to type. |
+
+**Changes.**
+- Levesque: her weakest area picks the next free quiz (one, not a list).
+  One anonymous tap asks "What would help you most from here?": the words
+  to ask him, a way to judge a new man in the first month, something short
+  to listen to, or nothing more. Counted as `want_words`, `want_month`,
+  `want_listen`, `want_enough`. The answers choose the product.
+- Wolf: the lowest result is now "With him, you're reading the man he could
+  be", followed by the study in which people turned down far fewer
+  unsuitable dates in real life than they expected to. The page says it
+  isn't her judgement that's missing. A question in the FAQ answers "What
+  if I'm scared of him?" with helplines.
+- Wiebe: the line under the headline says what she gets in plain words. The
+  button says "Send it to a friend".
+- Laja: each tip names its study, with the number and, where the study is
+  small, that it is small. The reading list is gone (no essay fits yet). The
+  order is result, areas, where to start, tonight. Below that, everything
+  is quiet.
+- Fogg: the exercise is two weeks and three lines, ten minutes. A short
+  address for films and captions: `/why-not-him`.
+
+**Round 2**
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | Micro-Commitment Bridge: the first question is one easy tap about who he is. Buckets by result and by weakest area. The survey comes after the value, never before. |
+| Wolf | PASS | Speaks to the feeling (I should have seen it) and lifts it without flattery. The privacy worry is answered under the button. Fear is answered with help, not tips. |
+| Wiebe | PASS | Clear, in her own words. Buttons finish "I want to": start the check, see my result, send it to a friend. |
+| Laja | PASS | One main action per screen, every claim has its source on the page, nothing for sale and the page says so. Too little traffic for an A/B test: watch start, halfway and finish. |
+| Fogg | PASS | One tap per question, three minutes, no sign-up, a first step small enough for tonight, an address short enough to type. |
+
+House rules: no age, no "clock", no "make him chase you", no diagnosis, no
+invented customers, British spelling, no dashes. `paywall_view` is not
+counted here, because there is no paywall.
+
+**Self-check after the diff, line by line.** Found and fixed:
+- The tip for "What he does" asked her to write three things down, and the
+  exercise under it asked for the same again. The tip now gives the reason
+  and points to the exercise (Fogg: one small step, once).
+- Three survey-style blocks at the end were too many: the reading list and a
+  second link to all checks are gone (Laja).
+- "They answer day and night" is true for the three helplines named. The
+  Italian line answers in English on weekdays only, which the separation
+  check says; here it is one line in a FAQ, so it names no language.
+- A shared link had no picture. It now shows the headline (Wolf: her friend
+  decides in one look whether this is for her).
+- Nothing added out of habit: no email box, no badge, no counter, no "join
+  thousands", no offer.
+
+Taken at 390 px in a local production build: all three results and all five
+weakest areas, with and without her own line, each leading to its own next
+quiz, no sideways scroll, no error on the page. A saved result comes back
+after a reload. The five older checks and their kits are unchanged.

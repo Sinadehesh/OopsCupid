@@ -582,9 +582,10 @@ Group by "quiz" or "source" for the split per quiz or per traffic source.
 ## OopsCupid Private (Dec 19)
 
 - **What:** a $249 line for people with money, inside OopsCupid: hub
-  `/private`, five free checks (after an exit, dating with money, marrying
-  again, getting ready to separate, being the partner with the money), five
-  kits built from the buyer's answers, ten essays. Its own
+  `/private`, six free checks: reading the man you're seeing (free only, no
+  kit, Dec 30, short address `/why-not-him`), and five with a kit (after an
+  exit, dating with money, marrying again, getting ready to separate, being
+  the partner with the money), five kits built from the buyer's answers, ten essays. Its own
   quiet design: the site header and footer are swapped for a private
   header and footer on `/private` pages.
 - **Rules:** answers stay in the browser (localStorage); kit text is server

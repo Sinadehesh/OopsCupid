@@ -21,6 +21,17 @@ Hub: `/private` (in the sitemap; the footer links to it as "OopsCupid Private").
 | `/private/separation-readiness-check`, "Thinking about separating: do you know where you stand?" (15 questions) | The Quiet Separation Playbook, `/private/kits/quiet-separation` | `private-separation` (Stripe name: "The Readiness File") | `preparing-for-divorce-checklist`, `how-to-tell-your-spouse-you-want-a-divorce` |
 | `/private/wealth-gap-check`, "When you're the one with the money: is it shaping your relationship?" (15 questions) | When You're the Rich One, `/private/kits/rich-one` | `private-rich-one` | `how-to-split-bills-when-one-partner-earns-more`, `family-asking-for-money-how-to-say-no` |
 
+**Free only, no kit (the owner's choice, Dec 30, 2026: "Yes, free test
+first"):** `/private/reading-him-check`, "You read people for a living. Why
+not him?" (15 questions). Short address for films and captions:
+`/why-not-him`. A test without `kit` in `lib/private/tests.ts` shows no
+offer, no price and no `paywall_view`. In its place: her own line quoted
+back, one free quiz that fits her weakest area (`area.next`), the question
+"What would help you most from here?" (`WantPoll.tsx`) and "Send it to a
+friend". **Something to buy comes only after about 100 women have finished
+it** (`quiz_complete`), made from the `want_*` answers, at a price the
+owner chooses.
+
 Kit pages are `noindex`: the checks and essays are what search should find.
 `?preview=locked` on a kit page shows the sales view even to an owner.
 
@@ -85,6 +96,13 @@ Quiz keys are `private/<check>` (the check and its result) and
 
     SELECT sku, count(*), sum("amountTotal") / 100.0 AS dollars
     FROM "Purchase" WHERE sku LIKE 'private-%' GROUP BY 1;
+
+The free-only check adds `want_words`, `want_month`, `want_listen`,
+`want_enough` (what to make next), `next_quiz` (the free quiz tapped on the
+result) and `share`:
+
+    SELECT event, sum(n) FROM "FunnelCount"
+    WHERE quiz = 'private/reading-him-check' GROUP BY 1 ORDER BY 2 DESC;
 
 What to watch, in order: check starts per visit, completions per start,
 `checkout_click` per `result_view`, purchases per `checkout_click`, and
@@ -166,6 +184,29 @@ after Stripe's fee (2.9% + 30 cents on a US card), so that is the most a
 purchase can cost before it loses money. With a small budget you will
 mostly be measuring check starts and checkout clicks, not sales: judge
 the first week on `checkout_click` per click from the ad.
+
+## The reading-him check: claims and sources (checked Dec 30, 2026)
+
+- **54% and 26%:** Joel, Teper and MacDonald 2014, study 2, single
+  students, dealbreakers. Said yes when it was imagined: 24 of 52 (46%).
+  Said yes when they believed the person was real: 35 of 47 (74%).
+  Read in the paper: https://gwern.net/doc/sociology/2014-joel.pdf
+- **"Sliding":** Stanley, Rhoades and Markman 2006, Family Relations 55.
+  Their study is about moving in together. The page uses only their word
+  for drifting, and claims nothing about dating from it.
+- **47 women, most drawn to the uncertain ones:** Whitchurch, Wilson and
+  Gilbert 2011, University of Virginia students:
+  https://www.psychologicalscience.org/news/releases/he-loves-me-he-loves-me-not-women-are-more-attracted-to-men-whose-feelings-are-unclear.html
+- **Needing someone and independence:** Feeney 2007, couples, two studies
+  with a six-month follow-up: https://pubmed.ncbi.nlm.nih.gov/17279849/
+- **People say yes more often than we expect:** Flynn and Lake 2008; people
+  thought they'd have to ask about 50% more people than they did:
+  https://www.gsb.stanford.edu/insights/francis-flynn-if-you-want-something-ask-it
+- **Secret tests:** Baxter and Wilmot 1984. No share of people is given on
+  the page ("many of us"), because we haven't read one.
+- **108 studies, professionals no better than students:** Aamodt and Custer
+  2006: https://www.ojp.gov/ncjrs/virtual-library/abstracts/who-can-best-catch-liar-meta-analysis-individual-differences
+- **Helplines:** the numbers on the separation check's safety card.
 
 ## Checked claims and their sources (last full check: Dec 22, 2026)
 

@@ -41,6 +41,14 @@ export const FUNNEL_EVENTS = [
   "nobuy_trust",
   // OopsCupid Private's pivot poll adds a fourth reason (Dec 19, docs/growth/PANEL.md).
   "nobuy_partner",
+  // "What would help you most from here?" on a free check with nothing to buy yet
+  // (components/private/WantPoll.tsx, Dec 30): the answers choose what gets made.
+  "want_words",
+  "want_month",
+  "want_listen",
+  "want_enough",
+  // The free quiz offered next on that check's result.
+  "next_quiz",
   // "Did we get it right?" under a funnel result (Dec 9). Accuracy = rate_yes / all three.
   "rate_yes",
   "rate_partly",

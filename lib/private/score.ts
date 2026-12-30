@@ -141,6 +141,7 @@ export function safetyShows(test: PrivateTest, answers: Answers): boolean {
 export function forgetOnDevice(test: PrivateTest) {
   try {
     localStorage.removeItem(storageKey(test.slug));
+    if (!test.kit) return;
     const prefix = `oc_private_ws:${test.kit}:`;
     for (let i = localStorage.length - 1; i >= 0; i--) {
       const key = localStorage.key(i);

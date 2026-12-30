@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { PRICE, priceOf } from "../../lib/pricing";
 import { STRIPE_PRODUCTS, isSku } from "../../lib/stripe/products";
@@ -28,6 +28,9 @@ import type { PrivateTest } from "../../lib/private/types";
 
 process.env.ACCESS_TOKEN_SECRET = "test-secret-for-private-tests";
 const { mintAccessToken, readAccessToken, ownsPrivateKit } = await import("../../lib/stripe/access");
+
+const strings = (v: unknown): string[] =>
+  typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
 
 /* ---------- Price and products: one price for the line, charged as shown. ---------- */
 
@@ -86,7 +89,7 @@ assert.match(checkoutRoute, /grants\.privateKit && !privateReturnOk\(/, "the che
 
 /* ---------- Checks, catalogue and kits agree. ---------- */
 
-assert.equal(PRIVATE_KITS.length, PRIVATE_TESTS.length);
+assert.equal(PRIVATE_KITS.length, PRIVATE_TESTS.filter((t) => t.kit).length, "one kit per check that has one");
 for (const meta of PRIVATE_KITS) {
   const test = privateTestForKit(meta.slug);
   assert.ok(test, `${meta.slug} has a check`);
@@ -140,7 +143,19 @@ for (const t of PRIVATE_TESTS) {
   assert.equal(isComplete(t, {}), false);
   assert.equal(lowAnswers(t, top).length, 0, `${t.slug}: best answers have no low answers`);
   assert.equal(lowAnswers(t, bottom).length, t.questions.filter((q) => q.area).length, `${t.slug}: worst answers are all low`);
-  assert.ok(t.essays.length >= 1 && t.essays.every((s) => privateEssayBySlug(s)), `${t.slug}: its essays exist`);
+  assert.ok(t.essays.every((s) => privateEssayBySlug(s)), `${t.slug}: its essays exist`);
+  if (t.kit) {
+    assert.ok(t.essays.length >= 1, `${t.slug}: has an essay`);
+    assert.ok(t.bands.every((b) => b.offer), `${t.slug}: every result says why the kit fits`);
+  } else {
+    // Free only (Dec 30, 2026): no offer anywhere, and each weakest area leads to one free quiz that exists.
+    assert.ok(t.bands.every((b) => !b.offer), `${t.slug}: no kit, so no offer`);
+    for (const a of t.areas) {
+      assert.ok(a.next, `${t.slug}/${a.id}: a free quiz to take next`);
+      assert.ok(existsSync(join("app", a.next.href, "page.tsx")), `${t.slug}/${a.id}: ${a.next.href} exists`);
+    }
+    assert.ok(!strings(t).some((s) => /\$\d|\bkit\b/i.test(s)), `${t.slug}: no price and no kit in the copy`);
+  }
 }
 
 // "Doesn't apply" answers leave an area out instead of scoring it zero.
@@ -239,12 +254,12 @@ for (const t of PRIVATE_TESTS) {
     assert.equal(safetyShows(t, worst(t)), false);
   }
   // Every page about a discreet subject gets Quick exit in the header, and only those pages.
-  const pages = [`/private/${t.slug}`, kitPath(t.kit), ...t.essays.map(essayHref)];
+  const pages = [`/private/${t.slug}`, ...(t.kit ? [kitPath(t.kit)] : []), ...t.essays.map(essayHref)];
   for (const path of pages) assert.equal(isDiscreetPath(path), Boolean(t.discreet), `${path}: Quick exit ${t.discreet ? "shows" : "stays off"}`);
 }
 for (const path of DISCREET_PATHS) {
   assert.ok(
-    PRIVATE_TESTS.some((t) => t.discreet && [`/private/${t.slug}`, kitPath(t.kit), ...t.essays.map(essayHref)].includes(path)),
+    PRIVATE_TESTS.some((t) => t.discreet && t.kit && [`/private/${t.slug}`, kitPath(t.kit), ...t.essays.map(essayHref)].includes(path)),
     `${path}: belongs to a discreet check`
   );
 }
@@ -287,8 +302,6 @@ assert.ok(!/separat|divorce|split|leav/i.test(STRIPE_PRODUCTS["private-separatio
 
 /* ---------- House rules on every word of the line. ---------- */
 
-const strings = (v: unknown): string[] =>
-  typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
 const copy = [...strings(PRIVATE_TESTS), ...strings(PRIVATE_KITS), ...strings(ALL_PRIVATE_KITS), ...strings(PRIVATE_ESSAYS)];
 for (const s of copy) {
   assert.ok(!/[\u2013\u2014]/.test(s), `no em or en dashes: "${s.slice(0, 80)}"`);
@@ -381,6 +394,27 @@ for (const e of PRIVATE_ESSAYS) {
 /* ---------- The pivot poll's fourth reason is counted. ---------- */
 
 assert.ok((FUNNEL_EVENTS as readonly string[]).includes("nobuy_partner"));
+
+/* ---------- The free-only check: its question is counted, its paywall isn't, its short address works. ---------- */
+
+for (const e of ["want_words", "want_month", "want_listen", "want_enough", "next_quiz"]) {
+  assert.ok((FUNNEL_EVENTS as readonly string[]).includes(e), `${e} is counted`);
+}
+{
+  const ui = readFileSync("components/private/PrivateTest.tsx", "utf8");
+  assert.match(ui, /if \(kit\) countStep\("paywall_view", quiz\)/, "no paywall view without a kit");
+  assert.match(ui, /\{!kit && <WantPoll/, "the question shows only where nothing is for sale");
+  assert.match(readFileSync("next.config.mjs", "utf8"), /source: "\/why-not-him", destination: "\/private\/reading-him-check\?/);
+  const t = privateTestBySlug("reading-him-check")!;
+  assert.equal(t.kit, undefined);
+  for (const x of PRIVATE_TESTS) if (x.shareImage) assert.ok(existsSync(join("public", x.shareImage)), `${x.slug}: its share picture exists`);
+  // The studies' numbers, as published: 24 of 52 and 35 of 47 said yes (Joel, Teper and MacDonald 2014, study 2).
+  assert.equal(Math.round((1 - 24 / 52) * 100), 54);
+  assert.equal(Math.round((1 - 35 / 47) * 100), 26);
+  assert.ok(JSON.stringify(t).includes("54%") && JSON.stringify(t).includes("26%"));
+  // It never tells her what her age, her "clock" or a game should make her do.
+  assert.ok(!strings(t).some((s) => /\b(your age|biological clock|too late|chase|high.value|narcissis|diagnos)/i.test(s)));
+}
 
 /* ---------- Paid text stays on the server. ---------- */
 
