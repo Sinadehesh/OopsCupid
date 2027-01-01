@@ -1,6 +1,7 @@
 import type { Dossier, Subscale, SubscaleInsight } from "@/lib/report/dossier";
 import { buildEvidence, fromBattery } from "@/lib/report/evidence";
 import { partnerAttachmentQuestions } from "@/lib/psychometrics/partner-attachment/questions";
+import { scorePartner } from "@/lib/psychometrics/fromZero";
 
 /**
  * "What's my partner's attachment style?", paid report content.
@@ -92,7 +93,8 @@ const BANDS = [
 ];
 
 export function buildPartnerAttachmentDossier(raw: { rawAnswers?: Record<string, number | string>; profile: PartnerProfile } | PartnerProfile): Dossier {
-  const profile: PartnerProfile = (raw as any).profile ?? raw;
+  // Scored again from her answers: results saved before Dec 24, 2026 were counted one step too high.
+  const profile: PartnerProfile = "rawAnswers" in raw && raw.rawAnswers ? scorePartner(raw.rawAnswers) : ((raw as any).profile ?? raw);
   const n = profile.normalizedScores ?? ({} as any);
   const score = Math.max(0, Math.min(100, Math.round(profile.volatilityIndex ?? 0)));
   const band = BANDS.find((b) => score >= b.min) ?? BANDS[BANDS.length - 1];
@@ -132,7 +134,7 @@ export function buildPartnerAttachmentDossier(raw: { rawAnswers?: Record<string,
         body:
           `Anxiety ${anx.value}, avoidance ${avo.value}. Attachment is not a set of four types; it is two independent dials, and the four familiar labels are just names for the corners. ` +
           (anx.value > 55 && avo.value > 55
-            ? "Both of yours are high, which is the disorganised corner: the closeness he wants is also the thing that alarms him, so neither approaching nor withdrawing settles anything. The oscillation is the pattern, not a failure to commit to one."
+            ? "Both of his are high, which is the disorganised corner: the closeness he wants is also the thing that alarms him, so neither approaching nor withdrawing settles anything. The oscillation is the pattern, not a failure to commit to one."
             : anx.value > avo.value + 15
             ? "Anxiety clearly leads. His system treats distance as the emergency, so the behaviour you see under stress will be pursuit, more contact, more urgency, needing it resolved now."
             : avo.value > anx.value + 15

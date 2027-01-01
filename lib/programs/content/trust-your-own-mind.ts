@@ -1,4 +1,5 @@
 import type { Week } from "../types";
+import { DV_LINES, DV_SHORT } from "@/lib/safety";
 
 /**
  * TRUST YOUR OWN MIND
@@ -781,7 +782,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             body: [
               "Manipulation runs on reactions. When you respond with brief, neutral, factual answers, there is much less for it to grip. People sometimes call this going grey rock.",
               "It is a tool for situations you cannot leave right now, like co-parenting logistics or a shared flat. It is not a way to fix a relationship, and it is not meant to be permanent.",
-              "Important: if you are afraid of how he reacts when you disengage, or if things have ever become physical, low reactivity alone is not a safety plan. Please talk to a domestic abuse service. In the UK, Refuge runs a free 24-hour line on 0808 2000 247.",
+              `Important: if you are afraid of how he reacts when you disengage, or if things have ever become physical, low reactivity alone is not a safety plan. Please talk to a domestic abuse service. ${DV_LINES}`,
             ],
           },
           {
@@ -811,7 +812,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               },
               {
                 label: "Anywhere it would not feel safe",
-                text: "I'm not frightened of him, so I can try it. If that ever changed, I know this isn't the tool, and I'd ring Refuge before I tried anything at all.",
+                text: "I'm not frightened of him, so I can try it. If that ever changed, I know this isn't the tool, and I'd call the helpline before I tried anything at all.",
               },
             ],
             note: "That order matters. If your honest answer to the second question is yes, or you are not sure, start with a specialist service, not with this skill. Being boring on purpose is for everyday logistics, not a way to manage someone you are afraid of.",
@@ -895,7 +896,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               "DBT teaches a structure called DEAR MAN for asking for something clearly. Describe the facts. Express how you feel. Assert what you want. Reinforce why it matters. Then stay Mindful of your goal, Appear confident, and Negotiate where it makes sense.",
               "The key to a boundary that holds is the last part: what you will do if it is crossed. \"If you raise your voice, I will leave the room and we can talk later\" is a boundary. \"Stop shouting at me\" is a request he can ignore.",
             ],
-            why: "DEAR MAN comes from Marsha Linehan's dialectical behaviour therapy. It is one of the most tested interpersonal skills there is, precisely because it separates what you ask for from what you do.",
+            why: "DEAR MAN comes from Marsha Linehan's dialectical behaviour therapy. It works because it separates what you ask for from what you do.",
           },
           {
             id: "boundary-belief-before",
@@ -1195,7 +1196,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
             title: "What would need to be true",
             body: [
               "Rather than asking \"should I stay?\", try asking: \"what would need to be true for me to feel safe and respected here?\" That question has an answer you can check, week by week, instead of a feeling that changes by the hour.",
-              "If you are thinking about leaving, and especially if you are afraid of how he would react, please plan it with a specialist service rather than alone. The time around leaving can carry the highest risk. In the UK, Refuge is on 0808 2000 247, free, day and night.",
+              `If you are thinking about leaving, and especially if you are afraid of how he would react, please plan it with a specialist service rather than alone. The time around leaving can carry the highest risk. ${DV_LINES}`,
             ],
           },
           {
@@ -1275,7 +1276,7 @@ export const TRUST_YOUR_OWN_MIND: Week[] = [
               {
                 name: "Low reactivity, and when not to use it",
                 when: "Everyday logistics you cannot step away from yet, like bills, a shared flat or handovers.",
-                how: "Brief, neutral, factual answers. It is never a safety plan: if you are afraid of how he reacts, talk to Refuge first, free on 0808 2000 247.",
+                how: `Brief, neutral, factual answers. It is never a safety plan: if you are afraid of how he reacts, talk to a domestic abuse service first. ${DV_SHORT}`,
               },
               {
                 name: "A second opinion",

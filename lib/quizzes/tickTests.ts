@@ -4,6 +4,8 @@ import { NEW_TICK_TESTS } from "./tickTestsNew";
 import { TYPE_QUIZZES } from "./typeQuizzes";
 import { VERSUS_GAMES } from "./versus";
 import { CHOICE_GAMES } from "./choiceGames";
+import { DV_LINES } from "@/lib/safety";
+import { ATTACHMENT_REPORT, CHEATING_REPORT, PARTNER_REPORT, PICKER_REPORT, SABOTAGE_REPORT, FRIEND_REPORT } from "./tickReports";
 
 /**
  * TICK TESTS: the forty-second format, generalised.
@@ -109,12 +111,7 @@ const CORE_TESTS: TickTest[] = [
     full: { href: "/is-he-cheating", label: "Take the full cheating test, free" },
     report: {
       pitch: "Find out which of these signs actually carry weight in your situation.",
-      bullets: [
-        "Each area of warning signs scored, from the full test's questions",
-        "Why doubting him makes you feel like the problem",
-        "A word-for-word script for asking him",
-        "A 5-day action plan that doesn't depend on checking his phone",
-      ],
+      bullets: CHEATING_REPORT,
     },
     seo: {
       title: "Is He Cheating? 16 Changes, Tap The Ones You've Noticed",
@@ -165,11 +162,7 @@ const CORE_TESTS: TickTest[] = [
     full: { href: "/attachment-style-quiz", label: "Find your attachment style, free" },
     report: {
       pitch: "See exactly how your alarm works, across love, friends, work and family.",
-      bullets: [
-        "Your attachment scored across five areas of life, not just dating",
-        "Your own answers quoted back to you",
-        "What to do today, this week and this month",
-      ],
+      bullets: ATTACHMENT_REPORT,
     },
     seo: {
       title: "Anxious Attachment Test: What Do You Do Waiting For His Reply?",
@@ -218,16 +211,11 @@ const CORE_TESTS: TickTest[] = [
       pattern: "Several of these together is a recognisable start, and a common one. It is not your fault that it felt good; it was designed to. The useful part is learning to see it earlier next time.",
       system: "That first month had most of the signs of an intense, hot-and-cold start. If you keep ending up here, it is a pattern in who gets through your door, and patterns can be changed.",
     },
-    support: { min: 2, text: "Two of what you picked are about how he handled your no and your time with others. If that is still happening in a relationship now, it is worth talking to someone outside it. In the UK, Refuge runs a free 24-hour line on 0808 2000 247." },
+    support: { min: 2, text: `Two of what you picked are about how he handled your no and your time with others. If that is still happening in a relationship now, it is worth talking to someone outside it. ${DV_LINES}` },
     full: { href: "/why-do-i-pick-bad-guys", label: "Find out why you pick them, free" },
     report: {
       pitch: "Find out what in you says yes to this kind of start.",
-      bullets: [
-        "Your partner-selection pattern, scored dimension by dimension",
-        "Why the wrong men find it so easy to read, for your scores",
-        "Your own answers quoted back to you",
-        "Word-for-word scripts and a step-by-step plan",
-      ],
+      bullets: PICKER_REPORT,
     },
     seo: {
       title: "Love Bombing Test: Which Red Flags Happened In The First Month?",
@@ -279,12 +267,7 @@ const CORE_TESTS: TickTest[] = [
     full: { href: "/toxic-friend-test", label: "Take the full toxic friend test, free" },
     report: {
       pitch: "See exactly how this friendship works, and what to do about it.",
-      bullets: [
-        "The friendship scored across seven dimensions, including its impact on you",
-        "What your two highest scores mean together",
-        "When a quiet fade works better than a confrontation",
-        "Word-for-word scripts and a step-by-step plan",
-      ],
+      bullets: FRIEND_REPORT,
     },
     seo: {
       title: "Toxic Friend Test: Which Of These Has Your Friend Said?",
@@ -335,11 +318,7 @@ const CORE_TESTS: TickTest[] = [
     full: { href: "/why-do-i-sabotage-relationships", label: "Take the full self-sabotage test, free" },
     report: {
       pitch: "See which of your five sabotage patterns is running the show.",
-      bullets: [
-        "Fear of closeness, the rejection alarm, testing, worthiness and withdrawal, each scored",
-        "A written analysis of your results, not a generic type",
-        "The one change that would help most, right now",
-      ],
+      bullets: SABOTAGE_REPORT,
     },
     seo: {
       title: "Self-Sabotage Test: What Do You Do When It Gets Serious?",
@@ -390,12 +369,7 @@ const CORE_TESTS: TickTest[] = [
     full: { href: "/partners-attachment-style", label: "Find his attachment style, free" },
     report: {
       pitch: "See his pattern, yours, and how they lock together.",
-      bullets: [
-        "Where he sits on the two attachment axes, scored from what you've seen",
-        "What is most likely behind his distance",
-        "What you can actually change, and what you can't",
-        "A step-by-step plan for your side of it",
-      ],
+      bullets: PARTNER_REPORT,
     },
     seo: {
       title: "Why Does He Pull Away After Getting Close? 16 Signs, 40 Seconds",

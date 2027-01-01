@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Loader2, Quote, AlertTriangle, Target, GitCompareArrows } from "lucide-react";
+import { Sparkles, Loader2, Quote, Target, GitCompareArrows } from "lucide-react";
 import { deviceSessionId } from "@/lib/workbook/session";
 import { usePathname } from "next/navigation";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import SafetyNote from "@/components/report/SafetyNote";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
@@ -81,10 +82,7 @@ export default function WeekReview({
           <h2 className="text-2xl md:text-3xl font-black leading-snug mb-8">{review.headline}</h2>
 
           {review.flag && (
-            <div className="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-5 mb-8 flex gap-3">
-              <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-              <p className="text-amber-100 font-medium leading-relaxed">{review.flag}</p>
-            </div>
+            <SafetyNote intro={review.flag} className="mb-8" />
           )}
 
           <div className="space-y-5 mb-8">
@@ -158,7 +156,7 @@ export default function WeekReview({
         Finished week {week}? Get it read back to you.
       </h2>
       <p className="text-slate-600 font-medium leading-relaxed max-w-lg mx-auto mb-7">
-        This reads everything you wrote this week and tells you what it sees, quoting
+        An AI reads everything you wrote this week and tells you what it sees, quoting
         your own words, naming what shifted between days, and setting one thing to do
         next. It is not a summary.
         {week === 1 ? " Your week 1 review is free." : ""}

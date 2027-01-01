@@ -20,6 +20,7 @@ import { MANIPULATION_QUESTIONS } from "@/lib/psychometrics/manipulation/questio
 import { sabotageQuestions } from "@/lib/psychometrics/sabotage/questions";
 import { calculateSabotageScore } from "@/lib/psychometrics/sabotage/scoring";
 import { BAD_GUYS_QUESTIONS } from "@/app/why-do-i-attract-toxic-people/_data/questions";
+import { calculateBadGuysScore } from "@/app/why-do-i-attract-toxic-people/_lib/scoring";
 import { buildBadGuysDossier } from "@/app/why-do-i-pick-bad-guys/_lib/dossier";
 import type { PaidReportKind } from "./paidKinds";
 
@@ -146,8 +147,10 @@ export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<Reac
       );
     }
     case "toxicAttraction": {
-      const data = saved.toxic_attraction_result;
-      if (!data) return null;
+      const kept = saved.toxic_attraction_result;
+      if (!kept) return null;
+      // Scored again from her answers, so older saved results are right too.
+      const data = kept.answers ? { ...kept, ...calculateBadGuysScore(kept.answers) } : kept;
       // The scripts and plan come from the sister quiz's report, which runs
       // the same scoring instrument; an older saved shape just leaves them out.
       let scripts: any[] = [];
@@ -178,7 +181,7 @@ export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<Reac
           <ProgramOffer quizPath="/why-do-i-attract-toxic-people" />
           <OfferLadder
             topic="attraction-patterns"
-            score={typeof data.score === "number" ? data.score : 55}
+            score={typeof data.totalScore === "number" ? Math.round(((data.totalScore - 50) / 200) * 100) : 55}
             heading="Break The Pattern, Three Ways"
             subheading="Pick the level of support that fits. One-time payment, no subscription."
           />
@@ -186,8 +189,10 @@ export async function paidBody(kind: PaidReportKind, saved: Saved): Promise<Reac
       );
     }
     case "friendRole": {
-      const profile = saved.friend_role_result;
-      if (!profile) return null;
+      // The quiz saves { profile, rawAnswers }; the result page saves them flat.
+      const kept = saved.friend_role_result;
+      const profile = kept?.profile ? { ...kept.profile, rawAnswers: kept.rawAnswers } : kept;
+      if (!profile?.primaryArchetype) return null;
       return <FriendRolePremiumBody profile={profile} />;
     }
     case "attachment": {

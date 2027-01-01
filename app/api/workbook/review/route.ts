@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAI, aiModel, aiConfigured, aiProviderName } from "@/lib/ai/client";
+import { aiConfigured, askJson, candidates } from "@/lib/ai/client";
 import { programBySlug } from "@/lib/programs/registry";
-import { tidy } from "@/lib/ai/tidy";
 import { ACCESS_COOKIE, readAccessToken, ownsProgramme } from "@/lib/stripe/access";
 
 export const dynamic = "force-dynamic";
@@ -143,10 +142,13 @@ function explain(err: any): string {
 }
 
 export async function GET() {
+  // Which model is asked first, and whether there is a backup. Whether they answer: /api/ai/status.
+  const list = candidates();
   return NextResponse.json({
-    provider: aiProviderName(),
-    model: aiModel(),
-    keyPresent: aiConfigured(),
+    provider: list[0]?.provider ?? null,
+    model: list[0]?.id ?? null,
+    keyPresent: list.length > 0,
+    backup: list.some((c) => c.provider !== list[0].provider),
   });
 }
 
@@ -210,37 +212,17 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const res = await getAI().chat.completions.create({
-      model: aiModel(),
+    const { data } = await askJson({
+      system: systemFor(programBySlug(workbook)?.reviewFocus ?? FOCUS_FALLBACK),
+      user: `Workbook: ${workbook}\nWeek: ${week}\nEntries written by the reader:\n\n${rendered.join("\n\n")}`,
       temperature: 0.6,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: systemFor(programBySlug(workbook)?.reviewFocus ?? FOCUS_FALLBACK) },
-        {
-          role: "user",
-          content: `Workbook: ${workbook}\nWeek: ${week}\nEntries written by the reader:\n\n${rendered.join("\n\n")}`,
-        },
-      ],
+      maxTokens: 2200,
+      need: ["headline", "observations", "pattern", "task"],
     });
-
-    const raw = res.choices[0]?.message?.content;
-    if (!raw) throw new Error("empty completion");
-
-    return NextResponse.json({ review: tidy(JSON.parse(raw)), days: entries.length });
+    return NextResponse.json({ review: data, days: entries.length });
   } catch (err: any) {
     // Never lose their work over a failed review.
-    console.error(
-      `[workbook/review] generation failed (${aiProviderName()}/${aiModel()}):`,
-      err?.status ?? "",
-      err?.message ?? err
-    );
-    return NextResponse.json(
-      {
-        error: "not-generated",
-        message: explain(err),
-        provider: aiProviderName(),
-      },
-      { status: 502 }
-    );
+    console.error("[workbook/review] generation failed:", err?.status ?? "", err?.message ?? err);
+    return NextResponse.json({ error: "not-generated", message: explain(err) }, { status: 502 });
   }
 }

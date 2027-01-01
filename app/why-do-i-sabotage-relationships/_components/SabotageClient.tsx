@@ -16,18 +16,38 @@ interface AIInsights {
   subscaleInsight: string;
   anxiousAvoidantInsight: string;
   topDriversInsight: string;
-  coreWoundInsight: string;
+  rootInsight: string;
   actionInsight: string;
 }
 
-type AIState = { insights: AIInsights | null; loading: boolean; error: boolean };
-const AIContext = createContext<AIState>({ insights: null, loading: true, error: false });
+type AIState = { insights: AIInsights | null; loading: boolean; error: boolean; retry: () => void };
+const AIContext = createContext<AIState>({ insights: null, loading: true, error: false, retry: () => {} });
+
+/** Kept on her device, so the report she opens tomorrow says the same as today's. */
+const AI_KEY = "oc_sabotage_ai";
+
+function keptInsights(forResult: string): AIInsights | null {
+  try {
+    const kept = JSON.parse(localStorage.getItem(AI_KEY) ?? "null");
+    return kept?.for === forResult && kept.insights ? kept.insights : null;
+  } catch {
+    return null;
+  }
+}
 
 export function SabotageAIProvider({ result, children }: { result: SabotageResult; children: React.ReactNode }) {
-  const [state, setState] = useState<AIState>({ insights: null, loading: true, error: false });
+  const [state, setState] = useState<Omit<AIState, "retry">>({ insights: null, loading: true, error: false });
+  const [attempt, setAttempt] = useState(0);
+  const key = JSON.stringify([result.archetype, result.totalScore, result.subscales.map((s) => [s.key, s.score])]);
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      const kept = keptInsights(key);
+      if (kept) {
+        if (!cancelled) setState({ insights: kept, loading: false, error: false });
+        return;
+      }
       try {
         const res = await fetch("/api/sabotage-ai-report", {
           method: "POST",
@@ -35,7 +55,13 @@ export function SabotageAIProvider({ result, children }: { result: SabotageResul
           body: JSON.stringify({ result }),
         });
         const data = await res.json();
-        if (!cancelled) setState(data.success && data.insights ? { insights: data.insights, loading: false, error: false } : { insights: null, loading: false, error: true });
+        if (!data.success || !data.insights) throw new Error("no insights");
+        try {
+          localStorage.setItem(AI_KEY, JSON.stringify({ for: key, insights: data.insights }));
+        } catch {
+          // Storage full or blocked: it is written again next time.
+        }
+        if (!cancelled) setState({ insights: data.insights, loading: false, error: false });
       } catch {
         if (!cancelled) setState({ insights: null, loading: false, error: true });
       }
@@ -43,24 +69,37 @@ export function SabotageAIProvider({ result, children }: { result: SabotageResul
     return () => {
       cancelled = true;
     };
-  }, [result]);
-  return <AIContext.Provider value={state}>{children}</AIContext.Provider>;
+    // `key` is everything in the result that the written part is based on.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, attempt]);
+
+  const retry = () => {
+    setState({ insights: null, loading: true, error: false });
+    setAttempt((n) => n + 1);
+  };
+  return <AIContext.Provider value={{ ...state, retry }}>{children}</AIContext.Provider>;
 }
 
 export function AIStatusBanner() {
-  const { loading, error } = useContext(AIContext);
+  const { loading, error, retry } = useContext(AIContext);
   if (loading) {
     return (
       <div className="flex items-center gap-3 px-5 py-3 bg-[#086788]/10 rounded-2xl border border-[#086788]/20 text-[#086788] text-sm font-bold">
         <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-        Your personalized AI analysis is being written…
+        An AI is writing six short readings from your scores. The rest is ready to read now.
       </div>
     );
   }
   if (error) {
     return (
-      <div className="px-5 py-3 bg-[#dd1c1a]/10 rounded-2xl border border-[#dd1c1a]/20 text-[#dd1c1a] text-sm font-bold">
-        AI analysis temporarily unavailable. All charts and data below are still fully accurate.
+      <div className="px-5 py-4 bg-white rounded-2xl border border-[#dd1c1a]/30 text-[#086788] text-sm font-bold">
+        <p>The six AI readings didn&apos;t arrive. Everything else below, your plan included, is complete.</p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button onClick={retry} className="bg-[#086788] text-white px-5 py-2.5 rounded-xl font-black">Try again</button>
+          <span className="font-medium">
+            Still missing? Email <a className="underline" href="mailto:hello@oopscupid.com">hello@oopscupid.com</a> within 7 days for your money back.
+          </span>
+        </p>
       </div>
     );
   }

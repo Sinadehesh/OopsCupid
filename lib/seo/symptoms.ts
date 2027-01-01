@@ -325,7 +325,7 @@ export const SYMPTOM_PAGES: SymptomPage[] = [
     whatToDo: [
       "Keep a dated log for two weeks, same-day, facts only, kept somewhere private. Read it in one sitting at the end. This single exercise resolves the question for most people.",
       "Tell one person outside the relationship what has been happening, in plain language, without softening it. Saying it out loud to someone with no stake is what breaks the calibration you have been using.",
-      "If the log shows your account holding up and the feeling persists, that is worth taking to a GP or therapist, not because you are imagining it, but because the damage is real and treatable.",
+      "If the log shows your account holding up and the feeling persists, that is worth taking to a doctor or therapist, not because you are imagining it, but because the damage is real and treatable.",
     ],
     faq: [
       {

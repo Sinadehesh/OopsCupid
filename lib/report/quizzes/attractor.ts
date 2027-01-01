@@ -2,6 +2,7 @@ import type { Dossier, Subscale, SubscaleInsight } from "@/lib/report/dossier";
 import { buildEvidence, fromBattery } from "@/lib/report/evidence";
 import { attractorQuestions } from "@/lib/psychometrics/attractor/questions";
 import { composite, inverseComposite } from "@/lib/report/composites";
+import { scoreAttractor } from "@/lib/psychometrics/fromZero";
 
 /**
  * "Who is attracted to me?", paid report content.
@@ -157,7 +158,8 @@ const BANDS = [
 ];
 
 export function buildAttractorDossier(raw: { rawAnswers?: Record<string, number | string>; profile: AttractorProfile } | AttractorProfile): Dossier {
-  const profile: AttractorProfile = (raw as any).profile ?? raw;
+  // Scored again from her answers: results saved before Dec 24, 2026 were counted one step too high.
+  const profile: AttractorProfile = "rawAnswers" in raw && raw.rawAnswers ? scoreAttractor(raw.rawAnswers) : ((raw as any).profile ?? raw);
   const scores = profile.normalizedScores ?? {};
   const score = Math.max(0, Math.min(100, Math.round(profile.vulnerabilityIndex ?? 0)));
   const band = BANDS.find((b) => score >= b.min) ?? BANDS[BANDS.length - 1];

@@ -41,7 +41,7 @@ export function calculateBadGuysScore(answers: Record<number, number>) {
   const top3 = sortedSubcategories.slice(0, 3).map(s => s.name);
   const top1 = top3[0];
 
-  // Dynamic Custom Headline Generation (Hormozi style brutal truth)
+  // Dynamic Custom Headline Generation
   let customHeadline = "You are ignoring the red flags to keep the connection.";
   const top3Str = top3.join(",");
   
@@ -57,7 +57,11 @@ export function calculateBadGuysScore(answers: Record<number, number>) {
     customHeadline = "You confuse rarity with value and adrenaline with destiny.";
   }
 
-    // Keep the answers. Discarding them is what made the paid report
+  // A calm result gets a calm headline, whatever happened to rank first.
+  if (totalScore < 90) customHeadline = "Your radar works. The wrong person would have to work hard to get past it.";
+  else if (totalScore < 130) customHeadline = "Your radar mostly works. There is one soft spot worth knowing.";
+
+  // Keep the answers. Discarding them is what made the paid report
   // impossible to justify: without them it can only print a paragraph
   // chosen by band, identically for two people who answered oppositely.
   // See lib/report/evidence.ts.

@@ -43,7 +43,7 @@ export default function SabotageQuizEngine() {
   if (stage === "result" && result) {
     return (
       <>
-        <SabotageReport result={result} />
+        <SabotageReport result={result} answers={answers} />
       </>
     );
   }

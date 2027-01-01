@@ -953,7 +953,7 @@ export const CHOOSING_DIFFERENTLY: Week[] = [
               "Sliding favours the intense, fast-moving person, because intensity carries you along. Deciding favours the steady one, because it gives you time to see who they actually are.",
               "Someone who is right for you will still be there if you slow down. Someone who pushes back hard when you slow things down has told you something important.",
             ],
-            why: "The researchers Scott Stanley and Galena Rhoades describe \"sliding versus deciding\": relationships where the big steps are slid into rather than decided tend to go less well. Very fast, very intense early attention, sometimes called love bombing, was linked to narcissistic traits in a small 2017 study.",
+            why: "The researchers Scott Stanley and Galena Rhoades describe \"sliding versus deciding\": relationships where the big steps are slid into rather than decided tend to go less well. Very fast, very intense early attention, sometimes called love bombing, was linked to narcissistic traits in one 2017 study of 484 students.",
           },
           {
             id: "too-fast",

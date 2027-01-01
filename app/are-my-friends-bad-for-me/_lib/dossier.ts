@@ -1,6 +1,7 @@
 import type { Dossier, Subscale, SubscaleInsight } from "@/lib/report/dossier";
 import { buildEvidence } from "@/lib/report/evidence";
 import { TOXIC_FRIENDS_QUESTIONS } from "../_data/questions";
+import { calculateFriendScore } from "./scoring";
 
 /**
  * "Are my friends bad for me?", paid report content.
@@ -202,7 +203,10 @@ const BANDS = [
   },
 ];
 
-export function buildFriendsBadDossier(data: FriendResult): Dossier {
+export function buildFriendsBadDossier(saved: FriendResult): Dossier {
+  // Scored again from her answers, so a result saved by an older version of
+  // the quiz gets today's headline and sums.
+  const data: FriendResult = saved.answers ? calculateFriendScore(saved.answers) : saved;
   const band = BANDS.find((b) => b.tier === data.tier) ?? BANDS[BANDS.length - 1];
   const score = Math.round(((data.totalScore - 55) / 220) * 100);
 

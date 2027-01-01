@@ -1,27 +1,26 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { Activity, Check, Loader2, Lock, Sparkles } from "lucide-react";
+import React from "react";
+import { Activity, Loader2, Sparkles } from "lucide-react";
 import RiskGauge from "@/components/report/charts/RiskGauge";
-import CheckoutButton from "@/components/offers/CheckoutButton";
 import ServerDossier from "./ServerDossier";
+import { OfferCard } from "./ReportOffer";
+import { reportInside } from "@/lib/report/contents";
 import { useTeaser } from "@/lib/report/useDossier";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
-import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
-import { trackPaywallView } from "@/lib/track";
 import type { DossierTeaser } from "@/lib/report/dossier";
 import type { ReportKey } from "@/lib/report/reportKeys";
 
 /**
  * A result page's free summary, with the full report as the paid step.
  *
- * Free: the score, the verdict, her profile and every dimension's score.
+ * Free: the score, the verdict, her profile and every area's score.
  * Paid: the writing behind them. The list of what's inside is built from
  * the report itself (real counts, and the answers section only when her
  * answers were saved), so every line can be checked after buying. A buyer
  * sees the full report here straight away.
  */
-export default function ReportTeaser({ report, raw, quizPath }: { report: ReportKey; raw: unknown; quizPath: string }) {
+export default function ReportTeaser({ report, raw, quizPath, firstDateKit = false }: { report: ReportKey; raw: unknown; quizPath: string; firstDateKit?: boolean }) {
   const { state: access } = usePremiumAccess();
   const teaser = useTeaser(report, access === "denied" ? raw : null);
 
@@ -47,26 +46,11 @@ export default function ReportTeaser({ report, raw, quizPath }: { report: Report
     );
   }
 
-  return <Summary t={teaser.teaser} quizPath={quizPath} />;
+  return <Summary t={teaser.teaser} quizPath={quizPath} firstDateKit={firstDateKit} />;
 }
 
-function Summary({ t, quizPath }: { t: DossierTeaser; quizPath: string }) {
+function Summary({ t, quizPath, firstDateKit }: { t: DossierTeaser; quizPath: string; firstDateKit: boolean }) {
   const accent = t.band.accent;
-  const c = t.contents;
-
-  useEffect(() => {
-    trackPaywallView(quizPath, t.band.label);
-  }, [quizPath, t.band.label]);
-
-  const inside = [
-    c.evidence && "Your own answers, quoted back, including the ones that contradict each other",
-    c.dimensions > 0 && `Each of your ${c.dimensions} dimensions explained: what drives it and the one thing to change`,
-    c.deepDive > 0 && "Why this pattern exists, in plain language",
-    c.scripts > 0 && `${c.scripts} word-for-word scripts for the conversations this raises`,
-    c.planSteps > 0 && `A step-by-step plan (${c.planSteps} steps) for the next two weeks`,
-    c.faq > 0 && `Answers to ${c.faq} questions people ask after reading`,
-    "Every other report on the site, unlocked too",
-  ].filter(Boolean) as string[];
 
   return (
     <div className="bg-[#FAFAF7] animate-in fade-in duration-500">
@@ -98,7 +82,7 @@ function Summary({ t, quizPath }: { t: DossierTeaser; quizPath: string }) {
 
       <main className="max-w-3xl mx-auto px-6 py-10 space-y-8">
         <section className="rounded-3xl bg-white border border-slate-200 p-6 md:p-8">
-          <h2 className="text-xl font-black text-slate-900 mb-5">Your scores, dimension by dimension</h2>
+          <h2 className="text-xl font-black text-slate-900 mb-5">Your scores, area by area</h2>
           <div className="space-y-4">
             {[...t.subscales].sort((a, b) => b.value - a.value).map((s) => (
               <div key={s.key}>
@@ -114,32 +98,7 @@ function Summary({ t, quizPath }: { t: DossierTeaser; quizPath: string }) {
           </div>
         </section>
 
-        <section id="unlock-offer" className="rounded-3xl border-2 bg-white p-6 md:p-8" style={{ borderColor: accent }}>
-          <div className="flex items-center gap-2 mb-2">
-            <Lock className="w-5 h-5" style={{ color: accent }} />
-            <p className="text-xs font-black uppercase tracking-[0.2em]" style={{ color: accent }}>The full report</p>
-          </div>
-          <h2 className="text-2xl font-black text-slate-900 mb-2">What your scores mean, and what to do</h2>
-          <p className="text-slate-600 font-medium mb-5">The numbers above are yours to keep. The full report is the writing behind them:</p>
-          <ol className="space-y-2.5 mb-7">
-            {inside.map((item, i) => (
-              <li key={item} className="flex gap-3">
-                <span className="w-6 h-6 rounded-full text-white text-xs font-black flex items-center justify-center shrink-0" style={{ backgroundColor: accent }}>{i + 1}</span>
-                <span className="text-slate-700 font-medium leading-snug">{item}</span>
-              </li>
-            ))}
-          </ol>
-          <CheckoutButton
-            sku="premium-report"
-            returnTo={`${quizPath}/premium`}
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl shadow-md disabled:opacity-70"
-          >
-            Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
-          </CheckoutButton>
-          <p className="text-xs font-bold text-slate-500 mt-3 text-center flex items-center justify-center gap-1.5">
-            <Check className="w-3.5 h-3.5" /> One payment, no subscription · 7-day money-back guarantee
-          </p>
-        </section>
+        <OfferCard accent={accent} inside={reportInside(t.contents)} quizPath={quizPath} band={t.band.label} firstDateKit={firstDateKit} />
       </main>
     </div>
   );

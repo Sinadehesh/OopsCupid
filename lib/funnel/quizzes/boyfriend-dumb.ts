@@ -47,7 +47,7 @@ export const boyfriendDumbQuiz: QuizDefinition = {
   subtitle:
     "12 painfully familiar moments, from the ketchup he “can't find” to “just tell me what to do.” Find out if he truly can't, or just won't.",
   basis:
-    "Built on the difference between strategic (“weaponized”) incompetence, where a job done badly gets handed back, and genuine trouble with planning and remembering, which shows up everywhere, not just at home. The deciding question, how someone responds once the cost is clear, follows Laura Danger's Psychology Today column (2026); the “planning nobody sees” draws on sociologist Allison Daminger's research on cognitive labor.",
+    "Built on the difference between strategic (“weaponized”) incompetence, where a job done badly gets handed back, and genuine trouble with planning and remembering, which shows up everywhere, not just at home. The deciding question, how someone responds once the cost is clear, follows educator Laura Danger's writing on weaponized incompetence; the “planning nobody sees” draws on sociologist Allison Daminger's research on cognitive labor.",
   seo: {
     titleTag: "Is My Boyfriend Dumb or Just Clueless? Free 2-Minute Quiz",
     metaDescription:

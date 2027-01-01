@@ -17,6 +17,8 @@
  * guides and test it leads to.
  */
 
+import { ASSAULT_LINES, DV_LINES } from "@/lib/safety";
+
 export interface RunnerGate {
   text: string;
   why: string;
@@ -51,7 +53,7 @@ const P = (g: string, gw: string, r: string, rw: string, hard = false): RunnerPa
 });
 const H = (g: string, gw: string, r: string, rw: string) => P(g, gw, r, rw, true);
 
-const REFUGE = "If any of these red flags is happening to you, you deserve support. In the UK, Refuge's free helpline is 0808 2000 247, day or night.";
+const REFUGE = `If any of these red flags is happening to you, you deserve support. ${DV_LINES}`;
 
 export const LEVELS: RunnerLevel[] = [
   {
@@ -128,7 +130,7 @@ export const LEVELS: RunnerLevel[] = [
     emoji: "🛌",
     bg: "#FFC9A8",
     boss: { name: "The Player", emoji: "🎰" },
-    support: "If anyone has pushed you after a no, that is never on you. In England and Wales, the Rape Crisis support line is free and open 24/7: 0808 500 2222.",
+    support: `If anyone has pushed you after a no, that is never on you. ${ASSAULT_LINES}`,
     pairs: [
       P("Asks what you're into", "Checking in is sexy, actually.", "Pushes after you said no", "No is a full sentence. Every single time."),
       H("\"I'm not ready for more yet\"", "Honest pacing is a green flag, even if it stings.", "Promises the world, then vanishes", "Promises to get you into bed aren't promises."),

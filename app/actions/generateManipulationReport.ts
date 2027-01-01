@@ -1,8 +1,15 @@
 "use server";
 
 import OpenAI from "openai";
+import { cookies } from "next/headers";
+import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
 
+// Nothing calls this any more (the report is built in lib/report/manipulation).
+// Locked, because a server action can be called by anyone and costs an AI request.
 export async function generateManipulationReport(profile: any, email: string) {
+  if (!readAccessToken((await cookies()).get(ACCESS_COOKIE)?.value)?.premiumReport) {
+    return { success: false, error: "locked" };
+  }
   try {
     const openai = new OpenAI();
     

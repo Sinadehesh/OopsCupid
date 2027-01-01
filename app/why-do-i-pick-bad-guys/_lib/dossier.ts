@@ -1,6 +1,7 @@
 import type { Dossier, Subscale, SubscaleInsight } from "@/lib/report/dossier";
 import { buildEvidence } from "@/lib/report/evidence";
 import { BAD_GUYS_QUESTIONS } from "../_data/questions";
+import { calculateBadGuysScore } from "./scoring";
 
 /**
  * "Why do I pick bad guys?", paid report content.
@@ -204,7 +205,10 @@ const BANDS = [
   },
 ];
 
-export function buildBadGuysDossier(data: BadGuysResult): Dossier {
+export function buildBadGuysDossier(saved: BadGuysResult): Dossier {
+  // Scored again from her answers, so a result saved by an older version of
+  // the quiz gets today's headline and sums.
+  const data: BadGuysResult = saved.answers ? calculateBadGuysScore(saved.answers) : saved;
   // The band IS the tier the scoring module already assigned, deriving it
   // a second time from the percentage produced two different names for the
   // same result on the same page.

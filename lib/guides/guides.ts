@@ -1,5 +1,6 @@
 import "server-only";
 import { GUIDE_META, type GuideMeta } from "./meta";
+import { DV_LINES, DV_SHORT } from "@/lib/safety";
 
 /**
  * The guide text itself, including the paid sections. Server only: the
@@ -245,7 +246,7 @@ const CONTENT: Record<string, Pick<Guide, "sections" | "takeaway" | "sources">> 
         title: "What to do when you spot one",
         body: [
           "Beige: live with it or leave it, it's taste. Orange: watch, and raise it once, calmly. Red: believe it the first time. You don't need three examples of someone pushing past your no.",
-          "If a red flag is about control or fear, please talk to someone outside the relationship. In the UK, Refuge runs a free 24-hour line on 0808 2000 247.",
+          `If a red flag is about control or fear, please talk to someone outside the relationship. ${DV_LINES}`,
         ],
       },
     ],
@@ -355,7 +356,7 @@ const CONTENT: Record<string, Pick<Guide, "sections" | "takeaway" | "sources">> 
       },
       {
         title: "When to worry",
-        body: ["One bad argument is one bad argument. The same sentences, every time, especially with control over your friends, money or time, are a pattern worth talking to someone outside the relationship about. In the UK, Refuge: 0808 2000 247."],
+        body: [`One bad argument is one bad argument. The same sentences, every time, especially with control over your friends, money or time, are a pattern worth talking to someone outside the relationship about. ${DV_SHORT}`],
       },
     ],
     takeaway: "You can be sensitive and right at the same time. Stay on the subject.",

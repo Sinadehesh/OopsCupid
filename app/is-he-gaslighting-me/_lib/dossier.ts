@@ -1,6 +1,7 @@
 import type { Dossier, Subscale, SubscaleInsight } from "@/lib/report/dossier";
 import { buildEvidence, humanise } from "@/lib/report/evidence";
 import { gaslightingQuestions } from "@/lib/psychometrics/gaslighting/questions";
+import { DV_SHORT } from "@/lib/safety";
 
 /**
  * "Is he gaslighting me?", paid report content.
@@ -195,7 +196,7 @@ export function buildGaslightingDossier(result: GaslightingResult): Dossier {
       ? [{
           heading: "About the critical items you flagged",
           body:
-            `You answered at the top of the scale on ${result.criticalFlags} items that are weighted differently from the rest, because they are the ones most associated with coercive control rather than with a difficult relationship. That is why your level was escalated. It does not mean you are in danger tonight, and nothing here asks you to confront him. It does mean this is worth discussing with one person outside the relationship this week, a friend, a GP, or a helpline (in the UK, 0808 2000 247, free and 24-hour). Telling one person costs nothing you cannot take back.`,
+            `You answered at the top of the scale on ${result.criticalFlags} items that are weighted differently from the rest, because they are the ones most associated with coercive control rather than with a difficult relationship. That is why your level was escalated. It does not mean you are in danger tonight, and nothing here asks you to confront him. It does mean this is worth discussing with one person outside the relationship this week, a friend, a doctor, or a helpline. ${DV_SHORT} Telling one person costs nothing you cannot take back.`,
         }]
       : []),
   ];

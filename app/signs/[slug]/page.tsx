@@ -6,6 +6,7 @@ import { SYMPTOM_PAGES } from "@/lib/seo/symptoms";
 import { PHRASES } from "@/lib/quizzes/thingsHeSays";
 import { quizRegistry } from "@/lib/quizzes/registry";
 import { quickForSign } from "@/lib/seo/cluster";
+import { DV_LINES, EMERGENCY } from "@/lib/safety";
 
 /**
  * /signs/[slug], the long-tail traffic pages.
@@ -273,8 +274,7 @@ export default async function SignPage({
 
         <p className="mt-14 text-xs text-slate-400 font-medium leading-relaxed border-t border-slate-200 pt-6">
           This page is general information, not a diagnosis or clinical advice. If you are
-          frightened of someone, or being controlled, a domestic abuse service can help, in the
-          UK, the National Domestic Abuse Helpline is 0808 2000 247, free and 24 hours.
+          frightened of someone, or being controlled, a domestic abuse service can help. {DV_LINES} {EMERGENCY}
         </p>
       </div>
     </article>

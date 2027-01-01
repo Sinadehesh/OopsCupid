@@ -2,9 +2,12 @@ import "server-only";
 import React from "react";
 import PrintButton from "@/components/report/paid/PrintButton";
 import ShareButton from "@/components/report/paid/ShareButton";
-import { Download, Share2, ShieldAlert, EyeOff, FileText, Video, ArrowRight, Target, BrainCircuit, Activity, Search, AlertOctagon, Zap, ShieldQuestion, Fingerprint, CheckCircle2, Loader2 } from "lucide-react";
+import { Download, Share2, ShieldAlert, EyeOff, ArrowRight, Target, BrainCircuit, Search, AlertOctagon, Zap, Fingerprint, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import SignalFrequency from "@/components/report/charts/SignalFrequency";
+
+/** Five questions, each 1 to 5: "Never" on all of them is 0%, not 20%. */
+const pct = (score: number) => Math.max(0, Math.round(((score - 5) / 20) * 100));
 
 /**
  * Per-trait insight library, each of the 10 vulnerability zones gets its
@@ -14,12 +17,12 @@ import SignalFrequency from "@/components/report/charts/SignalFrequency";
 const TRAIT_INSIGHTS: Record<string, { mechanism: string; exploit: string; counter: string }> = {
   "Intensity Bias": {
     mechanism: "You read emotional intensity as emotional depth. Fast escalation, grand declarations, and consuming attention register as 'real love' while steady warmth reads as flat.",
-    exploit: "Love-bombers open with maximum intensity precisely because it short-circuits evaluation, by week two you're attached to the feeling, not the person.",
+    exploit: "Someone who comes on very strong very early leaves you no time to judge. By week two you can be attached to the feeling, not the person.",
     counter: "Institute a personal speed limit: no exclusivity talk before you've seen him bored, frustrated, and told 'no' at least once each.",
   },
   "Potential Projection": {
     mechanism: "You date the man he could become, not the man in front of you. Every red flag gets filed under 'he's still growing.'",
-    exploit: "Manipulators feed you the redemption arc on purpose, a hard childhood, an almost-finished project, a version of himself that's always six months away.",
+    exploit: "A man can live off this for years: a hard childhood, a project that's nearly finished, a better version of himself that's always six months away.",
     counter: "Write down what he does this week, not what he promises for next year. Judge the file, not the trailer.",
   },
   "Red-Flag Minimizing": {
@@ -29,7 +32,7 @@ const TRAIT_INSIGHTS: Record<string, { mechanism: string; exploit: string; count
   },
   "Rescuer Drive": {
     mechanism: "Being needed feels safer to you than being wanted. A man with a problem gives you a role; a healthy man leaves you unsure what you're for.",
-    exploit: "Exploiters arrive pre-broken. They hand you a crisis on date two because they know the crisis, not chemistry, is what bonds you.",
+    exploit: "Someone who wants to be looked after can hand you a crisis on date two. Solving it together feels like a bond before there is one.",
     counter: "Before investing, ask: if he never needed rescuing again, would I still choose him? If the answer wobbles, that's the wound talking.",
   },
   "Boundary Slippage": {
@@ -43,9 +46,9 @@ const TRAIT_INSIGHTS: Record<string, { mechanism: string; exploit: string; count
     counter: "Track the ratio: how much of your self-esteem this week came from inside versus from him? Rebuild the internal supply before the next relationship.",
   },
   "Chaos Familiarity": {
-    mechanism: "Volatility feels like home. Calm reads as boredom because your nervous system learned early that love and adrenaline arrive together.",
+    mechanism: "Volatility feels like home. Calm can read as boredom when love and adrenaline have always arrived together.",
     exploit: "Chaotic partners don't need to trick you; you volunteer. The fights feel like passion and the reconciliations feel like proof.",
-    counter: "Give calm ninety days before you call it boring. Chemistry you feel in your stomach on day one is usually threat-recognition, not fate.",
+    counter: "Give calm ninety days before you call it boring. A flip in your stomach on day one can be nerves as easily as fate.",
   },
   "Breadcrumb Addiction": {
     mechanism: "You can survive on scraps, a like, a 'thinking of you,' a 2 a.m. text, because hope is doing the work the relationship should be doing.",
@@ -66,18 +69,18 @@ const TRAIT_INSIGHTS: Record<string, { mechanism: string; exploit: string; count
 
 const GENERIC_INSIGHT = {
   mechanism: "This trait sits outside your core pattern but still shapes who feels 'right' to you.",
-  exploit: "Manipulative partners probe secondary traits like this one when the primary approaches fail.",
+  exploit: "It matters less for you than the ones above it.",
   counter: "Awareness is most of the fix here, note when this trait activates and what triggered it.",
 };
 
 const SEVERITY = (score: number) =>
   score >= 20
-    ? { label: "High Alert", chip: "bg-rose-600 text-white", frame: "This is your most exposed surface, treat it as the priority.", }
+    ? { label: "High Alert", chip: "bg-rose-600 text-white", frame: "This is where you are easiest to reach. Start here.", }
     : score >= 15
-    ? { label: "Elevated", chip: "bg-amber-500 text-white", frame: "Meaningful exposure, a skilled manipulator will find and test this.", }
+    ? { label: "Elevated", chip: "bg-amber-500 text-white", frame: "High enough to matter. Worth watching for.", }
     : score >= 10
-    ? { label: "Moderate", chip: "bg-slate-500 text-white", frame: "Baseline defenses hold, but this slips when you're tired or lonely.", }
-: { label: "Stronghold", chip: "bg-emerald-600 text-white", frame: "This is a genuine strength, manipulation attempts through this angle tend to fail.", };
+    ? { label: "Moderate", chip: "bg-slate-500 text-white", frame: "Mostly steady, but it can slip when you're tired or lonely.", }
+: { label: "Stronghold", chip: "bg-emerald-600 text-white", frame: "This is a real strength. You are hard to reach this way.", };
 
 export default function PremiumReport({ data }: { data: any }) {
   // Rendered on the server for buyers (app/actions/paidReport.tsx), so the
@@ -114,14 +117,14 @@ export default function PremiumReport({ data }: { data: any }) {
       <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-4 print:hidden animate-in fade-in slide-in-from-top-4 duration-700">
         <div>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-            <Fingerprint className="w-8 h-8 text-rose-600" /> Master-File Dossier
+            <Fingerprint className="w-8 h-8 text-rose-600" /> Your full report
           </h1>
-          <p className="text-slate-500 font-medium ml-11">Your full analysis</p>
+          <p className="text-slate-500 font-medium ml-11">Why do I attract toxic people?</p>
         </div>
         <div className="flex gap-3">
           <ShareButton
-            title="My Toxic Attraction Profile"
-            text="I just uncovered my subconscious dating blind spots."
+            title="Why do I attract toxic people?"
+            text="I just found out my strongest dating pattern."
             path="/why-do-i-attract-toxic-people"
             className="flex items-center gap-2 bg-slate-100 text-slate-700 px-4 py-2 rounded-lg font-bold text-sm hover:bg-slate-200 transition-colors shadow-sm"
           >
@@ -138,12 +141,12 @@ export default function PremiumReport({ data }: { data: any }) {
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-500 opacity-20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 animate-pulse" style={{ animationDuration: '4s' }}></div>
         <BrainCircuit className="w-14 h-14 text-rose-500 mb-8 relative z-10 animate-bounce" style={{ animationDuration: '3s' }} />
         <h2 className="text-sm font-black text-rose-400 tracking-[0.3em] uppercase mb-4 relative z-10 flex items-center gap-2">
-          <div className="w-2 h-2 bg-rose-500 rounded-full animate-ping"></div> Core Archetype Lock
+          <div className="w-2 h-2 bg-rose-500 rounded-full animate-ping"></div> Your strongest pattern
         </h2>
         <h3 className="text-5xl md:text-7xl font-black mb-8 tracking-tight relative z-10 leading-none">"{topTrait}"</h3>
         <div className="bg-white/10 border border-white/20 p-6 md:p-8 rounded-2xl backdrop-blur-md relative z-10">
           <p className="text-xl md:text-2xl text-slate-200 leading-relaxed font-medium">
-            {data?.customHeadline || "You naturally see the potential in people and give without keeping score. But this exact superpower is the backdoor predators use to exploit you. Below is the unedited data on how they do it."}
+            {data?.customHeadline || "You naturally see the potential in people and give without keeping score. It is also where someone who takes more than he gives will find it easiest to get in. Below is how that works, area by area."}
           </p>
         </div>
       </div>
@@ -155,21 +158,21 @@ export default function PremiumReport({ data }: { data: any }) {
             <Target className="w-8 h-8 text-rose-400" />
           </div>
           <div>
-            <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">The Comprehensive Matrix</h3>
-            <p className="text-lg text-slate-500 font-medium">Your 10 vulnerability zones, each scored from your own answers.</p>
+            <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Your ten areas</h3>
+            <p className="text-lg text-slate-500 font-medium">Each one scored from your own answers.</p>
           </div>
         </div>
 
         {/* VULNERABILITY MAP, ranked overview before the per-trait detail */}
         <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm mb-8">
-          <h4 className="font-extrabold text-slate-800 mb-1">Your Vulnerability Map</h4>
-          <p className="text-slate-400 text-sm font-medium mb-5">Every zone you were measured on, ranked by exposure. Hover any bar; the detailed breakdown of each zone follows below.</p>
+          <h4 className="font-extrabold text-slate-800 mb-1">Your ten scores, ranked</h4>
+          <p className="text-slate-400 text-sm font-medium mb-5">Highest first. Each one is explained below.</p>
           <SignalFrequency
             data={[...subs]
               .sort((a: any, b: any) => b.score - a.score)
               .map((s: any) => ({
                 label: s.name,
-                value: Math.round((s.score / 25) * 100),
+                value: pct(s.score),
                 description: TRAIT_INSIGHTS[s.name]?.mechanism ?? GENERIC_INSIGHT.mechanism,
               }))}
             accent="#e11d48"
@@ -178,7 +181,7 @@ export default function PremiumReport({ data }: { data: any }) {
 
         <div className="space-y-5">
           {matrixItems.map((sub: any, i: number) => {
-            const scorePercent = mounted ? (sub.score / 25) * 100 : 0;
+            const scorePercent = mounted ? pct(sub.score) : 0;
             const sev = SEVERITY(sub.score);
             const insight = TRAIT_INSIGHTS[sub.name] ?? GENERIC_INSIGHT;
             return (
@@ -247,92 +250,62 @@ export default function PremiumReport({ data }: { data: any }) {
       {/* 2. THE BLIND SPOT DECODER (Radar Scan) */}
       <div className="mb-20 bg-white rounded-[2.5rem] p-8 md:p-14 border border-slate-200 shadow-xl overflow-hidden relative">
         <div className="absolute top-0 right-0 w-32 h-32 bg-slate-100 rounded-full blur-3xl"></div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+        <div className="relative z-10">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="bg-rose-100 p-3 rounded-xl text-rose-600"><EyeOff className="w-8 h-8" /></div>
-              <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Blind Spot Decoder</h3>
+              <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Two openings to watch for</h3>
             </div>
             <p className="text-xl text-slate-600 font-medium leading-relaxed mb-8">
-              When someone enters your localized blind spot, your brain suppresses danger signals and translates anxiety into "chemistry." Here is exactly how they breach the perimeter:
+              These work on almost anyone who leads with care. On their own they prove nothing about him. Together, early on, they are a reason to slow down.
             </p>
             <div className="space-y-6">
               <div className="bg-slate-50 border border-slate-200 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <h4 className="font-black text-rose-600 text-lg mb-2 flex items-center gap-2"><ArrowRight className="w-5 h-5"/> The "Vulnerability" Play</h4>
-                <p className="text-slate-700 font-medium">They overshare a traumatic past on date 1 to trigger your "Rescuer" instinct. You mistake trauma-dumping for emotional intimacy.</p>
+                <h4 className="font-black text-rose-600 text-lg mb-2 flex items-center gap-2"><ArrowRight className="w-5 h-5"/> Too much, too soon</h4>
+                <p className="text-slate-700 font-medium">He tells you the worst things that ever happened to him on the first date. It feels like trust. It can also put you in the helping role before you have decided whether you like him.</p>
               </div>
               <div className="bg-slate-50 border border-slate-200 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <h4 className="font-black text-rose-600 text-lg mb-2 flex items-center gap-2"><ArrowRight className="w-5 h-5"/> Rapid Mirroring</h4>
-                <p className="text-slate-700 font-medium">They perfectly mimic your core values in the first 2 weeks, creating an artificial, soulmate-level trust that disarms your logic.</p>
+                <h4 className="font-black text-rose-600 text-lg mb-2 flex items-center gap-2"><ArrowRight className="w-5 h-5"/> He agrees with everything</h4>
+                <p className="text-slate-700 font-medium">In the first two weeks he loves every value, hobby and plan you mention. It feels like a soulmate. Ask what he thinks before you say what you think.</p>
               </div>
             </div>
           </div>
           
-          {/* Animated Radar Graphic */}
-          <div className="flex items-center justify-center py-10">
-            <div className="relative w-72 h-72 rounded-full border-[6px] border-slate-100 flex items-center justify-center bg-slate-50 shadow-inner overflow-hidden">
-              <div className="absolute w-full h-full rounded-full border-2 border-rose-200 animate-[ping_3s_infinite]"></div>
-              <div className="absolute w-52 h-52 rounded-full border-2 border-slate-200"></div>
-              <div className="absolute w-32 h-32 rounded-full border-2 border-slate-200"></div>
-              {/* Radar Sweeper */}
-              <div className="absolute top-1/2 left-1/2 w-36 h-36 bg-gradient-to-tr from-rose-400/40 to-transparent origin-bottom-left animate-[spin_4s_linear_infinite]"></div>
-              <ShieldQuestion className="w-10 h-10 text-rose-600 relative z-10" />
-              {/* Fake "Blips" */}
-              <div className="absolute top-1/4 right-1/4 w-3 h-3 bg-rose-500 rounded-full shadow-[0_0_10px_rgba(225,29,72,0.8)] animate-pulse"></div>
-              <div className="absolute bottom-1/3 left-1/4 w-2 h-2 bg-rose-400 rounded-full shadow-[0_0_10px_rgba(225,29,72,0.8)] animate-pulse delay-700"></div>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* 3. PREDATOR PROFILER (Threat Gauge) */}
-      <div className="mb-20 bg-slate-900 rounded-[2.5rem] p-8 md:p-14 border border-slate-800 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-full h-full bg-[url('/grid.svg')] opacity-10"></div>
-        <div className="flex flex-col lg:flex-row items-center gap-12 relative z-10">
-          
-          {/* Pulsing Threat Gauge */}
-          <div className="w-64 h-64 relative flex-shrink-0">
-            <div className="absolute inset-0 bg-rose-500 opacity-20 rounded-full blur-2xl animate-pulse"></div>
-            <svg viewBox="0 0 36 36" className="w-full h-full transform -rotate-90 drop-shadow-2xl">
-              <path className="text-slate-800 stroke-current" strokeWidth="2" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-              <path className="text-rose-500 stroke-current transition-all duration-2000 ease-out" strokeWidth="2.5" strokeDasharray={`${mounted ? 88 : 0}, 100`} fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <Activity className="w-8 h-8 text-rose-500 mb-1 animate-pulse" />
-              <span className="text-4xl font-black text-white">88%</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-rose-400 mt-1">Match Risk</span>
-            </div>
-          </div>
-          
-          <div className="text-white">
-            <h3 className="text-sm font-black text-slate-400 tracking-[0.2em] uppercase mb-2">The Predator Profiler</h3>
-            <h4 className="text-3xl md:text-5xl font-black mb-6 leading-tight">Primary Threat: <br/><span className="text-rose-500">Covert Narcissism</span></h4>
-            <p className="text-slate-300 font-medium text-lg leading-relaxed mb-8">
-              Unlike grandiose narcissists who brag, the covert narcissist plays the victim. They attract you by seeming "misunderstood" or "damaged." You feel an intense, biological urge to fix them. By the time they turn cruel, you are already trauma-bonded.
-            </p>
-            <div className="bg-white/5 border border-white/10 p-5 rounded-2xl backdrop-blur-sm">
-              <h5 className="font-black text-rose-400 text-xs uppercase tracking-widest mb-3">Behavioral Signatures (How to spot them):</h5>
-              <p className="text-slate-300 font-medium text-sm leading-relaxed">
-                They constantly blame their exes for everything. They require immense emotional support from you, but physically withdraw, act annoyed, or pick a fight on days when YOU are having a bad day and need support yourself.
-              </p>
-            </div>
-          </div>
+      {/* 3. ONE COMMON PATTERN. The same for every reader, and it says so: this
+          was a dial reading "88% Match Risk: Covert Narcissism" for everyone. */}
+      <div className="mb-20 bg-slate-900 rounded-[2.5rem] p-8 md:p-14 border border-slate-800 shadow-2xl text-white">
+        <p className="text-sm font-black text-slate-400 tracking-[0.2em] uppercase mb-3">One pattern worth knowing</p>
+        <h3 className="text-3xl md:text-4xl font-black mb-6 leading-tight">The man who is always the victim</h3>
+        <p className="text-slate-300 font-medium text-lg leading-relaxed mb-6">
+          Not every difficult man is loud. Some draw you in by seeming misunderstood or hurt. Everyone in his past was cruel, and you are the one person who gets him. It feels like closeness. Over time, the care only goes one way.
+        </p>
+        <div className="bg-white/5 border border-white/10 p-5 rounded-2xl mb-6">
+          <p className="font-black text-rose-400 text-xs uppercase tracking-widest mb-3">What to look for</p>
+          <p className="text-slate-300 font-medium leading-relaxed">
+            Every ex is to blame for everything. He needs a lot of support from you, but goes quiet, gets annoyed or picks a fight on the days you need some yourself.
+          </p>
         </div>
+        <p className="text-slate-400 text-sm font-medium">
+          This is a common pattern, not a reading of anyone you know, and not a diagnosis. We only have your answers, not his.
+        </p>
       </div>
 
       {/* 4. THE 3-STEP PROTOCOL (Timeline UI) */}
       <div className="mb-24">
         <div className="text-center mb-12">
           <ShieldAlert className="w-12 h-12 text-slate-900 mx-auto mb-4" />
-          <h3 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">The "Mask-Slip" Protocol</h3>
-          <p className="text-xl text-slate-600 font-medium max-w-2xl mx-auto">Run this practical stress-test before getting attached. It safely forces toxic individuals to drop their act.</p>
+          <h3 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">Three small tests</h3>
+          <p className="text-xl text-slate-600 font-medium max-w-2xl mx-auto">Three ordinary things to try before you get attached. One bad answer proves little. The same bad answer three times tells you a lot.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {[
-            { num: 1, title: 'The "No" Test', desc: 'Tell him "no" to something incredibly small (like rescheduling a date by 30 mins). A healthy man adapts. A manipulator will sulk, guilt-trip, or passively punish you.' },
-            { num: 2, title: 'The Spotlight Shift', desc: 'When he is complaining about his day, suddenly shift the conversation to a problem of yours. A toxic person will immediately pivot back to themselves within two sentences.' },
-            { num: 3, title: 'The Boundary Delay', desc: 'Refuse to text back for 4 hours during a normal day. A secure man assumes you are busy. A manipulator will double-text aggressively or act cold when you finally reply.' }
+            { num: 1, title: 'The "No" Test', desc: 'Tell him "no" to something incredibly small (like rescheduling a date by 30 mins). Most men just adapt. Watch out if he sulks, makes you feel guilty or goes cold.' },
+            { num: 2, title: 'The Spotlight Shift', desc: 'When he has told you about his day, bring up a problem of yours. Does he ask you about it, or is it back to him within two sentences?' },
+            { num: 3, title: 'The Ordinary Delay', desc: 'On a busy day, answer when you have time instead of straight away. No game, no excuse. Someone who trusts you will assume you were busy. Watch out for a string of angry texts, or the cold shoulder when you do reply.' }
           ].map((step, i) => (
             <div key={i} className="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-xl relative group hover:border-slate-400 transition-all hover:-translate-y-2">
               <div className="w-14 h-14 bg-slate-900 text-white rounded-full flex items-center justify-center font-black text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform group-hover:bg-rose-600">

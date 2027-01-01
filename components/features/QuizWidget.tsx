@@ -20,9 +20,7 @@ import ServerDossier from "@/components/report/premium/ServerDossier";
 import ReportTeaser from "@/components/report/premium/ReportTeaser";
 import FriendRoleMasterReport from "@/components/report/FriendRoleMasterReport";
 
-import { generateAttractionProfile } from "@/lib/psychometrics/attraction/scoring";
-import { generateAttractorProfile } from "@/lib/psychometrics/attractor/scoring";
-import { generatePartnerAttachmentProfile } from "@/lib/psychometrics/partner-attachment/scoring";
+import { scoreAttraction, scoreAttractor, scorePartner } from "@/lib/psychometrics/fromZero";
 import { generateInfidelityProfile } from "@/lib/psychometrics/infidelity/scoring";
 import { generateFriendRoleProfile } from "@/lib/psychometrics/friend-role/scoring";
 import { generateFriendUsedProfile } from "@/lib/psychometrics/friend-used/scoring";
@@ -304,11 +302,11 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
         const profile = generatePsychologicalProfile(answers, hasChildren);
         tempResultData = { profile, demographics: { isSingle, gender, hasChildren }, rawAnswers: answers, type: "attachment", email };
       } else if (quizName === "attraction-patterns") {
-        tempResultData = { profile: generateAttractionProfile(answers), rawAnswers: answers, type: "attraction" };
+        tempResultData = { profile: scoreAttraction(answers), rawAnswers: answers, type: "attraction" };
       } else if (quizName === "who-is-attracted-to-me" || quizName === "what-kind-of-person-do-i-attract") {
-        tempResultData = { profile: generateAttractorProfile(answers), rawAnswers: answers, type: "attractor" };
+        tempResultData = { profile: scoreAttractor(answers), rawAnswers: answers, type: "attractor" };
       } else if (quizName === "partners-attachment-style") {
-        tempResultData = { profile: generatePartnerAttachmentProfile(answers), rawAnswers: answers, type: "partner" };
+        tempResultData = { profile: scorePartner(answers), rawAnswers: answers, type: "partner" };
       } else if (quizName === "is-he-cheating") {
         tempResultData = { profile: generateInfidelityProfile(answers), rawAnswers: answers, type: "infidelity", email };
       } else if (quizName === "friend-group-role") {
@@ -397,11 +395,7 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
       if (!isPremiumUnlocked) {
         return (
           <div ref={topRef} className="w-full animate-in fade-in">
-            <AttractionFreeResult
-              profile={resultData.profile}
-              onUnlock={() => { window.location.href = "#unlock-offer"; }}
-              isGenerating={isScoring}
-            />
+            <AttractionFreeResult raw={{ profile: resultData.profile, rawAnswers: resultData.rawAnswers }} />
             {programOffer}
             {emailOffer}
           </div>
@@ -409,7 +403,7 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
       }
       return (
         <div ref={topRef} className="w-full animate-in fade-in">
-          <ServerDossier report="attraction" raw={resultData.profile} />
+          <ServerDossier report="attraction" raw={{ profile: resultData.profile, rawAnswers: resultData.rawAnswers }} />
           {programOffer}
           {emailOffer}
         </div>
@@ -438,7 +432,7 @@ export default function QuizWidget({ quizName }: { quizName: string }) {
     const quizPath = pathname ?? "";
     if (resultData.type === "attractor") return <div ref={topRef} className="w-full animate-in fade-in"><ReportTeaser report={quizPath.includes("what-kind-of-person") ? "attractedType" : "attractor"} raw={saved} quizPath={quizPath} />{programOffer}{emailOffer}</div>;
     if (resultData.type === "partner") return <div ref={topRef} className="w-full animate-in fade-in"><ReportTeaser report="partnerAttachment" raw={saved} quizPath={quizPath} />{programOffer}{emailOffer}</div>;
-    if (resultData.type === "friendrole") return <div ref={topRef} className="w-full animate-in fade-in"><FriendRoleMasterReport profile={resultData.profile} />{programOffer}{emailOffer}</div>;
+    if (resultData.type === "friendrole") return <div ref={topRef} className="w-full animate-in fade-in"><FriendRoleMasterReport profile={resultData.profile} rawAnswers={resultData.rawAnswers} />{programOffer}{emailOffer}</div>;
     if (resultData.type === "friendused") return <div ref={topRef} className="w-full animate-in fade-in"><ReportTeaser report="friendUsed" raw={saved} quizPath={quizPath} />{programOffer}{emailOffer}</div>;
     return <><div ref={topRef} className="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-[#d6d2d2] p-8 md:p-12 text-center"><h3 className="text-3xl font-black text-[#086788] mb-8">{resultData.title || "Result"}</h3><SharePrintButtons /></div>{programOffer}</>;
   }

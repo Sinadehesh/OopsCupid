@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Lock, Sparkles, Loader2, MessageCircle, Eye, Footprints, LifeBuoy, Copy, Check } from "lucide-react";
+import { Lock, Sparkles, Loader2, MessageCircle, Eye, Footprints, Copy, Check } from "lucide-react";
 import CheckoutButton from "@/components/offers/CheckoutButton";
+import SafetyNote from "@/components/report/SafetyNote";
 import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
 
 /**
@@ -19,6 +20,9 @@ import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
  * Her picks are kept on the phone across the Stripe round trip, then sent
  * to the server only to write the read. For versus games the names never
  * leave the phone at all.
+ *
+ * The offer shows at once and goes away only if /api/ai/status says no AI is
+ * answering: we don't take money for a read we can't write.
  */
 
 export type QuickReadInput =
@@ -50,6 +54,19 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
   const [read, setRead] = useState<Read | null>(null);
   const [state, setState] = useState<"idle" | "writing" | "error">("idle");
   const [error, setError] = useState("");
+  const [canWrite, setCanWrite] = useState(true);
+
+  useEffect(() => {
+    if (access !== "locked") return;
+    let off = false;
+    fetch("/api/ai/status")
+      .then((r) => r.json())
+      .then((d) => !off && setCanWrite(d?.ok !== false))
+      .catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, [access]);
 
   useEffect(() => {
     let off = false;
@@ -104,6 +121,9 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
           <>
             <p className="font-bold mb-4">{error}</p>
             <button onClick={write} className="bg-[#EC8A66] px-6 py-3 rounded-2xl font-extrabold">Try again</button>
+            <p className="text-white/70 text-sm font-semibold mt-4">
+              Still nothing? Email <a className="underline" href="mailto:hello@oopscupid.com">hello@oopscupid.com</a> and get your money back.
+            </p>
           </>
         ) : (
           <>
@@ -115,6 +135,8 @@ export default function QuickRead({ input, pending }: { input: QuickReadInput; p
       </div>
     );
   }
+
+  if (!canWrite) return null;
 
   const bought = `/${input.slug}?read=1`;
   const teaser =
@@ -204,12 +226,7 @@ function ReadView({ read, fill, names }: { read: Read; fill: (s: string) => stri
       </p>
       <h2 className="text-2xl md:text-3xl font-black text-slate-900 leading-snug mb-5">{fill(read.headline ?? "")}</h2>
 
-      {read.flag && (
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 mb-5 flex gap-3">
-          <LifeBuoy className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-          <p className="text-amber-900 font-medium leading-relaxed">{fill(read.flag)}</p>
-        </div>
-      )}
+      {read.flag && <SafetyNote intro={fill(read.flag)} className="mb-5" />}
 
       {read.together && (
         <div className="space-y-3 mb-6">

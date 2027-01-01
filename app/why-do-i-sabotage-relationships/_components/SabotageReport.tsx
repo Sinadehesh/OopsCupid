@@ -1,15 +1,15 @@
 "use client";
-import React, { useState } from "react";
-import { Bomb, ShieldAlert, Activity, HeartCrack, Lock, Zap, ArrowRight, Sparkles, Brain, Star } from "lucide-react";
+import React from "react";
+import { Bomb, ShieldAlert, Activity, HeartCrack } from "lucide-react";
 import Link from "next/link";
 import PaidReportShell from "@/components/report/paid/PaidReportShell";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
-import CheckoutButton from "@/components/offers/CheckoutButton";
-import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import { OfferCard } from "@/components/report/premium/ReportOffer";
+import { SABOTAGE_INSIDE } from "@/lib/report/contents";
 import ProgramOffer from "@/components/program/ProgramOffer";
 import { ResultEmail } from "@/components/email/EmailPopup";
 
-export default function SabotageReport({ result }: { result: any }) {
+export default function SabotageReport({ result, answers }: { result: any; answers: number[] }) {
   const { granted: isPremiumUnlocked } = usePremiumAccess();
 
   return (
@@ -70,7 +70,7 @@ export default function SabotageReport({ result }: { result: any }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <div className="lg:col-span-2 bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
-          <h4 className="font-extrabold text-2xl text-slate-800 mb-6">Your Behavioral Drivers</h4>
+          <h4 className="font-extrabold text-2xl text-slate-800 mb-6">Your five areas</h4>
           <div className="space-y-5">
             {result.subscales.map((s: any) => (
               <div key={s.key}>
@@ -136,110 +136,15 @@ export default function SabotageReport({ result }: { result: any }) {
       {/* ── PREMIUM SECTION ── */}
       {isPremiumUnlocked ? (
         // Built on the server for buyers (app/actions/paidReport.tsx).
-        <PaidReportShell kind="sabotage" saved={{ oc_sabotage_result: result }} />
+        <PaidReportShell kind="sabotage" saved={{ oc_sabotage_result: result, oc_sabotage_answers: answers }} />
       ) : (
-        /* ── PAYWALL GATE ── */
-        <div className="relative rounded-[32px] overflow-hidden shadow-2xl">
-
-          {/* Blurred ghost content behind */}
-          <div className="pointer-events-none select-none blur-[6px] opacity-30 p-10 bg-[#0c1a2e] space-y-5">
-            <div className="h-8 bg-white/20 rounded-xl w-1/2" />
-            <div className="h-40 bg-white/10 rounded-2xl" />
-            <div className="h-5 bg-white/15 rounded-lg w-full" />
-            <div className="h-5 bg-white/10 rounded-lg w-4/5" />
-            <div className="h-5 bg-white/8 rounded-lg w-3/4" />
-            <div className="grid grid-cols-2 gap-4">
-              <div className="h-28 bg-white/10 rounded-2xl" />
-              <div className="h-28 bg-white/10 rounded-2xl" />
-            </div>
-            <div className="h-5 bg-white/15 rounded-lg w-full" />
-            <div className="h-5 bg-white/10 rounded-lg w-5/6" />
-          </div>
-
-          {/* Dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0c1a2e]/70 via-[#0c1a2e]/92 to-[#0c1a2e]" />
-
-          {/* CTA CARD */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-4 py-12">
-            <div className="relative w-full max-w-lg">
-
-              {/* Glow ring behind card */}
-              <div className="absolute -inset-1 bg-gradient-to-br from-[#06aed5] via-[#086788] to-[#dd1c1a] rounded-[36px] blur-xl opacity-40" />
-
-              <div className="relative bg-[#0c1a2e] border border-white/10 rounded-[28px] p-8 md:p-10 text-center overflow-hidden">
-
-                {/* Background sparkle decoration */}
-                <Sparkles className="absolute top-3 right-4 w-24 h-24 text-white/4 pointer-events-none" />
-                <Sparkles className="absolute -bottom-4 -left-4 w-20 h-20 text-[#06aed5]/10 pointer-events-none rotate-45" />
-
-                {/* Brain icon with glow */}
-                <div className="relative inline-flex items-center justify-center mb-6">
-                  <div className="absolute w-16 h-16 rounded-full bg-[#06aed5]/20 blur-xl" />
-                  <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#086788] to-[#06aed5] flex items-center justify-center shadow-lg">
-                    <Brain className="w-8 h-8 text-white" />
-                  </div>
-                </div>
-
-                {/* Badge */}
-                <div className="inline-flex items-center gap-2 bg-[#dd1c1a]/20 border border-[#dd1c1a]/30 text-[#ff6b6b] text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-5">
-                  <Zap className="w-3.5 h-3.5" /> Full Deep-Dive Report
-                </div>
-
-                {/* Headline */}
-                <h3 className="text-3xl md:text-4xl font-black text-white mb-3 leading-tight">
-                  Unlock Your Complete<br />
-                  <span className="bg-gradient-to-r from-[#06aed5] to-[#f0c808] bg-clip-text text-transparent">
-                    The full report
-                  </span>
-                </h3>
-                <p className="text-white/55 font-medium text-sm md:text-base mb-7 leading-relaxed max-w-sm mx-auto">
-                  AI-powered analysis, personalized explanations for every chart, your core wound, and your exact action plan.
-                </p>
-
-                {/* Feature pills */}
-                <div className="flex flex-wrap justify-center gap-2 mb-8">
-                  {[
-                    "AI explanation per chart",
-                    "Core wound analysis",
-                    "5-axis radar insights",
-                    "Personalized action plan",
-                  ].map((item, i) => (
-                    <span key={i} className="inline-flex items-center gap-1.5 bg-white/8 border border-white/10 text-white/75 text-xs font-bold px-3 py-1.5 rounded-full">
-                      <span className="w-3.5 h-3.5 rounded-full bg-[#06aed5]/40 text-[#06aed5] flex items-center justify-center text-[9px] font-black shrink-0">✓</span>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Divider */}
-                <div className="border-t border-white/8 mb-7" />
-
-                {/* Price block */}
-                <div className="flex items-center justify-center gap-4 mb-7">
-                  <div className="text-6xl font-black text-white leading-none">
-                    {STRIPE_PRODUCTS["premium-report"].displayPrice}
-                  </div>
-                  <p className="text-xs font-black text-[#f0c808] uppercase tracking-widest text-left">One payment</p>
-                </div>
-
-                {/* CTA Button */}
-                <CheckoutButton sku="premium-report" returnTo="/why-do-i-sabotage-relationships" className="group relative w-full py-5 rounded-2xl font-black text-xl text-white overflow-hidden
-                    bg-gradient-to-r from-[#086788] to-[#06aed5]
-                    hover:from-[#06aed5] hover:to-[#086788]
-                    transition-all duration-300 shadow-lg shadow-[#06aed5]/20
-                    flex items-center justify-center gap-3 disabled:opacity-70">
-                  Unlock the full report · {STRIPE_PRODUCTS["premium-report"].displayPrice}
-                </CheckoutButton>
-
-
-                {/* Trust line */}
-                <p className="text-white/20 text-xs font-bold uppercase tracking-widest mt-4">
-                  Instant access · No subscription · Secure checkout
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <OfferCard
+          accent="#086788"
+          inside={SABOTAGE_INSIDE}
+          quizPath="/why-do-i-sabotage-relationships"
+          band={result.levelData.title}
+          returnTo="/why-do-i-sabotage-relationships"
+        />
       )}
 
       {/* The paid report carries its own offer; the free result gets the

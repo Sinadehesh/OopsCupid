@@ -5,6 +5,7 @@ import TickPicker from "@/components/tick/TickPicker";
 import QuizSeoFooter from "@/components/seo/QuizSeoFooter";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { stickerStatic, display, CANDY } from "@/lib/ui/sticker";
+import { DV_LINES, EMERGENCY } from "@/lib/safety";
 
 const PAGE_URL = "https://www.oopscupid.com/red-flags-in-a-relationship";
 const TITLE = "Red Flags in a Relationship: The 24-Sign Checklist";
@@ -172,8 +173,7 @@ export default function RedFlagsChecklist() {
           </section>
 
           <p className="rounded-2xl bg-white/70 p-4 text-[14px] font-semibold leading-relaxed text-[#1A1033]/80 border-2 border-[#1A1033]/20">
-            If any of this feels unsafe, you don&apos;t have to handle it alone. In the UK, the National Domestic Abuse Helpline, run by Refuge,
-            is free and open 24 hours on <b>0808 2000 247</b>. If you&apos;re in danger right now, call <b>999</b> (or <b>112</b> in the EU).
+            If any of this feels unsafe, you don&apos;t have to handle it alone. {DV_LINES} {EMERGENCY}
           </p>
         </div>
 

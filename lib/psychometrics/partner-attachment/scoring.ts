@@ -30,7 +30,10 @@ export function generatePartnerAttachmentProfile(answers: Record<string, string>
     Anxiety: counts["Anxiety"] > 0 ? Math.round((scores["Anxiety"] / counts["Anxiety"]) * 100) : 0,
     Avoidance: counts["Avoidance"] > 0 ? Math.round((scores["Avoidance"] / counts["Avoidance"]) * 100) : 0,
     FearfulRisk: counts["Fearful"] > 0 ? Math.round((scores["Fearful"] / counts["Fearful"]) * 100) : 0,
-    SecureBase: counts["Secure"] > 0 ? Math.round((1 - (scores["Secure"] / counts["Secure"])) * 100) : 100 // Lower SecureScore = higher secure behavior
+    // How much secure behaviour is MISSING. The items are reverse-scored above, so
+    // a high sum already means "missing". It used to be turned round a second
+    // time here, which gave the most reliable partner the worst number.
+    SecureBase: counts["Secure"] > 0 ? Math.round((scores["Secure"] / counts["Secure"]) * 100) : 0
   };
 
   // Determine Core Attachment Quadrant based on Bartholomew & Horowitz model

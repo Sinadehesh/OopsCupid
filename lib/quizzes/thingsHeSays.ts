@@ -30,6 +30,8 @@
  * rather than a dead end.
  */
 
+import { DV_LINES } from "@/lib/safety";
+
 export interface Phrase {
   id: string;
   text: string;
@@ -156,7 +158,7 @@ export function scorePhrases(selected: string[]): PhraseResult {
 
   const support =
     controls >= 2
-      ? "Some of what you picked is about access rather than argument: who you see, and having to account for your time. That is worth talking through with someone who is not in the relationship. If you are in the UK, Refuge runs a free 24-hour line on 0808 2000 247."
+      ? `Some of what you picked is about access rather than argument: who you see, and having to account for your time. That is worth talking through with someone who is not in the relationship. ${DV_LINES}`
       : null;
 
   return { chosen, count, tactics, band, headline, verdict, support };

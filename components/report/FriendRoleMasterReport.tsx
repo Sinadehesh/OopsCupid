@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect } from "react";
-import { ShieldCheck, Lock, Sparkles, Navigation, Users, Zap, Eye, Heart, Flame, Brain, Star, TrendingUp, AlertTriangle, CheckCircle, ArrowDown } from "lucide-react";
-import Link from "next/link";
-import { STRIPE_PRODUCTS } from "@/lib/stripe/products";
+import { Sparkles, Navigation, AlertTriangle, CheckCircle, ArrowDown } from "lucide-react";
+import { OfferCard } from "@/components/report/premium/ReportOffer";
+import { FRIEND_ROLE_INSIDE } from "@/lib/report/contents";
 
 interface Trait { name: string; score: number; }
 interface Profile {
@@ -233,38 +233,16 @@ function EnergyMeter({ value }: { value: number }) {
   );
 }
 
-function LockedCard({ title, teaser, iconColor, href }: { title: string; teaser: string; iconColor: string; href: string }) {
-  return (
-    <Link href={href}
-      className="relative rounded-[24px] border border-[#0D2C54]/10 p-7 flex flex-col overflow-hidden bg-white group shadow hover:shadow-lg transition-all duration-300 cursor-pointer min-h-[210px]">
-      <div className="filter blur-sm opacity-20 select-none pointer-events-none mb-2">
-        <div className="w-full h-3 rounded bg-[#0D2C54]/20 mb-2" />
-        <div className="w-3/4 h-3 rounded bg-[#0D2C54]/15 mb-2" />
-        <div className="w-5/6 h-3 rounded bg-[#0D2C54]/10" />
-      </div>
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-11 h-11 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow" style={{ backgroundColor: iconColor }}>
-          <Lock className="w-4 h-4 text-white" />
-        </div>
-        <h4 className="text-base font-extrabold text-[#0D2C54] mb-2">{title}</h4>
-        <p className="text-xs text-[#0D2C54]/55 mb-4 max-w-[220px] leading-relaxed">{teaser}</p>
-        <span className="px-4 py-2 rounded-full font-bold text-xs text-white shadow group-hover:brightness-110 transition-all" style={{ backgroundColor: iconColor }}>
-          Unlock →
-        </span>
-      </div>
-    </Link>
-  );
-}
-
-export default function FriendRoleMasterReport({ profile }: { profile: Profile }) {
+export default function FriendRoleMasterReport({ profile, rawAnswers }: { profile: Profile; rawAnswers?: Record<string, string> }) {
   const archData = ARCHETYPES[profile.primaryArchetype] || ARCHETYPES["The Leader"];
   const scores = profile.normalizedScores || {};
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("friend_role_result", JSON.stringify(profile));
+      // Her answers go with it: the paid report quotes them back to her.
+      localStorage.setItem("friend_role_result", JSON.stringify({ ...profile, rawAnswers }));
     }
-  }, [profile]);
+  }, [profile, rawAnswers]);
 
   const sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   const topScore = sortedScores[0];
@@ -279,7 +257,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_60%_40%,_#fff,_transparent)]" />
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest mb-5 bg-black/10 text-[#0D2C54] uppercase">
-              <Sparkles className="w-4 h-4" /> Analysis Complete
+              <Sparkles className="w-4 h-4" /> Your result
             </div>
             <h1 className="text-4xl md:text-6xl font-black leading-none tracking-tighter text-[#0D2C54] mb-3">
               You Are<br />
@@ -319,7 +297,7 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
         {/* ── RADAR + STRENGTHS/BLIND SPOTS ────────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-white border border-[#0D2C54]/10 rounded-[28px] p-8 shadow">
-            <h2 className="text-xl font-extrabold text-[#0D2C54] mb-6">Your Psychological Trait Map</h2>
+            <h2 className="text-xl font-extrabold text-[#0D2C54] mb-6">Your trait map</h2>
             <RadarChart scores={scores} />
             <div className="mt-5 grid grid-cols-2 gap-3">
               <div className="rounded-xl p-3 text-center" style={{ backgroundColor: "#00A6ED18" }}>
@@ -414,131 +392,24 @@ export default function FriendRoleMasterReport({ profile }: { profile: Profile }
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFB400] opacity-10 rounded-full blur-[80px] pointer-events-none" />
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black tracking-widest mb-6 bg-[#FFB400]/20 text-[#FFB400] border border-[#FFB400]/30 uppercase">
-              <Sparkles className="w-3.5 h-3.5" /> The Insight Most People Don't Hear
+              <Sparkles className="w-3.5 h-3.5" /> Something people rarely tell you
             </div>
             <p className="text-lg md:text-xl leading-relaxed text-white/90 font-medium">
               {archData.deepFreeInsight}
             </p>
             <div className="mt-8 flex items-center gap-3 text-white/40">
               <ArrowDown className="w-4 h-4 animate-bounce" />
-              <span className="text-xs font-bold uppercase tracking-widest">There's more below, the parts that go even deeper</span>
+              <span className="text-xs font-bold uppercase tracking-widest">The full report goes on from here</span>
             </div>
           </div>
         </div>
 
-        {/* ── LOCKED CARDS ─────────────────────────────────────── */}
-        <div>
-          <h2 className="text-2xl font-extrabold text-[#0D2C54] mb-1">Go Deeper</h2>
-          <p className="text-sm text-[#0D2C54]/45 mb-6">Six more layers, built specifically for {profile.primaryArchetype}.</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <LockedCard href="/friend-group-role/premium" title="The Resentment Trap" teaser="The exact way your role is secretly draining you, and why the resentment builds so invisibly." iconColor="#FF495C" />
-            <LockedCard href="/friend-group-role/premium" title="How Others See You" teaser="The unfiltered version of how your friends read your behavior when you're not in the room." iconColor="#00A6ED" />
-            <LockedCard href="/friend-group-role/premium" title="Your Aura Signature" teaser="The invisible social signal you project, and why people respond to you the way they do." iconColor="#9B59B6" />
-            <LockedCard href="/friend-group-role/premium" title="Your Evolution Blueprint" teaser="Concrete steps to redefine your role and set new standards in the group, in 3 stages." iconColor="#FFB400" />
-            <LockedCard href="/friend-group-role/premium" title="The Power Move" teaser="The one behavioral shift that immediately changes how your entire group perceives you." iconColor="#43B929" />
-            <LockedCard href="/friend-group-role/premium" title="Your Friendship Pattern" teaser="The repeating dynamic you create in every friend group, and exactly how to break it." iconColor="#E74C3C" />
-          </div>
-        </div>
-
-        {/* ── PRICING BANNER ───────────────────────────────────── */}
-        <div className="bg-gradient-to-br from-[#0a0f1e] to-[#0d1f3c] rounded-[32px] p-8 md:p-12 shadow-2xl border border-white/10 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#FFB400] opacity-10 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#00A6ED] opacity-10 rounded-full blur-[100px] pointer-events-none translate-y-1/2 -translate-x-1/2" />
-          <div className="relative z-10">
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest mb-5 bg-white/10 text-white/80 border border-white/15 uppercase">
-                <Sparkles className="w-4 h-4 text-[#FFB400]" /> Choose Your Playbook
-              </div>
-              <h3 className="text-3xl md:text-5xl font-black text-white mb-4 leading-tight">
-                Go From Knowing Your Role<br />
-                <span className="text-[#FFB400]">To Actually Changing It.</span>
-              </h3>
-              <p className="text-slate-400 text-lg font-medium max-w-2xl mx-auto">
-                Two specialized playbooks built specifically for <span className="text-white font-bold">{profile.primaryArchetype}</span>. Get one or get both.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-              {/* Aura Playbook */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-7 flex flex-col hover:bg-white/8 transition-colors">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#9B59B6]/30 flex items-center justify-center">
-                    <Brain className="w-5 h-5 text-[#C39BD3]" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-[#9B59B6]">Playbook 1</p>
-                    <p className="text-white font-extrabold text-lg leading-tight">The Aura Playbook</p>
-                  </div>
-                </div>
-                <ul className="space-y-2.5 mb-6 flex-1">
-                  {["Your invisible social signal decoded","Why people react to you the way they do","Your Aura Signature + Power Persona","The Power Move that changes everything","Your shadow side & how to manage it"]
-                    .map((item, i) => <li key={i} className="flex items-start gap-2 text-sm text-slate-300 font-medium"><span className="text-[#9B59B6] mt-0.5 font-black">✦</span>{item}</li>)}
-                </ul>
-                <div className="text-center">
-                  <p className="text-xl font-black text-white mb-1">Included in the full report</p>
-                  <p className="text-xs text-slate-500 mb-4">One-time · Instant access</p>
-                  <Link href="/friend-group-role/premium?product=aura" className="block w-full py-3.5 rounded-xl font-extrabold text-sm text-white border border-[#9B59B6]/60 hover:bg-[#9B59B6]/20 transition-colors">Get Aura Playbook</Link>
-                </div>
-              </div>
-              {/* Bundle */}
-              <div className="bg-[#FFB400] rounded-2xl p-7 flex flex-col relative shadow-[0_0_40px_rgba(255,180,0,0.25)]">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-white text-[#0D2C54] text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow">Most complete</span>
-                </div>
-                <div className="flex items-center gap-3 mb-4 mt-3">
-                  <div className="w-10 h-10 rounded-xl bg-black/15 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-[#0D2C54]" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-[#0D2C54]/70">Full Bundle</p>
-                    <p className="text-[#0D2C54] font-extrabold text-lg leading-tight">Both Playbooks</p>
-                  </div>
-                </div>
-                <ul className="space-y-2.5 mb-6 flex-1">
-                  {["Everything in the Aura Playbook","Everything in the Friendship Playbook","The Resentment Trap analysis","How others secretly view you","Your Evolution Blueprint (3-stage)","Your repeating friendship pattern"]
-                    .map((item, i) => <li key={i} className="flex items-start gap-2 text-sm text-[#0D2C54] font-semibold"><span className="font-black">✓</span>{item}</li>)}
-                </ul>
-                <div className="text-center">
-                  <div className="flex items-baseline justify-center gap-2 mb-1">
-                    <p className="text-4xl font-black text-[#0D2C54]">{STRIPE_PRODUCTS["premium-report"].displayPrice}</p>
-                  </div>
-                  <p className="text-xs text-[#0D2C54]/60 mb-4">One-time · Instant access</p>
-                  <Link href="/friend-group-role/premium?product=bundle" className="block w-full py-3.5 rounded-xl font-extrabold text-sm bg-[#0D2C54] text-white hover:bg-[#0a2347] transition-colors shadow-md">Get Full Bundle →</Link>
-                </div>
-              </div>
-              {/* Friendship Playbook */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-7 flex flex-col hover:bg-white/8 transition-colors">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#00A6ED]/30 flex items-center justify-center">
-                    <Users className="w-5 h-5 text-[#5DADE2]" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-[#00A6ED]">Playbook 2</p>
-                    <p className="text-white font-extrabold text-lg leading-tight">The Friendship Playbook</p>
-                  </div>
-                </div>
-                <ul className="space-y-2.5 mb-6 flex-1">
-                  {["Your resentment trap decoded","How your friends secretly see you","Your Evolution Blueprint","The friendship pattern you keep repeating","Boundary scripts for your specific role"]
-                    .map((item, i) => <li key={i} className="flex items-start gap-2 text-sm text-slate-300 font-medium"><span className="text-[#00A6ED] mt-0.5 font-black">✦</span>{item}</li>)}
-                </ul>
-                <div className="text-center">
-                  <p className="text-xl font-black text-white mb-1">Included in the full report</p>
-                  <p className="text-xs text-slate-500 mb-4">One-time · Instant access</p>
-                  <Link href="/friend-group-role/premium?product=friendship" className="block w-full py-3.5 rounded-xl font-extrabold text-sm text-white border border-[#00A6ED]/60 hover:bg-[#00A6ED]/20 transition-colors">Get Friendship Playbook</Link>
-                </div>
-              </div>
-            </div>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-slate-400">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#43B929]" />
-                <span><strong className="text-white">7-day money-back guarantee</strong>, full refund within 7 days, no questions asked.</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-[#FFB400]" />
-                <span><strong className="text-white">Instant access</strong>, no waiting, no account needed.</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <OfferCard
+          accent="#0D2C54"
+          inside={FRIEND_ROLE_INSIDE}
+          quizPath="/friend-group-role"
+          band={profile.primaryArchetype}
+        />
 
       </div>
     </div>

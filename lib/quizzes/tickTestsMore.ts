@@ -1,4 +1,6 @@
 import type { TickTest } from "./tickTests";
+import { DV_LINES } from "@/lib/safety";
+import { MANIPULATION_REPORT, PARTNER_REPORT, PICKER_REPORT, SABOTAGE_REPORT, FRIEND_REPORT, FRIEND_ROLE_REPORT } from "./tickReports";
 
 /**
  * The second shelf of forty-second tests: the questions people actually
@@ -48,16 +50,11 @@ export const MORE_TICK_TESTS: TickTest[] = [
       pattern: "That's a pattern, not a bad week. You're not being dramatic for noticing, and you're allowed to want better than this.",
       system: "That's most of the list. This isn't a rough patch, it's how the relationship works, and it's worth talking to someone outside it about.",
     },
-    support: { min: 2, text: "Some of what you ticked is about control: your time, your friends, what you wear. If that's happening, please talk to someone outside the relationship. In the UK, Refuge runs a free 24-hour line on 0808 2000 247." },
+    support: { min: 2, text: `Some of what you ticked is about control: your time, your friends, what you wear. If that's happening, please talk to someone outside the relationship. ${DV_LINES}` },
     full: { href: "/is-he-manipulative", label: "Take the full manipulation test, free" },
     report: {
       pitch: "See exactly which tactics he uses, and what to say back.",
-      bullets: [
-        "Each manipulation tactic scored separately",
-        "Your own answers quoted back to you",
-        "The exact sentence to use the next time each one happens",
-        "A step-by-step plan that doesn't need his cooperation",
-      ],
+      bullets: MANIPULATION_REPORT,
     },
     seo: { title: "Is My Boyfriend Toxic? 16 Signs, Tap The Ones He Does", description: "Sixteen things toxic boyfriends do. Tap the ones yours does and get an honest answer in 40 seconds. Free, no sign-up." },
   },
@@ -102,12 +99,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
     full: { href: "/partners-attachment-style", label: "Clueless or distant? Find his attachment style" },
     report: {
       pitch: "Find out whether it's cluelessness or emotional distance.",
-      bullets: [
-        "Where he sits on the two attachment axes, scored",
-        "What is most likely behind the moments he tunes out",
-        "What you can actually change, and what you can't",
-        "A step-by-step plan for your side of it",
-      ],
+      bullets: PARTNER_REPORT,
     },
     seo: { title: "Is My Boyfriend Dumb or Just Clueless? Free 30-Second Quiz", description: "Is my boyfriend dumb? Twelve things clueless boyfriends do. Tap the ones yours does and find out if he's dumb, stupid or just clueless. Free, just for fun.", about: "Is my boyfriend dumb, or just clueless?" },
   },
@@ -150,12 +142,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
     full: { href: "/toxic-friend-test", label: "Is it harmless, or toxic? Full friend test" },
     report: {
       pitch: "Find out if she's just annoying or actually bad for you.",
-      bullets: [
-        "The friendship scored across seven dimensions, including its impact on you",
-        "What your two highest scores mean together",
-        "When a quiet fade works better than a confrontation",
-        "Word-for-word scripts and a step-by-step plan",
-      ],
+      bullets: FRIEND_REPORT,
     },
     seo: { title: "Pick Me Girl Test: Is My Friend a Pick-Me? Free Quiz", description: "The pick me girl test: twelve pick-me signs. Tap the ones your friend does and find out if she's a pick-me girl. Free, no sign-up, just for fun.", about: "Pick me girl test: is my friend a pick-me?" },
   },
@@ -200,12 +187,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
     full: { href: "/partners-attachment-style", label: "Take the full test on how he attaches" },
     report: {
       pitch: "See how he bonds, and why it's so hard for him to put you first.",
-      bullets: [
-        "Where he sits on the two attachment axes, scored",
-        "What is most likely behind his pattern",
-        "What you can actually change, and what you can't",
-        "A step-by-step plan for your side of it",
-      ],
+      bullets: PARTNER_REPORT,
     },
     seo: { title: "Signs He's a Mama's Boy: Free 30-Second Quiz", description: "Twelve signs he's a mama's boy. Tap the ones that fit and find out if he's a mama's boy. Free, no sign-up, half joking.", about: "Signs he's a mama's boy" },
   },
@@ -252,12 +234,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
     full: { href: "/partners-attachment-style", label: "Avoidant or uninterested? Find out, free" },
     report: {
       pitch: "Find out whether he's avoidant or just not invested.",
-      bullets: [
-        "Where he sits on the two attachment axes, scored",
-        "What is most likely behind his distance",
-        "What you can actually change, and what you can't",
-        "A step-by-step plan for your side of it",
-      ],
+      bullets: PARTNER_REPORT,
     },
     seo: { title: "Is He Just Not That Into You? 14 Signs, 40 Seconds", description: "Fourteen signs he isn't that into you. Tap the ones that fit and get an honest answer. Free, no sign-up." },
   },
@@ -303,11 +280,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
     full: { href: "/why-do-i-sabotage-relationships", label: "Find out why you do it, free" },
     report: {
       pitch: "See the pattern underneath, and what to do instead.",
-      bullets: [
-        "Fear of closeness, the rejection alarm, testing, worthiness and withdrawal, each scored",
-        "Where your pattern most likely came from",
-        "The one change that would help most, right now",
-      ],
+      bullets: SABOTAGE_REPORT,
     },
     seo: { title: "Am I The Toxic One In My Relationship? Honest 40-Second Test", description: "Fourteen things people do in relationships. Tap the ones you've done and get an honest, kind answer. Free, private, no sign-up." },
   },
@@ -350,16 +323,11 @@ export const MORE_TICK_TESTS: TickTest[] = [
       pattern: "That's a real cluster of narcissistic traits. Only a clinician can diagnose, and you don't need a diagnosis to decide how you want to be treated.",
       system: "That's nearly all of it. Whatever the label, living with this is exhausting and it tends not to change on its own. Please don't carry it alone.",
     },
-    support: { min: 3, text: "If living with him has left you walking on eggshells or afraid, please talk to someone outside the relationship. In the UK, Refuge runs a free 24-hour line on 0808 2000 247." },
+    support: { min: 3, text: `If living with him has left you walking on eggshells or afraid, please talk to someone outside the relationship. ${DV_LINES}` },
     full: { href: "/is-he-manipulative", label: "Take the full manipulation test, free" },
     report: {
       pitch: "See which of his tactics are doing the damage, and how to respond.",
-      bullets: [
-        "Each manipulation tactic scored separately",
-        "Your own answers quoted back to you",
-        "The exact sentence to use the next time each one happens",
-        "A step-by-step plan that doesn't need his cooperation",
-      ],
+      bullets: MANIPULATION_REPORT,
     },
     seo: { title: "Is He A Narcissist? 14 Traits, Tap The Ones You've Seen", description: "Fourteen narcissistic traits. Tap the ones you've seen in him and get an honest read in 40 seconds. Free, no sign-up, no diagnosis." },
   },
@@ -402,12 +370,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
     full: { href: "/why-do-i-pick-bad-guys", label: "Why do you end up here? Find out, free" },
     report: {
       pitch: "Find out why this kind of connection keeps finding you.",
-      bullets: [
-        "Your partner-selection pattern, scored dimension by dimension",
-        "Why the wrong men find it so easy to read, for your scores",
-        "Your own answers quoted back to you",
-        "Word-for-word scripts and a step-by-step plan",
-      ],
+      bullets: PICKER_REPORT,
     },
     seo: { title: "Situationship Quiz: Am I in a Situationship? Free Test", description: "The situationship quiz: twelve signs you're in a situationship, not a relationship. Tap the ones that fit and get an honest answer. Free, no sign-up.", about: "Situationship quiz: relationship or situationship?" },
   },
@@ -450,12 +413,7 @@ export const MORE_TICK_TESTS: TickTest[] = [
     full: { href: "/friend-group-role", label: "Find your full friend group role, free" },
     report: {
       pitch: "See the role you play in your group, and what it costs you.",
-      bullets: [
-        "Your role in the group, with every trait scored",
-        "The resentment trap your role tends to fall into",
-        "How the others in your group are likely to see you",
-        "A plan for right now, this week and this month",
-      ],
+      bullets: FRIEND_ROLE_REPORT,
     },
     seo: { title: "Am I the Therapist Friend? Free 30-Second Quiz", description: "Am I the therapist friend? Twelve signs you're the friend everyone calls with their problems. Tap the ones that fit. Free, no sign-up, mostly for fun.", about: "Am I the therapist friend?" },
   },

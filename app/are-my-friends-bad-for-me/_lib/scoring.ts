@@ -32,10 +32,12 @@ export function calculateFriendScore(answers: Record<number, number>) {
   else if (totalScore >= 130) tier = "Surrounded by Low-Grade Users";
   else if (totalScore >= 95) tier = "Overgiving in a Mixed Circle";
 
-  // Normalize scores for the chart since cats 1-5 are out of 30, and cats 6-10 are out of 25.
+  // Areas 1-5 have six questions, 6-10 have five, each answered 1 to 5. "Never"
+  // on every one of them is 0%, so the lowest possible sum is taken off first.
   const normalizedCategories = Object.entries(subcategories).map(([name, score], index) => {
     const max = index < 5 ? 30 : 25;
-    const percentage = Math.round((score / max) * 100);
+    const least = max / 5;
+    const percentage = Math.max(0, Math.round(((score - least) / (max - least)) * 100));
     return { name, score, max, percentage };
   });
 
@@ -44,7 +46,7 @@ export function calculateFriendScore(answers: Record<number, number>) {
   const top3 = sortedSubcategories.slice(0, 3).map(s => s.name);
   const top1 = top3[0];
 
-  // Hormozi-style Dynamic Brutal Truth
+  // The headline of the paid report, by her three highest areas.
   let customHeadline = "You are carrying people who are quietly costing you your peace.";
   const tStr = top3.join(",");
   
@@ -60,7 +62,11 @@ export function calculateFriendScore(answers: Record<number, number>) {
     customHeadline = "You are carrying people who are quietly costing you your peace.";
   }
 
-    // Keep the answers. Discarding them is what made the paid report
+  // A calm result gets a calm headline, whatever happened to rank first.
+  if (totalScore < 95) customHeadline = "Most of the people around you are good for you.";
+  else if (totalScore < 130) customHeadline = "Good people around you, and a few who take more than they give.";
+
+  // Keep the answers. Discarding them is what made the paid report
   // impossible to justify: without them it can only print a paragraph
   // chosen by band, identically for two people who answered oppositely.
   // See lib/report/evidence.ts.

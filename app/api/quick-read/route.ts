@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAI, aiModel, aiConfigured } from "@/lib/ai/client";
-import { tidy } from "@/lib/ai/tidy";
+import { aiConfigured, askJson } from "@/lib/ai/client";
 import { ACCESS_COOKIE, readAccessToken, canRead } from "@/lib/stripe/access";
 import { tickTestBySlug, scoreTick } from "@/lib/quizzes/tickTests";
 import { versusBySlug, scoreVersus, type Pick } from "@/lib/quizzes/versus";
@@ -11,7 +10,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /**
- * THE QUICK READ, the $8.99 add-on to a forty-second test.
+ * THE QUICK READ, the $4.99 add-on to a forty-second test.
  *
  * A written read of exactly what she ticked: what the ticks say together,
  * the one to watch, a message she could send, one thing to do this week.
@@ -30,9 +29,11 @@ const RULES = `Rules:
 - Warm, direct, specific. No filler, no "remember to be kind to yourself",
   nothing that would apply to any other reader.
 - British English, second person. Never use em dashes or en dashes.
+- Never cite studies, statistics, experts or research: you can't check them.
 - If anything they picked points to control, fear or harm, say plainly in
-  "flag" that it is worth talking to someone outside the relationship
-  (in the UK, Refuge: 0808 2000 247). Otherwise "flag" is "".
+  "flag", in one or two sentences, that it is worth talking to someone
+  outside the relationship. Never write a phone number or a web address:
+  the page adds the right helplines itself. Otherwise "flag" is "".
 - About 220 to 300 words across all fields.`;
 
 export async function POST(req: NextRequest) {
@@ -52,6 +53,8 @@ export async function POST(req: NextRequest) {
 
   let system: string;
   let user: string;
+  // What the page can't do without. Anything less is asked for again.
+  let need = ["headline", "together", "watch", "say", "step"];
 
   if (kind === "tick" && slug === "things-he-says") {
     // The original sixteen phrases: same read, built from the tactics.
@@ -108,6 +111,7 @@ Return ONLY valid JSON:
       if (p === "a" || p === "b" || p === "both" || p === "neither") clean[c.id] = p;
     }
     const r = scoreVersus(game, clean);
+    need = ["headline", "personA", "personB", "difference", "say", "step"];
     const who = (p?: Pick) =>
       p === "a" ? "Person A" : p === "b" ? "Person B" : p === "both" ? "both of them" : "neither";
     system = `You write a short personal read for someone who just played "${game.title}":
@@ -139,18 +143,8 @@ ${game.cards
   }
 
   try {
-    const res = await getAI().chat.completions.create({
-      model: aiModel(),
-      temperature: 0.7,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    });
-    const raw = res.choices[0]?.message?.content;
-    if (!raw) throw new Error("empty completion");
-    return NextResponse.json({ read: tidy(JSON.parse(raw)) });
+    const { data } = await askJson<Record<string, unknown>>({ system, user, temperature: 0.7, maxTokens: 1500, need });
+    return NextResponse.json({ read: data });
   } catch (err: any) {
     console.error("[quick-read] failed:", err?.status ?? "", err?.message ?? err);
     return NextResponse.json(

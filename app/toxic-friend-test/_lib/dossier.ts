@@ -1,6 +1,7 @@
 import type { Dossier, Subscale, SubscaleInsight } from "@/lib/report/dossier";
 import { buildEvidence, humanise } from "@/lib/report/evidence";
 import { TOXIC_FRIEND_QUESTIONS, OPTIONS } from "../_data/questions";
+import { CRISIS_LINES, DV_SHORT, EMERGENCY } from "@/lib/safety";
 
 /**
  * "Toxic friend test", paid report content.
@@ -191,7 +192,7 @@ export function buildToxicFriendDossier(data: ToxicResult): Dossier {
       ? [{
           heading: "Read this part first",
           body:
-            "One or more of your answers indicated fear, threat or coercion. That single fact outranks every score on this page. Nothing in this report asks you to confront this person, and you should not treat the action plan as a reason to have a difficult conversation with them. If you are in the UK, the National Domestic Abuse Helpline (0808 2000 247) also advises on coercive friendships and non-partner relationships; elsewhere, a local support line will do the same. Talking it through with one person outside the situation is the single most useful thing you can do this week, and it costs you nothing you cannot take back.",
+            `One or more of your answers indicated fear, threat or coercion. That single fact outranks every score on this page. Nothing in this report asks you to confront this person, and you should not treat the action plan as a reason to have a difficult conversation with them. Talking it through with one person outside the situation is the most useful thing you can do this week. If you feel hopeless or can't cope, someone will listen at any hour. ${CRISIS_LINES} If this person is a partner, an ex or family, a domestic abuse line can help too. ${DV_SHORT} ${EMERGENCY}`,
         }]
       : []),
     {

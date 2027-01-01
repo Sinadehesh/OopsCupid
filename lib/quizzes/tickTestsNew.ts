@@ -1,4 +1,6 @@
 import type { TickTest } from "./tickTests";
+import { ATTACHMENT_REPORT, MANIPULATION_REPORT, CHEATING_REPORT, PARTNER_REPORT, PICKER_REPORT, SABOTAGE_REPORT, FRIEND_REPORT, FRIEND_ROLE_REPORT } from "./tickReports";
+import { DV_LINES, EMERGENCY } from "@/lib/safety";
 
 /**
  * The third shelf, built from what Search Console says people already type:
@@ -8,56 +10,8 @@ import type { TickTest } from "./tickTests";
  * fun ones stay playful while still saying one true thing.
  */
 
-const ATTACHMENT_REPORT = [
-  "Your attachment scored across five areas of life, not just dating",
-  "Your own answers quoted back to you",
-  "What to do today, this week and this month",
-];
-const PARTNER_REPORT = [
-  "Where he sits on the two attachment axes, scored",
-  "What is most likely behind his pattern",
-  "What you can actually change, and what you can't",
-  "A step-by-step plan for your side of it",
-];
-const PICKER_REPORT = [
-  "Your partner-selection pattern, scored dimension by dimension",
-  "Why the wrong men find it so easy to read, for your scores",
-  "Your own answers quoted back to you",
-  "Word-for-word scripts and a step-by-step plan",
-];
-const SABOTAGE_REPORT = [
-  "Fear of closeness, the rejection alarm, testing, worthiness and withdrawal, each scored",
-  "Where your pattern most likely came from",
-  "The one change that would help most, right now",
-];
-const MANIPULATION_REPORT = [
-  "Each manipulation tactic scored separately",
-  "Your own answers quoted back to you",
-  "The exact sentence to use the next time each one happens",
-  "A step-by-step plan that doesn't need his cooperation",
-];
-const CHEATING_REPORT = [
-  "Each area of warning signs scored, from the full test's questions",
-  "Why doubting him makes you feel like the problem",
-  "A word-for-word script for asking him",
-  "A 5-day action plan that doesn't depend on checking his phone",
-];
-const FRIEND_REPORT = [
-  "The friendship scored across seven dimensions, including its impact on you",
-  "What your two highest scores mean together",
-  "When a quiet fade works better than a confrontation",
-  "Word-for-word scripts and a step-by-step plan",
-];
-
-const FRIEND_ROLE_REPORT = [
-  "Your role in the group, with every trait scored",
-  "The resentment trap your role tends to fall into",
-  "How the others in your group are likely to see you",
-  "A plan for right now, this week and this month",
-];
-
 const CONTROL_SUPPORT =
-  "Some of what you ticked is about control: pressure, coldness when you set boundaries, turning up uninvited. If that's happening, please talk to someone outside the relationship. In the UK, Refuge runs a free 24-hour line on 0808 2000 247.";
+  `Some of what you ticked is about control: pressure, coldness when you set boundaries, turning up uninvited. If that's happening, please talk to someone outside the relationship. ${DV_LINES}`;
 
 export const NEW_TICK_TESTS: TickTest[] = [
   {
@@ -906,7 +860,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
       pattern: "That's a pattern of control. You're not overreacting, and it's not your fault. Talking to someone outside the relationship can help you see it clearly.",
       system: "This is a controlling relationship. In England and Wales, coercive control has been a crime since 2015. You deserve support, and you don't have to decide anything today to ask for it.",
     },
-    support: { min: 1, text: "If any of this is happening, you don't have to handle it alone. In the UK, the National Domestic Abuse Helpline, run by Refuge, is free and open 24 hours on 0808 2000 247. If you're in danger right now, call 999." },
+    support: { min: 1, text: `If any of this is happening, you don't have to handle it alone. ${DV_LINES} ${EMERGENCY}` },
     full: { href: "/is-he-manipulative", label: "See which tactics are in play: the full test, free" },
     report: { pitch: "See exactly which tactics are in play, and what you can do safely.", bullets: MANIPULATION_REPORT },
     seo: {
@@ -1386,7 +1340,7 @@ export const NEW_TICK_TESTS: TickTest[] = [
       pattern: "The horsemen are regulars in your arguments. That's fixable: each one has an antidote, and couples can learn them. Start with the one you ticked most.",
       system: "All four are riding through your arguments. In Gottman's research this is the pattern that most often comes before a breakup, especially with contempt in it. It's a warning, not a verdict: couples do turn it round, and a couples therapist can help.",
     },
-    support: { min: 2, text: "Some of what you ticked, like being mocked or called names, wears a person down over time. If it happens often or it scares you, talk to someone outside the relationship. In the US, the National Domestic Violence Hotline is free and open 24 hours on 1-800-799-7233. In the UK, Refuge is on 0808 2000 247." },
+    support: { min: 2, text: `Some of what you ticked, like being mocked or called names, wears a person down over time. If it happens often or it scares you, talk to someone outside the relationship. ${DV_LINES}` },
     full: { href: "/partners-attachment-style", label: "Why do your fights go this way? Find his attachment style, free" },
     report: { pitch: "See where he sits, where you sit, and how to break the loop.", bullets: PARTNER_REPORT },
     seo: {

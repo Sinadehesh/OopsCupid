@@ -1,12 +1,17 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import { tidy } from '@/lib/ai/tidy';
+import { ACCESS_COOKIE, readAccessToken } from '@/lib/stripe/access';
 
-// FIX: Switch to the Edge runtime. This prevents the "output: export" build crash 
-// caused by force-dynamic, and is heavily optimized for OpenAI on Vercel.
-export const runtime = 'edge';
+// Node, not Edge: the access cookie is checked with node:crypto.
+export const runtime = 'nodejs';
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  // Nothing on the site calls this any more. Every call costs an AI request, so
+  // (Dec 22, 2026) only someone who has bought the report may ask for one.
+  if (!readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value)?.premiumReport) {
+    return NextResponse.json({ success: false, error: "locked" }, { status: 403 });
+  }
   try {
     const openai = new OpenAI();
     const { data } = await req.json();

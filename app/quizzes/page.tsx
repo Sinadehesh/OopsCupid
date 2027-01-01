@@ -44,12 +44,6 @@ const quizCategories = [
       { title: "Why Do I Attract Toxic People?", path: "/why-do-i-attract-toxic-people", desc: "Audit the subconscious signals you are putting out.", icon: Magnet, bgClass: "bg-[#8B5CF6]", bgLightClass: "bg-[#8B5CF6]/10", textClass: "text-[#8B5CF6]" },
       { title: "Why Do I Sabotage?", path: "/why-do-i-sabotage-relationships", desc: "Understand the hidden fears making you push people away.", icon: Bomb, bgClass: "bg-[#E11D48]", bgLightClass: "bg-[#E11D48]/10", textClass: "text-[#E11D48]" }
     ]
-  },
-  {
-    title: "AI Analysis Tools",
-    description: "Let our AI review your real-life data for objective, unfiltered insights.",
-    quizzes: [
-    ]
   }
 ];
 

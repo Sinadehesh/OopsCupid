@@ -1,4 +1,5 @@
 import type { Program } from "./types";
+import { CRISIS_LINES, DV_LINES, EMERGENCY } from "@/lib/safety";
 
 /**
  * What can be said about each programme without its sessions: names,
@@ -32,7 +33,7 @@ export const PROGRAM_META: ProgramMeta[] = [
     accent: "#6366F1",
     status: "live",
     safety:
-      "This is a self-help programme, not therapy and not a safety plan. If you are afraid of your partner, if he has hurt you or threatened to, or if you are thinking about leaving and worried about his reaction, please talk to a specialist service. In the UK, Refuge runs a free 24-hour helpline on 0808 2000 247. If you are in immediate danger, call 999 (or 112 in the EU).",
+      `This is a self-help programme, not therapy and not a safety plan. If you are afraid of your partner, if he has hurt you or threatened to, or if you are thinking about leaving and worried about his reaction, please talk to a specialist service. ${DV_LINES} ${EMERGENCY}`,
   },
   {
     slug: "earned-security",
@@ -51,7 +52,7 @@ export const PROGRAM_META: ProgramMeta[] = [
     accent: "#0EA5E9",
     status: "live",
     safety:
-      "This is a self-help programme, not therapy. If anxiety about relationships is stopping you sleeping, eating or getting through the day, or if you have thoughts of harming yourself, please speak to your GP or a mental health professional. In the UK, Samaritans are free and available day and night on 116 123.",
+      `This is a self-help programme, not therapy. If anxiety about relationships is stopping you sleeping, eating or getting through the day, or if you have thoughts of harming yourself, please speak to your doctor or a mental health professional. ${CRISIS_LINES}`,
   },
   {
     slug: "choosing-differently",
@@ -78,7 +79,7 @@ export const PROGRAM_META: ProgramMeta[] = [
     accent: "#F43F5E",
     status: "live",
     safety:
-      "This is a self-help programme, not therapy. It is about patterns in who you choose, and it never means that anyone who treated you badly was your fault. If someone you are with now frightens you, controls you or hurts you, please talk to a specialist service rather than working on it alone. In the UK, Refuge runs a free 24-hour helpline on 0808 2000 247. If you are in immediate danger, call 999 (or 112 in the EU).",
+      `This is a self-help programme, not therapy. It is about patterns in who you choose, and it never means that anyone who treated you badly was your fault. If someone you are with now frightens you, controls you or hurts you, please talk to a specialist service rather than working on it alone. ${DV_LINES} ${EMERGENCY}`,
   },
   {
     slug: "letting-people-in",
@@ -98,7 +99,7 @@ export const PROGRAM_META: ProgramMeta[] = [
     accent: "#0D9488",
     status: "live",
     safety:
-      "This is a self-help programme, not therapy. If closeness brings back memories of abuse or trauma, or you feel numb or detached for much of the time, please talk to your GP or a trauma-informed therapist. In the UK, Samaritans are free and available day and night on 116 123.",
+      `This is a self-help programme, not therapy. If closeness brings back memories of abuse or trauma, or you feel numb or detached for much of the time, please talk to your doctor or a trauma-informed therapist. ${CRISIS_LINES}`,
   },
   {
     slug: "friendships-that-give-back",
@@ -117,7 +118,7 @@ export const PROGRAM_META: ProgramMeta[] = [
     accent: "#F59E0B",
     status: "live",
     safety:
-      "This is a self-help programme, not therapy. If a friend threatens you, controls you or makes you feel unsafe, or if things are making you feel hopeless, please talk to someone you trust or to your GP. In the UK, Samaritans are free and available day and night on 116 123.",
+      `This is a self-help programme, not therapy. If a friend threatens you, controls you or makes you feel unsafe, or if things are making you feel hopeless, please talk to someone you trust or to your doctor. ${CRISIS_LINES}`,
   },
   {
     slug: "after-the-doubt",
@@ -136,7 +137,7 @@ export const PROGRAM_META: ProgramMeta[] = [
     accent: "#DC2626",
     status: "live",
     safety:
-      "This is a self-help programme, not therapy, and it never tells you whether your partner is or is not cheating. If you are afraid of how your partner might react to being asked, if they have hurt or threatened you, please talk to a specialist service before confronting them. In the UK, Refuge runs a free 24-hour helpline on 0808 2000 247. If you are in immediate danger, call 999 (or 112 in the EU).",
+      `This is a self-help programme, not therapy, and it never tells you whether your partner is or is not cheating. If you are afraid of how your partner might react to being asked, if they have hurt or threatened you, please talk to a specialist service before confronting them. ${DV_LINES} ${EMERGENCY}`,
   },
   {
     slug: "loving-someone-who-pulls-away",
@@ -155,7 +156,7 @@ export const PROGRAM_META: ProgramMeta[] = [
     accent: "#8B5CF6",
     status: "live",
     safety:
-      "This is a self-help programme, not therapy. It is about a partner who withdraws, not one who controls. If your partner's distance comes with threats, intimidation, punishing silences meant to frighten you, or any harm, please talk to a specialist service. In the UK, Refuge runs a free 24-hour helpline on 0808 2000 247. If you are in immediate danger, call 999 (or 112 in the EU).",
+      `This is a self-help programme, not therapy. It is about a partner who withdraws, not one who controls. If your partner's distance comes with threats, intimidation, punishing silences meant to frighten you, or any harm, please talk to a specialist service. ${DV_LINES} ${EMERGENCY}`,
   },
 ];
 
