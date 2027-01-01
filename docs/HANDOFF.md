@@ -112,7 +112,9 @@ a client component.
 
 ## Checks to run before every push
 
-- `npm run test:funnel`: 19 test files. Must pass.
+- `npm run test:funnel`: 25 test files. Must pass. `offers.test.ts` holds every
+  pay card against the report it sells, `scoring.test.ts` holds the scores,
+  `ai.test.ts` the AI fallbacks.
 - `npx tsc --noEmit -p .`: there are **5 pre-existing errors**, in
   GuideCards and WorkbookAutosave (down from 13 on Dec 3: the unused
   ManipulationQuizWidget was deleted and ManipulationQuizEngine fixed).
@@ -582,9 +584,10 @@ Group by "quiz" or "source" for the split per quiz or per traffic source.
 ## OopsCupid Private (Dec 19)
 
 - **What:** a $249 line for people with money, inside OopsCupid: hub
-  `/private`, five free checks (after an exit, dating with money, marrying
-  again, getting ready to separate, being the partner with the money), five
-  kits built from the buyer's answers, ten essays. Its own
+  `/private`, six free checks: reading the man you're seeing (free only, no
+  kit, Dec 30, short address `/why-not-him`), and five with a kit (after an
+  exit, dating with money, marrying again, getting ready to separate, being
+  the partner with the money), five kits built from the buyer's answers, ten essays. Its own
   quiet design: the site header and footer are swapped for a private
   header and footer on `/private` pages.
 - **Rules:** answers stay in the browser (localStorage); kit text is server
@@ -599,3 +602,20 @@ Group by "quiz" or "source" for the split per quiz or per traffic source.
   the safety information behind the paywall, and never add anything that
   helps someone snoop, hide money or move assets.
 - **Tests:** `tests/funnel/private.test.ts`.
+
+## Paid reports, AI and helplines (Dec 22, 2026 to Jan 1, 2027)
+
+- **Pay cards:** `OfferCard` and `ReportOffer` in
+  `components/report/premium/ReportOffer.tsx`. What they list comes from
+  `lib/report/contents.ts`, which counts the report's own parts. Never type a
+  promise into a page. Self-sabotage and friend role have their own lists there.
+- **Where buyers land:** `<quiz>/premium`, never the quiz page (a reload there
+  starts at question 1).
+- **Scores:** three tests whose options start at 0 go through
+  `lib/psychometrics/fromZero.ts`. Results saved before Jan 1, 2027 on those
+  tests can differ from a fresh one.
+- **AI:** one client, `lib/ai/client.ts`, with the model list, a second try and
+  an OpenAI backup when `OPENAI_API_KEY` is set. `/api/ai/status` says what
+  answers right now; the $4.99 read hides itself when nothing does. Providers
+  retire model names, so look there first when a read fails.
+- **Helplines:** only from `lib/safety.ts`, the American line first.

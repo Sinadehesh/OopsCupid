@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw } from "lucide-react";
@@ -69,24 +70,29 @@ export default function ChoiceGame({ slug }: { slug: string }) {
     const rank = choiceRank(game, score);
     return (
       <div className="bg-[#FFF4FA] min-h-screen overflow-x-hidden">
-        <div className="max-w-2xl mx-auto px-4 py-8 md:py-12">
-          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-6 md:p-8 mb-8 text-center ${stickerStatic}`}>
+        <div className="max-w-2xl mx-auto px-3 py-2 sm:px-4 sm:py-4 md:py-6">
+          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-2 sm:p-5 mb-2 sm:mb-4 text-center ${stickerStatic}`}>
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-around">
               {[game.emoji, "✨", "💖", "✨", game.emoji].map((e, k) => (
                 <span key={k} className="oc-burst text-2xl" style={{ animationDelay: `${k * 120}ms` }}>{e}</span>
               ))}
             </div>
-            <div className="text-6xl mb-2" aria-hidden="true">{rank.emoji}</div>
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white/85 mb-1">{game.resultLabel}</p>
-            <h1 className="text-[38px] md:text-5xl leading-[1] mb-2" style={display}>{rank.title}</h1>
-            <p className="text-5xl tabular-nums mb-3" style={display}>{score}/{total}</p>
-            <p className="text-[17px] font-bold text-white/95">{rank.line}</p>
-            <p className="text-sm font-black text-white/80 mt-3">🔥 Best streak: {best}</p>
+            <p className="text-[11px] font-black uppercase tracking-wider text-white mb-1">
+              <span className="sm:block sm:text-3xl" aria-hidden="true">{rank.emoji} </span>{game.resultLabel}
+            </p>
+            <h1 className="text-[26px] md:text-4xl leading-[1] mb-2" style={display}>{rank.title}</h1>
+            <div className="mb-1 flex items-center justify-center gap-3">
+              <p className="text-xl sm:text-3xl tabular-nums" style={display}>{score}/{total}</p>
+              <p className="text-sm font-black text-white">🔥 Best streak: {best}</p>
+            </div>
+            <p className="text-sm leading-tight sm:text-[17px] font-bold text-white">{rank.line}</p>
           </div>
 
           {game.note && (
-            <p className={`rounded-2xl bg-white p-4 mb-8 text-[15px] font-bold text-[#1A1033] leading-relaxed ${stickerStatic}`}>💡 {game.note}</p>
+            <p className={`rounded-2xl bg-white p-2 mb-2 sm:p-3 sm:mb-4 text-sm font-bold text-[#1A1033] leading-tight ${stickerStatic}`}>💡 {game.note}</p>
           )}
+
+          {game.bucket === "pure_comedy" && <ReplyOffer slug={slug} />}
 
           {/* What a result sells follows the game's bucket (lib/pricing.ts): no self-help pitch after a joke. */}
           {game.bucket !== "pure_comedy" && <GuideCards guides={guidesFor(slug)} title="Go deeper" />}

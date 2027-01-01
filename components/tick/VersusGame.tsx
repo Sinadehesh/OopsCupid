@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw } from "lucide-react";
@@ -143,9 +144,15 @@ export default function VersusGame({ slug }: { slug: string }) {
   return (
     <div className="bg-[#FFF4FA] min-h-screen overflow-x-hidden"><div className="max-w-2xl mx-auto px-4 py-8 md:py-14">
       <p className="text-[12px] font-black uppercase tracking-[0.2em] text-[#FF4FA3] mb-2">{game.emoji} Your result</p>
-      <h1 className="text-[34px] md:text-5xl text-[#1A1033] leading-[1.02] mb-6" style={display}>
+      <h1 className="break-words text-[28px] md:text-5xl text-[#1A1033] leading-[1.02] mb-4" style={display}>
         {winnerName ? `${winnerName} is the one in your corner.` : "It's closer than you think."}
       </h1>
+
+      {comedy && <ReplyOffer slug={slug} />}
+      {!comedy && <QuickRead
+        input={{ kind: "versus", slug, picks, names: { a, b }, count: game.cards.length }}
+        pending={{ names, picks }}
+      />}
 
       <div className="grid grid-cols-2 gap-3 mb-6">
         {([["a", a, r.a], ["b", b, r.b]] as const).map(([k, name, p]) => (
@@ -187,11 +194,6 @@ export default function VersusGame({ slug }: { slug: string }) {
 
       {/* What a result sells follows the game's bucket (lib/pricing.ts): a comedy game pitches nothing serious. */}
       {!comedy && <GuideCards guides={guidesFor(slug)} title="Read about this" />}
-
-      {!comedy && <QuickRead
-        input={{ kind: "versus", slug, picks, names: { a, b }, count: game.cards.length }}
-        pending={{ names, picks }}
-      />}
 
       <Link
         href={`/${next.slug}`}

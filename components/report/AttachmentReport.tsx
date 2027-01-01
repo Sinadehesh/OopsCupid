@@ -1,5 +1,6 @@
 "use client";
 
+import ReportLink from "@/components/report/ReportLink";
 import React, { useEffect, useState } from "react";
 import PaidTaste from "@/components/report/paid/PaidTaste";
 import { PsychologicalProfile } from "@/lib/psychometrics/classification";
@@ -71,6 +72,7 @@ export default function AttachmentReport({ profile, demographics, rawAnswers, em
           <div className={`rounded-2xl p-8 md:p-12 flex flex-col justify-center bg-white border border-[#d6d2d2] shadow-sm`}>
             <h4 className="text-sm font-black uppercase tracking-widest text-[#086788]/50 mb-3">Your Free Result</h4>
             <h2 className={`text-5xl md:text-6xl font-black mb-6 leading-tight tracking-tight text-[#086788]`}>{generalProfile.classification}</h2>
+          <ReportLink />
             <p className={`text-xl font-medium leading-relaxed text-[#086788]/80`}>Based on your answers, this is your primary attachment style. This is the label for how you naturally respond to closeness, stress, and connection.</p>
           </div>
           <div className="flex flex-col w-full h-full justify-center min-h-[400px] bg-white rounded-2xl border border-[#d6d2d2] p-4 md:p-8 shadow-sm">

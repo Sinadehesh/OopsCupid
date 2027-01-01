@@ -424,9 +424,12 @@ function Preview({ result, answers, onEdit }: { result: FreePreview; answers: Wr
   return (
     <>
       <VibeCard vibe={result.vibe} />
+      <a href="#prompt-pack" className={`mb-5 flex min-h-12 items-center justify-center rounded-full bg-[#FFE68A] px-3 py-2 text-center font-black text-[#1A1033] ${sticker}`}>
+        See my Prompt Pack · {PRICE_LABEL} ↓
+      </a>
       <BestThree best={result.best} title="Your 3 best answers, free" />
 
-      <section ref={payRef} className={`rounded-[24px] bg-[#FFF8EC] p-5 mb-6 ${stickerStatic}`} aria-labelledby="pack-title">
+      <section id="prompt-pack" ref={payRef} className={`scroll-mt-24 rounded-[24px] bg-[#FFF8EC] p-5 mb-6 ${stickerStatic}`} aria-labelledby="pack-title">
         <p className="text-[12px] font-black uppercase tracking-wider text-[#1A1033]/60">💘 The Prompt Pack · {PRICE_LABEL}</p>
         <h3 id="pack-title" className="text-[24px] leading-tight my-1" style={display}>
           These are 3 of the {counts.answers} answers I wrote from your words

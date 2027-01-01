@@ -1,5 +1,6 @@
 "use client";
-import React, { useRef, useEffect } from "react";
+import ReportLink from "@/components/report/ReportLink";
+import React from "react";
 import PremiumCheckout from "@/components/report/PremiumCheckout";
 import PaidTaste from "@/components/report/paid/PaidTaste";
 import { ShieldAlert, Eye, Clock, Heart, MessageCircle, Smartphone } from "lucide-react";
@@ -91,15 +92,8 @@ const VECTORS = [
 ];
 
 export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: Props) {
-  const paywallRef = useRef<HTMLDivElement>(null);
   const cfg = BAND_CONFIG[bandOf(data.score)];
   const vectors = VECTORS.filter((v) => typeof data.vectors[v.key] === "number");
-
-  useEffect(() => {
-    setTimeout(() => {
-      paywallRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 700);
-  }, []);
 
   return (
     <div className="max-w-4xl mx-auto w-full animate-in fade-in slide-in-from-bottom-8 duration-700">
@@ -131,6 +125,7 @@ export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: P
           </div>
 
           <h2 className="text-3xl md:text-5xl font-black mb-3 leading-tight">{cfg.label}</h2>
+          <ReportLink />
           <p className="text-white/60 text-lg font-medium mb-4">{cfg.subtitle}</p>
 
           <div className="text-base text-white/80 max-w-2xl mx-auto leading-relaxed bg-white/5 p-6 rounded-2xl border border-white/8 text-left">
@@ -189,7 +184,7 @@ export default function InfidelityFreeResult({ data, onUnlock, isGenerating }: P
       <PaidTaste kind="infidelity" className="mb-10" />
 
       {/* PAYWALL */}
-      <div ref={paywallRef} className="scroll-mt-8">
+      <div className="scroll-mt-8">
         <div className="bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 rounded-3xl p-6 mb-6 text-center shadow-lg">
           <p className="text-white font-black text-lg md:text-xl">
             That&apos;s the summary. The full report is below.

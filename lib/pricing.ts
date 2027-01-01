@@ -7,10 +7,9 @@
  * Safe for the browser: amounts only, no keys. Stripe is sent the amount as
  * inline price_data by the server, so there are no dashboard Price IDs.
  *
- * Every quiz carries a `bucket` (see MonetizationBucket). The bucket decides
- * what its result page sells, so a joke quiz never ends in a therapy pitch:
- *   pure_comedy          the $4.99 Owner's Manual (a printable joke gift) and the
- *                        $2.99 Compare & Roast (2-player), nothing serious
+ * Every quiz carries a `bucket` that determines the offers on the result page.
+ *   pure_comedy          a manual, short guide or Reply Deck for a solo player
+ *                        and a two-player comparison on supported quizzes
  *   relatable_pain       a tactical deep-dive: the $6.99 breakdown or $4.99 read
  *   clinical_diagnostic  the $19.99 full report, programmes and the Pattern Pass
  */
@@ -28,6 +27,8 @@ export const CURRENCY_SYMBOL = "$";
 export const PRICE = {
   /** pure_comedy: the 2-player Compare & Roast unlock. */
   compare: 299,
+  /** 24 situations and three tones each, usable without a second player. */
+  replyDeck: 299,
   /** relatable_pain: a 12-question quiz's tactical breakdown (scorecard + 7-day plan). */
   tactical: 699,
   /** relatable_pain: that quiz's script pack ("what to text"), as add-on or upsell. */
@@ -100,6 +101,8 @@ export const BUCKET_OFFER: Record<
 export interface ComedySells {
   compare?: boolean;
   manual?: boolean;
+  replyDeck?: boolean;
+  guide?: string;
 }
 const MANUAL_FAQ = `the Owner's Manual, eight funny printable pages built from your answers, for ${priceOf("ownersManual")}`;
 const COMPARE_FAQ = `the 2-player Compare & Roast: send the quiz to them, and once they've played, ${priceOf("compare")} shows every answer you disagreed on, roasted, as a story card`;
@@ -113,6 +116,13 @@ const COMPARE_FAQ = `the 2-player Compare & Roast: send the quiz to them, and on
 export function pricingFaq(bucket: MonetizationBucket, sells: ComedySells = { compare: true }): { q: string; a: string } {
   const o = BUCKET_OFFER[bucket];
   if (bucket !== "pure_comedy") return { q: o.faqQ, a: o.faqA };
+  if (sells.replyDeck || sells.guide) {
+    const second = sells.compare ? ` You can also send a free challenge and, after both play, buy ${COMPARE_FAQ}.` : "";
+    const offer = sells.replyDeck
+      ? `The optional Reply Deck gives you 72 messages for ${priceOf("replyDeck")}.`
+      : `You can preview the guide “${sells.guide}” and get it for ${priceOf("guide")}.`;
+    return { q: o.faqQ, a: `Yes. The result is free. ${offer}${second} Each purchase is a one-time payment with a 7-day refund.` };
+  }
   if (sells.compare && sells.manual) {
     return { q: o.faqQ, a: `Yes. Your result and your receipt card are free. There are two paid extras, and you need neither: ${MANUAL_FAQ}, and ${COMPARE_FAQ}. One payment each, no subscription, 7-day refund.` };
   }

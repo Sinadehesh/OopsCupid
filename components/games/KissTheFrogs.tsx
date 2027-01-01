@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw } from "lucide-react";
@@ -166,6 +167,7 @@ export default function KissTheFrogs() {
       if (!canMove(nextTiles)) {
         setTimeout(() => {
           setOver(true);
+          window.scrollTo({ top: 0 });
           trackQuizComplete(SLUG, newTop);
           trackResultView(SLUG, LADDER[newTop].name);
           setBest((b) => {
@@ -182,6 +184,7 @@ export default function KissTheFrogs() {
   );
 
   useEffect(() => {
+    if (over) return;
     const onKey = (e: KeyboardEvent) => {
       const map: Record<string, Dir> = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
       if (map[e.key]) {
@@ -191,7 +194,7 @@ export default function KissTheFrogs() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [move]);
+  }, [move, over]);
 
   const onDown = (e: React.PointerEvent) => {
     start.current = { x: e.clientX, y: e.clientY };
@@ -210,7 +213,7 @@ export default function KissTheFrogs() {
 
   return (
     <div className="max-w-md mx-auto px-3 py-6">
-      <div className="text-center mb-4">
+      <div className={over ? "hidden" : "text-center mb-4"}>
         <span className={`inline-block -rotate-2 rounded-full bg-white px-3 py-1 text-[12px] font-black text-[#1A1033] mb-2 ${stickerStatic} !shadow-[2px_2px_0_#1A1033]`}>
           🐸 merge game · swipe to play
         </span>
@@ -218,7 +221,7 @@ export default function KissTheFrogs() {
         <p className="text-[15px] font-bold text-[#1A1033]/70 mt-2">Swipe to merge two of the same guy into a better one. Kiss enough frogs and you&apos;ll find your prince 🤴</p>
       </div>
 
-      <DailyBanner goal={dailyGoal("frogs")} done={daily.done} streak={daily.streak} ready={daily.ready} />
+      {!over && <DailyBanner goal={dailyGoal("frogs")} done={daily.done} streak={daily.streak} ready={daily.ready} />}
       <DailyDone show={dailyDone} streak={dailyStreak} onClose={() => setDailyDone(null)} />
 
       <div className="flex justify-between items-center text-[13px] font-black text-[#1A1033] mb-2 px-1">
@@ -231,7 +234,7 @@ export default function KissTheFrogs() {
         onPointerDown={onDown}
         onPointerUp={onUp}
         onPointerCancel={() => (start.current = null)}
-        className={`relative w-full aspect-square rounded-[24px] bg-[#FFB3D1] p-2 touch-none select-none ${stickerStatic}`}
+        className={over ? "hidden" : `relative w-full aspect-square rounded-[24px] bg-[#FFB3D1] p-2 touch-none select-none ${stickerStatic}`}
       >
         {/* Empty cells */}
         <div className="grid grid-cols-4 grid-rows-4 gap-2 w-full h-full">
@@ -272,22 +275,25 @@ export default function KissTheFrogs() {
             </span>
           </div>
         )}
+      </div>
 
-        {over && (
-          <div className="absolute inset-0 z-20 rounded-[22px] flex flex-col items-center justify-center p-6 text-center bg-[#1A1033]/90">
-            <p className="text-6xl mb-2 oc-pop" aria-hidden="true">{reached.e}</p>
+      {over && (
+        <>
+          <div className={`rounded-[22px] p-3 text-center bg-[#1A1033] mb-3 ${stickerStatic}`}>
+            <p className="text-3xl mb-1 oc-pop" aria-hidden="true">{reached.e}</p>
             <p className="text-[13px] font-black uppercase tracking-[0.18em] text-white/80">Out of moves. You ended up with</p>
-            <p className="text-[30px] leading-tight text-white mb-1" style={display}>{reached.name}</p>
-            <p className="text-[15px] font-bold text-white/85 mb-5">after {kisses} kisses.{top >= 10 ? " You found your prince 🤴" : " The prince is still out there."}</p>
+            <p className="text-[26px] leading-tight text-white mb-1" style={display}>{reached.name}</p>
+            <p className="text-[15px] font-bold text-white/85 mb-3">after {kisses} kisses.{top >= 10 ? " You found your prince 🤴" : " The prince is still out there."}</p>
             <button type="button" onClick={newGame} className={`w-full min-h-[56px] rounded-2xl bg-white text-[#1A1033] font-black text-lg flex items-center justify-center gap-2 ${sticker}`}>
               <RotateCcw className="w-5 h-5" /> Kiss more frogs
             </button>
           </div>
-        )}
-      </div>
+          <ReplyOffer slug={SLUG} />
+        </>
+      )}
 
       {/* Buttons for anyone who doesn't swipe */}
-      <div className="grid grid-cols-4 gap-2 mt-3">
+      <div className={over ? "hidden" : "grid grid-cols-4 gap-2 mt-3"}>
         {(["left", "up", "down", "right"] as Dir[]).map((d) => (
           <button key={d} type="button" onClick={() => move(d)} className={`min-h-[50px] rounded-2xl bg-white text-[#1A1033] font-black text-xl ${sticker}`} aria-label={`Move ${d}`}>
             {d === "left" ? "⬅️" : d === "up" ? "⬆️" : d === "down" ? "⬇️" : "➡️"}

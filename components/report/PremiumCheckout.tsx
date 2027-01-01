@@ -137,9 +137,9 @@ export default function PremiumCheckout({
         <p className="text-[#5E7183] font-medium leading-relaxed mb-7">
           Your purchase covers this one too. Nothing more to pay.
         </p>
-        <button
+        <button id="report-action"
           onClick={() => { onUnlock(); window.location.href = premiumPath; }}
-          className="w-full min-h-[60px] bg-[#EC8A66] hover:bg-[#E07850] text-white rounded-xl font-extrabold text-xl transition-colors"
+          className="scroll-mt-[35svh] w-full min-h-[60px] bg-[#EC8A66] hover:bg-[#E07850] text-white rounded-xl font-extrabold text-xl transition-colors"
         >
           Open my full report
         </button>
@@ -226,6 +226,7 @@ export default function PremiumCheckout({
             </div>
 
             <CheckoutButton
+              reportAction
               sku="premium-report"
               email={email}
               returnTo={premiumPath}

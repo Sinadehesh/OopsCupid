@@ -15,6 +15,7 @@ import type { PrivateKitSlug } from "@/lib/private/types";
  */
 
 export type Sku =
+  | "reply-deck"
   | "compare"
   | "premium-report"
   | "report-workbook-bundle"
@@ -61,6 +62,8 @@ export interface StripeProduct {
     programme?: boolean;
     /** Unlocks Compare & Roast on the one comedy quiz page it was bought on. */
     compare?: boolean;
+    /** All 72 messages, including later visits and restored purchases. */
+    replyDeck?: boolean;
     /** Unlocks the First Date Kit (/kits/first-date-kit). */
     kit?: boolean;
     /** Unlocks the Hinge Prompt Pack (/hinge-prompts), recorded as "prompts:pack". */
@@ -73,6 +76,13 @@ export interface StripeProduct {
 }
 
 export const STRIPE_PRODUCTS: Record<Sku, StripeProduct> = {
+  "reply-deck": {
+    sku: "reply-deck",
+    amount: PRICE.replyDeck,
+    displayPrice: priceOf("replyDeck"),
+    name: "OopsCupid Reply Deck (72 replies)",
+    grants: { premiumReport: false, workbook: false, coaching: false, replyDeck: true },
+  },
   // pure_comedy quizzes (Dec 17): the 2-player Compare & Roast. Recorded as
   // "<slug>:compare" for the one comedy quiz page it was bought on.
   compare: {

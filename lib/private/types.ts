@@ -14,7 +14,8 @@ export type PrivateTestSlug =
   | "dating-privacy-check"
   | "second-marriage-money-check"
   | "separation-readiness-check"
-  | "wealth-gap-check";
+  | "wealth-gap-check"
+  | "reading-him-check";
 export type PrivateKitSlug = "couples-offsite" | "private-dating" | "second-marriage" | "quiet-separation" | "rich-one";
 
 export interface PrivateOption {
@@ -38,6 +39,8 @@ export interface PrivateArea {
   name: string;
   /** Free: one paragraph and one thing to do, shown on the result. */
   tip: string;
+  /** Checks without a kit: the free quiz to take next when this is her weakest area. */
+  next?: { href: string; label: string; why: string };
 }
 
 export interface PrivateBand {
@@ -46,8 +49,8 @@ export interface PrivateBand {
   min: number;
   title: string;
   summary: string;
-  /** How the offer is framed for this band (same kit, different reason). */
-  offer: string;
+  /** How the offer is framed for this band (same kit, different reason). Only for a check with a kit. */
+  offer?: string;
 }
 
 /**
@@ -71,7 +74,8 @@ export interface PrivateFaq {
 
 export interface PrivateTest {
   slug: PrivateTestSlug;
-  kit: PrivateKitSlug;
+  /** The $249 kit it leads to. A check without one is free only: no offer, no price, no paywall count. */
+  kit?: PrivateKitSlug;
   /** Short name used in links and on the hub. */
   name: string;
   /** Who it's for, in their words (hub card). */
@@ -94,6 +98,10 @@ export interface PrivateTest {
   essays: string[];
   /** Couples: invite the partner to take it too. */
   sendToPartner?: boolean;
+  /** Dating checks: "Send it to a friend", with this message. */
+  sendToFriend?: string;
+  /** The picture a shared link shows (1200 x 630, in /public). */
+  shareImage?: string;
   /** Bought and used alone (no "talk to my partner first" in the pivot poll). */
   solo?: boolean;
   safety?: PrivateSafety;

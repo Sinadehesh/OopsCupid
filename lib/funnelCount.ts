@@ -10,17 +10,24 @@ export const FUNNEL_EVENTS = [
   "quiz_halfway",
   "quiz_complete",
   "email_submit",
-  // The email pop-up over a fresh result: shown, and "No thanks" / closed without sending.
+  // Result email form requested, then closed without sending.
   "email_prompt",
   "email_skip",
   "result_view",
   "paywall_view",
-  // The paywall's main button at least half in view (components/funnel/QuizEngine.tsx).
+  // At least half of the primary purchase button in view. Catalogue links are counted separately.
   "paywall_cta_seen",
+  // One per tab session across quizzes. Tests marked ?oc_test=1 are excluded.
+  "offer_session",
+  "checkout_ready",
+  "checkout_failed",
+  "pin_landing",
   "checkout_open",
   "checkout_click",
   "purchase",
   "share",
+  "products_open",
+  "product_select",
   "home_click",
   // "What brought you here today?" (components/features/WhyPoll.tsx)
   "why_fun",
@@ -34,6 +41,14 @@ export const FUNNEL_EVENTS = [
   "nobuy_trust",
   // OopsCupid Private's pivot poll adds a fourth reason (Dec 19, docs/growth/PANEL.md).
   "nobuy_partner",
+  // "What would help you most from here?" on a free check with nothing to buy yet
+  // (components/private/WantPoll.tsx, Dec 30): the answers choose what gets made.
+  "want_words",
+  "want_month",
+  "want_listen",
+  "want_enough",
+  // The free quiz offered next on that check's result.
+  "next_quiz",
   // "Did we get it right?" under a funnel result (Dec 9). Accuracy = rate_yes / all three.
   "rate_yes",
   "rate_partly",
@@ -118,9 +133,32 @@ export function sessionSource(): string {
   }
 }
 
+/** Test mode suppresses our step counter only. Stripe checkout stays live. */
+export function isTestVisit() {
+  const mode = new URLSearchParams(window.location.search).get("oc_test");
+  try {
+    if (mode === "1") sessionStorage.setItem("oc_test", "1");
+    if (mode === "0") sessionStorage.removeItem("oc_test");
+    return sessionStorage.getItem("oc_test") === "1";
+  } catch {
+    return mode === "1";
+  }
+}
+
 /** Adds one to today's count for this step. Fire and forget. */
 export function countStep(event: string, quiz = "") {
   try {
+    if (isTestVisit()) return;
+    if (event === "paywall_cta_seen" && document.visibilityState === "visible") {
+      try {
+        if (!sessionStorage.getItem("oc_offer_session")) {
+          sessionStorage.setItem("oc_offer_session", "1");
+          countStep("offer_session", quiz);
+        }
+      } catch {
+        // Without session storage we cannot deduplicate. Keep the raw view only.
+      }
+    }
     const body = JSON.stringify({ e: event, q: quiz, s: sessionSource() });
     if (navigator.sendBeacon) {
       navigator.sendBeacon("/api/funnel/event", new Blob([body], { type: "application/json" }));

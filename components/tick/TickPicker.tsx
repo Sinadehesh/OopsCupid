@@ -1,8 +1,11 @@
 "use client";
 
+import { soloLabel } from "@/lib/replies/solo";
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, RotateCcw, LifeBuoy } from "lucide-react";
+import { priceOf } from "@/lib/pricing";
 import { scoreTick, tickTestBySlug, nextQuickTest, type TickResult } from "@/lib/quizzes/tickTests";
 import { quizRegistry } from "@/lib/quizzes/registry";
 import { usePremiumAccess } from "@/lib/usePremiumAccess";
@@ -44,7 +47,7 @@ import { croEvent, croOnce } from "@/lib/analytics";
  * cannot support.
  *
  * What the result sells follows the test's bucket (lib/pricing.ts):
- *   pure_comedy          story card + challenge link + the $2.99 Compare & Roast, nothing serious
+ *   pure_comedy          solo offer + challenge link + the $2.99 Compare & Roast
  *   relatable_pain       story card, then the personal read (QuickRead) and guides
  *   clinical_diagnostic  the personal read, the full report and the programme, as before
  */
@@ -171,7 +174,66 @@ export default function TickPicker({ slug }: { slug: string }) {
     const pct = Math.round((result.count / result.total) * 100);
     return (
       <div className="bg-[#FFF4FA] min-h-screen overflow-x-hidden">
-        <div className="max-w-2xl mx-auto px-4 py-8 md:py-12">
+        <div className="max-w-2xl mx-auto px-4 py-4 md:py-6">
+          {/* The result, as a card worth screenshotting. */}
+          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-4 sm:p-6 mb-4 ${stickerStatic}`}>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-around">
+              {[test.emoji, "✨", test.emoji, "💥", test.emoji].map((e, i) => (
+                <span key={i} className="oc-burst text-2xl" style={{ animationDelay: `${i * 120}ms` }}>{e}</span>
+              ))}
+            </div>
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white/85 mb-2">{test.emoji} {game?.name ?? test.short}</p>
+            {game?.mode === "bingo" && (
+              <p className="inline-block rounded-full bg-[#FFE68A] text-[#1A1033] border-2 border-[#1A1033] px-3 py-1 text-sm font-black mb-3">
+                {bingoBadge(completedLines(test.items, selected).length, selected.length === test.items.length)}
+              </p>
+            )}
+            <h1 className="text-[26px] md:text-4xl leading-[1.02] mb-2" style={display}>{result.headline}</h1>
+            <div className="h-2 rounded-full bg-white/30 border-2 border-[#1A1033] overflow-hidden mb-2">
+              <div className="h-full bg-[#FFE68A] transition-all duration-700" style={{ width: `${Math.max(pct, 4)}%` }} />
+            </div>
+            <p className="text-[15px] sm:text-base font-bold leading-snug text-white">{result.verdict}</p>
+          </div>
+
+          {result.support && (
+            <div className={`rounded-2xl bg-[#FFE68A] p-5 mb-8 flex gap-3.5 ${stickerStatic}`}>
+              <LifeBuoy className="w-5 h-5 text-[#1A1033] shrink-0 mt-0.5" />
+              <p className="text-[#1A1033] font-bold leading-relaxed">{result.support}</p>
+            </div>
+          )}
+
+          {comedy && (
+            <div className="mb-8">
+              {challenge ? (
+                <ComparePanel
+                  slug={slug}
+                  quizName={test.short}
+                  kind="tick"
+                  challenge={challenge}
+                  me={maskOf(itemIds, selected)}
+                  rows={tickRows(test.items, selectedFromMask(itemIds, challenge.vs) ?? [], selected)}
+                  owned={ownsCompare}
+                />
+              ) : (
+                <>
+                  <ReplyOffer slug={slug} />
+                  <CompareInvite slug={slug} quizName={test.short} vs={maskOf(itemIds, selected)} />
+                </>
+              )}
+            </div>
+          )}
+
+          {!comedy && result.count > 0 && (
+            <QuickRead
+              input={{ kind: "tick", slug, picks: result.chosen.map((i) => i.id), count: result.count }}
+              pending={result.chosen.map((i) => i.id)}
+            />
+          )}
+
+          {!comedy && <GuideCards guides={guidesFor(slug, result.groups.map((g) => g.key))} />}
+
+          <ResultEmail subject={{ kind: "tick", quiz: slug, count: result.count }} className="-mt-3 mb-8 text-[#1A1033]" />
+
           {!clinical && (
             <StoryCardBar
               card={tickCard(test, result, `oopscupid.com/${slug}`)}
@@ -198,62 +260,6 @@ export default function TickPicker({ slug }: { slug: string }) {
                 />
               )}
             </div>
-          )}
-
-          {/* The result, as a card worth screenshotting. */}
-          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-6 md:p-8 mb-8 ${stickerStatic}`}>
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-around">
-              {[test.emoji, "✨", test.emoji, "💥", test.emoji].map((e, i) => (
-                <span key={i} className="oc-burst text-2xl" style={{ animationDelay: `${i * 120}ms` }}>{e}</span>
-              ))}
-            </div>
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white/85 mb-2">{test.emoji} {game?.name ?? test.short}</p>
-            {game?.mode === "bingo" && (
-              <p className="inline-block rounded-full bg-[#FFE68A] text-[#1A1033] border-2 border-[#1A1033] px-3 py-1 text-sm font-black mb-3">
-                {bingoBadge(completedLines(test.items, selected).length, selected.length === test.items.length)}
-              </p>
-            )}
-            <h1 className="text-[34px] md:text-5xl leading-[1.02] mb-4" style={display}>{result.headline}</h1>
-            <div className="h-4 rounded-full bg-white/30 border-2 border-[#1A1033] overflow-hidden mb-4">
-              <div className="h-full bg-[#FFE68A] transition-all duration-700" style={{ width: `${Math.max(pct, 4)}%` }} />
-            </div>
-            <p className="text-[17px] font-bold leading-relaxed text-white/95">{result.verdict}</p>
-          </div>
-
-          <ResultEmail subject={{ kind: "tick", quiz: slug, count: result.count }} className="-mt-3 mb-8 text-[#1A1033]" />
-
-          {comedy && (
-            <div className="mb-8">
-              {challenge ? (
-                <ComparePanel
-                  slug={slug}
-                  quizName={test.short}
-                  kind="tick"
-                  challenge={challenge}
-                  me={maskOf(itemIds, selected)}
-                  rows={tickRows(test.items, selectedFromMask(itemIds, challenge.vs) ?? [], selected)}
-                  owned={ownsCompare}
-                />
-              ) : (
-                <CompareInvite slug={slug} quizName={test.short} vs={maskOf(itemIds, selected)} />
-              )}
-            </div>
-          )}
-
-          {result.support && (
-            <div className={`rounded-2xl bg-[#FFE68A] p-5 mb-8 flex gap-3.5 ${stickerStatic}`}>
-              <LifeBuoy className="w-5 h-5 text-[#1A1033] shrink-0 mt-0.5" />
-              <p className="text-[#1A1033] font-bold leading-relaxed">{result.support}</p>
-            </div>
-          )}
-
-          {!comedy && <GuideCards guides={guidesFor(slug, result.groups.map((g) => g.key))} />}
-
-          {!comedy && result.count > 0 && (
-            <QuickRead
-              input={{ kind: "tick", slug, picks: result.chosen.map((i) => i.id), count: result.count }}
-              pending={result.chosen.map((i) => i.id)}
-            />
           )}
 
           {result.groups.length > 0 && (
@@ -349,6 +355,9 @@ export default function TickPicker({ slug }: { slug: string }) {
             {game ? `${game.mode === "bingo" ? "🎱" : game.mode === "receipt" ? "🧾" : "🏆"} ${game.name} · ${seconds} sec` : `${test.emoji} ${test.fun ? `just for fun · ${seconds} sec` : `${seconds} seconds`}`}
           </span>
           <h1 className="text-[34px] md:text-6xl leading-[1.02] text-[#1A1033] mb-3" style={display}>{test.question}</h1>
+          <p className="mb-2 text-sm font-black text-[#981352]">
+            Free result · Optional {comedy ? `${soloLabel} · Compare & Roast for two ${priceOf("compare")}` : `personal read ${priceOf("quickRead")}`}
+          </p>
           <p className="text-base md:text-lg text-[#1A1033]/70 font-semibold leading-relaxed max-w-xl mx-auto">{game?.how ?? test.intro}</p>
         </div>
 

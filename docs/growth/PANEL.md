@@ -686,3 +686,235 @@ Analytics on a link that carries answers.
 Stripped: "something new", "Find out where your answers clash" (the clash is
 partly paid), a second link to the result in the joke emails (the button
 already goes there).
+
+### Dec 26, 2026 · Product visibility on quiz results
+
+The Dec 22 snapshot had 117 result views and nine recorded button views.
+Tracking began partway through the period. On the live boyfriend quiz at
+1363 × 936 the manual button started at y=1640. The automatic email form
+covered the result. These are visibility problems. Purchase intent is unknown.
+
+Pre-change review using the five checklists in this file
+
+- **Levesque, bucketed segmentation · PASS.** Keep the free verdict first.
+  Use the quiz's own manual, comparison, plan, read or report. Preserve the
+  second player's path and only collect email on request.
+- **Wolf, Emotional Targeting · PASS.** Show the gift cover on playful results,
+  a practical next step on serious ones. Keep safety information first.
+- **Wiebe, conversion copywriting · PASS.** Name the product and price by the
+  action. Distinguish sending a free challenge from buying a comparison.
+- **Laja, ResearchXL · PASS.** Bring the primary action ahead of sharing,
+  surveys and long previews. Check small phones and desktop. Distinguish
+  real checkout button exposure from browsing the product list.
+- **Fogg, B=MAP · PASS.** A compact offer at the verdict, optional naming
+  and a product menu usable without finishing a quiz. No forced dismissal
+  or additional steps to get the free result.
+
+**Post-change review · all five PASS.** The product follows the quiz and
+appears after the free verdict. The gift cover and practical plan give
+different results different next steps. Prices use the checkout catalogue.
+Sharing, name entry and email stay optional. Private safety messages and
+quick exit keep priority. The Products menu reaches all 11 standalone offers.
+
+In a local production build, all 19 outcomes of the five 12-question
+quizzes and six shorter quiz examples showed their primary button at
+320 × 568, 360 × 640, 390 × 844 and 1363 × 936. For some comedy results
+the action is a free invitation. The purchase button belongs to player two.
+A separate play-through verified the manual, a returning owner, a second
+player, the breakdown preview, a full report shortcut and the menu.
+The button counter requires at least half the purchase button on screen.
+Compare new results and clicks by quiz from this change onward, since
+more kinds of buttons now count. Menu opens and selections are separate.
+
+### Dec 28, 2026 · A solo product on the remaining comedy results
+
+The owner identified the Dec 27 checkout tap as a test. Of 11 recorded
+results on Dec 27 and 28 so far, seven recorded a purchase button view.
+All four remaining results offered a free challenge to the first player.
+Pinterest accounted for five of the seven recorded exposures.
+
+Pre-change review
+
+- **Levesque, segmentation · PASS.** Keep the four working manual offers.
+  Match each remaining comedy quiz to a texting situation. Preserve the
+  second player's comparison and the whole free result.
+- **Wolf, Emotional Targeting · PASS.** A friend making a dig in front of
+  a date and a crush texting at midnight need different replies. Let
+  the reader choose a tone. Never frame a joke as a diagnosis.
+- **Wiebe, conversion copywriting · PASS.** Show an actual line, the count
+  of replies and a single payment at the existing comedy price point.
+  Keep all prices in the catalogue. Link pins directly to their quizzes.
+- **Laja, ResearchXL · PASS.** Check compact widths, the payment handoff,
+  and access after purchase. Track the first visible result purchase button
+  once per browser session and exclude marked tests from the site's counter.
+- **Fogg, B=MAP · PASS.** No second player required. Each text can be
+  copied from the reader. Retain the free challenge as a secondary action.
+
+### 28 December 2026 · When the deck is unavailable
+
+- **Levesque · PASS.** Keep the free result and all challenge links. Pick a
+  single existing guide by quiz topic on pages without a manual.
+- **Wolf · PASS.** Make the guide optional. Keep the friendly tone and the
+  safety text. Make no judgement about the player.
+- **Wiebe · PASS.** Use the guide's real title, hook and existing price, with
+  a preview link. Keep the pin and the page consistent.
+- **Laja · PASS.** Measure a visible primary button and test the route
+  through Stripe to the matching guide. No offer for missing paid content.
+- **Fogg · PASS.** One tap from a result to checkout. Existing owners can go
+  directly to their guide.
+
+**Post-change review.** Levesque and Wolf pass. The result appears before
+the offer, an incoming challenge keeps its comparison, and the safety
+notes stay on screen. Wiebe passes. The introduction, FAQ, result, price
+and pin describe the same available product. Laja and Fogg pass. All 22
+new solo offers were visible at 320, 360, 390 and 1363 pixels in the
+tested runs. Replay and free previews are still available. Simulated
+checkout tests covered amount, cancellation, verification, restoring a
+purchase and rejecting refunded sessions.
+
+### 28 December 2026 · A feed Pinterest reads by itself (/pins.xml)
+
+No page, price or line of copy changes. The feed hands Pinterest the pins
+that already exist (their pictures, titles and descriptions were audited
+when they were written), three new ones a day.
+
+- **Levesque, segmentation · PASS.** Every pin still opens its own quiz, so
+  she sorts herself by the question she tapped.
+- **Wolf, Emotional Targeting · PASS.** The feed leads with the quizzes
+  people from Pinterest already stay on, not with what is newest for us.
+- **Wiebe, conversion copywriting · PASS.** The pin's title and the page's
+  headline ask the same question. Nothing is reworded on the way.
+- **Laja, ResearchXL · PASS.** Each pin carries its own utm_content, so the
+  numbers show which ones bring visitors who stay.
+- **Fogg, B=MAP · PASS.** One tap from the pin to the first question. For
+  the owner: connect once instead of uploading a file every two weeks.
+
+**Post-change review.** All five pass. No habit-only additions.
+
+### Dec 30, 2026 · A free check with nothing to buy: "You read people for a living. Why not him?"
+
+The owner chose this on Dec 30 ("Yes, free test first"): a free 3-minute
+test for women of about 35 to 45 with their own money, and something to buy
+only after about 100 women have finished it. It is the sixth check at
+`/private`, the first without a kit.
+
+**Evidence.** The owner's research on these women (Dec 29; digest in the
+project's files), checked before use. Her words: "I read people for a
+living. Why does it take me four months to read him?", "He's kind and he's
+on time. Why am I bored?", and being "too independent". No page answered
+any of the three. Counter and Analytics: `/private` had no visit from
+Dec 1 to 29, so this page has to work for someone who comes from a story
+film on a phone. Every study named on the page was looked up again on
+Dec 30 (sources at the end of `docs/growth/PRIVATE-LINE.md`).
+
+**First proposal.** 15 questions, one per screen, in the Private look: who
+he is (not scored), then five areas (what he does against what he could
+be, time, calm against spark, letting him help, asking straight out).
+Three results, areas weakest first, two tips, an exercise for tonight. No
+price, no kit, no email.
+
+**Round 1**
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | VETO | Bucketed segmentation: three results are fine, but without a kit all three ended in the same place. And the product comes later, so this is the moment for the Deep Dive Survey: ask what she wants before building it. |
+| Wolf | VETO | Emotional Targeting: she arrives a little ashamed that a good judge of people was wrong. The lowest result said "You've stopped using your own eyes", which confirms it. And a woman who is afraid of him must not be told to read him better. |
+| Wiebe | VETO | The headline is hers and stays. "Five areas of relational discernment" under it was ours. The button "Share" didn't say with whom or what they get. |
+| Laja | VETO | Claims: "studies show" with no numbers. Clutter: tips, exercise, reading list, sharing, survey and next quizzes were six blocks of equal weight. |
+| Fogg | VETO | The exercise asked for four weeks of notes at eleven at night. And from a film she has to type the address: `/private/reading-him-check` is too long to type. |
+
+**Changes.**
+- Levesque: her weakest area picks the next free quiz (one, not a list).
+  One anonymous tap asks "What would help you most from here?": the words
+  to ask him, a way to judge a new man in the first month, something short
+  to listen to, or nothing more. Counted as `want_words`, `want_month`,
+  `want_listen`, `want_enough`. The answers choose the product.
+- Wolf: the lowest result is now "With him, you're reading the man he could
+  be", followed by the study in which people turned down far fewer
+  unsuitable dates in real life than they expected to. The page says it
+  isn't her judgement that's missing. A question in the FAQ answers "What
+  if I'm scared of him?" with helplines.
+- Wiebe: the line under the headline says what she gets in plain words. The
+  button says "Send it to a friend".
+- Laja: each tip names its study, with the number and, where the study is
+  small, that it is small. The reading list is gone (no essay fits yet). The
+  order is result, areas, where to start, tonight. Below that, everything
+  is quiet.
+- Fogg: the exercise is two weeks and three lines, ten minutes. A short
+  address for films and captions: `/why-not-him`.
+
+**Round 2**
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | Micro-Commitment Bridge: the first question is one easy tap about who he is. Buckets by result and by weakest area. The survey comes after the value, never before. |
+| Wolf | PASS | Speaks to the feeling (I should have seen it) and lifts it without flattery. The privacy worry is answered under the button. Fear is answered with help, not tips. |
+| Wiebe | PASS | Clear, in her own words. Buttons finish "I want to": start the check, see my result, send it to a friend. |
+| Laja | PASS | One main action per screen, every claim has its source on the page, nothing for sale and the page says so. Too little traffic for an A/B test: watch start, halfway and finish. |
+| Fogg | PASS | One tap per question, three minutes, no sign-up, a first step small enough for tonight, an address short enough to type. |
+
+House rules: no age, no "clock", no "make him chase you", no diagnosis, no
+invented customers, British spelling, no dashes. `paywall_view` is not
+counted here, because there is no paywall.
+
+**Self-check after the diff, line by line.** Found and fixed:
+- The tip for "What he does" asked her to write three things down, and the
+  exercise under it asked for the same again. The tip now gives the reason
+  and points to the exercise (Fogg: one small step, once).
+- Three survey-style blocks at the end were too many: the reading list and a
+  second link to all checks are gone (Laja).
+- "They answer day and night" is true for the three helplines named. The
+  Italian line answers in English on weekdays only, which the separation
+  check says; here it is one line in a FAQ, so it names no language.
+- A shared link had no picture. It now shows the headline (Wolf: her friend
+  decides in one look whether this is for her).
+- Nothing added out of habit: no email box, no badge, no counter, no "join
+  thousands", no offer.
+
+Taken at 390 px in a local production build: all three results and all five
+weakest areas, with and without her own line, each leading to its own next
+quiz, no sideways scroll, no error on the page. A saved result comes back
+after a reload. The five older checks and their kits are unchanged.
+
+### Dec 22, 2026 (fourth): the $19.99 report cards, checked against the reports
+
+Order broken, and logged as such: on three pieces of work that day the code
+came before the audit. This entry was written after the code.
+
+**Found.** Six of the fifteen report pages, and the self-sabotage page in
+part, listed things the report didn't hold ("AI explanation per chart", "88%
+Match", a "Master File"), and some gave the same alarming headline to every
+score. Three tests counted each answer one step too high (attraction
+patterns, who you attract, partner's attachment style), the partner test
+turned its "secure" questions round twice, and "Never" showed as 20% on the
+bad friends and toxic people tests.
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | The offer follows her result: her band is named on the card, and the list is that report's own. |
+| Wolf | PASS | A calm result reads calm. Relief is a feeling too, and a false alarm loses her trust. |
+| Wiebe | PASS | Headlines name her result. Every bullet is a thing she can find in the report. |
+| Laja | PASS | One card (`OfferCard`), one main button, the refund line beside it. Each claim is tested in `tests/funnel/offers.test.ts`. |
+| Fogg | PASS | No new step. The same one tap, with less to doubt. |
+
+### Jan 1, 2027: those cards meet the Dec 26 to 30 layout
+
+Both sides had their own audit; this covers what the merge joined. The
+audit was written once the conflicts were resolved and before release.
+
+**Kept from Dec 26:** the price shortcut beside the verdict, sharing below
+the offer, the counting of the main button. **Kept from Dec 22:** the honest
+card, the corrected scores and headlines.
+
+| Expert | Verdict | Idea |
+|---|---|---|
+| Levesque | PASS | Verdict first, then what this exact report holds. `/things-he-says` now uses the checked manipulation list; its "14-day plan" is really 7 days. |
+| Wolf | PASS | On a serious gaslighting result (level 4 or 5, or three of the gravest signs) the helplines come straight after the verdict, and the price shortcut is hidden, as on the manipulation test. |
+| Wiebe | PASS | "Unlock the full report" with its price. No "escape plan", no "10-point breakdown". |
+| Laja | PASS | One main button, one shortcut that lands on it. The second Share button on the bad friends result is gone: it did the same as the block beside it. |
+| Fogg | PASS | Self-sabotage buyers came back to question 1 of the quiz after paying. They now land on their report, like everyone else. |
+
+**Checked at 390 px on a local production build**, from the first question to
+the paid page: gaslighting (calm and serious), toxic people, bad guys, bad
+friends, self-sabotage, attraction (calm and mixed), partner's attachment
+style and friend group role. Payment itself was simulated.

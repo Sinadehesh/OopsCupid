@@ -8,6 +8,8 @@ import { programBySlug } from "@/lib/programs/registry";
 import { programMetaForQuiz } from "@/lib/programs/meta";
 import { ACCESS_COOKIE, readAccessToken } from "@/lib/stripe/access";
 import { privateReturnOk } from "@/lib/private/catalogue";
+import { deck } from "@/lib/replies/deck";
+import { DECK_READ, isDeckPath } from "@/lib/replies/catalogue";
 import { manualReturn } from "@/lib/manual/catalogue";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +54,18 @@ export async function POST(req: NextRequest) {
     // Nor does a joke page sell the personal read (lib/pricing.ts buckets).
     if (sku === "quick-read" && bucketOf(safeReturn) === "pure_comedy") {
       return NextResponse.json({ error: "This product isn't sold on that page." }, { status: 400 });
+    }
+    if (product.grants.replyDeck) {
+      if (!isDeckPath(safeReturn)) {
+        return NextResponse.json({ error: "Choose a Reply Deck topic first." }, { status: 400 });
+      }
+      const access = readAccessToken(req.cookies.get(ACCESS_COOKIE)?.value);
+      if (access?.reads?.includes(DECK_READ)) {
+        return NextResponse.json({ error: "You already have the deck. Open it from Products." }, { status: 409 });
+      }
+      if (!deck) {
+        return NextResponse.json({ error: "The deck is temporarily unavailable. Please try again later." }, { status: 503 });
+      }
     }
     // The Prompt Pack is only sold on the prompt writer (and its example pages).
     if (product.grants.promptPack && !/^\/hinge-prompts(\/|$|[?#])/.test(safeReturn)) {

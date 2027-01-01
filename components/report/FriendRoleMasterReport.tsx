@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React, { useEffect } from "react";
 import { Sparkles, Navigation, AlertTriangle, CheckCircle, ArrowDown } from "lucide-react";
 import { OfferCard } from "@/components/report/premium/ReportOffer";
@@ -263,6 +264,7 @@ export default function FriendRoleMasterReport({ profile, rawAnswers }: { profil
               You Are<br />
               <span className="text-white drop-shadow">{profile.primaryArchetype}</span>
             </h1>
+            <ReportLink href="/friend-group-role/premium" />
             <p className="text-lg font-bold text-[#0D2C54]/80 mb-5">{archData.subtitle}</p>
             {profile.secondaryArchetype && (
               <div className="inline-block bg-white/25 border border-white/40 px-5 py-2 rounded-full">

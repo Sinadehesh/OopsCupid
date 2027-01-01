@@ -24,7 +24,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: test.metaTitle,
     description: test.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: test.metaTitle, description: test.metaDescription, url, type: "website" },
+    openGraph: {
+      title: test.metaTitle,
+      description: test.metaDescription,
+      url,
+      type: "website",
+      ...(test.shareImage && { images: [{ url: `${baseUrl}${test.shareImage}`, width: 1200, height: 630, alt: test.h1 }] }),
+    },
+    ...(test.shareImage && {
+      twitter: { card: "summary_large_image" as const, title: test.metaTitle, description: test.metaDescription, images: [`${baseUrl}${test.shareImage}`] },
+    }),
   };
 }
 
@@ -33,10 +42,11 @@ export default async function PrivateCheckPage({ params }: { params: Promise<{ s
   const { slug } = await params;
   const test = privateTestBySlug(slug);
   if (!test) notFound();
-  const meta = privateKitMeta(test.kit);
-  if (!meta) notFound();
+  // A check without a kit is free only (no offer on its result).
+  const meta = test.kit ? privateKitMeta(test.kit) : undefined;
+  if (test.kit && !meta) notFound();
 
-  const kit: OfferKit = {
+  const kit: OfferKit | undefined = meta && {
     sku: meta.sku,
     href: kitPath(meta.slug),
     title: meta.title,

@@ -4,55 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { inUkOrEu } from "@/lib/ukEu";
 import { trackEmailPrompt, trackEmailSkip, trackEmailSubmit } from "@/lib/track";
 
-/**
- * THE EMAIL POP-UP, on every quiz on the site.
- *
- * It opens over a result she has just got: one field, one button, and "No
- * thanks, just show my result" always on screen (results stay free). Outside
- * the UK/EU, sending it also joins the list, said plainly under the button;
- * in the UK/EU the list is its own unticked box. The email itself is built on
- * the server (lib/email/content.ts) from the quiz and result ids sent here.
- *
- * It asks at most once per quiz a day on a device, never again once she has
- * given an email, and not again this visit once she said no thanks. A small
- * "Email me my result" link reopens it.
- */
-
-const EMAIL_GIVEN = "oc:email-given";
-const EMAIL_SKIPPED = "oc:email-skipped";
-const ASKED = "oc:email-asked:";
-const DAY = 24 * 60 * 60 * 1000;
-
-function get(store: "local" | "session", key: string): string | null {
-  try {
-    return (store === "local" ? localStorage : sessionStorage).getItem(key);
-  } catch {
-    return null;
-  }
-}
-function set(store: "local" | "session", key: string, value: string) {
-  try {
-    (store === "local" ? localStorage : sessionStorage).setItem(key, value);
-  } catch {
-    /* private mode: it just asks again next time */
-  }
-}
-
-/** She already gave her email on this device. */
-export const emailGiven = () => get("local", EMAIL_GIVEN) === "1";
-/** She said no thanks during this visit. */
-export const emailSkipped = () => get("session", EMAIL_SKIPPED) === "1";
-export const markEmailSkipped = () => set("session", EMAIL_SKIPPED, "1");
-const markEmailGiven = () => set("local", EMAIL_GIVEN, "1");
-/** The pop-up opened by itself for this quiz in the last day (results restored on a revisit shouldn't nag). */
-const askedRecently = (quiz: string) => Date.now() - Number(get("local", ASKED + quiz) ?? 0) < DAY;
-const markAsked = (quiz: string) => set("local", ASKED + quiz, String(Date.now()));
-
-/** Should the pop-up open by itself now? */
-export function shouldAutoAsk(quiz: string) {
-  return !emailGiven() && !emailSkipped() && !askedRecently(quiz);
-}
-
 /* ------------------------------------------------------------ is it on */
 
 let statusPromise: Promise<boolean> | null = null;
@@ -132,7 +83,6 @@ export function EmailModal({
     setError("");
     try {
       await onSubmit(email.trim(), askConsent ? list : true);
-      markEmailGiven();
       sentRef.current = true;
       setSent(true);
       setTimeout(() => closeRef.current(true), 1800);
@@ -234,11 +184,7 @@ export type ResultEmailSubject =
   | { kind: "type"; quiz: string; result: string }
   | { kind: "test"; quiz: string; title?: string };
 
-/**
- * Put this where a result shows. It opens the pop-up by itself once (see
- * above) and renders a small "Email me my result" link that reopens it.
- * `quiz` is the page slug, with or without the leading slash.
- */
+/** Keep the free result and its offer unobstructed. Only open on request. */
 export function ResultEmail({
   subject,
   aboutFriend = false,
@@ -253,16 +199,6 @@ export function ResultEmail({
   const quiz = subject.quiz.replace(/^\/+/, "");
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
-
-  useEffect(() => {
-    if (!on || !shouldAutoAsk(quiz)) return;
-    // A short beat so the result appears first and shows behind the pop-up.
-    const t = setTimeout(() => {
-      markAsked(quiz);
-      setOpen(true);
-    }, 700);
-    return () => clearTimeout(t);
-  }, [on, quiz]);
 
   const submit = useCallback(
     async (email: string, newsletter: boolean) => {
@@ -285,7 +221,6 @@ export function ResultEmail({
       setOpen(false);
       if (didSend) setSent(true);
       else {
-        markEmailSkipped();
         trackEmailSkip(quiz);
       }
     },

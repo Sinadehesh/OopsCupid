@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React from "react";
 import { Bomb, ShieldAlert, Activity, HeartCrack } from "lucide-react";
 import Link from "next/link";
@@ -26,6 +27,7 @@ export default function SabotageReport({ result, answers }: { result: any; answe
           <h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
             Your Archetype: <span className="text-rose-400">{result.archetype}</span>
           </h2>
+          {!isPremiumUnlocked && <ReportLink />}
           <p className="text-xl md:text-2xl text-slate-300 font-medium mb-8">&quot;{result.levelData.subtitle}&quot;</p>
           <p className="text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed bg-white/5 p-6 rounded-2xl border border-white/10">
             {result.levelData.advice}
@@ -143,7 +145,6 @@ export default function SabotageReport({ result, answers }: { result: any; answe
           inside={SABOTAGE_INSIDE}
           quizPath="/why-do-i-sabotage-relationships"
           band={result.levelData.title}
-          returnTo="/why-do-i-sabotage-relationships"
         />
       )}
 

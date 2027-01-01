@@ -17,10 +17,11 @@ import {
   saveCheck,
   type Answers,
 } from "@/lib/private/score";
-import type { PrivateTest as Test } from "@/lib/private/types";
+import type { PrivateArea, PrivateTest as Test } from "@/lib/private/types";
 import type { Sku } from "@/lib/stripe/products";
 import { DISCREET_LINE, ForgetButton, SafetyCard } from "./Discreet";
 import PivotPoll from "./PivotPoll";
+import WantPoll from "./WantPoll";
 import { barColour, btnPrimary, btnQuiet, card, eyebrow, linkQuiet, serif } from "./style";
 
 /** What the offer card may show: the kit's public sales copy (lib/private/catalogue.ts). */
@@ -41,9 +42,10 @@ type Stage = "intro" | "q" | "words" | "result";
  * A free Private check: one question per screen, an optional line in her own
  * words, then a free result (band, areas weakest first, where to start, a
  * real exercise for tonight) and the kit. Answers are kept in this browser
- * only (lib/private/score.ts); the paid kit reads them from there.
+ * only (lib/private/score.ts); the paid kit reads them from there. A check
+ * without a kit is free only: no offer, one next free quiz, one question.
  */
-export default function PrivateTest({ test, kit, essays }: { test: Test; kit: OfferKit; essays: { href: string; title: string }[] }) {
+export default function PrivateTest({ test, kit, essays }: { test: Test; kit?: OfferKit; essays: { href: string; title: string }[] }) {
   const quiz = `private/${test.slug}`;
   const n = test.questions.length;
   const [stage, setStage] = useState<Stage>("intro");
@@ -71,8 +73,8 @@ export default function PrivateTest({ test, kit, essays }: { test: Test; kit: Of
     if (stage !== "result" || counted.current.result) return;
     counted.current.result = true;
     countStep("result_view", quiz);
-    countStep("paywall_view", quiz);
-  }, [stage, quiz]);
+    if (kit) countStep("paywall_view", quiz);
+  }, [stage, quiz, kit]);
 
   const keepInView = () => {
     const el = topRef.current;
@@ -236,6 +238,7 @@ export default function PrivateTest({ test, kit, essays }: { test: Test; kit: Of
         <Result
           test={test}
           answers={answers}
+          words={words.trim()}
           kit={kit}
           quiz={quiz}
           essays={essays}
@@ -252,6 +255,7 @@ export default function PrivateTest({ test, kit, essays }: { test: Test; kit: Of
 function Result({
   test,
   answers,
+  words,
   kit,
   quiz,
   essays,
@@ -262,7 +266,8 @@ function Result({
 }: {
   test: Test;
   answers: Answers;
-  kit: OfferKit;
+  words: string;
+  kit?: OfferKit;
   quiz: string;
   essays: { href: string; title: string }[];
   declined: boolean;
@@ -287,6 +292,11 @@ function Result({
       <h2 style={serif} className="text-[32px] md:text-[44px] leading-[1.1] text-[#1B2233] mt-2">
         {band.title}
       </h2>
+      {kit && !safety && (
+        <a href="#kit" className="mt-4 inline-block rounded-lg border border-[#1B2233] bg-white px-4 py-3 text-[15px] font-semibold text-[#1B2233] hover:underline print:hidden">
+          See {kit.title} · {kit.price} ↓
+        </a>
+      )}
       <p className="text-[18px] text-[#3A4152] leading-relaxed mt-4">{band.summary}</p>
 
       <section className={`${card} p-5 md:p-6 mt-8`} aria-label="Your areas">
@@ -325,6 +335,15 @@ function Result({
         ))}
       </section>
 
+      {!kit && words && (
+        <section className="mt-10 border-l-2 border-[#9C7A3C] pl-5">
+          <p className="text-[14px] text-[#5B6272]">What you noticed early on, in your words</p>
+          <p style={serif} className="text-[22px] md:text-[25px] italic leading-snug text-[#1B2233] mt-1 break-words">
+            &ldquo;{words}&rdquo;
+          </p>
+        </section>
+      )}
+
       <section className={`${card} p-5 md:p-6 mt-10`}>
         <p className={eyebrow}>Free</p>
         <h3 style={serif} className="text-[23px] text-[#1B2233] mt-2">
@@ -338,64 +357,88 @@ function Result({
         {test.tonight.source && <p className="text-[13px] text-[#5B6272] mt-4">{test.tonight.source}</p>}
       </section>
 
-      <section id="kit" className="mt-12 rounded-lg border-2 border-[#1B2233] bg-[#FBF9F4] p-6 md:p-8 scroll-mt-20">
-        <p className={eyebrow}>Your next step</p>
-        <h3 style={serif} className="text-[28px] md:text-[36px] leading-tight text-[#1B2233] mt-3">
-          {kit.title}
-        </h3>
-        <p className="text-[17px] font-medium text-[#1B2233] mt-3">{band.offer}</p>
-        {safety && <p className="text-[16px] font-medium text-[#A04A3B] leading-relaxed mt-3">{safety.offerNote}</p>}
-        <p className="text-[16px] text-[#3A4152] leading-relaxed mt-3">{kit.subtitle}</p>
+      {kit && (
+        <section id="kit" className="mt-12 rounded-lg border-2 border-[#1B2233] bg-[#FBF9F4] p-6 md:p-8 scroll-mt-20">
+          <p className={eyebrow}>Your next step</p>
+          <h3 style={serif} className="text-[28px] md:text-[36px] leading-tight text-[#1B2233] mt-3">
+            {kit.title}
+          </h3>
+          <p className="text-[17px] font-medium text-[#1B2233] mt-3">{band.offer}</p>
+          {safety && <p className="text-[16px] font-medium text-[#A04A3B] leading-relaxed mt-3">{safety.offerNote}</p>}
+          <p className="text-[16px] text-[#3A4152] leading-relaxed mt-3">{kit.subtitle}</p>
 
-        <h4 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5B6272] mt-7 mb-3">Made from your answers</h4>
-        <ul className="space-y-2">
-          {kit.personal.map((p) => (
-            <li key={p} className="flex gap-2.5 text-[16px] text-[#1B2233] leading-snug">
-              <Check className="w-5 h-5 shrink-0 mt-0.5 text-[#9C7A3C]" aria-hidden />
-              {p}
-            </li>
-          ))}
-        </ul>
-        <h4 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5B6272] mt-7 mb-3">What&apos;s inside</h4>
-        <ul className="space-y-2">
-          {kit.inside.map((p) => (
-            <li key={p} className="flex gap-2.5 text-[16px] text-[#1B2233] leading-snug">
-              <Check className="w-5 h-5 shrink-0 mt-0.5 text-[#9C7A3C]" aria-hidden />
-              {p}
-            </li>
-          ))}
-        </ul>
+          <h4 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5B6272] mt-7 mb-3">Made from your answers</h4>
+          <ul className="space-y-2">
+            {kit.personal.map((p) => (
+              <li key={p} className="flex gap-2.5 text-[16px] text-[#1B2233] leading-snug">
+                <Check className="w-5 h-5 shrink-0 mt-0.5 text-[#9C7A3C]" aria-hidden />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <h4 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5B6272] mt-7 mb-3">What&apos;s inside</h4>
+          <ul className="space-y-2">
+            {kit.inside.map((p) => (
+              <li key={p} className="flex gap-2.5 text-[16px] text-[#1B2233] leading-snug">
+                <Check className="w-5 h-5 shrink-0 mt-0.5 text-[#9C7A3C]" aria-hidden />
+                {p}
+              </li>
+            ))}
+          </ul>
 
-        <div className="mt-8 border-t border-[#D9D3C7] pt-6">
-          <p className="flex items-baseline gap-2">
-            <span style={serif} className="text-[40px] leading-none text-[#1B2233]">
-              {kit.price}
-            </span>
-            <span className="text-[15px] text-[#5B6272]">one payment</span>
-          </p>
-          <div className="mt-5">
-            <CheckoutButton sku={kit.sku} returnTo={kit.href} beforeCheckout={() => countStep("checkout_click", quiz)} className={btnPrimary}>
-              Get my kit, {kit.price}
-            </CheckoutButton>
+          <div className="mt-8 border-t border-[#D9D3C7] pt-6">
+            <p className="flex items-baseline gap-2">
+              <span style={serif} className="text-[40px] leading-none text-[#1B2233]">
+                {kit.price}
+              </span>
+              <span className="text-[15px] text-[#5B6272]">one payment</span>
+            </p>
+            <div className="mt-5">
+              <CheckoutButton sku={kit.sku} returnTo={kit.href} beforeCheckout={() => countStep("checkout_click", quiz)} className={btnPrimary}>
+                Get my kit, {kit.price}
+              </CheckoutButton>
+            </div>
+            <p className="text-[14px] text-[#1B2233] mt-4">{CLICK_TRIGGER}</p>
+            <p className="text-[14px] text-[#5B6272] mt-1">{PAY_PRIVACY_LINE}</p>
+            <p className="text-[13px] text-[#5B6272] leading-relaxed mt-4">{kit.isNot}</p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+              <Link href={kit.href} className={linkQuiet}>
+                See the whole kit first
+              </Link>
+              {!declined && (
+                <button type="button" onClick={onDecline} className={`${linkQuiet} text-[#5B6272]`}>
+                  Not now
+                </button>
+              )}
+            </div>
+            {declined && <PivotPoll quiz={quiz} solo={test.solo} />}
           </div>
-          <p className="text-[14px] text-[#1B2233] mt-4">{CLICK_TRIGGER}</p>
-          <p className="text-[14px] text-[#5B6272] mt-1">{PAY_PRIVACY_LINE}</p>
-          <p className="text-[13px] text-[#5B6272] leading-relaxed mt-4">{kit.isNot}</p>
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
-            <Link href={kit.href} className={linkQuiet}>
-              See the whole kit first
-            </Link>
-            {!declined && (
-              <button type="button" onClick={onDecline} className={`${linkQuiet} text-[#5B6272]`}>
-                Not now
-              </button>
-            )}
-          </div>
-          {declined && <PivotPoll quiz={quiz} solo={test.solo} />}
-        </div>
-      </section>
+        </section>
+      )}
 
-      {test.sendToPartner && <SendToPartner title={test.name} quiz={quiz} />}
+      {!kit && <Next area={first[0]?.area} quiz={quiz} />}
+      {!kit && <WantPoll quiz={quiz} />}
+
+      {test.sendToPartner && (
+        <Send
+          title={test.name}
+          quiz={quiz}
+          heading="Ask your partner to take it too"
+          body="On their own phone, without comparing answers first. Then put your two results side by side: the gaps are where to start."
+          message="Take this on your own, then we'll compare."
+          button="Send them the check"
+        />
+      )}
+      {test.sendToFriend && (
+        <Send
+          title={test.name}
+          quiz={quiz}
+          heading="Know someone who reads everyone except him?"
+          body="She gets the check, not your answers."
+          message={test.sendToFriend}
+          button="Send it to a friend"
+        />
+      )}
 
       <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-[#5B6272]">
         <button type="button" onClick={onRetake} className={linkQuiet}>
@@ -423,14 +466,33 @@ function Result({
   );
 }
 
-function SendToPartner({ title, quiz }: { title: string; quiz: string }) {
+/** After a free-only check: the one free quiz that fits her weakest area (Dec 30). */
+function Next({ area, quiz }: { area?: PrivateArea; quiz: string }) {
+  if (!area?.next) return null;
+  return (
+    <section className="mt-10 border-t border-[#D9D3C7] pt-8">
+      <p className="text-[14px] text-[#5B6272]">Because your weakest area is &ldquo;{area.name}&rdquo;, take this free quiz next</p>
+      <Link
+        href={area.next.href}
+        onClick={() => countStep("next_quiz", quiz)}
+        style={serif}
+        className={`inline-block text-[25px] leading-snug text-[#1B2233] mt-2 ${linkQuiet}`}
+      >
+        {area.next.label}
+      </Link>
+      <p className="text-[16px] text-[#3A4152] leading-relaxed mt-2">{area.next.why}</p>
+    </section>
+  );
+}
+
+function Send({ title, quiz, heading, body, message, button }: { title: string; quiz: string; heading: string; body: string; message: string; button: string }) {
   const [copied, setCopied] = useState(false);
   const send = async () => {
     const url = `${window.location.origin}${window.location.pathname}`;
     countStep("share", quiz);
     try {
       if (navigator.share) {
-        await navigator.share({ title, text: "Take this on your own, then we'll compare.", url });
+        await navigator.share({ title, text: message, url });
         return;
       }
       await navigator.clipboard.writeText(url);
@@ -441,12 +503,10 @@ function SendToPartner({ title, quiz }: { title: string; quiz: string }) {
   };
   return (
     <section className={`${card} p-5 md:p-6 mt-8`}>
-      <p className="font-semibold text-[16px] text-[#1B2233]">Ask your partner to take it too</p>
-      <p className="text-[15px] text-[#3A4152] leading-relaxed mt-1">
-        On their own phone, without comparing answers first. Then put your two results side by side: the gaps are where to start.
-      </p>
+      <p className="font-semibold text-[16px] text-[#1B2233]">{heading}</p>
+      <p className="text-[15px] text-[#3A4152] leading-relaxed mt-1">{body}</p>
       <button type="button" onClick={send} className={`${btnQuiet} mt-4`}>
-        {copied ? "Link copied" : "Send them the check"}
+        {copied ? "Link copied" : button}
       </button>
     </section>
   );

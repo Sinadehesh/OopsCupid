@@ -9,7 +9,7 @@ import { priceOf } from "@/lib/pricing";
 const url = "https://www.oopscupid.com/private";
 const title = "OopsCupid Private: free checks for the relationship questions money makes harder";
 const description =
-  "Free, private 3-minute checks: after an exit, dating with money, marrying again, getting ready to separate, or having far more money than your partner. Your answers stay on your device.";
+  "Free, private 3-minute checks: reading the man you're seeing, after an exit, dating with money, marrying again, getting ready to separate, or having far more money than your partner. Your answers stay on your device.";
 
 export const metadata: Metadata = {
   title,
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Who is OopsCupid Private for?",
-    a: "People whose relationship decisions come with more at stake: after selling a company or a big career change, dating when you have money, marrying again with children, a home or a business to think about, getting ready to separate, or having far more money than your partner or your family.",
+    a: "People whose relationship decisions come with more at stake: after selling a company or a big career change, dating when you have money, marrying again with children, a home or a business to think about, getting ready to separate, or having far more money than your partner or your family. And anyone who judges people well at work and less well at dinner.",
   },
   {
     q: "What does it cost?",
-    a: `The checks and their results are free. Each kit is ${priceOf("privateKit")}, one payment, with a full refund if you email us within 7 days.`,
+    a: `The checks and their results are free. Five of them lead to a kit, if you want one. Each kit is ${priceOf("privateKit")}, one payment, with a full refund if you email us within 7 days.`,
   },
   {
     q: "Where do my answers go?",
@@ -37,7 +37,7 @@ const FAQ = [
   },
 ];
 
-/** The OopsCupid Private hub (Dec 19, 2026): five free checks, each leading to a $249 kit. */
+/** The OopsCupid Private hub (Dec 19, 2026): six free checks; five lead to a $249 kit, one is free only (Dec 30). */
 export default function PrivateHub() {
   const faqLd = {
     "@context": "https://schema.org",
@@ -52,14 +52,15 @@ export default function PrivateHub() {
         The relationship questions money makes harder
       </h1>
       <p className="text-[18px] md:text-[20px] text-[#3A4152] leading-relaxed mt-5 max-w-2xl">
-        Five free, private checks: after an exit, dating with money, marrying again, getting ready to separate, and being the one with
-        the money. Each takes about three minutes and ends with a free result and something to try tonight.
+        Six free, private checks: reading the man you&apos;re seeing, after an exit, dating with money, marrying again, getting ready to
+        separate, and being the one with the money. Each takes about three minutes and ends with a free result and something to try
+        tonight.
       </p>
       <p className="text-[14px] text-[#5B6272] mt-4">{PRIVACY_LINE}</p>
 
       <div className="mt-10 grid gap-5">
         {PRIVATE_TESTS.map((t) => {
-          const kit = privateKitMeta(t.kit);
+          const kit = t.kit ? privateKitMeta(t.kit) : undefined;
           return (
             <Link key={t.slug} href={`/private/${t.slug}`} className={`${card} group block p-6 md:p-7 transition-colors hover:border-[#1B2233]`}>
               <p style={serif} className="text-[19px] italic text-[#5B6272] leading-snug">
@@ -89,7 +90,7 @@ export default function PrivateHub() {
             ["Read your free result.", "Where you stand in five areas, where to start, and an exercise you can do tonight."],
             [
               "If you want the whole plan, get the kit.",
-              `It opens with your own answers and what each one means, then works through every area in your order. ${priceOf("privateKit")}, one payment, 7-day money-back guarantee.`,
+              `Five of the checks have one. It opens with your own answers and what each one means, then works through every area in your order. ${priceOf("privateKit")}, one payment, 7-day money-back guarantee.`,
             ],
           ].map(([h, p], i) => (
             <li key={h} className="flex gap-4">

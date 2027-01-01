@@ -1,5 +1,6 @@
 "use client";
 
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RotateCcw } from "lucide-react";
@@ -92,20 +93,22 @@ export default function FlagGame() {
     const rank = rankFor(score);
     return (
       <div className="bg-[#FFF4FA] min-h-screen overflow-x-hidden">
-        <div className="max-w-2xl mx-auto px-4 py-8 md:py-12">
-          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-6 md:p-8 mb-8 text-center ${stickerStatic}`}>
+        <div className="max-w-2xl mx-auto px-4 py-4 md:py-6">
+          <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF4FA3] via-[#FF6F7D] to-[#FF9A4D] text-white p-3 sm:p-5 mb-4 text-center ${stickerStatic}`}>
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-around">
               {["🚩", "💚", "✨", "🚩", "💚"].map((e, k) => (
                 <span key={k} className="oc-burst text-2xl" style={{ animationDelay: `${k * 120}ms` }}>{e}</span>
               ))}
             </div>
-            <div className="text-6xl mb-2" aria-hidden="true">{rank.emoji}</div>
+            <div className="text-3xl mb-1" aria-hidden="true">{rank.emoji}</div>
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white/85 mb-1">Your red flag radar</p>
-            <h1 className="text-[38px] md:text-5xl leading-[1] mb-2" style={display}>{rank.title}</h1>
-            <p className="text-5xl tabular-nums mb-3" style={display}>{score}/{FLAG_CARDS.length}</p>
-            <p className="text-[17px] font-bold text-white/95">{rank.line}</p>
-            <p className="text-sm font-black text-white/80 mt-3">🔥 Best streak: {best}</p>
+            <h1 className="text-[26px] md:text-4xl leading-[1] mb-2" style={display}>{rank.title}</h1>
+            <p className="text-3xl tabular-nums mb-1" style={display}>{score}/{FLAG_CARDS.length}</p>
+            <p className="text-sm leading-tight sm:text-[17px] font-bold text-white">{rank.line}</p>
+            <p className="text-sm font-black text-white/90 mt-1">🔥 Best streak: {best}</p>
           </div>
+
+          {comedy && <ReplyOffer slug={SLUG} />}
 
           {/* A swipe game is pure_comedy (lib/monetization.ts): no guide, report or programme pitch after it. */}
           {!comedy && <GuideCards guides={guidesFor(SLUG)} title="Sharpen your radar" />}

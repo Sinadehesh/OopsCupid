@@ -274,13 +274,14 @@ OpenAI share a wire format, so the model is configuration:
 | `AI_MODEL` | override the default model | per provider |
 
 Provider-specific keys (`DEEPSEEK_API_KEY`, `MOONSHOT_API_KEY`,
-`OPENAI_API_KEY`) are also read, and `OPENAI_API_KEY` remains the final
-fallback so the existing attachment report is untouched.
+`OPENAI_API_KEY`) are also read. `OPENAI_API_KEY` is the backup when the main
+provider fails. The model names live in `lib/ai/client.ts`, newest first
+(checked Dec 22, 2026); `/api/ai/status` says which one answers right now.
 
 **Why not just OpenAI:** a review reads several hundred words and writes
-several hundred back. On DeepSeek that is a fraction of a cent; on GPT-4o
-it is real money per review. At €49 with unknown volume, being able to
-move providers without a deploy is worth the small abstraction.
+several hundred back, and providers retire models (DeepSeek's `deepseek-chat`
+in July 2026, OpenAI's `gpt-4o` in January 2027). Being able to move without a
+deploy is worth the small abstraction.
 
 Moonshot: use `https://api.moonshot.cn/v1` instead of `.ai` for a
 mainland-China account — set `AI_MODEL` if that account offers different

@@ -8,17 +8,16 @@ $19 single programmes went live. Prices are the ones in
 
 Meta only pays off if the average buyer is worth more than a purchase costs.
 A single small sale will not cover it; the ladder behind it has to. (The
-breakdown was 4.99 euros until Dec 4, 2026 and is now $9.99 for exactly this
-reason.) These funnels have a ladder, in this order of priority:
+breakdown has been $6.99 since Dec 17, 2026.) These funnels have a ladder, in this order of priority:
 
 | # | Landing page | First purchase | Add-on / second option | Next offer on the result | Step up |
 |---|---|---|---|---|---|
-| 1 | `/is-he-avoidant` | Breakdown $9.99 | Script pack $8.99 ($18.98 together) | "Hold Steady, Don't Chase" $19 | Pattern Pass $49 |
+| 1 | `/is-he-avoidant` | Breakdown $6.99 | Script pack $3.99 ($10.98 together) | "Hold Steady, Don't Chase" $19 | Pattern Pass $49 |
 | 2 | `/is-he-cheating` | Full report $19.99 | Report + "Off Duty" programme $29.99 | the programme alone $19 | Pass upgrade $19 to $30 |
 | 3 | `/attachment-style-quiz` | Full report $19.99 | Report + the programme for her style $29.99 | the programme alone $19 | Pass upgrade $19 to $30 |
 | 4 | `/is-he-manipulative` | Full report $19.99 | Report + "Back to Your Own Mind" $29.99 | the programme alone $19 | Pass upgrade $19 to $30 |
 | 5 | `/attraction-patterns` | Full report $19.99 | First Date Field Kit $7 ($26.99 together) | "Not My Type Anymore" $19 | Pass upgrade $19 to $30 |
-| – | `/is-my-friend-a-pick-me`, `/is-my-boyfriend-stupid` | Breakdown $9.99 | Script pack $8.99 | "Mutual" $19 (pick-me only) | – |
+| – | `/is-my-friend-a-pick-me`, `/is-my-boyfriend-stupid` | Joke quizzes: the 2-player Compare & Roast $2.99 | The Owner's Manual $4.99 (boyfriend), the Reply Deck $2.99 (when switched on) | – | – |
 
 The Pass upgrade is priced by what the buyer already owns
 (`passUpgradeAmount`): $30 after a programme, $29 after a report, $19 after

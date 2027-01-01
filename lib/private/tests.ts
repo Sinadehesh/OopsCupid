@@ -1332,7 +1332,299 @@ export const WEALTH_GAP_CHECK: PrivateTest = {
   essays: ["how-to-split-bills-when-one-partner-earns-more", "family-asking-for-money-how-to-say-no"],
 };
 
-export const PRIVATE_TESTS: PrivateTest[] = [COUPLES_CHECK, DATING_CHECK, SECOND_MARRIAGE_CHECK, SEPARATION_CHECK, WEALTH_GAP_CHECK];
+/**
+ * The free-only check (Dec 30, 2026): no kit, no price, nothing to buy. The
+ * owner chose to sell something here only after about 100 women have finished
+ * it; the "what would help you most" tap (WantPoll) says what. Sources were
+ * looked up on Dec 30, 2026 (docs/growth/PRIVATE-LINE.md).
+ */
+export const READING_HIM_CHECK: PrivateTest = {
+  slug: "reading-him-check",
+  name: "The Reading Him Check",
+  situation: "I read people for a living. It took me four months to read him.",
+  h1: "You read people for a living. Why not him?",
+  dek: "Your judgement isn't missing. Somewhere between the office and dinner, it gets overruled. This check shows you where: five areas, a free result, and ten minutes for tonight.",
+  metaTitle: "You read people for a living. Why not him? A free 3-minute check",
+  metaDescription:
+    "Good at judging people, less sure about the man you're seeing? A free, private 3-minute check: are you reading what he does or what he could be, do calm men bore you, and are you too independent to let him help?",
+  questions: [
+    {
+      id: "r0",
+      prompt: "Pick one man and answer about him. Who is he?",
+      options: [
+        { label: "Someone I'm seeing now", score: 0 },
+        { label: "Someone I've only just met", score: 0 },
+        { label: "The last one. I'll answer as it was then.", score: 0 },
+        { label: "No one right now. I'll answer for how it usually goes.", score: 0 },
+      ],
+    },
+    {
+      id: "r1",
+      area: "evidence",
+      prompt: "A friend asks what he's like. What do you tell her first?",
+      options: [
+        { label: "Something he did last week", score: 3 },
+        { label: "How I feel when I'm with him", score: 2 },
+        { label: "What he's been through, and why he is the way he is", score: 1 },
+        { label: "What he'll be like once things calm down", score: 0 },
+      ],
+    },
+    {
+      id: "r2",
+      area: "evidence",
+      prompt: "He said he'd sort out Saturday. It's Friday morning. What do you have?",
+      options: [
+        { label: "A time and a place", score: 3 },
+        { label: "A rough idea, and I know it'll happen", score: 2 },
+        { label: "\"Let's see how the week goes\"", score: 1 },
+        { label: "Nothing, so I've started planning it myself", score: 0 },
+      ],
+    },
+    {
+      id: "r3",
+      area: "evidence",
+      prompt: "Someone applies for a job with you, with his record so far. What do you do?",
+      options: [
+        { label: "Hire him", score: 3 },
+        { label: "Ask him back for a second interview", score: 2 },
+        { label: "Ask why the dates don't add up", score: 1 },
+        { label: "Close the file. I'd never hire him.", score: 0 },
+      ],
+    },
+    {
+      id: "r4",
+      area: "time",
+      prompt: "When will you know whether this is going where you want it to go?",
+      options: [
+        { label: "I have a date in mind, and I'd keep to it", score: 3 },
+        { label: "I have a rough idea", score: 2 },
+        { label: "When it feels right", score: 1 },
+        { label: "I had a date in mind. It has already gone by.", score: 0 },
+      ],
+    },
+    {
+      id: "r5",
+      area: "time",
+      prompt: "How did the two of you get to where you are now?",
+      options: [
+        { label: "We talked about it, and we both chose it", score: 3 },
+        { label: "One of us asked, the other said yes", score: 2 },
+        { label: "It just carried on", score: 1 },
+        { label: "I couldn't tell you where we are", score: 0 },
+      ],
+    },
+    {
+      id: "r6",
+      area: "time",
+      prompt: "On a day you're not sure about him, what makes you stay?",
+      options: [
+        { label: "Things he does. I could list them.", score: 3 },
+        { label: "Remembering the good weeks", score: 2 },
+        { label: "I'd feel awful hurting him", score: 1 },
+        { label: "All the time I've already put in", score: 0 },
+      ],
+    },
+    {
+      id: "r7",
+      area: "calm",
+      prompt: "A man is kind, on time, and clearly likes you. What's your first thought?",
+      options: [
+        { label: "\"Good.\"", score: 3 },
+        { label: "\"Nice. Let's see.\"", score: 2 },
+        { label: "\"What's wrong with him?\"", score: 1 },
+        { label: "\"I'm bored.\"", score: 0 },
+      ],
+    },
+    {
+      id: "r8",
+      area: "calm",
+      prompt: "Which men stay in your head the day after a date?",
+      options: [
+        { label: "The ones I had a good evening with", score: 3 },
+        { label: "It varies", score: 2 },
+        { label: "The ones I couldn't work out", score: 1 },
+        { label: "The ones who haven't written back", score: 0 },
+      ],
+    },
+    {
+      id: "r9",
+      area: "calm",
+      prompt: "After an ordinary evening with him, how do you sleep?",
+      options: [
+        { label: "Well", score: 3 },
+        { label: "Fine, most of the time", score: 2 },
+        { label: "I go over what he meant", score: 1 },
+        { label: "Phone in my hand", score: 0 },
+      ],
+    },
+    {
+      id: "r10",
+      area: "lean",
+      prompt: "Your car won't start and you're late. He's ten minutes away. What do you do?",
+      options: [
+        { label: "Call him", score: 3 },
+        { label: "Text him, and say it's fine if he can't", score: 2 },
+        { label: "Sort it out, and tell him about it later", score: 1 },
+        { label: "Sort it out. He never hears about it.", score: 0 },
+      ],
+    },
+    {
+      id: "r11",
+      area: "lean",
+      prompt: "Someone looks after you for an evening. What happens?",
+      options: [
+        { label: "I enjoy it", score: 3 },
+        { label: "I enjoy it, and make sure I do the same for them soon", score: 2 },
+        { label: "I tell them there was no need", score: 1 },
+        { label: "I end up doing it myself", score: 0 },
+      ],
+    },
+    {
+      id: "r12",
+      area: "lean",
+      prompt: "How much does he know about what's hard for you at the moment?",
+      options: [
+        { label: "The real version", score: 3 },
+        { label: "The short version", score: 2 },
+        { label: "That I'm busy", score: 1 },
+        { label: "That everything's great", score: 0 },
+      ],
+    },
+    {
+      id: "r13",
+      area: "ask",
+      prompt: "You'd like to know if he's seeing anyone else. What do you do?",
+      options: [
+        { label: "Ask him", score: 3 },
+        { label: "Wait for the right moment to ask", score: 2 },
+        { label: "Mention another man and watch his face", score: 1 },
+        { label: "Look at who he follows", score: 0 },
+      ],
+    },
+    {
+      id: "r14",
+      area: "ask",
+      prompt: "What have you told him you're looking for?",
+      options: [
+        { label: "Exactly what I want, in plain words", score: 3 },
+        { label: "Roughly", score: 2 },
+        { label: "That I'm easy about it", score: 1 },
+        { label: "Nothing yet. I'm waiting to see what he wants.", score: 0 },
+      ],
+    },
+  ],
+  words: {
+    prompt: "In one line: what did you notice about him early on, and explain away?",
+    hint: "Optional. It stays in this browser, and your result will show it back to you.",
+  },
+  areas: [
+    {
+      id: "evidence",
+      name: "What he does, not what he could be",
+      tip: "Wanting someone changes what we accept. In one study of single students, 54% said they would turn down a date with one of their own dealbreakers. When they believed the person was real, 26% did. So go by the record: what he did, counting only things a camera would have caught. \"He's under a lot of pressure\" is a reason, not something he did. The ten minutes for tonight, below, start exactly here.",
+      next: { href: "/is-he-breadcrumbing-me", label: "Is he breadcrumbing me?", why: "Tap only what he has actually done. It adds it up for you." },
+    },
+    {
+      id: "time",
+      name: "Deciding, not drifting",
+      tip: "Pick a day now, while nothing is wrong, and write down what you'd need to have seen by then. You don't have to announce it. Relationship researchers Scott Stanley, Galena Rhoades and Howard Markman call the other way sliding: one small yes after another, until you're somewhere you never chose. The months you've already put in are gone either way. The question is only about the next ones.",
+      next: { href: "/is-it-a-situationship", label: "Is it a situationship?", why: "Tap everything that's true about the two of you right now." },
+    },
+    {
+      id: "calm",
+      name: "Calm, not boring",
+      tip: "Not knowing makes us think about someone more, and thinking about someone feels a lot like liking them. In a small experiment with 47 women at university, they were most drawn to the men whose interest was uncertain, even more than to the men who liked them most. So a racing mind the day after isn't proof of anything. Give a calm man three evenings of doing something together before you decide, and notice how you feel on the way home.",
+      next: { href: "/am-i-scared-of-love", label: "Am I scared of love?", why: "For when it goes well, and that's the problem." },
+    },
+    {
+      id: "lean",
+      name: "Letting him carry something",
+      tip: "Ask him for one small, real thing this week: pick something up, read something through, come with you. People say yes to a direct request far more often than we expect them to. And needing someone now and then doesn't make you less independent: in studies of couples, the people whose partners were there when they needed them managed more on their own, not less. How he carries something small also tells you more than what he says about someday.",
+      next: { href: "/am-i-avoidant", label: "Am I avoidant?", why: "For when \"I've got it\" is your answer to everything." },
+    },
+    {
+      id: "ask",
+      name: "Asking him straight out",
+      tip: "Say it once, in one sentence, with no joke to soften it: \"I'm looking for something serious. What are you looking for?\" Many of us test instead of asking: mention another man, go quiet, drop a hint. Researchers have studied this since the 1980s and call them secret tests. A test only shows you how he does in a test. A question gives you an answer, and then you can watch whether what he does matches it.",
+      next: { href: "/do-i-have-trust-issues", label: "Do I have trust issues?", why: "For when you'd sooner check than ask." },
+    },
+  ],
+  bands: [
+    {
+      id: "clear",
+      min: 0.75,
+      title: "You're reading him well",
+      summary:
+        "You go by what he does, you ask when you want to know something, and calm doesn't scare you off. If something about him still bothers you, take it seriously: it's more likely to be him than your judgement. The weakest area below is the only place left to look.",
+    },
+    {
+      id: "exceptions",
+      min: 0.45,
+      title: "You see it. Then you make an exception.",
+      summary:
+        "You notice most things early, the way you do at work. The difference is what happens next: with him there's a reason, a better week coming, one more chance. You wouldn't give a supplier that many. The areas below show where your exceptions are.",
+    },
+    {
+      id: "could-be",
+      min: 0,
+      title: "With him, you're reading the man he could be",
+      summary:
+        "That happens to very good judges of people, because at work a \"no\" costs you nothing and here it does. You don't need better instincts. You need to use the ones you have, with him, the way you'd use them for anyone else. Start with the two areas below.",
+    },
+  ],
+  tonight: {
+    title: "Ten minutes tonight: read him like anyone else",
+    steps: [
+      "Take a note on your phone and write two headings: \"What he did\" and \"What I told myself about it\".",
+      "Think of the last two weeks and fill in three lines. Under the first heading, only things a camera would have caught: what he said, when he came, what he cancelled.",
+      "Now read only the first heading, as if a friend had sent it to you about a man you've never met.",
+      "Write her one honest sentence back.",
+      "Choose one question you'd like him to answer, and the day you'll ask it.",
+    ],
+    source:
+      "Draws on research into how differently we choose once the person is real (Joel, Teper and MacDonald, 2014) and on deciding instead of sliding (Stanley, Rhoades and Markman, 2006).",
+  },
+  faq: [
+    {
+      q: "Why can I read everyone at work, but not the man I'm seeing?",
+      a: "Partly because at work you can say no and go home. In a study of single students, 54% said they would turn down a date with one of their own dealbreakers, but only 26% did when they believed the person was real. And nobody is as good at spotting a lie as they think: a review of 108 studies found that police officers, judges and psychologists did no better at it than students. What works at work also works here: look at what someone does, over time, and ask.",
+    },
+    {
+      q: "Am I too independent for a relationship?",
+      a: "Managing on your own isn't the problem. In studies of couples, people whose partners were there when they needed them became more independent, not less. What can get in the way is that nobody ever finds out you could use a hand. That's what this check looks at.",
+    },
+    {
+      q: "Why do calm men bore me?",
+      a: "Sometimes because he really is a bad match, and that's allowed. But uncertainty keeps us thinking about someone, and it's easy to take that for attraction. A fair way to tell: after three evenings of doing something together, do you come home rested, or just flat?",
+    },
+    {
+      q: "What if I'm scared of him?",
+      a: "Then this isn't the right check, and it isn't about how well you read him. Please talk to someone who does this every day. In the US, call 1-800-799-7233 or text START to 88788. In England, call 0808 2000 247. In Italy, call 1522. They're free, and they answer day and night.",
+    },
+    {
+      q: "What does it cost?",
+      a: "Nothing. The check, your result and the exercise for tonight are free, and there's nothing to buy on this page.",
+    },
+    {
+      q: "Where do my answers go?",
+      a: "Nowhere. They're kept in this browser so your result can use them. No name, no email, no account, and nothing about your answers is sent to us.",
+    },
+  ],
+  drawsOn: [
+    "Joel, Teper and MacDonald (2014), \"People overestimate their willingness to reject potential romantic partners by overlooking their concern for other people\", Psychological Science.",
+    "Stanley, Rhoades and Markman (2006), \"Sliding versus deciding: Inertia and the premarital cohabitation effect\", Family Relations.",
+    "Whitchurch, Wilson and Gilbert (2011), \"He loves me, he loves me not: Uncertainty can increase romantic attraction\", Psychological Science.",
+    "Feeney (2007), \"The dependency paradox in close relationships: Accepting dependence promotes independence\", Journal of Personality and Social Psychology.",
+    "Flynn and Lake (2008), \"If you need help, just ask: Underestimating compliance with direct requests for help\", Journal of Personality and Social Psychology.",
+    "Baxter and Wilmot (1984), \"Secret tests: Social strategies for acquiring information about the state of the relationship\", Human Communication Research.",
+    "Aamodt and Custer (2006), \"Who can best catch a liar? A meta-analysis of individual differences in detecting deception\", The Forensic Examiner.",
+  ],
+  essays: [],
+  shareImage: "/images/share/reading-him-check.png",
+  sendToFriend: "You read everyone. Three minutes, and it stays on your phone. Tell me what you got.",
+};
+
+export const PRIVATE_TESTS: PrivateTest[] = [READING_HIM_CHECK, COUPLES_CHECK, DATING_CHECK, SECOND_MARRIAGE_CHECK, SEPARATION_CHECK, WEALTH_GAP_CHECK];
 
 export function privateTestBySlug(slug: string): PrivateTest | undefined {
   return PRIVATE_TESTS.find((t) => t.slug === slug);

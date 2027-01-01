@@ -7,6 +7,8 @@
 const isPagesBuild = process.env.GITHUB_PAGES === "true";
 
 const nextConfig = {
+  // Expose availability only. The deck itself stays on the server.
+  env: { NEXT_PUBLIC_DECK_ENABLED: process.env.REPLY_DECK_V1 ? "1" : "0" },
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -72,6 +74,8 @@ const nextConfig = {
             // they can point elsewhere later; tagged so analytics can tell
             // these visits came from a slideshow.
             { source: "/flags", destination: "/red-flag-or-green-flag?utm_source=slides&utm_medium=social", permanent: false },
+            // The free "Why not him?" check, short enough to type from a story film (Dec 30, 2026).
+            { source: "/why-not-him", destination: "/private/reading-him-check?utm_source=slides&utm_medium=social", permanent: false },
             // Coaching was retired (Dec 2026); its page had inbound links.
             { source: "/coaching", destination: "/workbook", permanent: true },
             { source: "/bf", destination: "/how-well-does-your-boyfriend-know-you?utm_source=slides&utm_medium=social", permanent: false },

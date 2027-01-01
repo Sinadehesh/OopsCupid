@@ -7,6 +7,7 @@ import WhoPoll from "@/components/features/WhoPoll";
 import StoryCardBar from "@/components/share/StoryCardBar";
 import ComparePanel, { CompareInvite } from "@/components/compare/ComparePanel";
 import ManualOffer from "@/components/manual/ManualOffer";
+import { priceOf } from "@/lib/pricing";
 import { isManualSlug } from "@/lib/manual/catalogue";
 import type { ManualPreview } from "@/lib/manual/types";
 import { answersFromLetters, funnelRows, lettersOf, readChallenge, type Challenge, type CompareRow } from "@/lib/compare";
@@ -15,6 +16,8 @@ import { croEvent, croOnce } from "@/lib/analytics";
 import { funnelQuiz, skuFor } from "@/lib/funnel/registry";
 import type { Playbook, PlanPreviewData, ScriptPack, ScriptPreviewData } from "@/lib/funnel/types";
 import { currentVia } from "@/lib/creators";
+import { soloLabel } from "@/lib/replies/solo";
+import ReplyOffer from "@/components/offers/ReplyOffer";
 import { countStep } from "@/lib/funnelCount";
 import {
   trackCheckoutClick,
@@ -45,7 +48,7 @@ const SITE = "https://www.oopscupid.com";
  *   pure_comedy     the story card, The Owner's Manual where the quiz has one, a
  *                   challenge link and the $2.99 Compare & Roast, never the
  *                   breakdown, the scripts or a programme
- *   relatable_pain  the story card, then the tactical breakdown and scripts
+ *   relatable_pain  the tactical breakdown and scripts, then sharing
  */
 export default function FunnelQuiz({
   slug,
@@ -158,6 +161,7 @@ export default function FunnelQuiz({
           body: JSON.stringify({ sku, returnTo: path, via: currentVia() }),
         });
       } catch {
+        countStep("checkout_failed", slug);
         throw new Error("Couldn't reach checkout. Check your connection and try again.");
       }
       // The static export (GitHub Pages / the Android app) has no API routes: hosts answer
@@ -168,7 +172,11 @@ export default function FunnelQuiz({
         return;
       }
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data?.url) throw new Error(data?.error ?? "Checkout is unavailable right now. Please try again.");
+      if (!res.ok || !data?.url) {
+        countStep("checkout_failed", slug);
+        throw new Error(data?.error ?? "Checkout is unavailable right now. Please try again.");
+      }
+      countStep("checkout_ready", slug);
       window.location.href = data.url;
       // Keep the button busy while the browser leaves for Stripe; give up after a few seconds.
       await new Promise((r) => setTimeout(r, 5000));
@@ -202,8 +210,8 @@ export default function FunnelQuiz({
 
   const ownsBreakdown = owned.includes(quiz.unlock.id);
 
-  // The story card and the challenge buttons, above the fold on every result here.
-  const renderTop = useCallback(
+  // The story card and the challenge buttons, after the verdict and the matching offer.
+  const renderSharing = useCallback(
     ({ answers, result }: ResultContext) => (
       <StoryCardBar
         card={funnelCard(quiz, answers, result, `oopscupid.com/${slug}`)}
@@ -242,7 +250,7 @@ export default function FunnelQuiz({
   );
 
   // Comedy: what fits the joke, in place of the breakdown paywall (a breakdown bought before Dec 17 still opens).
-  // Someone who came from a challenge sees that first. Everyone else gets the manual for her result, then the challenge.
+  // Someone who came from a challenge sees that first. Everyone else gets a solo purchase option, then the challenge.
   const renderOffer = useCallback(
     ({ answers, result }: ResultContext) => {
       const letters = lettersOf(questionIds, answers);
@@ -253,6 +261,7 @@ export default function FunnelQuiz({
             {manual && isManualSlug(slug) && (
               <ManualOffer key={result.id} slug={slug} type={result.id} letters={letters.toLowerCase()} preview={manual} owned={ownsManual} />
             )}
+            {!isManualSlug(slug) && <ReplyOffer slug={slug} />}
             <CompareInvite slug={slug} quizName={quizShortName(quiz)} vs={letters} />
           </>
         )
@@ -269,6 +278,16 @@ export default function FunnelQuiz({
       contentPending={pending}
       scriptPreview={preview}
       planPreview={planPreview}
+      introOffer={
+        ownsBreakdown ? undefined
+          : manuals && isManualSlug(slug) && !challenge
+            ? `Optional gift · Print an Owner’s Manual for ${priceOf("ownersManual")}`
+            : comedy && !challenge
+              ? `Optional · ${soloLabel}`
+              : comedy
+                ? `Optional · Compare & Roast for ${priceOf("compare")} after you both play`
+                : `Optional · Your breakdown and 7-day plan for ${priceOf("tactical")}`
+      }
       notice={
         challenge
           ? `⚔️ ${challenge.name || "Someone"} sent you this. Answer it yourself, then see every answer you two disagreed on.`
@@ -283,7 +302,7 @@ export default function FunnelQuiz({
       shareUrl={`${SITE}/${slug}`}
       guarantee="Not useful? Email us within 7 days for a full refund, no questions asked."
       showFaq={false}
-      renderTop={renderTop}
+      renderSharing={renderSharing}
       renderOffer={comedy && !ownsBreakdown ? renderOffer : undefined}
       afterResult={
         <>

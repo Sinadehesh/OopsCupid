@@ -1,5 +1,6 @@
 "use client";
 
+import ReportLink from "@/components/report/ReportLink";
 import React from "react";
 import { Activity, Loader2, Sparkles } from "lucide-react";
 import RiskGauge from "@/components/report/charts/RiskGauge";
@@ -67,6 +68,7 @@ function Summary({ t, quizPath, firstDateKit }: { t: DossierTeaser; quizPath: st
           >
             <Activity className="w-4 h-4" /> {t.band.label}
           </div>
+          <ReportLink />
           <p className="max-w-2xl mx-auto text-white/75 text-base md:text-lg leading-relaxed font-medium">{t.band.verdict}</p>
           {t.archetype && (
             <div className="mt-8 max-w-2xl mx-auto rounded-3xl bg-white/[0.06] border border-white/10 p-6 text-left">

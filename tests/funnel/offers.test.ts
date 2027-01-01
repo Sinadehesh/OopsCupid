@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { REPORT_BUILDERS, teaserOf } from "@/lib/report/builders";
 import { REPORT_KEYS } from "@/lib/report/reportKeys";
@@ -122,5 +122,17 @@ for (const f of pages) {
   const s = read(f);
   if (s.includes("0808 2000 247")) assert.ok(s.includes("1-800-799-7233"), `${f}: the US line is missing`);
 }
+
+// A buyer comes back to the report, never to question 1: every pay button inside a
+// quiz that has a report page returns there (self-sabotage didn't, until Jan 1, 2027).
+for (const quiz of readdirSync("app").filter((d) => existsSync(join("app", d, "premium")))) {
+  for (const f of walk(join("app", quiz)).filter((p) => p.endsWith(".tsx"))) {
+    for (const [, to] of strip(read(f)).matchAll(/returnTo="([^"]+)"/g)) assert.ok(to.endsWith("/premium"), `${f}: a buyer lands on ${to}`);
+  }
+}
+assert.match(read("components/report/premium/ReportOffer.tsx"), /returnTo = `\$\{quizPath\}\/premium`/);
+// The two cards that sell a report before its test say so, and use the checked lists.
+for (const f of ["app/things-he-says/_components/PhrasePicker.tsx", "components/tick/TickPicker.tsx"]) assert.match(read(f), /After paying you take the/, f);
+assert.match(read("app/things-he-says/_components/PhrasePicker.tsx"), /MANIPULATION_REPORT\.map/);
 
 console.log("offers.test.ts passed");

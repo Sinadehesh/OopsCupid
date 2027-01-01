@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React from "react";
 import { CloudFog, ShieldAlert, Activity, BrainCircuit } from "lucide-react";
 import ServerDossier from "@/components/report/premium/ServerDossier";
@@ -9,6 +10,8 @@ import { ResultEmail } from "@/components/email/EmailPopup";
 
 export default function GaslightingReport({ result }: { result: any }) {
   const { granted: isPremiumUnlocked } = usePremiumAccess();
+  // Control, not just arguments: see SafetyNote below.
+  const serious = result.level >= 4 || result.criticalFlags >= 3;
 
   return (
     <div className="max-w-4xl mx-auto w-full animate-in fade-in slide-in-from-bottom-8 duration-700">
@@ -21,7 +24,8 @@ export default function GaslightingReport({ result }: { result: any }) {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold tracking-widest mb-6 bg-rose-500/20 border border-rose-500/30 uppercase text-rose-300">
             <CloudFog className="w-4 h-4" /> Your result · Level {result.level} of 5
           </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">{result.levelData.title}</h2>
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-5 tracking-tight">{result.levelData.title}</h2>
+          {!isPremiumUnlocked && !serious && <ReportLink />}
           <ResultEmail subject={{ kind: "test", quiz: "is-he-gaslighting-me", title: result.levelData.title }} className="-mt-2 mb-6 text-white" />
           <p className="text-xl md:text-2xl italic text-indigo-200 font-medium mb-8 leading-snug">
             {result.levelData.subtitle.split("|")[1]?.trim() || result.levelData.subtitle}
@@ -32,6 +36,11 @@ export default function GaslightingReport({ result }: { result: any }) {
           </div>
         </div>
       </div>
+
+      {/* Free, whatever she buys: on these results help comes before the scores and before any price. */}
+      {serious && (
+        <SafetyNote className="mb-8" intro="Your answers describe behaviour that is about control, not just arguments. You don't have to decide anything today, and you don't have to prove it to anyone. If you ever feel afraid of him, talk to someone trained for this. It's free and private." />
+      )}
 
       {/* ── FREE BARS ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -92,11 +101,6 @@ export default function GaslightingReport({ result }: { result: any }) {
           {result.criticalFlags} of 10
         </p>
       </div>
-
-      {/* Free, whatever she buys: these are the results where safety comes first. */}
-      {(result.level >= 4 || result.criticalFlags >= 3) && (
-        <SafetyNote className="mb-8" intro="Your answers describe behaviour that is about control, not just arguments. You don't have to decide anything today, and you don't have to prove it to anyone. If you ever feel afraid of him, talk to someone trained for this. It's free and private." />
-      )}
 
       {/* ── PREMIUM SECTION ── */}
       {isPremiumUnlocked ? (

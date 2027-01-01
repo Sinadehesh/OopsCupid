@@ -6,6 +6,7 @@ import { ArrowRight, Check, RotateCcw, LifeBuoy } from "lucide-react";
 import { PHRASES, scorePhrases, type PhraseResult } from "@/lib/quizzes/thingsHeSays";
 import { trackQuizStart, trackQuizComplete, trackResultView } from "@/lib/track";
 import ResultShare from "@/components/share/ResultShare";
+import { MANIPULATION_REPORT } from "@/lib/quizzes/tickReports";
 import CheckoutButton from "@/components/offers/CheckoutButton";
 import ProgramOffer from "@/components/program/ProgramOffer";
 import MoreQuickTests from "@/components/tick/MoreQuickTests";
@@ -159,10 +160,9 @@ export default function PhrasePicker() {
               Find out which of these is doing the damage.
             </h2>
             <ul className="space-y-2.5 mb-7 text-slate-700 font-medium">
-              <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#E07850] shrink-0 mt-0.5" />Each tactic scored separately, from 93 questions about how often and what happens after</li>
-              <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#E07850] shrink-0 mt-0.5" />Your own answers quoted back, including where they contradict each other</li>
-              <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#E07850] shrink-0 mt-0.5" />The exact sentence to use the next time each one happens</li>
-              <li className="flex gap-2.5"><Check className="w-5 h-5 text-[#E07850] shrink-0 mt-0.5" />A 14-day plan that does not need his cooperation</li>
+              {MANIPULATION_REPORT.map((line) => (
+                <li key={line} className="flex gap-2.5"><Check className="w-5 h-5 text-[#E07850] shrink-0 mt-0.5" />{line}</li>
+              ))}
             </ul>
             <CheckoutButton
               sku="premium-report"

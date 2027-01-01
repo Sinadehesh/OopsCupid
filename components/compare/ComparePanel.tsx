@@ -14,7 +14,7 @@ import { trackPaywallView } from "@/lib/track";
  * sees after playing someone's challenge link.
  *
  *   free   "You two disagreed on 5 things, including Question #4", with the
- *          real side-by-side blurred right above the $2.99 button
+ *          real side-by-side blurred below the $2.99 button
  *   paid   every answer side by side with the splits highlighted, a roast line
  *          for each split and the duo archetype (both from /api/compare, which
  *          checks the "<slug>:compare" cookie), and a 2-player story card
@@ -205,9 +205,19 @@ export default function ComparePanel({
             ? `You two agreed on all ${sum.total}. Suspicious.`
             : `You two disagreed on ${sum.disagreed} ${sum.disagreed === 1 ? "thing" : "things"}, including ${kind === "funnel" ? "Question" : "item"} #${first!.n}.`}
         </h3>
+        <CheckoutButton
+          sku="compare"
+          returnTo={returnTo}
+          className="mt-4 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border-[2.5px] border-[#1A1033] bg-[#BF1469] text-lg font-black text-white shadow-[4px_4px_0_#1A1033] transition-all active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#1A1033] disabled:opacity-70"
+        >
+          {offer.cta}
+        </CheckoutButton>
+        <p className="mt-2 text-center text-[13px] font-bold opacity-70">
+          Every split side by side, your duo type and a 2-player story card. One payment · 7-day refund.
+        </p>
         {first && <p className="mt-1.5 text-[15px] font-semibold opacity-75">#{first.n}: “{clip(first.prompt, 90)}”</p>}
 
-        {/* A real preview of the paid side-by-side, blurred, right above the button. */}
+        {/* A real preview of the paid side-by-side, blurred, right below the button. */}
         <div className="relative mt-4 overflow-hidden rounded-xl border-2 border-[#1A1033]/20" aria-hidden="true">
           <div className="pointer-events-none select-none space-y-2 p-3 blur-[5px]">
             {preview.map((r) => (
@@ -228,16 +238,6 @@ export default function ComparePanel({
           </div>
         </div>
 
-        <CheckoutButton
-          sku="compare"
-          returnTo={returnTo}
-          className="mt-4 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border-[2.5px] border-[#1A1033] bg-[#FF4FA3] text-lg font-black text-white shadow-[4px_4px_0_#1A1033] transition-all active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#1A1033] disabled:opacity-70"
-        >
-          {offer.cta}
-        </CheckoutButton>
-        <p className="mt-2 text-center text-[13px] font-bold opacity-70">
-          Every split side by side, your duo type and a 2-player story card. One payment.
-        </p>
         <button type="button" onClick={sendBack} className="mt-3 block w-full text-center text-sm font-black underline underline-offset-4">
           ↩️ Send your answers back to {challenge.name || "them"}
         </button>
@@ -279,7 +279,7 @@ export function CompareInvite({ slug, quizName, vs }: { slug: string; quizName: 
       aria-labelledby="compare-invite"
       data-testid="compare-invite"
     >
-      <p className="text-[11px] font-black uppercase tracking-wider text-[#FF4FA3]">2-player mode</p>
+      <p className="text-[11px] font-black uppercase tracking-wider text-[#FF4FA3]">2-player mode · {priceOf("compare")} after both play</p>
       <h3 id="compare-invite" className="mt-1 text-[1.45rem] font-black leading-tight">
         ⚔️ {offer.name}
       </h3>
@@ -292,7 +292,7 @@ export function CompareInvite({ slug, quizName, vs }: { slug: string; quizName: 
         Send the challenge
       </button>
       <p className="mt-2 text-center text-[13px] font-bold opacity-70">
-        Free to send. {priceOf("compare")} to see the roast once they&apos;ve played.
+        Free to send. Pay only if you want the roast. 7-day refund.
       </p>
       {note && <p role="status" className="mt-2 text-center text-sm font-black">{note}</p>}
     </section>

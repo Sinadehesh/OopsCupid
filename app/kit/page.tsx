@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { soloPins } from "@/lib/share/soloPins";
 import { KIT, type Deck } from "@/lib/share/kit";
 import { PLAYS } from "@/lib/share/plays";
 import CopyButton from "@/components/share/CopyButton";
@@ -158,6 +159,29 @@ export default function KitPage() {
         <p className="text-[16px] font-bold text-[#1A1033]/70 mb-6">
           Two posts a day, about five minutes. Open this page on your phone and follow the steps.
         </p>
+
+        <section id="solo-pins" className={`scroll-mt-24 rounded-[22px] bg-white p-5 mb-6 ${stickerStatic}`}>
+          <h2 className="text-2xl" style={display}>Pinterest · Five days of quizzes</h2>
+          <p className="my-3 text-sm font-bold">Ten fresh pins, two a day starting tomorrow. Each opens a free quiz with a product you can buy straight away. Upload once to the Relationship Quizzes board.</p>
+          <a href="/kit/pinterest.csv?only=solo" className="inline-flex min-h-12 items-center rounded-full bg-[#BF1469] px-5 font-black text-white">Download 10 pins as CSV</a>
+          <details className="mt-4">
+            <summary className="cursor-pointer font-bold">Preview pins and copy tracked links</summary>
+            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {soloPins.map(pin => (
+                <div key={pin.slug}>
+                  <a href={`/pins/${pin.slug}.png`} target="_blank" rel="noopener noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img alt={pin.title} width={1000} height={1500} loading="lazy" src={`/pins/${pin.slug}.png`} className="mb-2 rounded-xl border-2 border-[#1A1033]" />
+                  </a>
+                  <div className="flex flex-wrap gap-1">
+                    <CopyButton text={pin.link} label="Copy link" />
+                    <CopyButton text={pin.pinDescription} label="Copy caption" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
 
         <TodayPost plays={PLAYS.map(todayEntry)} quizzes={KIT.map(todayEntry)} />
 

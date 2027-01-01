@@ -1,4 +1,5 @@
 "use client";
+import ReportLink from "@/components/report/ReportLink";
 import React from "react";
 import PremiumCheckout from "@/components/report/PremiumCheckout";
 import ResultShare from "@/components/share/ResultShare";
@@ -10,18 +11,6 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#f8fafc] py-12 md:py-20 border-t border-slate-200">
-    {/* Free distribution: the /api/og card previews the verdict,
-        so a posted link advertises the quiz by itself. */}
-    <div className="flex justify-center mb-6">
-      <ResultShare
-        quiz="Why Do I Attract Toxic People?"
-        quizPath="/why-do-i-attract-toxic-people"
-        title={data.tier}
-        score={Math.round(((data.totalScore - 50) / 200) * 100)}
-        scoreLabel="Pattern Index"
-      />
-    </div>
-
       <div className="max-w-4xl mx-auto px-6 animate-in fade-in slide-in-from-bottom-8 duration-1000">
         
         <div className="text-center mb-12">
@@ -29,6 +18,7 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
           <h2 className="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight text-slate-900">
             Your strongest pattern: <span className="text-rose-600">{topTrait}</span>
           </h2>
+          <ReportLink />
           <p className="text-xl font-medium leading-relaxed text-slate-600 max-w-3xl mx-auto">
             Of the ten patterns this test measures, this one came out strongest in your 50 answers. It often goes with real strengths: seeing the good in people, and giving a lot. It&apos;s also where the wrong person can get further with you than they should.
           </p>
@@ -73,7 +63,18 @@ export default function FreeResult({ data, onUnlock, isGenerating }: { data: any
                 },
               ]}
             />
-            
+
+            {/* Free distribution: the /api/og card previews the verdict,
+                so a posted link advertises the quiz by itself. */}
+            <div className="flex justify-center my-6">
+              <ResultShare
+                quiz="Why Do I Attract Toxic People?"
+                quizPath="/why-do-i-attract-toxic-people"
+                title={data.tier}
+                score={Math.round(((data.totalScore - 50) / 200) * 100)}
+                scoreLabel="Pattern Index"
+              />
+            </div>
             {/* A line here promised a "Narcissist Disarmament Playbook"
                 upsell on the next page. No such product exists. */}
             <ProgramOffer quizPath="/why-do-i-attract-toxic-people" className="!px-0 !pb-0" />

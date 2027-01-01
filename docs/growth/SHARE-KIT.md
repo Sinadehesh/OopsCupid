@@ -125,3 +125,51 @@ the four flagship tests (`lib/share/testDecks.ts`, two hooks each, short
 links /avoidant, /attachment, /cheating, /manipulative). Video 2 alternates
 play-alongs and quizzes; bingo cards only on Sundays. The reels invite her
 to take the test; none pretends to be a customer.
+
+## Solo quiz campaign · 28 December 2026
+
+At /kit#solo-pins, use /kit/pinterest.csv?only=solo for ten pins, two
+per day for five days starting the day after download. The board is
+Relationship Quizzes. Generating the file does not publish the pins.
+The four manual quizzes keep their personalised gift. The other comedy
+results show a matched solo guide before any invitation to play together.
+The optional Reply Deck is disabled without the server setting
+REPLY_DECK_V1. Keep the paid copy out of this public repository.
+If the offer changes, regenerate the CSV so the advertised price matches.
+
+For a test, start in a fresh tab with /?oc_test=1. Our aggregate step
+counter will ignore that tab until it closes or visits /?oc_test=0.
+Stripe is still live. The flag only affects the site's own counter.
+
+Use the first 100 offer_session counts as a checkpoint. These are tab
+sessions with a primary purchase button at least halfway on screen,
+not unique people. Keep raw views and sessions separate. The earlier
+owner test is in the old click total. Leave historic data intact.
+checkout_ready records a returned checkout URL. Only a verified
+purchase counts as a sale. pin_landing uses the pin ID in the quiz field.
+
+```sql
+SELECT event, source, SUM(n) AS total
+FROM "FunnelCount"
+WHERE event IN ('offer_session', 'checkout_ready', 'checkout_failed', 'pin_landing')
+GROUP BY event, source
+ORDER BY event, total DESC;
+```
+
+## Pinterest by itself: /pins.xml · 28 December 2026
+
+`/pins.xml` (`lib/share/pinFeed.ts`) is an RSS feed that Pinterest reads
+about once a day. Every new entry becomes a pin that opens its quiz. Three
+entries come out a day from 28 December 2026: the solo pins first, mixed
+with the quiz pins; Christmas pins are left out. New quizzes join the end.
+
+- **Owner's part, once:** a Pinterest business account with
+  oopscupid.com claimed, then Settings, Create Pins in bulk, Auto-publish,
+  Connect RSS feed, `https://www.oopscupid.com/pins.xml`, board
+  Relationship Quizzes.
+- **Instead of the CSV files, not as well as them:** the CSV and the feed
+  hold the same pins, so using both would post everything twice.
+- **Never change a pin's guid or reorder the pins already out:** Pinterest
+  would pin them again. `tests/funnel/pin-feed.test.ts` checks the rest.
+- Links carry `utm_source=pinterest`, `utm_medium=organic_social` and the
+  pin's slug as `utm_content`.

@@ -77,6 +77,7 @@ export function OfferCard({
         </label>
       )}
       <CheckoutButton
+        reportAction
         sku={sku}
         returnTo={returnTo}
         className="w-full inline-flex items-center justify-center gap-2 bg-[#EC8A66] hover:bg-[#E07850] text-white font-extrabold text-lg py-4 rounded-2xl shadow-md disabled:opacity-70"

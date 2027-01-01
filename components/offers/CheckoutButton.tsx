@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import type { Sku } from "@/lib/stripe/products";
 import { trackCheckoutClick } from "@/lib/track";
+import { countStep } from "@/lib/funnelCount";
 import { currentVia } from "@/lib/creators";
 
 /**
@@ -15,6 +16,8 @@ import { currentVia } from "@/lib/creators";
  */
 export default function CheckoutButton({
   sku,
+  reportAction = false,
+  primaryOffer = false,
   children,
   className = "",
   email,
@@ -25,6 +28,10 @@ export default function CheckoutButton({
   programme,
 }: {
   sku: Sku;
+  /** Target for the price shortcut in a long report. */
+  reportAction?: boolean;
+  /** Main offer on a quiz result, including a single matched guide. */
+  primaryOffer?: boolean;
   children: React.ReactNode;
   className?: string;
   /** Prefills Stripe Checkout when the quiz already captured an email. */
@@ -44,6 +51,22 @@ export default function CheckoutButton({
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Count actual primary buttons, never catalogue links, secondary bundles or free invites.
+  // The funnel breakdown uses its own button and observer in QuizEngine.
+  const button = useRef<HTMLButtonElement>(null);
+  const primary = primaryOffer || reportAction || sku === "reply-deck" || sku === "owners-manual" || sku === "compare" || sku === "quick-read";
+  useEffect(() => {
+    const el = button.current;
+    if (!primary || !el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+      countStep("paywall_cta_seen", window.location.pathname);
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [primary]);
 
   const start = async () => {
     // Fired before the network call so an abandoned checkout still shows
@@ -77,14 +100,17 @@ export default function CheckoutButton({
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.url) {
+        countStep("checkout_failed", window.location.pathname);
         const message = data?.error ?? "Checkout is unavailable right now.";
         setError(message);
         onUnavailable?.(message);
         return;
       }
 
+      countStep("checkout_ready", window.location.pathname);
       window.location.href = data.url;
     } catch {
+      countStep("checkout_failed", window.location.pathname);
       const message = "Could not reach checkout. Please try again.";
       setError(message);
       onUnavailable?.(message);
@@ -95,7 +121,7 @@ export default function CheckoutButton({
 
   return (
     <>
-      <button onClick={start} disabled={loading} className={className} aria-busy={loading}>
+      <button ref={button} id={reportAction ? "report-action" : undefined} type="button" onClick={start} disabled={loading} className={reportAction ? `scroll-mt-[35svh] ${className}` : className} aria-busy={loading}>
         {loading && compact ? (
           <Loader2 className="w-5 h-5 animate-spin mx-auto" />
         ) : compact ? (

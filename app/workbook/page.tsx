@@ -64,7 +64,7 @@ export default function WorkbookCatalogue() {
           ))}
         </section>
 
-        <section className="rounded-3xl bg-[#0E1621] text-white p-8 md:p-12">
+        <section id="pattern-pass" className="scroll-mt-24 rounded-3xl bg-[#0E1621] text-white p-8 md:p-12">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.2em] text-[#EC8A66] mb-3">The Pattern Pass</p>
