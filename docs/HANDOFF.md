@@ -379,8 +379,9 @@ therapist friend?", "Is my FWB catching feelings?".
 
 - Resend, domain oopscupid.com verified (DNS in Cloudflare, auto-configured by
   Resend). From: "OopsCupid <hello@oopscupid.com>". Key: RESEND_API_KEY in
-  Vercel only (the owner adds it; never in chat or code). Replies to hello@
-  don't reach anyone yet: set up Cloudflare Email Routing to forward them.
+  Vercel only (the owner adds it; never in chat or code). Mail to hello@
+  (refunds, questions) is forwarded to the owner by a Cloudflare Email Routing
+  rule added Jan 1, 2027; before that it reached nobody.
 - The email pop-up is on EVERY test (Dec 7): the 5 funnel quizzes, the 39
   40-second checklists, the 6 which-type quizzes and the 15 long tests.
   Shared code: components/email/EmailPopup.tsx (EmailModal + ResultEmail
@@ -616,6 +617,8 @@ Group by "quiz" or "source" for the split per quiz or per traffic source.
   tests can differ from a fresh one.
 - **AI:** one client, `lib/ai/client.ts`, with the model list, a second try and
   an OpenAI backup when `OPENAI_API_KEY` is set. `/api/ai/status` says what
-  answers right now; the $4.99 read hides itself when nothing does. Providers
+  answers right now; the $4.99 read hides itself when nothing does. Live on
+  Jan 1, 2027: DeepSeek answers, OpenAI refuses its key (401), so there is no
+  backup until `OPENAI_API_KEY` is replaced in Vercel. Providers
   retire model names, so look there first when a read fails.
 - **Helplines:** only from `lib/safety.ts`, the American line first.
